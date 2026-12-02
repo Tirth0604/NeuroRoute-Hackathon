@@ -1,0 +1,421 @@
+"""Plan, validate and execute typed request graphs under a shared budget."""
+
+from __future__ import annotations
+
+import asyncio
+import json
+import re
+import time
+import uuid
+from dataclasses import asdict, dataclass, field
+from itertools import product
+from typing import Callable
+
+from .components import Component, Facts, Output, analyze
+
+PROFILES = {
+    "speed": (0.50, 0.55, 0.65),
+    "balanced": (0.23, 0.25, 0.72),
+    "quality": (0.08, 0.07, 0.80),
+}
+CITATION = re.compile(r"\[([A-Za-z0-9_-]+#\d+)\]")
+
+
+@dataclass(frozen=True)
+class Budget:
+    timeout_ms: int = 8000
+    units: int = 20
+    tokens: int = 2048
+    models: int = 2
+    tools: int = 2
+    revisions: int = 2
+
+
+@dataclass(frozen=True)
+class Node:
+    id: str
+    parents: tuple[str, ...] = ()
+
+
+Graph = tuple[Node, ...]
+History = dict[tuple[str, str], tuple[float, float]]
+Outcome = dict[str, object]
+Event = Callable[[Outcome], None]
+
+
+@dataclass
+class Ledger:
+    budget: Budget
+    start: float = field(default_factory=time.monotonic)
+    units: int = 0
+    models: int = 0
+    tools: int = 0
+    tokens: int = 0
+
+    def remaining_ms(self) -> float:
+        return max(0, self.budget.timeout_ms - (time.monotonic() - self.start) * 1000)
+
+    def fits(self, components: list[Component]) -> bool:
+        calls = sum(component.family == "model" for component in components)
+        return (
+            self.units + sum(component.units for component in components)
+            <= self.budget.units
+            and self.models + calls <= self.budget.models
+            and self.tools + sum(component.family == "tool" for component in components)
+            <= self.budget.tools
+            and (not calls or self.tokens + 64 <= self.budget.tokens)
+            and self.remaining_ms() > 0
+        )
+
+    def reserve(self, component: Component) -> None:
+        if not self.fits([component]):
+            raise ValueError("budget_exhausted")
+        self.units += component.units
+        self.models += component.family == "model"
+        self.tools += component.family == "tool"
+
+    def usage(self) -> dict[str, int | float]:
+        return {
+            "units": self.units,
+            "models": self.models,
+            "tools": self.tools,
+            "tokens": self.tokens,
+            "elapsed_ms": round((time.monotonic() - self.start) * 1000, 3),
+            "estimated_api_cost_usd": 0.0,
+        }
+
+
+def validate(graph: Graph, registry: dict[str, Component], facts: Facts) -> None:
+    nodes = {node.id: node for node in graph}
+    if not graph or len(nodes) != len(graph):
+        raise ValueError("duplicate_or_empty_graph")
+    available: set[str] = set()
+    for node in graph:
+        if node.id not in registry or any(
+            parent not in nodes for parent in node.parents
+        ):
+            raise ValueError("missing_component_or_dependency")
+        component = registry[node.id]
+        if (
+            tuple(registry[parent].output for parent in node.parents)
+            != component.inputs
+        ):
+            raise ValueError("invalid_contract")
+        if component.family == "tool" and component.output not in facts.required:
+            raise ValueError("unauthorized_tool")
+        if any(parent not in available for parent in node.parents):
+            raise ValueError("cyclic_or_unordered_graph")
+        available.add(node.id)
+    if registry[graph[-1].id].output != "answer":
+        raise ValueError("no_terminal_answer")
+
+
+def candidates(facts: Facts, registry: dict[str, Component]) -> list[Graph]:
+    graphs = []
+
+    def resolve(kind: str, required: set[str], visited: set[str]) -> list[Graph]:
+        result = []
+        for component in registry.values():
+            if component.output != kind or component.id in visited:
+                continue
+            if kind == "answer" and required != set(component.inputs):
+                continue
+            options = [
+                resolve(kind, set(), visited | {component.id})
+                for kind in component.inputs
+            ]
+            for branches in product(*options):
+                nodes = tuple(
+                    dict.fromkeys(node for branch in branches for node in branch)
+                )
+                result.append(
+                    (
+                        *nodes,
+                        Node(component.id, tuple(branch[-1].id for branch in branches)),
+                    )
+                )
+        return result
+
+    for graph in resolve("answer", set(facts.required), set()):
+        validate(graph, registry, facts)
+        graphs.append(graph)
+    return graphs
+
+
+def paths(graph: Graph) -> dict[str, Graph]:
+    result: dict[str, Graph] = {}
+    for node in graph:
+        result[node.id] = tuple(
+            dict.fromkeys(
+                [ancestor for parent in node.parents for ancestor in result[parent]]
+                + [node]
+            )
+        )
+    return result
+
+
+def select(
+    options: list[Graph],
+    registry: dict[str, Component],
+    ledger: Ledger,
+    facts: Facts,
+    profile: str,
+    cached: dict[Graph, Output],
+    history: History,
+) -> tuple[Graph, float] | None:
+    speed, cost, _ = PROFILES[profile]
+    ranked = []
+    for graph in options:
+        provenance = paths(graph)
+        pending = [node for node in graph if provenance[node.id] not in cached]
+        components = [registry[node.id] for node in pending]
+        if not ledger.fits(components):
+            continue
+        elapsed: dict[str, float] = {}
+        reliability = []
+        for node in graph:
+            component = registry[node.id]
+            latency, success = history.get(
+                (facts.task, node.id), (component.latency_ms, 1.0)
+            )
+            elapsed[node.id] = max(
+                (elapsed[parent] for parent in node.parents), default=0
+            )
+            if node in pending:
+                elapsed[node.id] += latency
+            reliability.append(success)
+        estimate = elapsed[graph[-1].id]
+        if estimate > ledger.remaining_ms():
+            continue
+        quality = registry[graph[-1].id].quality
+        if registry[graph[-1].id].family == "model" and quality < 0.8:
+            quality -= 0.15 * facts.complexity
+        if facts.required == ("evidence",):
+            quality += 0.2 * (registry[graph[0].id].quality - 0.75)
+        risk = (1 - min(reliability)) * (0.5 if facts.sensitive else 0.25)
+        utility = quality - speed * estimate / max(1, ledger.remaining_ms()) - risk
+        utility -= (
+            cost * sum(item.units for item in components) / max(1, ledger.budget.units)
+        )
+        ranked.append((graph, utility))
+    return max(ranked, key=lambda item: item[1]) if ranked else None
+
+
+async def execute(
+    graph: Graph,
+    registry: dict[str, Component],
+    ledger: Ledger,
+    facts: Facts,
+    cache: dict[Graph, Output],
+    emit: Event,
+) -> Output | None:
+    provenance = paths(graph)
+    pending = {node.id: node for node in graph}
+    resolved: dict[str, Output] = {}
+
+    async def run(node: Node) -> Output | None:
+        component = registry[node.id]
+        if provenance[node.id] in cache:
+            emit({"event": "node", "component": node.id, "status": "reused"})
+            return cache[provenance[node.id]]
+        start = time.monotonic()
+        emit({"event": "node", "component": node.id, "status": "running"})
+        status = "succeeded"
+        output = None
+        try:
+            ledger.reserve(component)
+            timeout = min(component.timeout, ledger.remaining_ms() / 1000)
+            max_output = min(384, max(1, (ledger.budget.tokens - ledger.tokens) // 3))
+            deps = tuple(resolved[parent] for parent in node.parents)
+            candidate = await asyncio.wait_for(
+                component.run(facts, deps, max_output, timeout), timeout
+            )
+            if candidate.kind != component.output or candidate.tokens < 0:
+                raise ValueError("invalid_output_contract")
+            ledger.tokens += candidate.tokens
+            if ledger.tokens > ledger.budget.tokens:
+                raise ValueError("token_budget_exceeded")
+            output = candidate
+            cache[provenance[node.id]] = candidate
+        except asyncio.CancelledError:
+            status = "cancelled"
+            raise
+        except asyncio.TimeoutError:
+            status = "timed_out"
+        except (ArithmeticError, ValueError, OSError, KeyError, TypeError):
+            status = "failed"
+        finally:
+            emit(
+                {
+                    "event": "node",
+                    "component": node.id,
+                    "status": status,
+                    "elapsed_ms": round((time.monotonic() - start) * 1000, 3),
+                }
+            )
+        return output
+
+    while pending:
+        ready = [
+            node for node in pending.values() if set(node.parents) <= resolved.keys()
+        ][:4]
+        model_ready = [node for node in ready if registry[node.id].family == "model"]
+        if len(model_ready) > 1:
+            ready = [
+                node
+                for node in ready
+                if node == model_ready[0] or node not in model_ready
+            ]
+        if not ready:
+            break
+        tasks = [asyncio.create_task(run(node)) for node in ready]
+        try:
+            results = await asyncio.gather(*tasks)
+        finally:
+            for task in tasks:
+                if not task.done():
+                    task.cancel()
+            await asyncio.gather(*tasks, return_exceptions=True)
+        for node, result in zip(ready, results, strict=True):
+            del pending[node.id]
+            if result is not None:
+                resolved[node.id] = result
+    return resolved.get(graph[-1].id)
+
+
+def verify(output: Output, facts: Facts) -> tuple[float, list[str]]:
+    if not output.text.strip():
+        return 0, ["empty_answer"]
+    if facts.structured:
+        try:
+            value = json.loads(output.text)
+        except ValueError:
+            return 0, ["invalid_json"]
+        if (
+            not isinstance(value, dict)
+            or not isinstance(value.get("answer"), str)
+            or not value["answer"].strip()
+        ):
+            return 0, ["invalid_answer_schema"]
+    if facts.sensitive:
+        return 0, ["independent_verification_unavailable"]
+    if facts.required == ("evidence",):
+        cited = set(CITATION.findall(output.text))
+        if not cited or not cited <= set(output.sources):
+            return 0, ["invalid_citations"]
+        if output.score < 0.23:
+            return 0.45, ["weak_retrieval_match"]
+        return min(0.96, 0.69 + output.score / 2), []
+    if facts.required:
+        return 1, []
+    return 0.82, ["answer_correctness_unverified"]
+
+
+class Engine:
+    def __init__(
+        self, registry: dict[str, Component], history: History | None = None
+    ) -> None:
+        self.registry = registry
+        self.history = {} if history is None else history
+
+    async def infer(
+        self,
+        text: str,
+        profile: str = "balanced",
+        budget: Budget = Budget(),
+        modality: str = "text",
+        emit: Event | None = None,
+        id: str | None = None,
+        policy: str = "dynamic",
+    ) -> Outcome:
+        run_id = id or uuid.uuid4().hex
+        ledger = Ledger(budget)
+        facts = analyze(text)
+        trace: list[Outcome] = []
+        revisions: list[Outcome] = []
+        cache: dict[Graph, Output] = {}
+        verification: Outcome = {}
+        planner_ms = 0.0
+
+        def record(event: Outcome) -> None:
+            trace.append(event)
+            if emit:
+                emit(event)
+
+        def finish(status: str, reason: str, answer: Output | None = None) -> Outcome:
+            record({"event": "termination", "status": status, "reason": reason})
+            return {
+                "id": run_id,
+                "task": facts.task,
+                "complexity": facts.complexity,
+                "status": status,
+                "reason": reason,
+                "answer": answer.text if answer else None,
+                "sources": answer.sources if answer else (),
+                "usage": ledger.usage(),
+                "graphs": revisions,
+                "verification": verification,
+                "trace": trace,
+                "planning_ms": round(planner_ms, 3),
+            }
+
+        if modality != "text":
+            return finish("unsupported", "modality_unavailable")
+        if facts.sensitive:
+            return finish("abstained", "independent_verification_unavailable")
+        options = candidates(facts, self.registry)
+        if policy in ("light", "strong"):
+            options = sorted(
+                options,
+                key=lambda g: self.registry[g[-1].id].units,
+                reverse=policy == "strong",
+            )[:1]
+        elif policy == "static":
+            options = sorted(
+                options,
+                key=lambda g: self.registry[g[-1].id].units,
+                reverse=facts.complexity >= 0.3,
+            )[:1]
+        count = budget.revisions + 1 if policy == "dynamic" else 1
+        for attempt in range(count):
+            start = time.monotonic()
+            selection = select(
+                options, self.registry, ledger, facts, profile, cache, self.history
+            )
+            planner_ms += (time.monotonic() - start) * 1000
+            if selection is None:
+                return finish(
+                    "abstained", "no_feasible_graph" if options else "no_eligible_graph"
+                )
+            graph, utility = selection
+            options.remove(graph)
+            if attempt:
+                record({"event": "replan", "attempt": attempt})
+            revision: Outcome = {
+                "event": "graph",
+                "revision": attempt,
+                "utility": round(utility, 4),
+                "nodes": [asdict(node) for node in graph],
+            }
+            revisions.append(revision)
+            record(revision)
+            output = await execute(graph, self.registry, ledger, facts, cache, record)
+            if output is None:
+                continue
+            confidence, checks = verify(output, facts)
+            if policy == "dynamic-unverified":
+                verification = {"event": "verification", "status": "skipped"}
+                record(verification)
+                return finish("accepted", "verification_disabled", output)
+            accepted = confidence >= PROFILES[profile][2]
+            verification = {
+                "event": "verification",
+                "status": "passed" if accepted else "failed",
+                "confidence": round(confidence, 4),
+                "checks": checks,
+                "sources": output.sources,
+            }
+            record(verification)
+            if accepted:
+                return finish("accepted", "verification_threshold_met", output)
+        return finish("abstained", "execution_or_verification_failed")

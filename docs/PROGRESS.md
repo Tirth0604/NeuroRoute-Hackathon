@@ -2,25 +2,20 @@
 
 ## Current status
 
-- Current phase — architecture
-- Last completed task — repository and engineering documentation
-- Current task — component registry
-- Next task — implement typed capabilities and calculator, lookup, retrieval and Ollama components
-- Blockers — no Ollama executable detected
+- Current phase — adaptive inference core
+- Last completed task — capability-based planning, asynchronous execution, verification and budgeted graph revisions
+- Current task — persistent telemetry, API and dashboard
+- Next task — evaluate local routes and real-provider behavior
+- Blockers — initial environment had no installed Ollama runtime
 
 ## Implementation tracker
 
-- [x] Repository initialization
-- [x] Architecture documentation
-- [ ] Model provider adapter
-- [ ] Complexity estimation
-- [ ] Graph planner
-- [ ] Graph executor
+- [x] Repository initialization and architecture documentation
+- [x] Local provider adapter, analyzer and component registry
+- [x] Planner, ledger, executor and verification
+- [ ] Persistent API and dashboard
+- [ ] Evaluation and deployment validation
 
 ## Validation history
 
-- Confirmed GitHub repository is empty and initialized main locally.
-
-## Next steps
-
-Implement the registry and DAG lifecycle, then run component tests.
+- Executed a calculator inference through the engine and checked Ruff and mypy.

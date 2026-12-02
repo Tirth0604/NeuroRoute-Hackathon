@@ -1,0 +1,180 @@
+import asyncio
+import time
+from dataclasses import replace
+
+import pytest
+
+from neuroroute.components import (
+    Component,
+    Corpus,
+    Output,
+    analyze,
+    arithmetic,
+    registry,
+)
+from neuroroute.engine import Budget, Engine, Ledger, Node, execute, validate, verify
+
+
+def infer(text, **kwargs):
+    return asyncio.run(Engine(registry(Corpus())).infer(text, **kwargs))
+
+
+@pytest.mark.parametrize(
+    ("prompt", "answer", "task"),
+    [
+        ("calculate: 6 * (4 + 3)", "42", "arithmetic"),
+        ("lookup: relay", "18 ms", "lookup"),
+        (
+            "docs: interactive requests",
+            "[routing#1] The NeuroRoute handbook states that Relay handles interactive requests.",
+            "knowledge",
+        ),
+    ],
+)
+def test_local_routes(prompt, answer, task):
+    result = infer(prompt)
+    assert (result["answer"], result["task"]) == (answer, task)
+    assert result["status"] == "accepted"
+
+
+@pytest.mark.parametrize(
+    "expression", ["2**100", "__import__('os')", "()", "4/0", "2 +"]
+)
+def test_calculator_rejects_invalid_expressions(expression):
+    with pytest.raises((ValueError, ArithmeticError)):
+        arithmetic(expression)
+
+
+def test_budget_and_unsupported_modality():
+    assert infer("1 + 2", budget=Budget(units=1))["reason"] == "no_feasible_graph"
+    assert infer("1 + 2", budget=Budget(tools=0))["reason"] == "no_feasible_graph"
+    assert infer("1 + 2", modality="image")["status"] == "unsupported"
+    assert infer("Write a letter")["reason"] == "no_eligible_graph"
+    assert infer("Describe a medical diagnosis")["status"] == "abstained"
+
+
+def test_validation():
+    components = registry(Corpus())
+    facts = analyze("1+2")
+    with pytest.raises(ValueError, match="contract"):
+        validate(
+            (Node("calculator"), Node("extract-record", ("calculator",))),
+            components,
+            facts,
+        )
+    with pytest.raises(ValueError, match="unauthorized"):
+        validate(
+            (Node("catalog"), Node("extract-record", ("catalog",))), components, facts
+        )
+    with pytest.raises(ValueError, match="cyclic_or_unordered"):
+        validate(
+            (Node("extract-arithmetic", ("calculator",)), Node("calculator")),
+            components,
+            facts,
+        )
+    with pytest.raises(ValueError, match="missing_component"):
+        validate((Node("missing"),), components, facts)
+    with pytest.raises(ValueError, match="duplicate_or_empty"):
+        validate((), components, facts)
+
+
+def test_verification_checks_structure_and_attribution():
+    facts = analyze("docs: return JSON about interactive requests")
+    assert verify(Output("answer", "invalid", ("routing#1",), 0.9), facts)[1] == [
+        "invalid_json"
+    ]
+    assert verify(
+        Output("answer", '{"answer": "[unknown#1]"}', ("routing#1",), 0.9), facts
+    )[1] == ["invalid_citations"]
+    assert verify(
+        Output("answer", '{"answer": "[routing#1]"}', ("routing#1",), 0.1), facts
+    )[1] == ["weak_retrieval_match"]
+
+
+def test_failed_verification_changes_model_within_budget():
+    async def invalid(*args):
+        return Output("answer", "invalid json", tokens=10)
+
+    async def valid(*args):
+        return Output("answer", '{"answer": "42"}', tokens=20)
+
+    components = {
+        "light": Component("light", (), "answer", invalid, 0.85, family="model"),
+        "strong": Component(
+            "strong", (), "answer", valid, 0.8, units=4, family="model"
+        ),
+    }
+    engine = Engine(components)
+    result = asyncio.run(engine.infer("Give me a JSON result"))
+    assert result["status"] == "accepted"
+    assert [graph["nodes"][0]["id"] for graph in result["graphs"]] == [
+        "light",
+        "strong",
+    ]
+    assert result["usage"]["tokens"] == 30
+    assert (
+        asyncio.run(engine.infer("Give me a JSON result", budget=Budget(models=1)))[
+            "status"
+        ]
+        == "abstained"
+    )
+    assert (
+        asyncio.run(engine.infer("Give me a JSON result", budget=Budget(revisions=0)))[
+            "status"
+        ]
+        == "abstained"
+    )
+
+
+def test_independent_nodes_execute_concurrently():
+    async def scenario():
+        first = asyncio.Event()
+        second = asyncio.Event()
+
+        async def left(*args):
+            first.set()
+            await second.wait()
+            return Output("left", "a")
+
+        async def right(*args):
+            second.set()
+            await first.wait()
+            return Output("right", "b")
+
+        async def join(facts, deps, tokens, timeout):
+            return Output("answer", "".join(value.text for value in deps))
+
+        components = {
+            "left": Component("left", (), "left", left, 1, timeout=0.2),
+            "right": Component("right", (), "right", right, 1, timeout=0.2),
+            "join": Component("join", ("left", "right"), "answer", join, 1),
+        }
+        graph = (Node("left"), Node("right"), Node("join", ("left", "right")))
+        facts = replace(analyze("example"), required=("left", "right"))
+        result = await execute(
+            graph, components, Ledger(Budget()), facts, {}, lambda _: None
+        )
+        assert result and result.text == "ab"
+
+    asyncio.run(scenario())
+
+
+def test_timeout_and_fallback():
+    async def slow(*args):
+        await asyncio.sleep(1)
+        return Output("answer", "late")
+
+    async def fallback(*args):
+        return Output("answer", "fallback")
+
+    engine = Engine(
+        {
+            "slow": Component("slow", (), "answer", slow, 1, timeout=0.02),
+            "fast": Component("fast", (), "answer", fallback, 0.8),
+        }
+    )
+    start = time.monotonic()
+    result = asyncio.run(engine.infer("example"))
+    assert time.monotonic() - start < 0.8
+    assert result["answer"] == "fallback"
+    assert any(event.get("status") == "timed_out" for event in result["trace"])

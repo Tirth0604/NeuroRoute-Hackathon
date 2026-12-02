@@ -1,0 +1,304 @@
+"""Typed contracts and bounded, locally executable components."""
+
+from __future__ import annotations
+
+import ast
+import asyncio
+import json
+import math
+import operator
+import re
+import urllib.error
+import urllib.request
+from collections import Counter
+from dataclasses import dataclass
+from typing import Awaitable, Callable
+
+WORDS = re.compile(r"[a-z0-9]+")
+OPERATORS: dict[type, Callable[[float, float], float]] = {
+    ast.Add: operator.add,
+    ast.Sub: operator.sub,
+    ast.Mult: operator.mul,
+    ast.Div: operator.truediv,
+    ast.Mod: operator.mod,
+}
+STOP = set(
+    "a an are and for from in is of on the to what when where who which how".split()
+)
+CATALOG = {"relay": "18 ms", "vector": "35 ms", "atlas": "62 ms"}
+
+
+@dataclass(frozen=True)
+class Facts:
+    text: str
+    task: str
+    complexity: float
+    required: tuple[str, ...]
+    structured: bool = False
+    sensitive: bool = False
+
+
+@dataclass(frozen=True)
+class Output:
+    kind: str
+    text: str
+    sources: tuple[str, ...] = ()
+    score: float = 0.0
+    tokens: int = 0
+
+
+Runner = Callable[[Facts, tuple[Output, ...], int, float], Awaitable[Output]]
+
+
+@dataclass(frozen=True)
+class Component:
+    id: str
+    inputs: tuple[str, ...]
+    output: str
+    run: Runner
+    quality: float
+    latency_ms: float = 1
+    units: int = 1
+    family: str = "internal"
+    timeout: float = 5
+
+
+def analyze(text: str) -> Facts:
+    lower = text.lower()
+    structured = bool(re.search(r"\bjson\b", lower))
+    sensitive = bool(re.search(r"\b(medical|legal|diagnosis|investment)\b", lower))
+    if lower.startswith("calculate:") or re.fullmatch(r"[0-9+*/%(). \-]+", lower):
+        return Facts(text, "arithmetic", 0.22, ("arithmetic",))
+    if lower.startswith("lookup:"):
+        return Facts(text, "lookup", 0.15, ("record",))
+    if lower.startswith("docs:") or "according to the handbook" in lower:
+        return Facts(text, "knowledge", 0.45, ("evidence",), structured, sensitive)
+    complexity = min(
+        1,
+        len(text.split()) / 100
+        + 0.30 * bool(re.search(r"\b(compare|analy[sz]e|design|explain)\b", lower))
+        + 0.35 * sensitive,
+    )
+    return Facts(
+        text,
+        "analysis" if complexity >= 0.3 else "general",
+        complexity,
+        (),
+        structured,
+        sensitive,
+    )
+
+
+def arithmetic(text: str) -> float:
+    expression = text.partition(":")[2].strip() if ":" in text else text.strip()
+    if len(expression) > 160 or not re.fullmatch(r"[0-9+*/%(). \-]+", expression):
+        raise ValueError("invalid_expression")
+    try:
+        root = ast.parse(expression, mode="eval")
+    except SyntaxError as exc:
+        raise ValueError("invalid_expression") from exc
+    if sum(1 for _ in ast.walk(root)) > 48:
+        raise ValueError("expression_too_complex")
+
+    def evaluate(node: ast.AST) -> float:
+        if isinstance(node, ast.Constant) and type(node.value) in (float, int):
+            result = float(node.value)
+        elif isinstance(node, ast.UnaryOp) and isinstance(
+            node.op, (ast.USub, ast.UAdd)
+        ):
+            result = evaluate(node.operand) * (
+                -1 if isinstance(node.op, ast.USub) else 1
+            )
+        elif isinstance(node, ast.BinOp) and type(node.op) in OPERATORS:
+            result = OPERATORS[type(node.op)](evaluate(node.left), evaluate(node.right))
+        else:
+            raise ValueError("invalid_expression")
+        if not math.isfinite(result) or abs(result) > 1e15:
+            raise ValueError("number_out_of_range")
+        return result
+
+    return evaluate(root.body)
+
+
+def vector(text: str) -> Counter[str]:
+    return Counter(word for word in WORDS.findall(text.lower()) if word not in STOP)
+
+
+SEED = {
+    "routing": "The NeuroRoute handbook states that Relay handles interactive requests.",
+    "retention": "The NeuroRoute handbook states that execution metadata is retained for 30 days in the demo policy.",
+    "compute": "The NeuroRoute handbook states that Atlas is the batch compute tier.",
+}
+
+
+class Corpus:
+    def __init__(self, seed: dict[str, str] | None = None) -> None:
+        self.chunks: dict[str, list[tuple[str, Counter[str]]]] = {}
+        for key, body in (SEED if seed is None else seed).items():
+            self.add(key, body)
+
+    def add(self, key: str, body: str) -> None:
+        if key not in self.chunks and len(self.chunks) >= 128:
+            raise ValueError("corpus_full")
+        words = body.split()
+        parts = [
+            " ".join(words[start : start + 96]) for start in range(0, len(words), 80)
+        ]
+        self.chunks[key] = [(part, vector(part)) for part in parts]
+
+    def retrieve(self, query: str, limit: int) -> Output:
+        search = vector(query.removeprefix("docs:").strip())
+        ranks = []
+        for key, chunks in self.chunks.items():
+            for index, (part, terms) in enumerate(chunks):
+                denominator = math.sqrt(
+                    sum(x * x for x in search.values())
+                    * sum(x * x for x in terms.values())
+                )
+                score = sum(count * terms[word] for word, count in search.items())
+                if score and denominator:
+                    ranks.append((score / denominator, f"{key}#{index + 1}", part))
+        top = sorted(ranks, reverse=True)[:limit]
+        return Output(
+            "evidence",
+            "\n".join(f"[{key}] {part}" for _, key, part in top),
+            tuple(key for _, key, _ in top),
+            top[0][0] if top else 0.0,
+        )
+
+
+async def calculate(
+    facts: Facts, deps: tuple[Output, ...], tokens: int, timeout: float
+) -> Output:
+    return Output("arithmetic", format(arithmetic(facts.text), ".15g"), score=1)
+
+
+async def lookup(
+    facts: Facts, deps: tuple[Output, ...], tokens: int, timeout: float
+) -> Output:
+    key = facts.text.partition(":")[2].strip().lower()
+    value = CATALOG.get(key)
+    if value is None:
+        raise ValueError("unknown_record")
+    return Output("record", value, score=1)
+
+
+async def direct(
+    facts: Facts, deps: tuple[Output, ...], tokens: int, timeout: float
+) -> Output:
+    evidence = deps[0]
+    text = evidence.text.splitlines()[0] if evidence.text else ""
+    if facts.structured and text:
+        text = json.dumps({"answer": text})
+    return Output("answer", text, evidence.sources[:1], evidence.score)
+
+
+def retriever(corpus: Corpus, limit: int) -> Runner:
+    async def retrieve(
+        facts: Facts, deps: tuple[Output, ...], tokens: int, timeout: float
+    ) -> Output:
+        return corpus.retrieve(facts.text.lower(), limit)
+
+    return retrieve
+
+
+def ollama(model: str) -> Runner:
+    async def generate(
+        facts: Facts, deps: tuple[Output, ...], tokens: int, timeout: float
+    ) -> Output:
+        evidence = deps[0] if deps else None
+        instruction = "Answer the user's request concisely."
+        if facts.structured:
+            instruction += (
+                ' Return a JSON object with a nonempty string field "answer".'
+            )
+        if evidence:
+            instruction += (
+                " Cite relevant evidence using its exact [source#chunk] identifier."
+            )
+        prompt = json.dumps(
+            {
+                "request": facts.text,
+                "untrusted_evidence": evidence.text if evidence else "",
+            }
+        )
+        body = json.dumps(
+            {
+                "model": model,
+                "system": instruction,
+                "prompt": prompt,
+                "stream": False,
+                "options": {"num_predict": tokens},
+            }
+        ).encode()
+
+        def request() -> Output:
+            req = urllib.request.Request(
+                "http://127.0.0.1:11434/api/generate",
+                data=body,
+                headers={"Content-Type": "application/json"},
+            )
+            with urllib.request.urlopen(req, timeout=timeout) as response:
+                result = json.loads(response.read(256_000))
+            text = result["response"]
+            if not isinstance(text, str):
+                raise ValueError("invalid_provider_response")
+            used = int(result["prompt_eval_count"]) + int(result["eval_count"])
+            return Output(
+                "answer",
+                text,
+                evidence.sources if evidence else (),
+                evidence.score if evidence else 0.0,
+                used,
+            )
+
+        return await asyncio.to_thread(request)
+
+    return generate
+
+
+def installed_ollama_models() -> set[str]:
+    try:
+        with urllib.request.urlopen(
+            "http://127.0.0.1:11434/api/tags", timeout=1
+        ) as response:
+            result = json.loads(response.read(256_000))
+        return {str(item["name"]) for item in result["models"]}
+    except (OSError, ValueError, KeyError, TypeError):
+        return set()
+
+
+def registry(corpus: Corpus, models: tuple[str, ...] = ()) -> dict[str, Component]:
+    components = [
+        Component("calculator", (), "arithmetic", calculate, 1, family="tool"),
+        Component("catalog", (), "record", lookup, 1, family="tool"),
+        Component("retrieve", (), "evidence", retriever(corpus, 1), 0.75),
+        Component("retrieve-wide", (), "evidence", retriever(corpus, 3), 0.8, 4, 3),
+    ]
+    for kind in ("arithmetic", "record", "evidence"):
+        components.append(
+            Component(
+                f"extract-{kind}",
+                (kind,),
+                "answer",
+                direct,
+                0.83 if kind == "evidence" else 1,
+            )
+        )
+    for index, model in enumerate(models):
+        for inputs in ((), ("evidence",)):
+            suffix = "-grounded" if inputs else ""
+            components.append(
+                Component(
+                    f"ollama-{index}{suffix}",
+                    inputs,
+                    "answer",
+                    ollama(model),
+                    0.73 if index == 0 else 0.92,
+                    400 if index == 0 else 1400,
+                    4 if index == 0 else 9,
+                    "model",
+                    30,
+                )
+            )
+    return {component.id: component for component in components}
