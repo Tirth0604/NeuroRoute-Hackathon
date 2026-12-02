@@ -118,7 +118,11 @@ def arithmetic(text: str) -> float:
         raise ValueError("expression_too_complex")
 
     def evaluate(node: ast.AST) -> float:
-        if isinstance(node, ast.Constant) and type(node.value) in (float, int):
+        if (
+            isinstance(node, ast.Constant)
+            and isinstance(node.value, (float, int))
+            and not isinstance(node.value, bool)
+        ):
             result = float(node.value)
         elif isinstance(node, ast.UnaryOp) and isinstance(
             node.op, (ast.USub, ast.UAdd)

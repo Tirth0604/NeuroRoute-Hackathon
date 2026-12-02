@@ -29,7 +29,7 @@ LOGGER = logging.getLogger(__name__)
 
 
 class Limits(BaseModel):
-    model_config = ConfigDict(extra="forbid", strict=True)
+    model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
     timeout_ms: int = Field(8000, ge=10, le=30000)
     units: int = Field(20, ge=0, le=100)
     tokens: int = Field(2048, ge=0, le=16000)
@@ -43,7 +43,7 @@ class InferenceRequest(BaseModel):
     text: str = Field(min_length=1, max_length=4000, pattern=r"\S")
     profile: Literal["speed", "balanced", "quality"] = "balanced"
     modality: Literal["text", "image", "audio"] = "text"
-    budget: Limits = Field(default_factory=Limits)
+    budget: Limits = Limits()
 
 
 class Document(BaseModel):
