@@ -1,0 +1,2 @@
+# Confidence model
+Use nonempty output, deterministic tool results, parsed structure and citation checks as observable signals. Retrieval similarity can contribute evidence strength. Independent model agreement can provide an additional signal where available. The aggregate is a heuristic acceptance score. Provider self-reports cannot establish reliability. Evaluate Brier score and calibration on independently labeled data before interpreting scores as probabilities.

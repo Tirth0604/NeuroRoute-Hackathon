@@ -1,0 +1,2 @@
+# Budget optimization
+Track elapsed time, model and tool calls, provider-reported tokens, output limits and weighted compute units. Reserve calls and estimates before dispatch. Set a generation token limit with the provider and reject over-budget completions. Local inference has zero API spend and still consumes compute. Speed, balanced and quality profiles adjust latency and resource penalties and verification thresholds.

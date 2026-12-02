@@ -1,0 +1,2 @@
+# Evaluation framework
+Compare fixed light and strong policies, static routing and dynamic routing using identical prompts, budgets and provider availability. Report success, runtime percentiles, tokens, compute units, calls, verification, escalations and abstentions. Separate deterministic benchmark results from model evaluation. Hold out fixture data and record runtime, models, warm-up and scoring protocol.

@@ -1,0 +1,2 @@
+# System design
+A request runs against a shared registry snapshot and a private resource ledger. Branches at the same topological level can run concurrently. The planner excludes attempted graphs and completed nodes are reused only when the component and dependency provenance match. Failures remove the affected path from subsequent planning. The client sees structured events and a terminal reason.

@@ -1,0 +1,2 @@
+# Working on NeuroRoute
+Read rules.md, docs/PROGRESS.md, docs/ARCHITECTURE.md and the relevant design document before editing. Keep providers, planning, execution and persistence independently testable. Use conventional milestone commits. Update progress, the changelog and affected documents alongside meaningful changes. Run the applicable tests, Ruff, type checks and API smoke tests before calling a phase complete. Preserve reproducible benchmark evidence and record pending external validation.

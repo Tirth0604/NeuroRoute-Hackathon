@@ -1,0 +1,2 @@
+# Engineering rules
+Use a typed Python modular monolith. Keep the planner, budget ledger, executor and verifier in this repository. Prefer composition, explicit errors and tests for real behavior. Add dependencies only for demonstrated needs. Document architecture before implementation. Validate each milestone and update progress. Use CPU-compatible, zero-cost defaults and require authorization for billable operations. Protect credentials and prompts. Separate measured, simulated and planned capabilities. Treat confidence as a decision signal until independently calibrated.
