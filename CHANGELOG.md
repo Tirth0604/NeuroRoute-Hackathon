@@ -4,6 +4,8 @@
 
 ### Added
 
+- Optional Nomic embeddings for paraphrase retrieval with a bounded, invalidating corpus cache.
+
 - Architecture, engineering rules and evaluation protocol.
 - Capability-based graph search, shared compute budgets, parallel execution, heuristic verification and bounded replanning.
 - Calculator, structured catalog, document retrieval, optional Ollama and llama.cpp providers.

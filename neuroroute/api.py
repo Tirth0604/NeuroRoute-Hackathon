@@ -18,7 +18,8 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse, Response
 from pydantic import BaseModel, ConfigDict, Field
 
-from .components import Corpus, installed_ollama_models, registry
+from .components import Component, Corpus, installed_ollama_models, registry
+from .embeddings import EmbeddingIndex
 from .engine import Budget, Engine, Outcome
 from .llama import installed_llama_models, llama
 from .storage import Store
@@ -68,6 +69,18 @@ class Job:
         }
 
 
+def optional_port(name: str) -> int | None:
+    value = os.getenv(name, "")
+    if not value:
+        return None
+    if not value.isascii() or not value.isdecimal() or len(value) > 5:
+        raise ValueError(f"{name} must be a loopback TCP port")
+    port = int(value)
+    if not 1024 <= port <= 65535:
+        raise ValueError(f"{name} must be a loopback TCP port")
+    return port
+
+
 def create_app(path: Path | None = None, token: str | None = None) -> FastAPI:
     database = (
         path
@@ -102,9 +115,22 @@ def create_app(path: Path | None = None, token: str | None = None) -> FastAPI:
             llama(port, model)
             for port, model in installed_llama_models(corpus_ports[:2])
         )
-        app.state.engine = Engine(
-            registry(corpus, models, providers), app.state.store.history()
-        )
+        available_components = registry(corpus, models, providers)
+        embed_port = optional_port("NEUROROUTE_EMBED_PORT")
+        if embed_port is not None:
+            for port, model in installed_llama_models((embed_port,)):
+                index = EmbeddingIndex(corpus, port, model)
+                available_components["retrieve-neural"] = Component(
+                    "retrieve-neural",
+                    (),
+                    "evidence",
+                    index.retrieve,
+                    0.99,
+                    450,
+                    4,
+                    timeout=12,
+                )
+        app.state.engine = Engine(available_components, app.state.store.history())
         yield
         tasks = tuple(active.values())
         for task in tasks:

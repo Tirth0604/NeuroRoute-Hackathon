@@ -17,3 +17,14 @@ python -m benchmarks.run --ports 11435 11436 --cases 8 --output benchmark-local.
 ~~~
 
 The dashboard reads the committed report bundled with the package. Choose --routing-only and omit --ports for an offline deterministic comparison. Treat general answers marked answer_correctness_unverified as heuristic results.
+
+## Neural retrieval
+
+Run a separate llama.cpp server with Nomic Embed Text v1.5 and set NEUROROUTE_EMBED_PORT=11437 before starting NeuroRoute.
+
+~~~sh
+llama-server -m nomic-embed-text-v1.5.Q4_K_M.gguf --host 127.0.0.1 --port 11437 --embedding --pooling mean -ngl 0
+python -m benchmarks.retrieval --port 11437 --output retrieval-local.json
+~~~
+
+The graph can use lexical or neural retrieval. Try Docs: which service caters to conversational traffic? and inspect the graph revisions. Once generated, the first request caches corpus vectors by source and text. Replacing a document invalidates its previous vectors. The quantized weights are available from [Nomic](https://huggingface.co/nomic-ai/nomic-embed-text-v1.5-GGUF).
