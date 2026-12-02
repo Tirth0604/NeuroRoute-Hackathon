@@ -1,6 +1,6 @@
 # NeuroRoute
 
-NeuroRoute builds and executes a request-specific inference graph under a latency and compute budget. It can use a calculator, look up a structured record, retrieve handbook evidence, or run a local language model. The verifier can accept a response, select a different feasible graph, or abstain. The dashboard exposes the decisions, node timing and resource use for each request.
+NeuroRoute builds and executes a request-specific inference graph under a latency and compute budget. It can use a calculator, look up a structured record, retrieve handbook evidence, or run a local language model. The verifier can accept a response, select a different feasible graph, or abstain. The dashboard exposes the decisions, node timing and resource use for each request. Optional local providers add semantic retrieval, image text recognition and WAV transcription.
 
 ~~~mermaid
 flowchart LR
@@ -27,7 +27,7 @@ Open [the dashboard](http://127.0.0.1:8000) or [the API reference](http://127.0.
 curl -H "Content-Type: application/json" -d '{"text":"Calculate: 6 * (4 + 3)"}' http://127.0.0.1:8000/v1/inference
 ~~~
 
-No network or model weights are needed for the deterministic routes. General text generation requires local model servers. Configure NEUROROUTE_LLAMA_PORTS or NEUROROUTE_OLLAMA_MODELS before starting the API. Use an API token and an access-controlled TLS proxy for nonlocal deployment. [Deployment](docs/DEPLOYMENT.md) · [API contract](docs/API_SPECIFICATION.md)
+No network or model weights are needed for the deterministic routes. General text generation requires local model servers. Configure NEUROROUTE_LLAMA_PORTS or NEUROROUTE_OLLAMA_MODELS before starting the API. The demo guide covers the additional provider settings and sample files. Use an API token and an access-controlled TLS proxy for nonlocal deployment. [Deployment](docs/DEPLOYMENT.md) · [API contract](docs/API_SPECIFICATION.md)
 
 ## Validate and demonstrate
 

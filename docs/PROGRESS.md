@@ -2,10 +2,9 @@
 
 ## Current status
 
-- Current phase — remaining capability milestones
-- Last completed task — published and validated the text inference engine and eight-case CPU benchmark
-- Current tasks — full CPU benchmark, packaged container build, neural retrieval, media ingestion and empirical calibration
-- Blockers — Docker Desktop is unavailable on the Windows host. GitHub Actions will build and smoke-test the container.
+- Current phase — full CPU benchmark complete
+- Last completed tasks — packaged container smoke, neural retrieval, PNG OCR, WAV transcription and scoped confidence calibration
+- Last completed benchmark — all seven policies ran the 102-case real-model reference set
 
 ## Implementation tracker
 
@@ -14,13 +13,15 @@
 - [x] Planner, executor, budget and verification
 - [x] Persistent traces, API and dashboard
 - [x] Offline evaluation and eight-case CPU evaluation
-- [ ] Full real-model reference run
-- [ ] Packaged container build and smoke test
-- [ ] Neural retrieval with measured validation
-- [ ] PNG OCR and WAV transcription
-- [ ] Confidence calibration with a separate evaluation set
+- [x] Full real-model reference run
+- [x] Packaged container build and smoke test
+- [x] Neural retrieval with measured validation
+- [x] PNG OCR and WAV transcription with real providers
+- [x] Confidence calibration with a separate evaluation set
 
 ## Validation history
 
-- Both Python 3.10 and 3.12 GitHub Actions jobs passed on 07b5a8a.
-- [Baseline benchmark results](BENCHMARK_RESULTS.md) preserve the offline and eight-case CPU measurements.
+- The local suite passed 28 tests. Ruff 0.17.6 passed lint and formatting.
+- GitHub Actions built the container and passed health, dashboard and calculator checks. [Container run](https://github.com/Tirth0604/NeuroRoute-Self-Optimizing-AI-Inference-/actions/runs/46187457531)
+- Hosted Tesseract recognized the PNG fixture through the application API. Local whisper.cpp b5907 with Tiny English weights transcribed a four-second reference WAV through the same API. [OCR run](https://github.com/Tirth0604/NeuroRoute-Self-Optimizing-AI-Inference-/actions/runs/46187457604)
+- Neural retrieval and calibration results are recorded with per-case evidence. [Benchmark results](BENCHMARK_RESULTS.md)

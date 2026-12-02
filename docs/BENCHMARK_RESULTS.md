@@ -16,7 +16,7 @@ Verification recovered ten expected abstentions. Replanning consumed more resour
 
 ## Local CPU model run
 
-The CPU run used a stratified eight-case slice, Windows on AMD64, llama.cpp b12835, and SmolLM2 135M and 360M Instruct Q4_K_M. Each server used four CPU threads and a 2,048-token context. Each model received one warm-up. The benchmark capped generations at 24 tokens and used a 24-second request deadline. See the [machine-readable results](../neuroroute/benchmark_summary.json) for resource use and per-task counts.
+The CPU run used a stratified eight-case slice, Windows on AMD64, llama.cpp b12835, and SmolLM2 135M and 360M Instruct Q4_K_M. Each server used four CPU threads and a 2,048-token context. Each model received one warm-up. The benchmark capped generations at 24 tokens and used a 24-second request deadline. See the [machine-readable results](../benchmarks/cpu-eight.json) for resource use and per-task counts.
 
 | Policy | Success | Mean latency | P95 latency | Model calls | Replans |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -42,3 +42,23 @@ python -m benchmarks.run --ports 11435 11436 --cases 8 --output benchmark-local.
 Nomic Embed Text v1.5 Q4_K_M served through llama.cpp improved source identification or correct abstention from 5/11 with lexical retrieval to 9/11 with hybrid routing. The deliberately small set includes paraphrases and out-of-domain requests. See [per-case retrieval results](../benchmarks/retrieval-results.json).
 
 A smoothed monotonic calibration map was fitted on 24 accepted lexical answers from one synthetic corpus and evaluated on 24 accepted answers from a separate corpus. Held-out Brier score fell from 0.423 to 0.177, and 10-bin expected calibration error fell from 0.439 to 0.063. All held-out scores were within the fitted range. These results describe the limited fixture workload. See the [mapping and case labels](../benchmarks/calibration-results.json).
+
+## Full CPU reference suite
+
+All seven policies ran the same 102 reference cases with both SmolLM2 CPU servers available. This follow-up used three threads per server, llama.cpp b12835, a 24-token generation cap and the 24-second request deadline. It is a separate single-run comparison from the eight-case pilot. The fixed models received only prompts. Graph policies could access local tools and private-corpus evidence.
+
+| Policy | Success | Mean latency | P95 latency | Model calls | Replans |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| light | 6/102 | 4.88 s | 8.61 s | 102 | 0 |
+| strong | 13/102 | 10.18 s | 18.22 s | 102 | 0 |
+| static | 86/102 | 5.78 s | 24.02 s | 42 | 0 |
+| dynamic-unverified | 89/102 | 0.65 s | 5.34 s | 12 | 0 |
+| dynamic-verified | 99/102 | 0.55 s | 4.66 s | 12 | 0 |
+| dynamic | 99/102 | 1.94 s | 10.95 s | 27 | 15 |
+| dynamic-warmed | 99/102 | 1.50 s | 7.89 s | 27 | 15 |
+
+Dynamic routing with verification and replanning scored 99/102, versus 86/102 for the static policy, and used fewer model calls. The verification-only variant reached the same score with 12 model calls versus 27, and with lower latency in this run. Replanning did not improve aggregate accuracy on the suite. The [full machine-readable report](../neuroroute/benchmark_summary.json) supplies the per-task scores and resource measurements. The dashboard displays this full run.
+
+~~~sh
+python -m benchmarks.run --ports 11435 11436 --output benchmark-full.json
+~~~

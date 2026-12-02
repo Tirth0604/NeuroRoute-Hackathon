@@ -39,3 +39,11 @@ python -m uvicorn neuroroute.api:app
 ~~~
 
 Choose Image and upload a PNG, or choose Audio and upload a short 16-bit mono WAV sampled at 16 kHz. The dashboard returns recognized text with the graph and verification status. Use python -m benchmarks.media_smoke to assert a known phrase from a fixture.
+
+For the CPU audio smoke test, take four seconds from the [whisper.cpp JFK fixture](https://github.com/ggml-org/whisper.cpp/blob/master/samples/jfk.wav). The short-clip decoder settings below are the ones measured in the smoke test.
+
+~~~sh
+ffmpeg -ss 4 -t 4 -i jfk.wav -ac 1 -ar 16000 -c:a pcm_s16le jfk-short.wav
+whisper-server -m ggml-tiny.en.bin --host 127.0.0.1 --port 11438 -t 3 -ng -ac 576 -bs 1 -bo 1 -nf
+python -m benchmarks.media_smoke audio jfk-short.wav "what your country can do"
+~~~
