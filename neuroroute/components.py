@@ -11,8 +11,8 @@ import re
 import urllib.error
 import urllib.request
 from collections import Counter
+from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
-from typing import Awaitable, Callable
 
 WORDS = re.compile(r"[a-z0-9]+")
 OPERATORS: dict[type, Callable[[float, float], float]] = {
@@ -22,9 +22,26 @@ OPERATORS: dict[type, Callable[[float, float], float]] = {
     ast.Div: operator.truediv,
     ast.Mod: operator.mod,
 }
-STOP = set(
-    "a an are and for from in is of on the to what when where who which how".split()
-)
+STOP = {
+    "a",
+    "an",
+    "are",
+    "and",
+    "for",
+    "from",
+    "in",
+    "is",
+    "of",
+    "on",
+    "the",
+    "to",
+    "what",
+    "when",
+    "where",
+    "who",
+    "which",
+    "how",
+}
 CATALOG = {"relay": "18 ms", "vector": "35 ms", "atlas": "62 ms"}
 
 
@@ -242,7 +259,7 @@ def ollama(model: str) -> Runner:
                 result = json.loads(response.read(256_000))
             text = result["response"]
             if not isinstance(text, str):
-                raise ValueError("invalid_provider_response")
+                raise TypeError("invalid_provider_response")
             used = int(result["prompt_eval_count"]) + int(result["eval_count"])
             return Output(
                 "answer",

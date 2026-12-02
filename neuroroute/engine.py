@@ -7,9 +7,9 @@ import json
 import re
 import time
 import uuid
+from collections.abc import Callable
 from dataclasses import asdict, dataclass, field, replace
 from itertools import product
-from typing import Callable
 
 from .components import Component, Facts, Output, analyze
 

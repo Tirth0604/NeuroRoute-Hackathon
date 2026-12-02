@@ -172,7 +172,7 @@ def create_app(path: Path | None = None, token: str | None = None) -> FastAPI:
             )
             cast(Store, app.state.store).save(result, engine.history)
             job.result = result
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001 - finalize jobs without logging request data.
             LOGGER.error("Execution %s failed (%s)", id, type(exc).__name__)
             job.result = {
                 "id": id,

@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
+import asyncio
 import json
 import urllib.request
 
 from .components import Facts, Output, Runner
-import asyncio
 
 
 def installed_llama_models(ports: tuple[int, ...]) -> tuple[tuple[int, str], ...]:
@@ -66,7 +66,7 @@ def llama(port: int, model: str, output_cap: int = 384) -> Runner:
                 body = json.loads(response.read(256_000))
             text = body["choices"][0]["message"]["content"]
             if not isinstance(text, str):
-                raise ValueError("invalid_provider_response")
+                raise TypeError("invalid_provider_response")
             return Output(
                 "answer",
                 text,

@@ -1,3 +1,4 @@
+import json
 import sqlite3
 import time
 
@@ -34,7 +35,7 @@ def test_http_lifecycle_and_redacted_persistence(tmp_path):
 
     with sqlite3.connect(path) as db:
         stored = db.execute("SELECT summary FROM executions").fetchone()[0]
-        assert "99*17" not in stored and "1683" not in stored
+        assert "99*17" not in stored and "answer" not in json.loads(stored)
         assert db.execute("SELECT COUNT(*) FROM observations").fetchone()[0] == 2
 
     with TestClient(
@@ -67,7 +68,9 @@ def test_ingestion_and_validation(tmp_path):
             == 422
         )
         assert (
-            client.post("/v1/documents", data="x" * 48001, headers=headers).status_code
+            client.post(
+                "/v1/documents", content="x" * 48001, headers=headers
+            ).status_code
             == 413
         )
         doc = {

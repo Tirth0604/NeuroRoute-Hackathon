@@ -1,0 +1,131 @@
+{
+  "label": "Measured on 102 reference cases per policy with deterministic components.",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.7",
+  "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "logical_cpus": 12,
+  "models": [],
+  "wall_clock_unix": 1795895148.0627682,
+  "policies": {
+    "static": {
+      "n": 102,
+      "success": 87,
+      "success_rate": 0.8529,
+      "mean_ms": 10.56,
+      "p50_ms": 15.0,
+      "p95_ms": 16.0,
+      "mean_tokens": 0,
+      "mean_units": 1.76,
+      "mean_cost_usd": 0.0,
+      "mean_nodes": 1.76,
+      "model_calls": 0,
+      "mean_planning_ms": 1.078,
+      "replans": 0,
+      "verified": 75,
+      "abstentions": 27,
+      "accepted_over_budget": 0,
+      "success_by_task": {
+        "arithmetic": 48,
+        "general": 0,
+        "knowledge": 27,
+        "lookup": 12
+      }
+    },
+    "dynamic-unverified": {
+      "n": 102,
+      "success": 77,
+      "success_rate": 0.7549,
+      "mean_ms": 11.65,
+      "p50_ms": 15.0,
+      "p95_ms": 16.0,
+      "mean_tokens": 0,
+      "mean_units": 1.76,
+      "mean_cost_usd": 0.0,
+      "mean_nodes": 1.76,
+      "model_calls": 0,
+      "mean_planning_ms": 1.392,
+      "replans": 0,
+      "verified": 0,
+      "abstentions": 12,
+      "accepted_over_budget": 0,
+      "success_by_task": {
+        "arithmetic": 48,
+        "general": 0,
+        "knowledge": 17,
+        "lookup": 12
+      }
+    },
+    "dynamic-verified": {
+      "n": 102,
+      "success": 87,
+      "success_rate": 0.8529,
+      "mean_ms": 11.17,
+      "p50_ms": 15.0,
+      "p95_ms": 16.0,
+      "mean_tokens": 0,
+      "mean_units": 1.76,
+      "mean_cost_usd": 0.0,
+      "mean_nodes": 1.76,
+      "model_calls": 0,
+      "mean_planning_ms": 0.608,
+      "replans": 0,
+      "verified": 75,
+      "abstentions": 27,
+      "accepted_over_budget": 0,
+      "success_by_task": {
+        "arithmetic": 48,
+        "general": 0,
+        "knowledge": 27,
+        "lookup": 12
+      }
+    },
+    "dynamic": {
+      "n": 102,
+      "success": 87,
+      "success_rate": 0.8529,
+      "mean_ms": 13.17,
+      "p50_ms": 15.0,
+      "p95_ms": 32.0,
+      "mean_tokens": 0,
+      "mean_units": 2.35,
+      "mean_cost_usd": 0.0,
+      "mean_nodes": 2.06,
+      "model_calls": 0,
+      "mean_planning_ms": 1.225,
+      "replans": 15,
+      "verified": 75,
+      "abstentions": 27,
+      "accepted_over_budget": 0,
+      "success_by_task": {
+        "arithmetic": 48,
+        "general": 0,
+        "knowledge": 27,
+        "lookup": 12
+      }
+    },
+    "dynamic-warmed": {
+      "n": 102,
+      "success": 87,
+      "success_rate": 0.8529,
+      "mean_ms": 14.71,
+      "p50_ms": 15.0,
+      "p95_ms": 32.0,
+      "mean_tokens": 0,
+      "mean_units": 2.35,
+      "mean_cost_usd": 0.0,
+      "mean_nodes": 2.06,
+      "model_calls": 0,
+      "mean_planning_ms": 2.304,
+      "replans": 15,
+      "verified": 75,
+      "abstentions": 27,
+      "accepted_over_budget": 0,
+      "success_by_task": {
+        "arithmetic": 48,
+        "general": 0,
+        "knowledge": 27,
+        "lookup": 12
+      }
+    }
+  }
+}

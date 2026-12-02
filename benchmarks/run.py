@@ -141,7 +141,7 @@ def correct(case: Case, result: Outcome) -> bool:
             return False
         text = str(obj.get("answer", ""))
     return any(
-        re.search(r"\b" + re.escape(word) + r"\b", text, re.I)
+        re.search(r"\b" + re.escape(word) + r"\b", text, re.IGNORECASE)
         for word in case.expected.split("|")
     )
 

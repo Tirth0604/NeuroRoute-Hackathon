@@ -1,2 +1,38 @@
 # Benchmark results
-Results pending execution. Use reproducible inputs and score from reference outcomes. Record environment and report each tested policy, including regressions and abstentions.
+
+## Offline routing run
+
+The deterministic suite ran 102 reference cases per policy with local models disabled. See [offline.json](../benchmarks/offline.json) for the measurements.
+
+| Policy | Success | Mean latency | P95 latency | Mean compute units | Replans |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Static | 87/102 | 10.56 ms | 16 ms | 1.76 | 0 |
+| Dynamic without verification | 77/102 | 11.65 ms | 16 ms | 1.76 | 0 |
+| Dynamic with verification | 87/102 | 11.17 ms | 16 ms | 1.76 | 0 |
+| Dynamic with replanning | 87/102 | 13.17 ms | 32 ms | 2.35 | 15 |
+| Dynamic with warmed operational feedback | 87/102 | 14.71 ms | 32 ms | 2.35 | 15 |
+
+Verification recovered ten expected abstentions. Replanning consumed more resources with unchanged accuracy. Operational feedback produced no accuracy gain. General generation cases abstained with no model registered. The Windows timer is coarse for sub-millisecond work.
+
+## Local CPU model run
+
+The CPU run used a stratified eight-case slice, Windows on AMD64, llama.cpp b12835, and SmolLM2 135M and 360M Instruct Q4_K_M. Each server used four CPU threads and a 2,048-token context. Each model received one warm-up. The benchmark capped generations at 24 tokens and used a 24-second request deadline. See the [machine-readable results](../neuroroute/benchmark_summary.json) for resource use and per-task counts.
+
+| Policy | Success | Mean latency | P95 latency | Model calls | Replans |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Fixed light model | 1/8 | 7.54 s | 14.88 s | 8 | 0 |
+| Fixed strong model | 2/8 | 15.49 s | 24.02 s | 8 | 0 |
+| Static | 5/8 | 11.24 s | 24.25 s | 5 | 0 |
+| Dynamic without verification | 7/8 | 2.19 s | 9.74 s | 2 | 0 |
+| Dynamic with verification | 7/8 | 1.87 s | 8.89 s | 2 | 0 |
+| Dynamic with replanning | 7/8 | 7.42 s | 24.20 s | 4 | 2 |
+| Dynamic with warmed operational feedback | 7/8 | 7.24 s | 18.56 s | 4 | 2 |
+
+Dynamic routing with replanning scored 7/8 versus 5/8 for static routing and used four model calls versus eight for either fixed model. It took about four times as long as the verification-only variant with the same score. The fixed models received the prompts alone. They had no access to the private-corpus or catalog data available to graph policies. Eight cases, small quantized models, correlated cases and a single run limit any performance claim. No accepted response exceeded tracked call, total-token or compute limits.
+
+~~~sh
+python -m benchmarks.run --routing-only --output benchmarks/offline.json
+python -m benchmarks.run --ports 11435 11436 --cases 8 --output benchmark-local.json
+~~~
+
+[Evaluation protocol](EVALUATION_FRAMEWORK.md) · [Demo setup](DEMO_GUIDE.md)

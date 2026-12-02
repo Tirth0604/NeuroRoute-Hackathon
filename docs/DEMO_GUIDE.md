@@ -13,7 +13,7 @@ llama-server -m SmolLM2-360M-Instruct-Q4_K_M.gguf --host 127.0.0.1 --port 11436 
 Set NEUROROUTE_LLAMA_PORTS to 11435,11436 and restart the API. Run **What is the capital of France?** and inspect the model call, token usage, and heuristic verification. To use Ollama instead, start the runtime, install two local model tags, and set NEUROROUTE_OLLAMA_MODELS to the comma-separated tags with the smaller one first.
 
 ~~~sh
-python -m benchmarks.run --ports 11435 11436 --output benchmark-local.json
+python -m benchmarks.run --ports 11435 11436 --cases 8 --output benchmark-local.json
 ~~~
 
 The dashboard reads the committed report bundled with the package. Choose --routing-only and omit --ports for an offline deterministic comparison. Treat general answers marked answer_correctness_unverified as heuristic results.
