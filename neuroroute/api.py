@@ -11,7 +11,7 @@ import uuid
 from contextlib import asynccontextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Literal, cast
+from typing import Annotated, Literal, cast
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
@@ -30,12 +30,12 @@ LOGGER = logging.getLogger(__name__)
 
 class Limits(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
-    timeout_ms: int = Field(8000, ge=10, le=30000)
-    units: int = Field(20, ge=0, le=100)
-    tokens: int = Field(2048, ge=0, le=16000)
-    models: int = Field(2, ge=0, le=6)
-    tools: int = Field(2, ge=0, le=4)
-    revisions: int = Field(2, ge=0, le=4)
+    timeout_ms: Annotated[int, Field(ge=10, le=30000)] = 8000
+    units: Annotated[int, Field(ge=0, le=100)] = 20
+    tokens: Annotated[int, Field(ge=0, le=16000)] = 2048
+    models: Annotated[int, Field(ge=0, le=6)] = 2
+    tools: Annotated[int, Field(ge=0, le=4)] = 2
+    revisions: Annotated[int, Field(ge=0, le=4)] = 2
 
 
 class InferenceRequest(BaseModel):
