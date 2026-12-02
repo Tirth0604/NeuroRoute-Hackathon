@@ -28,3 +28,14 @@ python -m benchmarks.retrieval --port 11437 --output retrieval-local.json
 ~~~
 
 The graph can use lexical or neural retrieval. Try Docs: which service caters to conversational traffic? and inspect the graph revisions. Once generated, the first request caches corpus vectors by source and text. Replacing a document invalidates its previous vectors. The quantized weights are available from [Nomic](https://huggingface.co/nomic-ai/nomic-embed-text-v1.5-GGUF).
+
+## Media recognition
+
+Set NEUROROUTE_OCR_COMMAND to a local Tesseract executable with English language data. To transcribe audio, start a [whisper.cpp server](https://github.com/ggml-org/whisper.cpp/tree/master/examples/server) with English weights and set NEUROROUTE_WHISPER_PORT=11438.
+
+~~~sh
+whisper-server -m ggml-tiny.en.bin --host 127.0.0.1 --port 11438
+python -m uvicorn neuroroute.api:app
+~~~
+
+Choose Image and upload a PNG, or choose Audio and upload a short 16-bit mono WAV sampled at 16 kHz. The dashboard returns recognized text with the graph and verification status. Use python -m benchmarks.media_smoke to assert a known phrase from a fixture.

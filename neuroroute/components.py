@@ -53,6 +53,7 @@ class Facts:
     required: tuple[str, ...]
     structured: bool = False
     sensitive: bool = False
+    attachment: bytes | None = None
 
 
 @dataclass(frozen=True)
@@ -78,6 +79,7 @@ class Component:
     units: int = 1
     family: str = "internal"
     timeout: float = 5
+    modalities: tuple[str, ...] = ("text",)
 
 
 def analyze(text: str) -> Facts:

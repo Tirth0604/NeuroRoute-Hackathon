@@ -4,6 +4,7 @@
 
 ### Added
 
+- Bounded PNG OCR and WAV transcription with opt-in local providers and dashboard uploads.
 - Optional Nomic embeddings for paraphrase retrieval with a bounded, invalidating corpus cache.
 
 - Architecture, engineering rules and evaluation protocol.

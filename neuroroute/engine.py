@@ -306,6 +306,8 @@ def verify(output: Output, facts: Facts) -> tuple[float, list[str]]:
         if output.score < 0.23:
             return 0.45, ["weak_retrieval_match"]
         return min(0.96, 0.69 + output.score / 2), []
+    if facts.task in ("image", "audio"):
+        return 0.82, ["recognition_correctness_unverified"]
     if facts.required:
         return 1, []
     return 0.82, ["answer_correctness_unverified"]
@@ -327,6 +329,7 @@ class Engine:
         emit: Event | None = None,
         id: str | None = None,
         policy: str = "dynamic",
+        attachment: bytes | None = None,
     ) -> Outcome:
         run_id = id or uuid.uuid4().hex
         ledger = Ledger(budget)
@@ -360,11 +363,20 @@ class Engine:
             }
 
         if modality != "text":
-            return finish("unsupported", "modality_unavailable")
+            if not any(
+                item.output == modality and modality in item.modalities
+                for item in self.registry.values()
+            ):
+                return finish("unsupported", "modality_unavailable")
+            if attachment is None:
+                return finish("unsupported", "attachment_required")
+            facts = replace(
+                facts, task=modality, required=(modality,), attachment=attachment
+            )
         if facts.sensitive:
             return finish("abstained", "independent_verification_unavailable")
         options = candidates(facts, self.registry)
-        if policy in ("light", "strong"):
+        if modality == "text" and policy in ("light", "strong"):
             options = [
                 (Node(item.id),)
                 for item in self.registry.values()
@@ -411,7 +423,11 @@ class Engine:
             if output is None:
                 continue
             confidence, checks = verify(output, facts)
-            if policy in ("light", "strong") and output.text.strip():
+            if (
+                modality == "text"
+                and policy in ("light", "strong")
+                and output.text.strip()
+            ):
                 return finish("accepted", "fixed_model_baseline", output)
             if policy == "dynamic-unverified":
                 verification = {"event": "verification", "status": "skipped"}

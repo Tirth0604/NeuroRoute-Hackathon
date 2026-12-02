@@ -7,6 +7,7 @@ import json
 import logging
 import os
 import secrets
+import shutil
 import uuid
 from contextlib import asynccontextmanager
 from dataclasses import dataclass, field
@@ -22,6 +23,7 @@ from .components import Component, Corpus, installed_ollama_models, registry
 from .embeddings import EmbeddingIndex
 from .engine import Budget, Engine, Outcome
 from .llama import installed_llama_models, llama
+from .media import MAX_ATTACHMENT_B64, decode_attachment, media_components
 from .storage import Store
 
 MAX_BODY = 48_000
@@ -45,6 +47,9 @@ class InferenceRequest(BaseModel):
     profile: Literal["speed", "balanced", "quality"] = "balanced"
     modality: Literal["text", "image", "audio"] = "text"
     budget: Limits = Limits()
+    attachment_base64: str | None = Field(
+        default=None, max_length=MAX_ATTACHMENT_B64, repr=False
+    )
 
 
 class Document(BaseModel):
@@ -130,6 +135,13 @@ def create_app(path: Path | None = None, token: str | None = None) -> FastAPI:
                     4,
                     timeout=12,
                 )
+        command = os.getenv("NEUROROUTE_OCR_COMMAND")
+        available_components.update(
+            media_components(
+                shutil.which(command) if command else None,
+                optional_port("NEUROROUTE_WHISPER_PORT"),
+            )
+        )
         app.state.engine = Engine(available_components, app.state.store.history())
         yield
         tasks = tuple(active.values())
@@ -156,7 +168,12 @@ def create_app(path: Path | None = None, token: str | None = None) -> FastAPI:
                 return JSONResponse(
                     {"error": "content_length_required"}, status_code=411
                 )
-            if len(length) > 8 or int(length) > MAX_BODY:
+            limit = (
+                MAX_BODY + MAX_ATTACHMENT_B64
+                if request.url.path == "/v1/inference"
+                else MAX_BODY
+            )
+            if len(length) > 8 or int(length) > limit:
                 return JSONResponse({"error": "body_too_large"}, status_code=413)
         response: Response = await call_next(request)
         response.headers["Cache-Control"] = "no-store"
@@ -185,7 +202,9 @@ def create_app(path: Path | None = None, token: str | None = None) -> FastAPI:
             raise HTTPException(404, "unknown_execution")
         return snapshot
 
-    async def run(id: str, job: Job, body: InferenceRequest) -> None:
+    async def run(
+        id: str, job: Job, body: InferenceRequest, attachment: bytes | None
+    ) -> None:
         try:
             engine = cast(Engine, app.state.engine)
             result = await engine.infer(
@@ -195,6 +214,7 @@ def create_app(path: Path | None = None, token: str | None = None) -> FastAPI:
                 body.modality,
                 job.events.append,
                 id,
+                attachment=attachment,
             )
             cast(Store, app.state.store).save(result, engine.history)
             job.result = result
@@ -229,9 +249,17 @@ def create_app(path: Path | None = None, token: str | None = None) -> FastAPI:
     async def inference(body: InferenceRequest, request: Request):
         if len(active) >= MAX_ACTIVE:
             raise HTTPException(429, "execution_capacity_reached")
+        try:
+            attachment = (
+                decode_attachment(body.modality, body.attachment_base64)
+                if body.attachment_base64 is not None
+                else None
+            )
+        except ValueError as exc:
+            raise HTTPException(422, "invalid_attachment") from exc
         id = uuid.uuid4().hex
         job = jobs[id] = Job()
-        active[id] = asyncio.create_task(run(id, job, body))
+        active[id] = asyncio.create_task(run(id, job, body, attachment))
         if "respond-async" in request.headers.get("prefer", "").lower():
             return JSONResponse(
                 {"id": id, "status": "running"},
@@ -264,7 +292,7 @@ def create_app(path: Path | None = None, token: str | None = None) -> FastAPI:
                 "units": item.units,
                 "family": item.family,
                 "timeout_seconds": item.timeout,
-                "modalities": ["text"],
+                "modalities": item.modalities,
             }
             for item in cast(Engine, app.state.engine).registry.values()
         ]

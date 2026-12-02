@@ -1,0 +1,32 @@
+name: OCR smoke
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  ocr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr fonts-dejavu-core
+      - run: python -m pip install . pillow
+      - name: Recognize a real image through the API
+        env:
+          NEUROROUTE_OCR_COMMAND: tesseract
+          NEUROROUTE_DB: "${{ runner.temp }}/ocr.sqlite"
+        run: |
+          python - <<'PY'
+          from PIL import Image, ImageDraw, ImageFont
+          image = Image.new("RGB", (800, 160), "white")
+          font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 58)
+          ImageDraw.Draw(image).text((30, 37), "NeuroRoute OCR 42", font=font, fill="black")
+          image.save("ocr-fixture.png")
+          PY
+          python -m uvicorn neuroroute.api:app --port 8000 &
+          pid=$!
+          trap 'kill "$pid"' EXIT
+          curl --fail --silent --show-error --retry 8 --retry-all-errors --retry-delay 1 http://127.0.0.1:8000/ready
+          python -m benchmarks.media_smoke image ocr-fixture.png "NeuroRoute OCR 42"
