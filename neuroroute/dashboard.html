@@ -73,7 +73,8 @@ function render(run) {
     const usage = run.usage;
     const entries = [["Latency", usage.elapsed_ms + " ms"], ["Tokens", usage.tokens], ["Compute", usage.units],
                      ["Model calls", usage.models], ["API cost", "$" + usage.estimated_api_cost_usd]];
-    if (run.verification?.confidence !== undefined) entries.push(["Confidence", run.verification.confidence]);
+    if (run.verification?.confidence !== undefined) entries.push(["Heuristic score", run.verification.confidence]);
+    if (run.verification?.calibrated_probability !== undefined) entries.push(["Calibrated score", run.verification.calibrated_probability]);
     for (const [label, value] of entries) {
       const item = node("div"); item.append(node("small", label), node("b", value)); el("metrics").append(item);
     }

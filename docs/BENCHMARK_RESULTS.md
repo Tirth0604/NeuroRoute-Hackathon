@@ -36,3 +36,9 @@ python -m benchmarks.run --ports 11435 11436 --cases 8 --output benchmark-local.
 ~~~
 
 [Evaluation protocol](EVALUATION_FRAMEWORK.md) · [Demo setup](DEMO_GUIDE.md)
+
+## Neural retrieval and lexical calibration
+
+Nomic Embed Text v1.5 Q4_K_M served through llama.cpp improved source identification or correct abstention from 5/11 with lexical retrieval to 9/11 with hybrid routing. The deliberately small set includes paraphrases and out-of-domain requests. See [per-case retrieval results](../benchmarks/retrieval-results.json).
+
+A smoothed monotonic calibration map was fitted on 24 accepted lexical answers from one synthetic corpus and evaluated on 24 accepted answers from a separate corpus. Held-out Brier score fell from 0.423 to 0.177, and 10-bin expected calibration error fell from 0.439 to 0.063. All held-out scores were within the fitted range. These results describe the limited fixture workload. See the [mapping and case labels](../benchmarks/calibration-results.json).

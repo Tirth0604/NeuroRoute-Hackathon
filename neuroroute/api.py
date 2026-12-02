@@ -19,6 +19,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse, Response
 from pydantic import BaseModel, ConfigDict, Field
 
+from .calibration import Calibration
 from .components import Component, Corpus, installed_ollama_models, registry
 from .embeddings import EmbeddingIndex
 from .engine import Budget, Engine, Outcome
@@ -142,7 +143,18 @@ def create_app(path: Path | None = None, token: str | None = None) -> FastAPI:
                 optional_port("NEUROROUTE_WHISPER_PORT"),
             )
         )
-        app.state.engine = Engine(available_components, app.state.store.history())
+        calibration = None
+        artifact = os.getenv("NEUROROUTE_CALIBRATION_FILE")
+        if artifact:
+            try:
+                calibration = Calibration.load(Path(artifact))
+            except (OSError, TypeError, ValueError, KeyError):
+                LOGGER.warning(
+                    "Unable to load confidence calibration; heuristic scores remain available"
+                )
+        app.state.engine = Engine(
+            available_components, app.state.store.history(), calibration
+        )
         yield
         tasks = tuple(active.values())
         for task in tasks:

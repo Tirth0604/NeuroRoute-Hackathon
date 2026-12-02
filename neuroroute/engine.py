@@ -11,6 +11,7 @@ from collections.abc import Callable
 from dataclasses import asdict, dataclass, field, replace
 from itertools import product
 
+from .calibration import Calibration
 from .components import Component, Facts, Output, analyze
 
 PROFILES = {
@@ -315,10 +316,14 @@ def verify(output: Output, facts: Facts) -> tuple[float, list[str]]:
 
 class Engine:
     def __init__(
-        self, registry: dict[str, Component], history: History | None = None
+        self,
+        registry: dict[str, Component],
+        history: History | None = None,
+        calibration: Calibration | None = None,
     ) -> None:
         self.registry = registry
         self.history = {} if history is None else history
+        self.calibration = calibration
 
     async def infer(
         self,
@@ -441,6 +446,15 @@ class Engine:
                 "checks": checks,
                 "sources": output.sources,
             }
+            if (
+                accepted
+                and self.calibration is not None
+                and graph[0].id in ("retrieve", "retrieve-wide")
+                and graph[-1].id == "extract-evidence"
+            ):
+                probability = self.calibration.predict(facts.task, confidence)
+                if probability is not None:
+                    verification["calibrated_probability"] = round(probability, 4)
             record(verification)
             if accepted:
                 return finish("accepted", "verification_threshold_met", output)

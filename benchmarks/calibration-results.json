@@ -1,0 +1,521 @@
+{
+  "scope": "accepted lexical extractive knowledge answers on synthetic fixture corpora",
+  "calibration": {
+    "task": "knowledge",
+    "lower": 0.8567,
+    "bins": [
+      [
+        0.8567,
+        0.2
+      ],
+      [
+        0.8941,
+        0.2
+      ],
+      [
+        0.96,
+        0.65
+      ]
+    ],
+    "version": "isotonic-v1"
+  },
+  "training": {
+    "accepted": 24,
+    "cases": [
+      {
+        "question": "Who handles settlement reviews?",
+        "expected_source": "day#1",
+        "predicted_sources": [
+          "day#1"
+        ],
+        "accepted": true,
+        "confidence": 0.96,
+        "correct_if_accepted": true
+      },
+      {
+        "question": "daylight shift settlement reviews",
+        "expected_source": "day#1",
+        "predicted_sources": [
+          "day#1"
+        ],
+        "accepted": true,
+        "confidence": 0.96,
+        "correct_if_accepted": true
+      },
+      {
+        "question": "Which team handles settlement reviews for the daylight shift?",
+        "expected_source": "day#1",
+        "predicted_sources": [
+          "day#1"
+        ],
+        "accepted": true,
+        "confidence": 0.96,
+        "correct_if_accepted": true
+      },
+      {
+        "question": "Team for settlement reviews assigned to daylight shift",
+        "expected_source": "day#1",
+        "predicted_sources": [
+          "day#1"
+        ],
+        "accepted": true,
+        "confidence": 0.96,
+        "correct_if_accepted": true
+      },
+      {
+        "question": "What is the annual budget for settlement reviews?",
+        "expected_source": null,
+        "predicted_sources": [
+          "day#1"
+        ],
+        "accepted": true,
+        "confidence": 0.8941,
+        "correct_if_accepted": false
+      },
+      {
+        "question": "How many employees work on settlement reviews at the daylight shift?",
+        "expected_source": null,
+        "predicted_sources": [
+          "day#1"
+        ],
+        "accepted": true,
+        "confidence": 0.96,
+        "correct_if_accepted": false
+      },
+      {
+        "question": "When did Ibis begin handling settlement reviews for the daylight shift?",
+        "expected_source": null,
+        "predicted_sources": [
+          "day#1"
+        ],
+        "accepted": true,
+        "confidence": 0.96,
+        "correct_if_accepted": false
+      },
+      {
+        "question": "What is the compensation policy for staff who handle settlement reviews?",
+        "expected_source": null,
+        "predicted_sources": [
+          "day#1"
+        ],
+        "accepted": true,
+        "confidence": 0.8567,
+        "correct_if_accepted": false
+      },
+      {
+        "question": "Who handles fraud escalations?",
+        "expected_source": "night#1",
+        "predicted_sources": [
+          "night#1"
+        ],
+        "accepted": true,
+        "confidence": 0.96,
+        "correct_if_accepted": true
+      },
+      {
+        "question": "overnight shift fraud escalations",
+        "expected_source": "night#1",
+        "predicted_sources": [
+          "night#1"
+        ],
+        "accepted": true,
+        "confidence": 0.96,
+        "correct_if_accepted": true
+      },
+      {
+        "question": "Which team handles fraud escalations for the overnight shift?",
+        "expected_source": "night#1",
+        "predicted_sources": [
+          "night#1"
+        ],
+        "accepted": true,
+        "confidence": 0.96,
+        "correct_if_accepted": true
+      },
+      {
+        "question": "Team for fraud escalations assigned to overnight shift",
+        "expected_source": "night#1",
+        "predicted_sources": [
+          "night#1"
+        ],
+        "accepted": true,
+        "confidence": 0.96,
+        "correct_if_accepted": true
+      },
+      {
+        "question": "What is the annual budget for fraud escalations?",
+        "expected_source": null,
+        "predicted_sources": [
+          "night#1"
+        ],
+        "accepted": true,
+        "confidence": 0.8941,
+        "correct_if_accepted": false
+      },
+      {
+        "question": "How many employees work on fraud escalations at the overnight shift?",
+        "expected_source": null,
+        "predicted_sources": [
+          "night#1"
+        ],
+        "accepted": true,
+        "confidence": 0.96,
+        "correct_if_accepted": false
+      },
+      {
+        "question": "When did Kestrel begin handling fraud escalations for the overnight shift?",
+        "expected_source": null,
+        "predicted_sources": [
+          "night#1"
+        ],
+        "accepted": true,
+        "confidence": 0.96,
+        "correct_if_accepted": false
+      },
+      {
+        "question": "What is the compensation policy for staff who handle fraud escalations?",
+        "expected_source": null,
+        "predicted_sources": [
+          "night#1"
+        ],
+        "accepted": true,
+        "confidence": 0.8567,
+        "correct_if_accepted": false
+      },
+      {
+        "question": "Who handles merchant disputes?",
+        "expected_source": "remote#1",
+        "predicted_sources": [
+          "remote#1"
+        ],
+        "accepted": true,
+        "confidence": 0.96,
+        "correct_if_accepted": true
+      },
+      {
+        "question": "remote desk merchant disputes",
+        "expected_source": "remote#1",
+        "predicted_sources": [
+          "remote#1"
+        ],
+        "accepted": true,
+        "confidence": 0.96,
+        "correct_if_accepted": true
+      },
+      {
+        "question": "Which team handles merchant disputes for the remote desk?",
+        "expected_source": "remote#1",
+        "predicted_sources": [
+          "remote#1"
+        ],
+        "accepted": true,
+        "confidence": 0.96,
+        "correct_if_accepted": true
+      },
+      {
+        "question": "Team for merchant disputes assigned to remote desk",
+        "expected_source": "remote#1",
+        "predicted_sources": [
+          "remote#1"
+        ],
+        "accepted": true,
+        "confidence": 0.96,
+        "correct_if_accepted": true
+      },
+      {
+        "question": "What is the annual budget for merchant disputes?",
+        "expected_source": null,
+        "predicted_sources": [
+          "remote#1"
+        ],
+        "accepted": true,
+        "confidence": 0.8941,
+        "correct_if_accepted": false
+      },
+      {
+        "question": "How many employees work on merchant disputes at the remote desk?",
+        "expected_source": null,
+        "predicted_sources": [
+          "remote#1"
+        ],
+        "accepted": true,
+        "confidence": 0.96,
+        "correct_if_accepted": false
+      },
+      {
+        "question": "When did Heron begin handling merchant disputes for the remote desk?",
+        "expected_source": null,
+        "predicted_sources": [
+          "remote#1"
+        ],
+        "accepted": true,
+        "confidence": 0.96,
+        "correct_if_accepted": false
+      },
+      {
+        "question": "What is the compensation policy for staff who handle merchant disputes?",
+        "expected_source": null,
+        "predicted_sources": [
+          "remote#1"
+        ],
+        "accepted": true,
+        "confidence": 0.8567,
+        "correct_if_accepted": false
+      }
+    ]
+  },
+  "heldout": {
+    "accepted": 24,
+    "cases": [
+      {
+        "question": "Who handles weather alerts?",
+        "expected_source": "eastern#1",
+        "predicted_sources": [
+          "eastern#1"
+        ],
+        "accepted": true,
+        "confidence": 0.96,
+        "correct_if_accepted": true
+      },
+      {
+        "question": "eastern region weather alerts",
+        "expected_source": "eastern#1",
+        "predicted_sources": [
+          "eastern#1"
+        ],
+        "accepted": true,
+        "confidence": 0.96,
+        "correct_if_accepted": true
+      },
+      {
+        "question": "Which team handles weather alerts for the eastern region?",
+        "expected_source": "eastern#1",
+        "predicted_sources": [
+          "eastern#1"
+        ],
+        "accepted": true,
+        "confidence": 0.96,
+        "correct_if_accepted": true
+      },
+      {
+        "question": "Team for weather alerts assigned to eastern region",
+        "expected_source": "eastern#1",
+        "predicted_sources": [
+          "eastern#1"
+        ],
+        "accepted": true,
+        "confidence": 0.96,
+        "correct_if_accepted": true
+      },
+      {
+        "question": "What is the annual budget for weather alerts?",
+        "expected_source": null,
+        "predicted_sources": [
+          "eastern#1"
+        ],
+        "accepted": true,
+        "confidence": 0.8941,
+        "correct_if_accepted": false
+      },
+      {
+        "question": "How many employees work on weather alerts at the eastern region?",
+        "expected_source": null,
+        "predicted_sources": [
+          "eastern#1"
+        ],
+        "accepted": true,
+        "confidence": 0.96,
+        "correct_if_accepted": false
+      },
+      {
+        "question": "When did Arbor begin handling weather alerts for the eastern region?",
+        "expected_source": null,
+        "predicted_sources": [
+          "eastern#1"
+        ],
+        "accepted": true,
+        "confidence": 0.96,
+        "correct_if_accepted": false
+      },
+      {
+        "question": "What is the compensation policy for staff who handle weather alerts?",
+        "expected_source": null,
+        "predicted_sources": [
+          "eastern#1"
+        ],
+        "accepted": true,
+        "confidence": 0.8567,
+        "correct_if_accepted": false
+      },
+      {
+        "question": "Who handles road closures?",
+        "expected_source": "western#1",
+        "predicted_sources": [
+          "western#1"
+        ],
+        "accepted": true,
+        "confidence": 0.96,
+        "correct_if_accepted": true
+      },
+      {
+        "question": "western region road closures",
+        "expected_source": "western#1",
+        "predicted_sources": [
+          "western#1"
+        ],
+        "accepted": true,
+        "confidence": 0.96,
+        "correct_if_accepted": true
+      },
+      {
+        "question": "Which team handles road closures for the western region?",
+        "expected_source": "western#1",
+        "predicted_sources": [
+          "western#1"
+        ],
+        "accepted": true,
+        "confidence": 0.96,
+        "correct_if_accepted": true
+      },
+      {
+        "question": "Team for road closures assigned to western region",
+        "expected_source": "western#1",
+        "predicted_sources": [
+          "western#1"
+        ],
+        "accepted": true,
+        "confidence": 0.96,
+        "correct_if_accepted": true
+      },
+      {
+        "question": "What is the annual budget for road closures?",
+        "expected_source": null,
+        "predicted_sources": [
+          "western#1"
+        ],
+        "accepted": true,
+        "confidence": 0.8941,
+        "correct_if_accepted": false
+      },
+      {
+        "question": "How many employees work on road closures at the western region?",
+        "expected_source": null,
+        "predicted_sources": [
+          "western#1"
+        ],
+        "accepted": true,
+        "confidence": 0.96,
+        "correct_if_accepted": false
+      },
+      {
+        "question": "When did Cedar begin handling road closures for the western region?",
+        "expected_source": null,
+        "predicted_sources": [
+          "western#1"
+        ],
+        "accepted": true,
+        "confidence": 0.96,
+        "correct_if_accepted": false
+      },
+      {
+        "question": "What is the compensation policy for staff who handle road closures?",
+        "expected_source": null,
+        "predicted_sources": [
+          "western#1"
+        ],
+        "accepted": true,
+        "confidence": 0.8567,
+        "correct_if_accepted": false
+      },
+      {
+        "question": "Who handles harbor notices?",
+        "expected_source": "coastal#1",
+        "predicted_sources": [
+          "coastal#1"
+        ],
+        "accepted": true,
+        "confidence": 0.96,
+        "correct_if_accepted": true
+      },
+      {
+        "question": "coastal region harbor notices",
+        "expected_source": "coastal#1",
+        "predicted_sources": [
+          "coastal#1"
+        ],
+        "accepted": true,
+        "confidence": 0.96,
+        "correct_if_accepted": true
+      },
+      {
+        "question": "Which team handles harbor notices for the coastal region?",
+        "expected_source": "coastal#1",
+        "predicted_sources": [
+          "coastal#1"
+        ],
+        "accepted": true,
+        "confidence": 0.96,
+        "correct_if_accepted": true
+      },
+      {
+        "question": "Team for harbor notices assigned to coastal region",
+        "expected_source": "coastal#1",
+        "predicted_sources": [
+          "coastal#1"
+        ],
+        "accepted": true,
+        "confidence": 0.96,
+        "correct_if_accepted": true
+      },
+      {
+        "question": "What is the annual budget for harbor notices?",
+        "expected_source": null,
+        "predicted_sources": [
+          "coastal#1"
+        ],
+        "accepted": true,
+        "confidence": 0.8941,
+        "correct_if_accepted": false
+      },
+      {
+        "question": "How many employees work on harbor notices at the coastal region?",
+        "expected_source": null,
+        "predicted_sources": [
+          "coastal#1"
+        ],
+        "accepted": true,
+        "confidence": 0.96,
+        "correct_if_accepted": false
+      },
+      {
+        "question": "When did Willow begin handling harbor notices for the coastal region?",
+        "expected_source": null,
+        "predicted_sources": [
+          "coastal#1"
+        ],
+        "accepted": true,
+        "confidence": 0.96,
+        "correct_if_accepted": false
+      },
+      {
+        "question": "What is the compensation policy for staff who handle harbor notices?",
+        "expected_source": null,
+        "predicted_sources": [
+          "coastal#1"
+        ],
+        "accepted": true,
+        "confidence": 0.8567,
+        "correct_if_accepted": false
+      }
+    ],
+    "mapped_scores": 24,
+    "raw": {
+      "brier": 0.42286871249999997,
+      "ece": 0.43884999999999996
+    },
+    "mapped": {
+      "brier": 0.176875,
+      "ece": 0.06249999999999999
+    }
+  }
+}

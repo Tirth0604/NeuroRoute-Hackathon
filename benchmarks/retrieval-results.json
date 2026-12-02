@@ -1,0 +1,369 @@
+{
+  "embedding_model": "nomic-embed.gguf",
+  "policies": {
+    "lexical": {
+      "success": 5,
+      "n": 11,
+      "cases": [
+        {
+          "question": "which service caters to conversational traffic?",
+          "expected_source": "routing#1",
+          "sources": [],
+          "status": "abstained",
+          "correct": false,
+          "usage": {
+            "units": 6,
+            "models": 0,
+            "tools": 0,
+            "tokens": 0,
+            "elapsed_ms": 31.0,
+            "estimated_api_cost_usd": 0.0
+          }
+        },
+        {
+          "question": "which service is responsible for live inquiries?",
+          "expected_source": "routing#1",
+          "sources": [],
+          "status": "abstained",
+          "correct": false,
+          "usage": {
+            "units": 6,
+            "models": 0,
+            "tools": 0,
+            "tokens": 0,
+            "elapsed_ms": 16.0,
+            "estimated_api_cost_usd": 0.0
+          }
+        },
+        {
+          "question": "how long are run records kept?",
+          "expected_source": "retention#1",
+          "sources": [],
+          "status": "abstained",
+          "correct": false,
+          "usage": {
+            "units": 6,
+            "models": 0,
+            "tools": 0,
+            "tokens": 0,
+            "elapsed_ms": 15.0,
+            "estimated_api_cost_usd": 0.0
+          }
+        },
+        {
+          "question": "what is the log storage duration?",
+          "expected_source": "retention#1",
+          "sources": [],
+          "status": "abstained",
+          "correct": false,
+          "usage": {
+            "units": 6,
+            "models": 0,
+            "tools": 0,
+            "tokens": 0,
+            "elapsed_ms": 16.0,
+            "estimated_api_cost_usd": 0.0
+          }
+        },
+        {
+          "question": "where do offline jobs get processed?",
+          "expected_source": "compute#1",
+          "sources": [],
+          "status": "abstained",
+          "correct": false,
+          "usage": {
+            "units": 6,
+            "models": 0,
+            "tools": 0,
+            "tokens": 0,
+            "elapsed_ms": 31.0,
+            "estimated_api_cost_usd": 0.0
+          }
+        },
+        {
+          "question": "what service processes workloads in bulk?",
+          "expected_source": "compute#1",
+          "sources": [],
+          "status": "abstained",
+          "correct": false,
+          "usage": {
+            "units": 6,
+            "models": 0,
+            "tools": 0,
+            "tokens": 0,
+            "elapsed_ms": 16.0,
+            "estimated_api_cost_usd": 0.0
+          }
+        },
+        {
+          "question": "distance from Earth to Jupiter",
+          "expected_source": null,
+          "sources": [],
+          "status": "abstained",
+          "correct": true,
+          "usage": {
+            "units": 6,
+            "models": 0,
+            "tools": 0,
+            "tokens": 0,
+            "elapsed_ms": 31.0,
+            "estimated_api_cost_usd": 0.0
+          }
+        },
+        {
+          "question": "recipe for wild blueberry muffins",
+          "expected_source": null,
+          "sources": [],
+          "status": "abstained",
+          "correct": true,
+          "usage": {
+            "units": 6,
+            "models": 0,
+            "tools": 0,
+            "tokens": 0,
+            "elapsed_ms": 16.0,
+            "estimated_api_cost_usd": 0.0
+          }
+        },
+        {
+          "question": "interactive requests",
+          "expected_source": "routing#1",
+          "sources": [
+            "routing#1"
+          ],
+          "status": "accepted",
+          "correct": true,
+          "usage": {
+            "units": 2,
+            "models": 0,
+            "tools": 0,
+            "tokens": 0,
+            "elapsed_ms": 15.0,
+            "estimated_api_cost_usd": 0.0
+          }
+        },
+        {
+          "question": "execution metadata retention policy",
+          "expected_source": "retention#1",
+          "sources": [
+            "retention#1"
+          ],
+          "status": "accepted",
+          "correct": true,
+          "usage": {
+            "units": 2,
+            "models": 0,
+            "tools": 0,
+            "tokens": 0,
+            "elapsed_ms": 16.0,
+            "estimated_api_cost_usd": 0.0
+          }
+        },
+        {
+          "question": "batch compute tier",
+          "expected_source": "compute#1",
+          "sources": [
+            "compute#1"
+          ],
+          "status": "accepted",
+          "correct": true,
+          "usage": {
+            "units": 2,
+            "models": 0,
+            "tools": 0,
+            "tokens": 0,
+            "elapsed_ms": 15.0,
+            "estimated_api_cost_usd": 0.0
+          }
+        }
+      ]
+    },
+    "hybrid": {
+      "success": 9,
+      "n": 11,
+      "cases": [
+        {
+          "question": "which service caters to conversational traffic?",
+          "expected_source": "routing#1",
+          "sources": [
+            "routing#1"
+          ],
+          "status": "accepted",
+          "correct": true,
+          "usage": {
+            "units": 5,
+            "models": 0,
+            "tools": 0,
+            "tokens": 0,
+            "elapsed_ms": 8297.0,
+            "estimated_api_cost_usd": 0.0
+          }
+        },
+        {
+          "question": "which service is responsible for live inquiries?",
+          "expected_source": "routing#1",
+          "sources": [
+            "routing#1"
+          ],
+          "status": "accepted",
+          "correct": true,
+          "usage": {
+            "units": 5,
+            "models": 0,
+            "tools": 0,
+            "tokens": 0,
+            "elapsed_ms": 1813.0,
+            "estimated_api_cost_usd": 0.0
+          }
+        },
+        {
+          "question": "how long are run records kept?",
+          "expected_source": "retention#1",
+          "sources": [
+            "retention#1"
+          ],
+          "status": "accepted",
+          "correct": true,
+          "usage": {
+            "units": 5,
+            "models": 0,
+            "tools": 0,
+            "tokens": 0,
+            "elapsed_ms": 2156.0,
+            "estimated_api_cost_usd": 0.0
+          }
+        },
+        {
+          "question": "what is the log storage duration?",
+          "expected_source": "retention#1",
+          "sources": [
+            "retention#1"
+          ],
+          "status": "accepted",
+          "correct": true,
+          "usage": {
+            "units": 5,
+            "models": 0,
+            "tools": 0,
+            "tokens": 0,
+            "elapsed_ms": 1734.0,
+            "estimated_api_cost_usd": 0.0
+          }
+        },
+        {
+          "question": "where do offline jobs get processed?",
+          "expected_source": "compute#1",
+          "sources": [
+            "routing#1"
+          ],
+          "status": "accepted",
+          "correct": false,
+          "usage": {
+            "units": 5,
+            "models": 0,
+            "tools": 0,
+            "tokens": 0,
+            "elapsed_ms": 1704.0,
+            "estimated_api_cost_usd": 0.0
+          }
+        },
+        {
+          "question": "what service processes workloads in bulk?",
+          "expected_source": "compute#1",
+          "sources": [],
+          "status": "abstained",
+          "correct": false,
+          "usage": {
+            "units": 11,
+            "models": 0,
+            "tools": 0,
+            "tokens": 0,
+            "elapsed_ms": 2187.0,
+            "estimated_api_cost_usd": 0.0
+          }
+        },
+        {
+          "question": "distance from Earth to Jupiter",
+          "expected_source": null,
+          "sources": [],
+          "status": "abstained",
+          "correct": true,
+          "usage": {
+            "units": 11,
+            "models": 0,
+            "tools": 0,
+            "tokens": 0,
+            "elapsed_ms": 1641.0,
+            "estimated_api_cost_usd": 0.0
+          }
+        },
+        {
+          "question": "recipe for wild blueberry muffins",
+          "expected_source": null,
+          "sources": [],
+          "status": "abstained",
+          "correct": true,
+          "usage": {
+            "units": 11,
+            "models": 0,
+            "tools": 0,
+            "tokens": 0,
+            "elapsed_ms": 2000.0,
+            "estimated_api_cost_usd": 0.0
+          }
+        },
+        {
+          "question": "interactive requests",
+          "expected_source": "routing#1",
+          "sources": [
+            "routing#1"
+          ],
+          "status": "accepted",
+          "correct": true,
+          "usage": {
+            "units": 5,
+            "models": 0,
+            "tools": 0,
+            "tokens": 0,
+            "elapsed_ms": 1531.0,
+            "estimated_api_cost_usd": 0.0
+          }
+        },
+        {
+          "question": "execution metadata retention policy",
+          "expected_source": "retention#1",
+          "sources": [
+            "retention#1"
+          ],
+          "status": "accepted",
+          "correct": true,
+          "usage": {
+            "units": 5,
+            "models": 0,
+            "tools": 0,
+            "tokens": 0,
+            "elapsed_ms": 1781.0,
+            "estimated_api_cost_usd": 0.0
+          }
+        },
+        {
+          "question": "batch compute tier",
+          "expected_source": "compute#1",
+          "sources": [
+            "compute#1"
+          ],
+          "status": "accepted",
+          "correct": true,
+          "usage": {
+            "units": 5,
+            "models": 0,
+            "tools": 0,
+            "tokens": 0,
+            "elapsed_ms": 1500.0,
+            "estimated_api_cost_usd": 0.0
+          }
+        }
+      ]
+    }
+  }
+}
