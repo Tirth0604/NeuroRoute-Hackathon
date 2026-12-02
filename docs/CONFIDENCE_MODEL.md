@@ -1,2 +1,5 @@
 # Confidence model
-Use nonempty output, deterministic tool results, parsed structure and citation checks as observable signals. Retrieval similarity can contribute evidence strength. Independent model agreement can provide an additional signal where available. The aggregate is a heuristic acceptance score. Provider self-reports cannot establish reliability. Evaluate Brier score and calibration on independently labeled data before interpreting scores as probabilities.
+
+The verifier first rejects blank responses, then validates requested JSON objects using a nonempty answer field. Deterministic output comes directly from bounded calculator or catalog code. Grounded outputs must cite observed source IDs and clear a retrieval-strength threshold. Lexical similarity helps assess retrieval coverage. Citation membership cannot establish entailment.
+
+General model output receives a heuristic acceptance score and the answer_correctness_unverified indicator. Sensitive prompts abstain because the service lacks an independent correctness check. Provider self-reports never enter the score. Independent model agreement, contradiction detection and empirical calibration remain future work.

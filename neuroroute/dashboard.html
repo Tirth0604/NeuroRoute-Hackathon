@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuroRoute</title>
+<style>
+:root{color-scheme:dark;--background:#101519;--surface:#182027;--line:#35454f;--text:#eef5f5;--muted:#acbec4;--accent:#a4f2d4;--warn:#ffc99b}
+*{box-sizing:border-box}body{margin:0;background:var(--background);color:var(--text);font:15px/1.5 system-ui,sans-serif}header,main{width:min(1200px,calc(100% - 40px));margin:auto}header{display:flex;align-items:baseline;justify-content:space-between;padding:30px 0 18px;border-bottom:1px solid var(--line)}h1,h2,p{margin:0}h1{font-size:26px;letter-spacing:-.05em}h2{font-size:17px;margin-bottom:16px}header a,small,.hint{color:var(--muted)}main{display:grid;grid-template-columns:minmax(280px,1fr) minmax(0,1.6fr);gap:18px;padding:20px 0 40px}.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}.wide{grid-column:1/-1}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}label{display:grid;gap:4px;color:var(--muted);font-size:13px}textarea,input,select,button{font:inherit;color:var(--text)}textarea,input,select{border:1px solid var(--line);background:var(--background);border-radius:7px;padding:8px;width:100%;min-width:0}textarea{resize:vertical;min-height:108px}button{border:1px solid var(--line);border-radius:7px;background:transparent;padding:7px 11px;cursor:pointer}.primary{background:var(--accent);color:#0a2820;font-weight:750;border-color:transparent}button:disabled{opacity:.5;cursor:wait}button:hover{border-color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.examples{margin-bottom:12px}.examples button{font-size:13px}details{margin:12px 0}summary{cursor:pointer;color:var(--muted)}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:12px 0}#trace{max-height:250px;overflow:auto;color:var(--muted);font:13px/1.65 ui-monospace,monospace}.bad{color:var(--warn)}.ok{color:var(--accent)}.graph{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin:8px 0 13px}.node{border:1px solid var(--line);border-radius:7px;padding:8px 10px;display:grid;gap:3px;min-width:130px}.node span{font-size:12px;color:var(--muted)}.node[data-state=succeeded],.node[data-state=reused]{border-color:#528676}.node[data-state=failed],.node[data-state=timed_out]{border-color:#aa7650}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px}.metrics div{border:1px solid var(--line);padding:8px;border-radius:7px}.metrics b{display:block;font-size:19px}.answer{min-height:100px}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:500}.table{overflow:auto}.inspect input{width:15em;max-width:100%}@media(max-width:720px){main{grid-template-columns:1fr}header,main{width:calc(100% - 24px)}.panel{padding:15px}}
+</style>
+</head>
+<body>
+<header><h1>NeuroRoute</h1><a href="/docs">API reference</a></header>
+<main>
+<section class="panel">
+<h2>Inference playground</h2>
+<div class="row examples"><button type="button" data-prompt="Calculate: 6 * (4 + 3)">Calculator</button><button type="button" data-prompt="Docs: which tier handles interactive requests?">Handbook</button><button type="button" data-prompt="Lookup: relay">Catalog</button></div>
+<form id="play">
+<label>Request<textarea id="prompt" required maxlength="4000" placeholder="Ask a question or choose an example"></textarea></label>
+<div class="fields">
+<label>Optimization profile<select id="profile"><option value="balanced">Balanced</option><option value="speed">Speed</option><option value="quality">Quality</option></select></label>
+<label>Input modality<select id="modality"><option value="text">Text</option><option value="image">Image</option><option value="audio">Audio</option></select></label>
+<label>Compute units<input id="units" type="number" value="20" min="0" max="100" required></label>
+<label>Time limit (ms)<input id="timeout" type="number" value="8000" min="10" max="30000" required></label>
+</div>
+<details><summary>Execution limits and authentication</summary><div class="fields">
+<label>Tokens<input id="tokens" type="number" value="2048" min="0" max="16000" required></label>
+<label>Revisions<input id="revisions" type="number" value="2" min="0" max="4" required></label>
+</div><label>API token<input id="token" type="password" autocomplete="off"></label></details>
+<button class="primary" id="submit">Run inference</button>
+</form>
+</section>
+<section class="panel">
+<h2>Response</h2>
+<p id="status" class="hint" role="status">Ready</p>
+<pre id="answer" class="answer">Submit a request to see its response.</pre>
+<div id="metrics" class="metrics"></div>
+</section>
+<section class="panel wide">
+<div class="row inspect"><h2>Execution graph</h2><label>Execution ID<input id="inspect" placeholder="Enter execution ID"></label><button id="load" type="button">Inspect</button></div>
+<div id="graph" class="hint">Graphs appear as execution progresses.</div>
+<details open><summary>Execution timeline</summary><pre id="trace"></pre></details>
+</section>
+<section class="panel wide"><h2>Benchmark comparison</h2><p id="benchmark" class="hint">Loading benchmark results…</p><div class="table"><table id="baselines" hidden><thead><tr><th>Policy</th><th>Success</th><th>Mean latency</th><th>P95 latency</th><th>Mean tokens</th><th>Replans</th></tr></thead><tbody></tbody></table></div></section>
+</main>
+<script>
+const el = id => document.getElementById(id);
+const numeric = id => Number(el(id).value);
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+function node(tag, text, className) {
+  const element = document.createElement(tag);
+  if (text !== undefined) element.textContent = text;
+  if (className) element.className = className;
+  return element;
+}
+async function request(path, options = {}) {
+  const headers = {"Content-Type":"application/json", ...options.headers};
+  if (el("token").value) headers.Authorization = "Bearer " + el("token").value;
+  const response = await fetch(path, {...options, headers});
+  const body = await response.json();
+  if (!response.ok) throw new Error(body.error || "Request failed");
+  return body;
+}
+function render(run) {
+  el("inspect").value = run.id;
+  el("status").textContent = run.status + (run.reason ? " · " + run.reason.replaceAll("_", " ") : "");
+  el("status").className = run.status === "accepted" ? "ok" : run.status === "running" ? "hint" : "bad";
+  el("answer").textContent = run.answer || (run.status === "running" ? "Executing…" : "No response text available.");
+  if (run.sources?.length) el("answer").textContent += "\n\nSources · " + run.sources.join(", ");
+  el("metrics").replaceChildren();
+  if (run.usage) {
+    const usage = run.usage;
+    const entries = [["Latency", usage.elapsed_ms + " ms"], ["Tokens", usage.tokens], ["Compute", usage.units],
+                     ["Model calls", usage.models], ["API cost", "$" + usage.estimated_api_cost_usd]];
+    if (run.verification?.confidence !== undefined) entries.push(["Confidence", run.verification.confidence]);
+    for (const [label, value] of entries) {
+      const item = node("div"); item.append(node("small", label), node("b", value)); el("metrics").append(item);
+    }
+  }
+  const states = new Map();
+  const graphs = el("graph");
+  graphs.replaceChildren();
+  for (const event of run.trace || []) {
+    if (event.event === "graph") states.set(event.revision, new Map());
+    if (event.event === "node") [...states.values()].at(-1)?.set(event.component, event);
+  }
+  for (const revision of run.graphs || []) {
+    graphs.append(node("p", revision.revision === 0 ? "Initial plan" : "Revision " + revision.revision));
+    const list = node("div", undefined, "graph");
+    for (const component of revision.nodes) {
+      const entry = node("div", undefined, "node");
+      const observation = states.get(revision.revision)?.get(component.id);
+      entry.dataset.state = observation?.status || "pending";
+      entry.append(node("strong", component.id), node("span", entry.dataset.state +
+        (observation?.elapsed_ms !== undefined ? " · " + observation.elapsed_ms + " ms" : "")));
+      if (component.parents.length) entry.append(node("span", "After " + component.parents.join(", ")));
+      list.append(entry);
+    }
+    graphs.append(list);
+  }
+  if (!run.graphs?.length) graphs.append(node("p", "No graph available."));
+  el("trace").textContent = (run.trace || []).map(event => {
+    if (event.event === "graph") return "graph " + event.revision + " · utility " + event.utility;
+    return [event.event, event.component, event.status, event.reason, event.checks?.join(", ")].filter(Boolean).join(" · ");
+  }).join("\n");
+}
+function error(err) { el("status").className = "bad"; el("status").textContent = err.message.replaceAll("_", " "); }
+async function benchmark() {
+  try {
+    const report = await request("/v1/benchmark");
+    if (!report) { el("benchmark").textContent = "No measured results available."; return; }
+    el("benchmark").textContent = report.label;
+    const body = el("baselines").tBodies[0]; body.replaceChildren();
+    for (const [policy, stats] of Object.entries(report.policies)) {
+      const row = node("tr");
+      for (const value of [policy, (100 * stats.success_rate).toFixed(1) + "%", stats.mean_ms + " ms",
+                           stats.p95_ms + " ms", stats.mean_tokens, stats.replans]) row.append(node("td", value));
+      body.append(row);
+    }
+    el("baselines").hidden = false;
+  } catch (err) { el("benchmark").textContent = "Benchmark results unavailable."; }
+}
+document.querySelectorAll("[data-prompt]").forEach(button => button.onclick = () => { el("prompt").value = button.dataset.prompt; el("prompt").focus(); });
+el("play").onsubmit = async event => {
+  event.preventDefault(); el("submit").disabled = true;
+  try {
+    let run = await request("/v1/inference", {method:"POST", headers:{Prefer:"respond-async"}, body:JSON.stringify({
+      text:el("prompt").value, profile:el("profile").value, modality:el("modality").value,
+      budget:{units:numeric("units"), timeout_ms:numeric("timeout"), tokens:numeric("tokens"), revisions:numeric("revisions")}
+    })});
+    render(run);
+    for (let i = 0; run.status === "running" && i < 180; i++) {
+      await wait(180); run = await request("/v1/executions/" + encodeURIComponent(run.id)); render(run);
+    }
+    if (run.status === "running") error(new Error("Polling ended. The execution ID is available for inspection."));
+  } catch (err) { error(err); }
+  finally { el("submit").disabled = false; }
+};
+el("load").onclick = async () => { try { render(await request("/v1/executions/" + encodeURIComponent(el("inspect").value.trim()))); } catch (err) { error(err); } };
+el("token").addEventListener("change", benchmark);
+benchmark();
+</script>
+</body>
+</html>

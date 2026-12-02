@@ -268,7 +268,9 @@ def installed_ollama_models() -> set[str]:
         return set()
 
 
-def registry(corpus: Corpus, models: tuple[str, ...] = ()) -> dict[str, Component]:
+def registry(
+    corpus: Corpus, models: tuple[str, ...] = (), providers: tuple[Runner, ...] = ()
+) -> dict[str, Component]:
     components = [
         Component("calculator", (), "arithmetic", calculate, 1, family="tool"),
         Component("catalog", (), "record", lookup, 1, family="tool"),
@@ -285,15 +287,15 @@ def registry(corpus: Corpus, models: tuple[str, ...] = ()) -> dict[str, Componen
                 0.83 if kind == "evidence" else 1,
             )
         )
-    for index, model in enumerate(models):
+    for index, run in enumerate(tuple(ollama(model) for model in models) + providers):
         for inputs in ((), ("evidence",)):
             suffix = "-grounded" if inputs else ""
             components.append(
                 Component(
-                    f"ollama-{index}{suffix}",
+                    f"model-{index}{suffix}",
                     inputs,
                     "answer",
-                    ollama(model),
+                    run,
                     0.73 if index == 0 else 0.92,
                     400 if index == 0 else 1400,
                     4 if index == 0 else 9,

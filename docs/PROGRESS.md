@@ -2,20 +2,19 @@
 
 ## Current status
 
-- Current phase — adaptive inference core
-- Last completed task — capability-based planning, asynchronous execution, verification and budgeted graph revisions
-- Current task — persistent telemetry, API and dashboard
-- Next task — evaluate local routes and real-provider behavior
-- Blockers — initial environment had no installed Ollama runtime
+- Current phase — evaluation and demonstration
+- Last completed task — same-origin dashboard, FastAPI lifecycle, durable traces and operational feedback
+- Current task — execute the CPU model benchmark and final validation
+- Next task — review results, document trade-offs and verify the remote branch
 
 ## Implementation tracker
 
-- [x] Repository initialization and architecture documentation
-- [x] Local provider adapter, analyzer and component registry
-- [x] Planner, ledger, executor and verification
-- [ ] Persistent API and dashboard
-- [ ] Evaluation and deployment validation
+- [x] Repository initialization and architecture
+- [x] Providers, analyzer and local computational components
+- [x] Planner, executor, budget and verification
+- [x] Persistent traces, API and dashboard
+- [ ] Measured evaluation and final verification
 
 ## Validation history
 
-- Executed a calculator inference through the engine and checked Ruff and mypy.
+- Adaptive engine milestone passed 14 tests, formatting, lint and types.

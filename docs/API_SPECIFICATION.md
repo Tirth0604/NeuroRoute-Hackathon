@@ -1,2 +1,7 @@
 # API specification
-Provide POST /v1/inference, GET /v1/executions/{id}, graph and trace subresources, GET /v1/components and /v1/metrics, POST /v1/documents, and /health and /ready. The initial contract accepts text, profile, modality and budget. Execution updates can use event snapshots polled by an ID allocated before completion.
+
+OpenAPI is served at /docs and /openapi.json. POST /v1/inference accepts text, profile (speed, balanced or quality), modality (text, image or audio), and an optional budget object with timeout_ms, units, tokens, models, tools and revisions. Values are bounded by the OpenAPI schema. Responses contain status, termination reason, answer where available, sources, graph revisions, verification, tokens and trace events.
+
+POST returns the terminal JSON response by default. Send Prefer: respond-async to receive 202, then poll the Location header for live events and terminal state. GET /v1/executions/{id}/graph and /trace inspect particular parts of the record. SQLite records omit answer text and preserve the sanitized trace.
+
+GET /v1/components shows the available capabilities. GET /v1/metrics summarizes the last 200 completed executions. GET /v1/benchmark returns the checked-in measured report when present. POST /v1/documents indexes a validated ID and body in the current process. /health and /ready are unauthenticated probes. Set NEUROROUTE_API_TOKEN to require a bearer token on /v1 routes. POST bodies require Content-Length and are capped at 48 kB.

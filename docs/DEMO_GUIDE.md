@@ -1,2 +1,19 @@
 # Demo guide
-Show a calculator request, a corpus question with source attribution, an analysis routed to a local model, and a verification failure leading to a revised graph or abstention. Inspect the timeline, resource usage and measured benchmark comparison.
+
+1. Start the API and open the dashboard. Run Calculator, Catalog, and Handbook. Inspect each graph and the evidence or tool output.
+2. Run Docs: unicorns. The planner revises the graph after weak or missing evidence and eventually abstains. Run a calculation with a one-unit budget to observe pre-execution rejection.
+3. Select Image or Audio and submit text describing an input. The result reports modality availability explicitly.
+4. Start two [llama.cpp CPU servers](https://github.com/ggml-org/llama.cpp/releases) with quantized [SmolLM2 135M](https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF) and [SmolLM2 360M](https://huggingface.co/bartowski/SmolLM2-360M-Instruct-GGUF) models. Use one command per terminal.
+
+~~~sh
+llama-server -m SmolLM2-135M-Instruct-Q4_K_M.gguf --host 127.0.0.1 --port 11435 -ngl 0 -c 2048 -t 4 -np 1
+llama-server -m SmolLM2-360M-Instruct-Q4_K_M.gguf --host 127.0.0.1 --port 11436 -ngl 0 -c 2048 -t 4 -np 1
+~~~
+
+Set NEUROROUTE_LLAMA_PORTS to 11435,11436 and restart the API. Run **What is the capital of France?** and inspect the model call, token usage, and heuristic verification. To use Ollama instead, start the runtime, install two local model tags, and set NEUROROUTE_OLLAMA_MODELS to the comma-separated tags with the smaller one first.
+
+~~~sh
+python -m benchmarks.run --ports 11435 11436 --output benchmark-local.json
+~~~
+
+The dashboard reads the committed report bundled with the package. Choose --routing-only and omit --ports for an offline deterministic comparison. Treat general answers marked answer_correctness_unverified as heuristic results.

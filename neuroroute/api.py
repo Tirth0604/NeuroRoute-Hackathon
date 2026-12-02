@@ -1,0 +1,284 @@
+"""Same-origin dashboard and bounded inference lifecycle API."""
+
+from __future__ import annotations
+
+import asyncio
+import json
+import logging
+import os
+import secrets
+import uuid
+from contextlib import asynccontextmanager
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Literal, cast
+
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import FileResponse, JSONResponse, Response
+from pydantic import BaseModel, ConfigDict, Field
+
+from .components import Corpus, installed_ollama_models, registry
+from .engine import Budget, Engine, Outcome
+from .llama import installed_llama_models, llama
+from .storage import Store
+
+MAX_BODY = 48_000
+MAX_ACTIVE = 8
+LOGGER = logging.getLogger(__name__)
+
+
+class Limits(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    timeout_ms: int = Field(8000, ge=10, le=30000)
+    units: int = Field(20, ge=0, le=100)
+    tokens: int = Field(2048, ge=0, le=16000)
+    models: int = Field(2, ge=0, le=6)
+    tools: int = Field(2, ge=0, le=4)
+    revisions: int = Field(2, ge=0, le=4)
+
+
+class InferenceRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    text: str = Field(min_length=1, max_length=4000, pattern=r"\S")
+    profile: Literal["speed", "balanced", "quality"] = "balanced"
+    modality: Literal["text", "image", "audio"] = "text"
+    budget: Limits = Field(default_factory=Limits)
+
+
+class Document(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    id: str = Field(min_length=1, max_length=48, pattern=r"^[a-zA-Z0-9_-]+$")
+    text: str = Field(min_length=1, max_length=8000, pattern=r"\S")
+
+
+@dataclass
+class Job:
+    events: list[Outcome] = field(default_factory=list)
+    result: Outcome | None = None
+
+    def snapshot(self, id: str) -> Outcome:
+        if self.result is not None:
+            return self.result
+        return {
+            "id": id,
+            "status": "running",
+            "graphs": [event for event in self.events if event["event"] == "graph"],
+            "trace": self.events,
+        }
+
+
+def create_app(path: Path | None = None, token: str | None = None) -> FastAPI:
+    database = (
+        path
+        if path is not None
+        else Path(os.getenv("NEUROROUTE_DB", "neuroroute.sqlite"))
+    )
+    key = os.getenv("NEUROROUTE_API_TOKEN", "") if token is None else token
+    jobs: dict[str, Job] = {}
+    active: dict[str, asyncio.Task[None]] = {}
+    corpus = Corpus()
+
+    @asynccontextmanager
+    async def lifespan(app: FastAPI):
+        app.state.store = Store(database)
+        corpus_ports = tuple(
+            int(port)
+            for port in os.getenv("NEUROROUTE_LLAMA_PORTS", "").split(",")
+            if port
+        )
+        if any(port < 1024 or port > 65535 for port in corpus_ports):
+            raise ValueError("Invalid llama.cpp loopback port")
+        requested = tuple(
+            dict.fromkeys(
+                name.strip()
+                for name in os.getenv("NEUROROUTE_OLLAMA_MODELS", "").split(",")
+                if name.strip()
+            )
+        )[:2]
+        available = installed_ollama_models() if requested else set()
+        models = tuple(name for name in requested if name in available)
+        providers = tuple(
+            llama(port, model)
+            for port, model in installed_llama_models(corpus_ports[:2])
+        )
+        app.state.engine = Engine(
+            registry(corpus, models, providers), app.state.store.history()
+        )
+        yield
+        tasks = tuple(active.values())
+        for task in tasks:
+            task.cancel()
+        await asyncio.gather(*tasks, return_exceptions=True)
+
+    app = FastAPI(title="NeuroRoute", version="0.1.0", lifespan=lifespan)
+
+    @app.middleware("http")
+    async def protect(request: Request, call_next):
+        if request.url.path.startswith("/v1/"):
+            presented = request.headers.get("authorization", "").encode()
+            if key and not secrets.compare_digest(presented, f"Bearer {key}".encode()):
+                return JSONResponse({"error": "unauthorized"}, status_code=401)
+        if request.method == "POST":
+            length = request.headers.get("content-length")
+            if (
+                request.headers.get("transfer-encoding")
+                or length is None
+                or not length.isascii()
+                or not length.isdecimal()
+            ):
+                return JSONResponse(
+                    {"error": "content_length_required"}, status_code=411
+                )
+            if len(length) > 8 or int(length) > MAX_BODY:
+                return JSONResponse({"error": "body_too_large"}, status_code=413)
+        response: Response = await call_next(request)
+        response.headers["Cache-Control"] = "no-store"
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        return response
+
+    @app.exception_handler(RequestValidationError)
+    async def invalid(request: Request, exc: RequestValidationError):
+        return JSONResponse(
+            {
+                "error": "invalid_request",
+                "fields": [list(item["loc"]) for item in exc.errors()],
+            },
+            status_code=422,
+        )
+
+    @app.exception_handler(HTTPException)
+    async def http_error(request: Request, exc: HTTPException):
+        return JSONResponse({"error": exc.detail}, status_code=exc.status_code)
+
+    def get(id: str) -> Outcome:
+        if id in jobs:
+            return jobs[id].snapshot(id)
+        snapshot = cast(Store, app.state.store).get(id)
+        if snapshot is None:
+            raise HTTPException(404, "unknown_execution")
+        return snapshot
+
+    async def run(id: str, job: Job, body: InferenceRequest) -> None:
+        try:
+            engine = cast(Engine, app.state.engine)
+            result = await engine.infer(
+                body.text,
+                body.profile,
+                Budget(**body.budget.model_dump()),
+                body.modality,
+                job.events.append,
+                id,
+            )
+            cast(Store, app.state.store).save(result, engine.history)
+            job.result = result
+        except Exception as exc:
+            LOGGER.error("Execution %s failed (%s)", id, type(exc).__name__)
+            job.result = {
+                "id": id,
+                "status": "failed",
+                "reason": "execution_error",
+                "trace": job.events,
+                "graphs": [],
+            }
+        finally:
+            active.pop(id, None)
+            for stale in list(jobs)[:-32]:
+                if stale not in active:
+                    del jobs[stale]
+
+    @app.get("/", include_in_schema=False)
+    async def dashboard():
+        return FileResponse(Path(__file__).with_name("dashboard.html"))
+
+    @app.get("/health")
+    async def health():
+        return {"status": "ok"}
+
+    @app.get("/ready")
+    async def ready():
+        return {"status": "ready", "components": len(app.state.engine.registry)}
+
+    @app.post("/v1/inference")
+    async def inference(body: InferenceRequest, request: Request):
+        if len(active) >= MAX_ACTIVE:
+            raise HTTPException(429, "execution_capacity_reached")
+        id = uuid.uuid4().hex
+        job = jobs[id] = Job()
+        active[id] = asyncio.create_task(run(id, job, body))
+        if "respond-async" in request.headers.get("prefer", "").lower():
+            return JSONResponse(
+                {"id": id, "status": "running"},
+                status_code=202,
+                headers={"Location": f"/v1/executions/{id}"},
+            )
+        await asyncio.shield(active[id])
+        return job.snapshot(id)
+
+    @app.get("/v1/executions/{id}")
+    async def execution(id: str):
+        return get(id)
+
+    @app.get("/v1/executions/{id}/graph")
+    async def graph(id: str):
+        return {"id": id, "graphs": get(id)["graphs"]}
+
+    @app.get("/v1/executions/{id}/trace")
+    async def trace(id: str):
+        return {"id": id, "trace": get(id)["trace"]}
+
+    @app.get("/v1/components")
+    async def components():
+        return [
+            {
+                "id": item.id,
+                "inputs": item.inputs,
+                "output": item.output,
+                "latency_ms": item.latency_ms,
+                "units": item.units,
+                "family": item.family,
+                "timeout_seconds": item.timeout,
+                "modalities": ["text"],
+            }
+            for item in cast(Engine, app.state.engine).registry.values()
+        ]
+
+    @app.get("/v1/metrics")
+    async def metrics():
+        rows = cast(Store, app.state.store).recent()
+        usages = [cast(dict[str, float], row["usage"]) for row in rows]
+        verified = [
+            cast(dict[str, float], row["verification"]).get("confidence")
+            for row in rows
+        ]
+        scores = [value for value in verified if value is not None]
+        return {
+            "sample": len(rows),
+            "accepted": sum(row["status"] == "accepted" for row in rows),
+            "replanned": sum(len(cast(list, row["graphs"])) > 1 for row in rows),
+            "mean_confidence": sum(scores) / len(scores) if scores else None,
+            "mean_usage": {
+                key: sum(usage[key] for usage in usages) / len(usages)
+                for key in usages[0]
+            }
+            if usages
+            else {},
+        }
+
+    @app.get("/v1/benchmark")
+    async def benchmark():
+        file = Path(__file__).with_name("benchmark_summary.json")
+        return json.loads(file.read_text(encoding="utf-8")) if file.exists() else None
+
+    @app.post("/v1/documents", status_code=201)
+    async def ingest(doc: Document):
+        try:
+            corpus.add(doc.id, doc.text)
+        except ValueError as exc:
+            raise HTTPException(409, "corpus_full") from exc
+        return {"id": doc.id, "status": "indexed"}
+
+    return app
+
+
+app = create_app()

@@ -7,7 +7,7 @@ import json
 import re
 import time
 import uuid
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from itertools import product
 from typing import Callable
 
@@ -242,7 +242,7 @@ async def execute(
             raise
         except asyncio.TimeoutError:
             status = "timed_out"
-        except (ArithmeticError, ValueError, OSError, KeyError, TypeError):
+        except (ArithmeticError, ValueError, OSError, KeyError, IndexError, TypeError):
             status = "failed"
         finally:
             emit(
@@ -365,6 +365,14 @@ class Engine:
             return finish("abstained", "independent_verification_unavailable")
         options = candidates(facts, self.registry)
         if policy in ("light", "strong"):
+            options = [
+                (Node(item.id),)
+                for item in self.registry.values()
+                if item.family == "model" and not item.inputs
+            ]
+            baseline_facts = replace(facts, required=())
+            for graph in options:
+                validate(graph, self.registry, baseline_facts)
             options = sorted(
                 options,
                 key=lambda g: self.registry[g[-1].id].units,
@@ -403,6 +411,8 @@ class Engine:
             if output is None:
                 continue
             confidence, checks = verify(output, facts)
+            if policy in ("light", "strong") and output.text.strip():
+                return finish("accepted", "fixed_model_baseline", output)
             if policy == "dynamic-unverified":
                 verification = {"event": "verification", "status": "skipped"}
                 record(verification)

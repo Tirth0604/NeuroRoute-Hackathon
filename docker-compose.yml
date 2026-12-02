@@ -1,0 +1,11 @@
+services:
+  neuroroute:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      NEUROROUTE_API_TOKEN: ${NEUROROUTE_API_TOKEN:-}
+    volumes:
+      - state:/data
+volumes:
+  state:

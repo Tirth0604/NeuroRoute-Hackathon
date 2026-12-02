@@ -4,4 +4,12 @@
 
 ### Added
 
-- Engineering rules, architecture, implementation plan and evaluation protocol.
+- Architecture, engineering rules and evaluation protocol.
+- Capability-based graph search, shared compute budgets, parallel execution, heuristic verification and bounded replanning.
+- Calculator, structured catalog, document retrieval, optional Ollama and llama.cpp providers.
+- FastAPI endpoints, same-origin dashboard, live polling and persisted sanitized execution telemetry.
+- Local benchmark runner and Docker and CI configuration.
+
+### Security
+
+- Bounded request bodies, tool allowlisting, loopback provider endpoints and optional bearer authentication.
