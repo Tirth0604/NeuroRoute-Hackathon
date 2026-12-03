@@ -1,5 +1,32 @@
 # Benchmark results
 
+## Controlled replanning challenge
+
+Run `python -m benchmarks.replanning --repeats 3` for five synthetic scenarios separate from the 102-case reference suite. The registry is freshly constructed for each policy and the policy order reverses in alternating rounds. The suite covers weak retrieval, contradictory drafts, provider failure, an unrecoverable answer, and a clean control. A pass requires the exact cited answer or the expected abstention. The runner measures wall-clock timing, calls, graphs and revisions, and can save the per-case trace summary with `--output`.
+
+Static routing scored 6/15, dynamic routing with verification and one attempt scored 9/15, and full dynamic routing scored 15/15. Wider retrieval accounted for the gain from static to the verification-only variant. Replanning accounted for the six additional recovered answers across the two recoverable failure scenarios. Each recovered answer required two simulated model calls versus one failed model call for the one-attempt variant. The wires to real models were replaced by deterministic stubs for these cases. The run measures recovery and orchestration overhead with injected failures. It does not estimate real model latency or production reliability.
+
+| Policy | Correct | Simulated model calls | Revisions | Wall-clock p95 |
+| --- | ---: | ---: | ---: | ---: |
+| Static | 6/15 | 9 | 0 | 25.473 ms |
+| Dynamic, one attempt | 9/15 | 9 | 0 | 17.635 ms |
+| Dynamic, revisions enabled | 15/15 | 18 | 15 | 35.160 ms |
+
+The p95 values are nearest-rank estimates from 15 observations per policy, with system scheduling and orchestration dominating these short runs.
+
+## Verifier threshold selection
+
+Using the pinned MiniLM ONNX model, we selected a support threshold on validation data before scoring the held-out partition. The search used the fixed grid in [the semantic runner](../benchmarks/semantic.py), held the contradiction cutoff at 0.80, and required an observed false-accept rate of at most 5% on unsupported validation claims. Among eligible thresholds we chose the one accepting the most supported claims, breaking ties by fewer false accepts and then a higher threshold.
+
+| Dataset and gate | Held-out supported accepts | Held-out unsupported accepts | Rejected |
+| --- | ---: | ---: | ---: |
+| In-domain, prior 0.80 | 10/16 | 0/32 | 38/48 |
+| In-domain, selected 0.85 | 9/16 | 0/32 | 39/48 |
+| ANLI, prior 0.80 | 3/60 | 19/120 | 158/180 |
+| ANLI, selected 1.00 | 0/60 | 0/120 | 180/180 |
+
+The 0.85 gate is the default for the opt-in verifier's documented cited-evidence workflow. It accepted 9/12 supported claims and 0/24 unsupported claims on the in-domain validation partition. The adversarial selection rejected every validation and held-out claim, so it does not support a broader verifier rollout. The in-domain sample is too small to establish a production false-accept rate. The 5% target governs validation selection and is not a statistical bound or a guarantee.
+
 ## Repeated provider and ambiguity evaluation
 
 The full [repeated CPU evaluation](../benchmarks/repeated-cpu-results.json) ran 102 cases for each of seven policies in two rounds, for 1,428 measured executions. Each SmolLM2 server warmed up once per round and the runner reversed policy order on the second round. The dynamic policy scored 99/102 in both rounds versus 92/102 for static, with mean latencies of 107.38 and 94.06 ms versus 182.75 and 159.63 ms. Dynamic used 27 model calls per round and static used 42. Dynamic with verification alone also scored 99/102 and used 12 model calls per round. The study did not observe an added accuracy benefit from enabling graph revisions on this corpus. No policy accepted an answer that exceeded the measured token, call or compute limits. See the report for the policy-level latency distributions and per-task results.

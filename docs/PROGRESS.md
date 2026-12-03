@@ -28,6 +28,8 @@
 
 ## Validation history
 
+- Hackathon submission — judge walkthrough, dashboard controls for model and tool calls, and a separate controlled recovery benchmark. The benchmark scored 15/15 for full dynamic routing, 9/15 for one-attempt dynamic routing, and 6/15 for static routing.
+
 - Remaining-requirements pass — 53 tests passed, including budget preflight, stream cancellation, unavailable providers, exhausted revisions, tool exception recovery, tool authorization and JSON log redaction. Ruff, formatting and mypy passed. Coverage was 94% for the engine and 84% overall. The real media repeat scored 21/21 for each policy.
 
 - Phase acceptance review — 38 tests passed on Python 3.10, including HTTP capacity and recovery. Ruff lint, formatting and mypy passed. Coverage was 83% overall and 94% for the engine. See the [phase audit](FINAL_AUDIT.md) for outstanding acceptance criteria.

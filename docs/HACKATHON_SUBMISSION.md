@@ -1,0 +1,59 @@
+# NeuroRoute hackathon submission
+
+**Category** — Adaptive AI inference and efficient orchestration
+
+**Repository** — [NeuroRoute on GitHub](https://github.com/Tirth0604/NeuroRoute-Self-Optimizing-AI-Inference-)
+
+## Project description
+
+NeuroRoute builds an inference graph for each request under a time, token, and compute budget. It can answer directly with a calculator or catalog, retrieve and cite handbook evidence, invoke a local text or media model, and independently check whether a cited claim follows from its source. If a candidate fails verification, NeuroRoute can revise the graph, reuse completed work, and try another feasible path. When no feasible path remains, it abstains with a reason. The dashboard shows the selected graph, verification checks, timing, and resource use.
+
+## Results
+
+On two 102-case CPU runs, dynamic routing scored **99/102** versus **92/102** for static routing with the same component registry. It used **27 versus 42 model calls** per round and averaged **107.38 and 94.06 ms** versus **182.75 and 159.63 ms**. Case scores include correct abstentions. On the same suite, verification without revisions also scored **99/102**, using 12 model calls. A separate failure-injection benchmark isolates when revisions can recover a failed answer.
+
+The repeated media and ambiguity evaluation scored **21/21** for each policy. This establishes that the tested workflows worked with the recorded providers. Sensitive requests abstain. The independent verifier covers claims against supplied evidence, with a separately measured false-acceptance and coverage tradeoff. [Benchmark methods and results](BENCHMARK_RESULTS.md) · [Failure-injection runner](../benchmarks/replanning.py)
+
+On five separate failure and control fixtures repeated three times, full dynamic routing scored **15/15**, versus **9/15** for dynamic routing with verification and a single attempt, and **6/15** for static routing. Revisions recovered the contradictory draft and unavailable provider in every round. Both dynamic variants chose the wider retrieval path on the weak-retrieval case. The unrecoverable control abstained. Component failures are injected, so this result measures recovery behavior and cannot establish real-provider latency or failure frequency.
+
+The opt-in cited-claim verifier uses a **0.85** support threshold selected on in-domain validation examples. It accepted 9 of 16 supported claims and zero of 32 unsupported claims on the held-out in-domain examples. The threshold search on the adversarial ANLI sample did not find an eligible threshold with useful coverage. That result limits broader verifier deployment. [Threshold selection and held-out results](BENCHMARK_RESULTS.md#verifier-threshold-selection)
+
+## Three-minute judge walkthrough
+
+From the repository root, install and launch the application. The core demo works without model weights.
+
+```powershell
+python -m pip install -e .
+python -m uvicorn neuroroute.api:app --host 127.0.0.1 --port 8000
+```
+
+Open the [dashboard](http://127.0.0.1:8000/). Keep the graph and result panel visible.
+
+| Show | Enter | Point out |
+| --- | --- | --- |
+| Fast path | `Calculate: 6 * (4 + 3)` | The tool returns 42 with zero model calls. |
+| Retrieval | `Docs: which tier handles interactive requests?` | The response cites `routing#1` and the graph shows retrieval and extraction. |
+| Parallel graph | `Compare latency: relay, atlas` | Two independent lookups feed a comparison. Relay is lower by 44 ms. |
+| Budget stop | Repeat the comparison with the tool budget set to 1 | The planner abstains before executing either lookup. |
+
+In a second terminal, run the controlled escalation demo. It uses the production planner and verifier with injected failures, so the judge can reproduce the same failure without relying on a model to generate a bad answer.
+
+```powershell
+python -m benchmarks.replanning --repeats 3
+```
+
+Show the contradictory-draft row and the replacement graph, then show the unrecoverable control. Close with the CPU comparison in the Results section. For a fully configured local model, image, or audio demo, follow the [provider walkthrough](DEMO_GUIDE.md).
+
+## Requirement checklist
+
+| Deliverable | Evidence |
+| --- | --- |
+| Input and complexity estimation | API validation and task, modality, scope, and complexity signals |
+| At least three executable components | Calculator, catalog, retrieval, local text generation, OCR, vision, and transcription |
+| Dynamic routing | Typed graph generation, budget-aware candidate ranking, parallel lookup, and trace rationale |
+| Confidence estimation | Structural and evidence checks, scoped calibration, and opt-in independent entailment |
+| Cost and latency tracking | Per-node timing, elapsed time, model and tool calls, tokens, compute units, and local API spend |
+| Automatic escalation and stop | Model or retrieval changes, authorized tool proposals, deadline and budget limits, and abstention |
+| Measured improvement | Fixed-model and static routing baselines, repeated CPU runs, and verification and revision ablations |
+
+[API contract](API_SPECIFICATION.md) · [Final phase audit](FINAL_AUDIT.md) · [Known limitations](KNOWN_LIMITATIONS.md)

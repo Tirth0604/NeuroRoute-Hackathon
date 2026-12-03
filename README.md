@@ -1,5 +1,7 @@
 # NeuroRoute
 
+[Hackathon submission and judge walkthrough](docs/HACKATHON_SUBMISSION.md)
+
 NeuroRoute builds and executes a request-specific inference graph under a latency and compute budget. It can use a calculator, look up a structured record, retrieve handbook evidence, or run a local language model. The verifier can accept a response, select a different feasible graph, or abstain. The dashboard exposes the decisions, node timing and resource use for each request. Optional local providers add semantic retrieval, image text recognition and WAV transcription.
 
 ~~~mermaid

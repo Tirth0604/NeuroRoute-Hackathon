@@ -3,3 +3,4 @@
 - [Research](RESEARCH.md) records related work and its implications.
 - [ADR 002](adr/ADR-002.md) records optional local media and embeddings, scoped calibration, and hosted container validation.
 - [ADR 003](adr/ADR-003.md) records provider reservations, cancellation and authorized tool proposals.
+- [ADR 004](adr/ADR-004.md) records the independent verifier threshold selection and its scope.

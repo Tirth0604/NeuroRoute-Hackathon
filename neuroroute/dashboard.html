@@ -21,6 +21,8 @@
 <label>Optimization profile<select id="profile"><option value="balanced">Balanced</option><option value="speed">Speed</option><option value="quality">Quality</option></select></label>
 <label>Input modality<select id="modality"><option value="text">Text</option><option value="image">Image OCR</option><option value="vision">Visual question</option><option value="audio">Audio</option></select></label>
 <label>Compute units<input id="units" type="number" value="20" min="0" max="100" required></label>
+<label>Model calls<input id="models" type="number" value="2" min="0" max="6" required></label>
+<label>Tool calls<input id="tools" type="number" value="2" min="0" max="4" required></label>
 <label>Time limit (ms)<input id="timeout" type="number" value="8000" min="10" max="30000" required></label>
 </div>
 <label id="attachment-field" hidden>Attachment<input id="attachment" type="file"></label>
@@ -172,7 +174,7 @@ el("play").onsubmit = async event => {
     let run = await request("/v1/inference", {method:"POST", headers:{Prefer:"respond-async"}, body:JSON.stringify({
       text:el("prompt").value, profile:el("profile").value, modality:el("modality").value,
       attachment_base64:await readAttachment(),
-      budget:{units:numeric("units"), timeout_ms:numeric("timeout"), tokens:numeric("tokens"), revisions:numeric("revisions")}
+      budget:{units:numeric("units"), timeout_ms:numeric("timeout"), tokens:numeric("tokens"), revisions:numeric("revisions"), models:numeric("models"), tools:numeric("tools")}
     })});
     render(run);
     for (let i = 0; run.status === "running" && i < 180; i++) {

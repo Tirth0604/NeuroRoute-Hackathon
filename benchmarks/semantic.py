@@ -9,7 +9,12 @@ from pathlib import Path
 from zipfile import ZipFile
 
 from neuroroute.calibration import Calibration, Sample, fit, fit_logistic, metrics
-from neuroroute.semantic import THRESHOLD, Classifier, load_classifier
+from neuroroute.semantic import (
+    CONTRADICTION_THRESHOLD,
+    SUPPORT_THRESHOLD,
+    Classifier,
+    load_classifier,
+)
 
 # Each premise is followed by an entailment, a contradiction, and a neutral claim.
 TRAIN = [
@@ -263,6 +268,58 @@ HELDOUT = [
 
 LABELS = ("entailment", "contradiction", "neutral")
 TASK = "semantic_entailment"
+SUPPORT_GRID = (0.80, 0.85, 0.90, 0.95, 0.97, 0.98, 0.99, 0.995, 1.0)
+MAX_VALIDATION_FALSE_ACCEPT_RATE = 0.05
+
+
+def support_counts(rows: list[dict], threshold: float) -> dict[str, int]:
+    supported = sum(row["label"] == "entailment" for row in rows)
+    accepted = [
+        row
+        for row in rows
+        if row["scores"]["entailment"] >= threshold
+        and row["scores"]["contradiction"] < CONTRADICTION_THRESHOLD
+    ]
+    true_accepts = sum(row["label"] == "entailment" for row in accepted)
+    return {
+        "supported": supported,
+        "unsupported": len(rows) - supported,
+        "supported_accepts": true_accepts,
+        "false_accepts": len(accepted) - true_accepts,
+        "rejected": len(rows) - len(accepted),
+    }
+
+
+def support_policy(validation: list[dict], heldout: list[dict]) -> dict:
+    candidates = [
+        (threshold, support_counts(validation, threshold)) for threshold in SUPPORT_GRID
+    ]
+    eligible = [
+        (threshold, counts)
+        for threshold, counts in candidates
+        if counts["false_accepts"]
+        <= counts["unsupported"] * MAX_VALIDATION_FALSE_ACCEPT_RATE
+    ]
+    if not eligible:
+        raise ValueError("no support threshold satisfies the validation bound")
+    selected, counts = max(
+        eligible,
+        key=lambda item: (
+            item[1]["supported_accepts"],
+            -item[1]["false_accepts"],
+            item[0],
+        ),
+    )
+    return {
+        "grid": list(SUPPORT_GRID),
+        "max_validation_false_accept_rate": MAX_VALIDATION_FALSE_ACCEPT_RATE,
+        "selected_threshold": selected,
+        "validation": counts,
+        "heldout_previous": support_counts(heldout, 0.80),
+        "deployed_threshold": SUPPORT_THRESHOLD,
+        "heldout_deployed": support_counts(heldout, SUPPORT_THRESHOLD),
+        "heldout_selected": support_counts(heldout, selected),
+    }
 
 
 def collect(predict, fixtures):
@@ -383,15 +440,16 @@ def main() -> None:
             max(row["scores"], key=row["scores"].get) == row["label"] for row in heldout
         )
         / len(heldout),
-        "heldout_supported_threshold": THRESHOLD,
+        "heldout_supported_threshold": SUPPORT_THRESHOLD,
         "heldout_false_accepts": sum(
-            score >= THRESHOLD and not label for score, label in raw
+            score >= SUPPORT_THRESHOLD and not label for score, label in raw
         ),
         "heldout_supported_accepts": sum(
-            score >= THRESHOLD and label for score, label in raw
+            score >= SUPPORT_THRESHOLD and label for score, label in raw
         ),
         "heldout_raw": measure(raw, None),
         "heldout_selected": measure(raw, mapping),
+        "support_policy": support_policy(validation, heldout),
     }
     if not args.anli_zip:
         summary.update(training=training, validation=validation, heldout=heldout)

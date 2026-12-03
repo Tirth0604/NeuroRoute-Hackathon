@@ -1,6 +1,8 @@
 import asyncio
 from dataclasses import replace
 
+import pytest
+
 from neuroroute.calibration import Calibration
 from neuroroute.components import Component, Corpus, Output, registry
 from neuroroute.engine import Budget, Engine
@@ -51,7 +53,14 @@ def test_semantic_verifier_is_in_budgeted_graph_and_calibrates_one_claim():
     assert limited["usage"]["models"] == 0
 
 
-def test_contradiction_replans_without_exposing_rejected_claim():
+@pytest.mark.parametrize(
+    ("entailment", "contradiction", "check"),
+    [
+        (0.01, 0.98, "semantic_contradiction"),
+        (0.82, 0.01, "semantic_support_insufficient"),
+    ],
+)
+def test_replans_without_exposing_rejected_claim(entailment, contradiction, check):
     async def draft(facts, deps, tokens, timeout):
         return Output(
             "answer",
@@ -61,7 +70,13 @@ def test_contradiction_replans_without_exposing_rejected_claim():
         )
 
     def classifier(pairs, limit):
-        return [{"entailment": 0.01, "contradiction": 0.98, "neutral": 0.01}], 25
+        return [
+            {
+                "entailment": entailment,
+                "contradiction": contradiction,
+                "neutral": 1 - entailment - contradiction,
+            }
+        ], 25
 
     components = registry(Corpus())
     components["generator"] = Component(
@@ -72,9 +87,7 @@ def test_contradiction_replans_without_exposing_rejected_claim():
         Engine(components).infer("Docs: interactive requests", profile="quality")
     )
     assert result["status"] == "accepted"
-    assert any(
-        event.get("checks") == ["semantic_contradiction"] for event in result["trace"]
-    )
+    assert any(event.get("checks") == [check] for event in result["trace"])
     assert "never serves" not in str(result)
     assert result["graphs"][-1]["nodes"][-1]["id"] == "extract-evidence"
 

@@ -16,7 +16,8 @@ from .components import CITATION, Component, Facts, Output
 Prediction = dict[str, float]
 Classifier = Callable[[list[tuple[str, str]], int], tuple[list[Prediction], int]]
 LABELS = {"entailment", "contradiction", "neutral"}
-THRESHOLD = 0.80
+CONTRADICTION_THRESHOLD = 0.80
+SUPPORT_THRESHOLD = 0.85
 
 
 def load_classifier(path: Path) -> Classifier:
@@ -144,9 +145,12 @@ def attach_verifier(components: dict[str, Component], predict: Classifier) -> No
             raise ValueError("invalid_nli_batch_output")
         support = min(prediction["entailment"] for prediction in predictions)
         issue = None
-        if any(prediction["contradiction"] >= THRESHOLD for prediction in predictions):
+        if any(
+            prediction["contradiction"] >= CONTRADICTION_THRESHOLD
+            for prediction in predictions
+        ):
             issue = "semantic_contradiction"
-        elif support < THRESHOLD:
+        elif support < SUPPORT_THRESHOLD:
             issue = "semantic_support_insufficient"
         return replace(
             draft,

@@ -4,9 +4,13 @@
 
 ### Changed
 
+- Expose model and tool call budgets in the dashboard and use separate independent-verifier support and contradiction thresholds.
+
 - Reconciled all 22 master prompt sections and eight implementation phases against explicit acceptance criteria.
 
 ### Added
+
+- Add a judge-ready submission brief and a reproducible comparison of routing policies under injected failures.
 
 - llama.cpp prompt token preflight, cancellable generation streams and failure accounting for reserved tokens.
 - Budgeted calculator and catalog escalation from validated model proposals.
