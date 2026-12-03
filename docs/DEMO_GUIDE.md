@@ -1,5 +1,11 @@
 # Demo guide
 
+## Provider and repeated benchmark checks
+
+With the single-slot llama.cpp server running SmolLM2 360M on port 11436, use `python -m benchmarks.provider_smoke --port 11436` to verify an in-budget answer, refusal above the prompt budget, and provider slot release after cancelling a live stream.
+
+With the Whisper service and short WAV fixture described below, run `python -m benchmarks.mixed --audio jfk-short.wav --repeats 3 --output mixed-local.json`. Add `--vision` with the configured SmolVLM server to include both PNG cases. The runner records per-case results and round summaries. To repeat the reference suite, use `python -m benchmarks.run --routing-only --repeats 3 --output repeated-local.json`. With two local model servers, replace `--routing-only` with `--ports 11435 11436` to include real-model baselines.
+
 ## Parallel catalog analysis
 
 Submit `Compare latency: relay, atlas` through the dashboard or `POST /v1/inference`. The graph opens two independent catalog lookups. The final comparison node waits for both measurements and computes the difference. The response is `relay: 18 ms. atlas: 62 ms. relay is lower by 44 ms.` and verification passes. Set the API budget to `{"tools":1}` and repeat to see controlled abstention before either lookup runs. The API regression checks the output, graph dependencies, unknown record handling and budget decision.

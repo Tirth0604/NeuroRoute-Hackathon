@@ -1,5 +1,13 @@
 # Benchmark results
 
+## Repeated provider and ambiguity evaluation
+
+The mixed suite ran three rounds on Windows with one CPU slot per provider, llama.cpp b12835 with SmolVLM 256M Q8 and its matching projector, and whisper.cpp with Tiny English weights. Both static and dynamic routing scored 21/21 across two color images, one short speech clip, arithmetic, catalog comparison and two underspecified requests. The audio fixture hash and each outcome are in the [mixed results](../benchmarks/mixed-results.json). The order alternated by round. The first static round started with cold vision context and averaged 745.571 ms, compared with 53.571 and 60.286 ms in its later rounds. Dynamic round means were 55.857, 58.000 and 55.857 ms. This narrow suite shows stable task outcomes. The cold round limits latency comparisons.
+
+The full 102-case [deterministic routing repeat](../benchmarks/repeated-routing-results.json) ran all five fixture-compatible policies three times. Both static and dynamic scored 87/102 in every round. The model-dependent prompts lacked a generator in this mode. The separate [CPU pilot](../benchmarks/repeated-cpu-pilot.json) exercised all seven policies twice using SmolLM2 135M and 360M. Dynamic scored 7/8 in both rounds and static scored 6/8. The historical 102-case real-model report remains available below.
+
+The llama.cpp provider smoke reproduced a basic text answer using 68 tokens, refused generation with only eight tokens available, and observed its active provider slot become idle about 62 ms after cancelling the stream. It used the b12835 server and SmolLM2 360M. Commands are in the [demo guide](DEMO_GUIDE.md).
+
 ## Sustained local HTTP and SQLite smoke test
 
 `python -m benchmarks.http_soak --seconds 60 --concurrency 4` completed 8,240 deterministic requests in 60.0 seconds on the local development machine with Python 3.10. The ASGI transport exercised the inference endpoint, engine, and durable SQLite writes with four independent workers. The runner checked every expected answer, execution ID uniqueness, recent API totals and the database row count. This measures local application behavior with calculator requests. Network, multi-process, model-backed and hostile-traffic load remain unmeasured.

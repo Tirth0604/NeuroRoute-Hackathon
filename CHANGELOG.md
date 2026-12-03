@@ -8,6 +8,10 @@
 
 ### Added
 
+- llama.cpp prompt token preflight, cancellable generation streams and failure accounting for reserved tokens.
+- Budgeted calculator and catalog escalation from validated model proposals.
+- Configurable application JSON logs, CI dependency advisory checks and repeatable ambiguity and media benchmarks.
+
 - Coarse request domain labels and modality inference from supported attachments and explicit prompt prefixes.
 
 - Typed API response contracts, graph selection score explanations and dashboard metrics for recent executions.

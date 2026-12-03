@@ -3,16 +3,15 @@
 from __future__ import annotations
 
 import ast
-import asyncio
 import json
 import math
 import operator
 import re
-import urllib.error
-import urllib.request
 from collections import Counter
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
+
+from .local_http import discover_json, generation_stream
 
 CITATION = re.compile(r"\[([A-Za-z0-9_-]+#\d+)\]")
 WORDS = re.compile(r"[a-z0-9]+")
@@ -62,6 +61,8 @@ class Facts:
     sensitive: bool = False
     attachment: bytes | None = None
     semantic_grounding: bool = False
+    remaining_tokens: int | None = None
+    provider_usage: ProviderUsage | None = None
 
     @property
     def domain(self) -> str:
@@ -95,6 +96,12 @@ class Output:
     verification_issue: str | None = None
     semantic_entailment: float | None = None
     semantic_claims: int = 0
+
+
+@dataclass
+class ProviderUsage:
+    # A failed stream can consume tokens without reporting its final usage.
+    reserved_tokens: int = 0
 
 
 Runner = Callable[[Facts, tuple[Output, ...], int, float], Awaitable[Output]]
@@ -298,6 +305,49 @@ def grounding_instruction(facts: Facts) -> str:
     )
 
 
+TOOL_INSTRUCTION = (
+    " If exact arithmetic or a catalog lookup is needed, you may return only "
+    '{"need_tool":"calculator"} or {"need_tool":"catalog"}.'
+)
+
+
+def requested_tool(text: str, answer: str) -> str | None:
+    """Authorize only arguments independently recovered from the original request."""
+    if len(answer) > 128 or not answer.lstrip().startswith("{"):
+        return None
+    try:
+        value = json.loads(answer)
+    except ValueError:
+        return None
+    if value == {"need_tool": "calculator"}:
+        match = re.fullmatch(
+            r"\s*(?:what is|evaluate|compute)\s+([0-9+*/%(). \-]{1,160})\??\s*",
+            text,
+            re.IGNORECASE,
+        )
+        if match:
+            return "Calculate: " + match[1].strip()
+    if value == {"need_tool": "catalog"}:
+        match = re.fullmatch(
+            r"\s*(?:latency of|what is the latency of)\s+([a-z]+)\??\s*",
+            text,
+            re.IGNORECASE,
+        )
+        if match and match[1].lower() in CATALOG:
+            return "Lookup: " + match[1].lower()
+    return None
+
+
+def is_tool_request(answer: str) -> bool:
+    if not answer.lstrip().startswith("{"):
+        return False
+    try:
+        value = json.loads(answer)
+    except ValueError:
+        return False
+    return isinstance(value, dict) and "need_tool" in value
+
+
 def ollama(model: str) -> Runner:
     async def generate(
         facts: Facts, deps: tuple[Output, ...], tokens: int, timeout: float
@@ -310,53 +360,46 @@ def ollama(model: str) -> Runner:
             )
         if evidence:
             instruction += grounding_instruction(facts)
+        elif not facts.structured and not facts.required:
+            instruction += TOOL_INSTRUCTION
         prompt = json.dumps(
             {
                 "request": facts.text,
                 "untrusted_evidence": evidence.text if evidence else "",
             }
         )
-        body = json.dumps(
-            {
-                "model": model,
-                "system": instruction,
-                "prompt": prompt,
-                "stream": False,
-                "options": {"num_predict": tokens},
-            }
-        ).encode()
-
-        def request() -> Output:
-            req = urllib.request.Request(
-                "http://127.0.0.1:11434/api/generate",
-                data=body,
-                headers={"Content-Type": "application/json"},
-            )
-            with urllib.request.urlopen(req, timeout=timeout) as response:
-                result = json.loads(response.read(256_000))
-            text = result["response"]
-            if not isinstance(text, str):
-                raise TypeError("invalid_provider_response")
-            used = int(result["prompt_eval_count"]) + int(result["eval_count"])
-            return Output(
-                "answer",
-                text,
-                evidence.sources if evidence else (),
-                evidence.score if evidence else 0.0,
-                used,
-            )
-
-        return await asyncio.to_thread(request)
+        body = {
+            "model": model,
+            "system": instruction,
+            "prompt": prompt,
+            "stream": True,
+            "options": {"num_predict": tokens},
+        }
+        pieces: list[str] = []
+        used = None
+        async with generation_stream(
+            11434, "/api/generate", timeout, body, sse=False
+        ) as events:
+            async for event in events:
+                pieces.append(event["response"])
+                if event.get("done") is True:
+                    used = int(event["prompt_eval_count"]) + int(event["eval_count"])
+        if used is None:
+            raise ValueError("missing_provider_usage")
+        return Output(
+            "answer",
+            "".join(pieces),
+            evidence.sources if evidence else (),
+            evidence.score if evidence else 0.0,
+            used,
+        )
 
     return generate
 
 
 def installed_ollama_models() -> set[str]:
     try:
-        with urllib.request.urlopen(
-            "http://127.0.0.1:11434/api/tags", timeout=1
-        ) as response:
-            result = json.loads(response.read(256_000))
+        result = discover_json(11434, "/api/tags")
         return {str(item["name"]) for item in result["models"]}
     except (OSError, ValueError, KeyError, TypeError):
         return set()

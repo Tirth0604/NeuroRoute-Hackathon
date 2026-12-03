@@ -2,12 +2,11 @@
 
 ## Current Status
 
-- Current phase — master prompt phase acceptance review
-- Last completed tasks — typed API responses, dashboard metrics, routing explanations, coarse domain labels, media inference, parallel catalog analysis, verifier replanning and the HTTP/SQLite soak run
-- Current task — track remaining acceptance criteria by master prompt section
-- Next task — close provider budget, escalation and benchmark gaps
-- Blockers — broader performance and calibration claims require additional representative measurements
-- Last completed benchmark — all seven policies ran the 102-case real-model reference set
+- Current phase — acceptance and release validation
+- Last completed tasks — provider token preflight and cancellation, authorized tool escalation, structured logs, advisory CI and repeated evaluation
+- Current task — check the hosted workflows and record final evidence
+- Next task — maintain release evidence as providers and dependencies change
+- Last completed benchmark — repeated routing, mixed media and real-model pilot comparisons
 
 ## Implementation tracker
 
@@ -29,6 +28,8 @@
 
 ## Validation history
 
+- Remaining-requirements pass — 53 tests passed, including budget preflight, stream cancellation, unavailable providers, exhausted revisions, tool exception recovery, tool authorization and JSON log redaction. Ruff, formatting and mypy passed. Coverage was 94% for the engine and 84% overall. The real media repeat scored 21/21 for each policy.
+
 - Phase acceptance review — 38 tests passed on Python 3.10, including HTTP capacity and recovery. Ruff lint, formatting and mypy passed. Coverage was 83% overall and 94% for the engine. See the [phase audit](FINAL_AUDIT.md) for outstanding acceptance criteria.
 
 - The local suite passed 32 tests with 93% coverage of the inference engine. Ruff 0.17.6 and mypy passed.
@@ -43,5 +44,4 @@
 
 ## Next Steps
 
-1. Close tool escalation gaps and validate provider budget behavior.
-2. Fill the outstanding benchmark and reliability cases in the [phase audit](FINAL_AUDIT.md).
+Maintain the supported provider versions and rerun the documented provider and evaluation commands when changing routing, model runtimes or dependency constraints.

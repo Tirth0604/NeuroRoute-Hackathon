@@ -1,0 +1,787 @@
+{
+  "repeats": 3,
+  "platform": "Windows-10-10.0.26300-SP0",
+  "python": "3.10.11",
+  "audio_sha256": "44fc57c4415b2f82a7b1ee9f01e08717ba30d98a57c92c3d632be8f408563827",
+  "vision": true,
+  "summary": {
+    "static": {
+      "successes": 21,
+      "cases": 21,
+      "median_ms": 0.0,
+      "mean_ms_by_repeat": [
+        745.571,
+        53.571,
+        60.286
+      ]
+    },
+    "dynamic": {
+      "successes": 21,
+      "cases": 21,
+      "median_ms": 0.0,
+      "mean_ms_by_repeat": [
+        55.857,
+        58.0,
+        55.857
+      ]
+    }
+  },
+  "cases": [
+    {
+      "repeat": 1,
+      "policy": "static",
+      "case": "audio",
+      "expected": "what your country can do",
+      "answer": "not what your country can do for you.",
+      "status": "accepted",
+      "correct": true,
+      "usage": {
+        "units": 7,
+        "models": 1,
+        "tools": 0,
+        "tokens": 0,
+        "elapsed_ms": 250.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "reason": "verification_threshold_met"
+    },
+    {
+      "repeat": 1,
+      "policy": "static",
+      "case": "arithmetic",
+      "expected": "323",
+      "answer": "323",
+      "status": "accepted",
+      "correct": true,
+      "usage": {
+        "units": 2,
+        "models": 0,
+        "tools": 1,
+        "tokens": 0,
+        "elapsed_ms": 0.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "reason": "verification_threshold_met"
+    },
+    {
+      "repeat": 1,
+      "policy": "static",
+      "case": "catalog",
+      "expected": "lower by 44 ms",
+      "answer": "relay: 18 ms. atlas: 62 ms. relay is lower by 44 ms.",
+      "status": "accepted",
+      "correct": true,
+      "usage": {
+        "units": 3,
+        "models": 0,
+        "tools": 2,
+        "tokens": 0,
+        "elapsed_ms": 0.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "reason": "verification_threshold_met"
+    },
+    {
+      "repeat": 1,
+      "policy": "static",
+      "case": "ambiguous_catalog",
+      "expected": null,
+      "answer": null,
+      "status": "abstained",
+      "correct": true,
+      "usage": {
+        "units": 2,
+        "models": 0,
+        "tools": 2,
+        "tokens": 0,
+        "elapsed_ms": 0.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "reason": "execution_or_verification_failed"
+    },
+    {
+      "repeat": 1,
+      "policy": "static",
+      "case": "ambiguous_document",
+      "expected": null,
+      "answer": null,
+      "status": "abstained",
+      "correct": true,
+      "usage": {
+        "units": 2,
+        "models": 0,
+        "tools": 0,
+        "tokens": 0,
+        "elapsed_ms": 0.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "reason": "execution_or_verification_failed"
+    },
+    {
+      "repeat": 1,
+      "policy": "static",
+      "case": "red",
+      "expected": "red",
+      "answer": " The color red.",
+      "status": "accepted",
+      "correct": true,
+      "usage": {
+        "units": 9,
+        "models": 1,
+        "tools": 0,
+        "tokens": 173,
+        "elapsed_ms": 2516.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "reason": "verification_threshold_met"
+    },
+    {
+      "repeat": 1,
+      "policy": "static",
+      "case": "blue",
+      "expected": "blue",
+      "answer": " Blue",
+      "status": "accepted",
+      "correct": true,
+      "usage": {
+        "units": 9,
+        "models": 1,
+        "tools": 0,
+        "tokens": 170,
+        "elapsed_ms": 2453.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "reason": "verification_threshold_met"
+    },
+    {
+      "repeat": 1,
+      "policy": "dynamic",
+      "case": "audio",
+      "expected": "what your country can do",
+      "answer": "not what your country can do for you.",
+      "status": "accepted",
+      "correct": true,
+      "usage": {
+        "units": 7,
+        "models": 1,
+        "tools": 0,
+        "tokens": 0,
+        "elapsed_ms": 250.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "reason": "verification_threshold_met"
+    },
+    {
+      "repeat": 1,
+      "policy": "dynamic",
+      "case": "arithmetic",
+      "expected": "323",
+      "answer": "323",
+      "status": "accepted",
+      "correct": true,
+      "usage": {
+        "units": 2,
+        "models": 0,
+        "tools": 1,
+        "tokens": 0,
+        "elapsed_ms": 0.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "reason": "verification_threshold_met"
+    },
+    {
+      "repeat": 1,
+      "policy": "dynamic",
+      "case": "catalog",
+      "expected": "lower by 44 ms",
+      "answer": "relay: 18 ms. atlas: 62 ms. relay is lower by 44 ms.",
+      "status": "accepted",
+      "correct": true,
+      "usage": {
+        "units": 3,
+        "models": 0,
+        "tools": 2,
+        "tokens": 0,
+        "elapsed_ms": 0.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "reason": "verification_threshold_met"
+    },
+    {
+      "repeat": 1,
+      "policy": "dynamic",
+      "case": "ambiguous_catalog",
+      "expected": null,
+      "answer": null,
+      "status": "abstained",
+      "correct": true,
+      "usage": {
+        "units": 2,
+        "models": 0,
+        "tools": 2,
+        "tokens": 0,
+        "elapsed_ms": 0.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "reason": "no_eligible_graph"
+    },
+    {
+      "repeat": 1,
+      "policy": "dynamic",
+      "case": "ambiguous_document",
+      "expected": null,
+      "answer": null,
+      "status": "abstained",
+      "correct": true,
+      "usage": {
+        "units": 6,
+        "models": 0,
+        "tools": 0,
+        "tokens": 0,
+        "elapsed_ms": 0.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "reason": "no_eligible_graph"
+    },
+    {
+      "repeat": 1,
+      "policy": "dynamic",
+      "case": "red",
+      "expected": "red",
+      "answer": " The color red.",
+      "status": "accepted",
+      "correct": true,
+      "usage": {
+        "units": 9,
+        "models": 1,
+        "tools": 0,
+        "tokens": 173,
+        "elapsed_ms": 94.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "reason": "verification_threshold_met"
+    },
+    {
+      "repeat": 1,
+      "policy": "dynamic",
+      "case": "blue",
+      "expected": "blue",
+      "answer": " Blue",
+      "status": "accepted",
+      "correct": true,
+      "usage": {
+        "units": 9,
+        "models": 1,
+        "tools": 0,
+        "tokens": 170,
+        "elapsed_ms": 47.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "reason": "verification_threshold_met"
+    },
+    {
+      "repeat": 2,
+      "policy": "dynamic",
+      "case": "audio",
+      "expected": "what your country can do",
+      "answer": "not what your country can do for you.",
+      "status": "accepted",
+      "correct": true,
+      "usage": {
+        "units": 7,
+        "models": 1,
+        "tools": 0,
+        "tokens": 0,
+        "elapsed_ms": 250.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "reason": "verification_threshold_met"
+    },
+    {
+      "repeat": 2,
+      "policy": "dynamic",
+      "case": "arithmetic",
+      "expected": "323",
+      "answer": "323",
+      "status": "accepted",
+      "correct": true,
+      "usage": {
+        "units": 2,
+        "models": 0,
+        "tools": 1,
+        "tokens": 0,
+        "elapsed_ms": 0.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "reason": "verification_threshold_met"
+    },
+    {
+      "repeat": 2,
+      "policy": "dynamic",
+      "case": "catalog",
+      "expected": "lower by 44 ms",
+      "answer": "relay: 18 ms. atlas: 62 ms. relay is lower by 44 ms.",
+      "status": "accepted",
+      "correct": true,
+      "usage": {
+        "units": 3,
+        "models": 0,
+        "tools": 2,
+        "tokens": 0,
+        "elapsed_ms": 0.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "reason": "verification_threshold_met"
+    },
+    {
+      "repeat": 2,
+      "policy": "dynamic",
+      "case": "ambiguous_catalog",
+      "expected": null,
+      "answer": null,
+      "status": "abstained",
+      "correct": true,
+      "usage": {
+        "units": 2,
+        "models": 0,
+        "tools": 2,
+        "tokens": 0,
+        "elapsed_ms": 0.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "reason": "no_eligible_graph"
+    },
+    {
+      "repeat": 2,
+      "policy": "dynamic",
+      "case": "ambiguous_document",
+      "expected": null,
+      "answer": null,
+      "status": "abstained",
+      "correct": true,
+      "usage": {
+        "units": 6,
+        "models": 0,
+        "tools": 0,
+        "tokens": 0,
+        "elapsed_ms": 0.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "reason": "no_eligible_graph"
+    },
+    {
+      "repeat": 2,
+      "policy": "dynamic",
+      "case": "red",
+      "expected": "red",
+      "answer": " The color red.",
+      "status": "accepted",
+      "correct": true,
+      "usage": {
+        "units": 9,
+        "models": 1,
+        "tools": 0,
+        "tokens": 173,
+        "elapsed_ms": 94.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "reason": "verification_threshold_met"
+    },
+    {
+      "repeat": 2,
+      "policy": "dynamic",
+      "case": "blue",
+      "expected": "blue",
+      "answer": " Blue",
+      "status": "accepted",
+      "correct": true,
+      "usage": {
+        "units": 9,
+        "models": 1,
+        "tools": 0,
+        "tokens": 170,
+        "elapsed_ms": 62.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "reason": "verification_threshold_met"
+    },
+    {
+      "repeat": 2,
+      "policy": "static",
+      "case": "audio",
+      "expected": "what your country can do",
+      "answer": "not what your country can do for you.",
+      "status": "accepted",
+      "correct": true,
+      "usage": {
+        "units": 7,
+        "models": 1,
+        "tools": 0,
+        "tokens": 0,
+        "elapsed_ms": 234.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "reason": "verification_threshold_met"
+    },
+    {
+      "repeat": 2,
+      "policy": "static",
+      "case": "arithmetic",
+      "expected": "323",
+      "answer": "323",
+      "status": "accepted",
+      "correct": true,
+      "usage": {
+        "units": 2,
+        "models": 0,
+        "tools": 1,
+        "tokens": 0,
+        "elapsed_ms": 0.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "reason": "verification_threshold_met"
+    },
+    {
+      "repeat": 2,
+      "policy": "static",
+      "case": "catalog",
+      "expected": "lower by 44 ms",
+      "answer": "relay: 18 ms. atlas: 62 ms. relay is lower by 44 ms.",
+      "status": "accepted",
+      "correct": true,
+      "usage": {
+        "units": 3,
+        "models": 0,
+        "tools": 2,
+        "tokens": 0,
+        "elapsed_ms": 0.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "reason": "verification_threshold_met"
+    },
+    {
+      "repeat": 2,
+      "policy": "static",
+      "case": "ambiguous_catalog",
+      "expected": null,
+      "answer": null,
+      "status": "abstained",
+      "correct": true,
+      "usage": {
+        "units": 2,
+        "models": 0,
+        "tools": 2,
+        "tokens": 0,
+        "elapsed_ms": 0.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "reason": "execution_or_verification_failed"
+    },
+    {
+      "repeat": 2,
+      "policy": "static",
+      "case": "ambiguous_document",
+      "expected": null,
+      "answer": null,
+      "status": "abstained",
+      "correct": true,
+      "usage": {
+        "units": 2,
+        "models": 0,
+        "tools": 0,
+        "tokens": 0,
+        "elapsed_ms": 0.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "reason": "execution_or_verification_failed"
+    },
+    {
+      "repeat": 2,
+      "policy": "static",
+      "case": "red",
+      "expected": "red",
+      "answer": " The color red.",
+      "status": "accepted",
+      "correct": true,
+      "usage": {
+        "units": 9,
+        "models": 1,
+        "tools": 0,
+        "tokens": 173,
+        "elapsed_ms": 79.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "reason": "verification_threshold_met"
+    },
+    {
+      "repeat": 2,
+      "policy": "static",
+      "case": "blue",
+      "expected": "blue",
+      "answer": " Blue",
+      "status": "accepted",
+      "correct": true,
+      "usage": {
+        "units": 9,
+        "models": 1,
+        "tools": 0,
+        "tokens": 170,
+        "elapsed_ms": 62.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "reason": "verification_threshold_met"
+    },
+    {
+      "repeat": 3,
+      "policy": "static",
+      "case": "audio",
+      "expected": "what your country can do",
+      "answer": "not what your country can do for you.",
+      "status": "accepted",
+      "correct": true,
+      "usage": {
+        "units": 7,
+        "models": 1,
+        "tools": 0,
+        "tokens": 0,
+        "elapsed_ms": 266.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "reason": "verification_threshold_met"
+    },
+    {
+      "repeat": 3,
+      "policy": "static",
+      "case": "arithmetic",
+      "expected": "323",
+      "answer": "323",
+      "status": "accepted",
+      "correct": true,
+      "usage": {
+        "units": 2,
+        "models": 0,
+        "tools": 1,
+        "tokens": 0,
+        "elapsed_ms": 0.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "reason": "verification_threshold_met"
+    },
+    {
+      "repeat": 3,
+      "policy": "static",
+      "case": "catalog",
+      "expected": "lower by 44 ms",
+      "answer": "relay: 18 ms. atlas: 62 ms. relay is lower by 44 ms.",
+      "status": "accepted",
+      "correct": true,
+      "usage": {
+        "units": 3,
+        "models": 0,
+        "tools": 2,
+        "tokens": 0,
+        "elapsed_ms": 0.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "reason": "verification_threshold_met"
+    },
+    {
+      "repeat": 3,
+      "policy": "static",
+      "case": "ambiguous_catalog",
+      "expected": null,
+      "answer": null,
+      "status": "abstained",
+      "correct": true,
+      "usage": {
+        "units": 2,
+        "models": 0,
+        "tools": 2,
+        "tokens": 0,
+        "elapsed_ms": 0.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "reason": "execution_or_verification_failed"
+    },
+    {
+      "repeat": 3,
+      "policy": "static",
+      "case": "ambiguous_document",
+      "expected": null,
+      "answer": null,
+      "status": "abstained",
+      "correct": true,
+      "usage": {
+        "units": 2,
+        "models": 0,
+        "tools": 0,
+        "tokens": 0,
+        "elapsed_ms": 0.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "reason": "execution_or_verification_failed"
+    },
+    {
+      "repeat": 3,
+      "policy": "static",
+      "case": "red",
+      "expected": "red",
+      "answer": " The color red.",
+      "status": "accepted",
+      "correct": true,
+      "usage": {
+        "units": 9,
+        "models": 1,
+        "tools": 0,
+        "tokens": 173,
+        "elapsed_ms": 93.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "reason": "verification_threshold_met"
+    },
+    {
+      "repeat": 3,
+      "policy": "static",
+      "case": "blue",
+      "expected": "blue",
+      "answer": " Blue",
+      "status": "accepted",
+      "correct": true,
+      "usage": {
+        "units": 9,
+        "models": 1,
+        "tools": 0,
+        "tokens": 170,
+        "elapsed_ms": 63.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "reason": "verification_threshold_met"
+    },
+    {
+      "repeat": 3,
+      "policy": "dynamic",
+      "case": "audio",
+      "expected": "what your country can do",
+      "answer": "not what your country can do for you.",
+      "status": "accepted",
+      "correct": true,
+      "usage": {
+        "units": 7,
+        "models": 1,
+        "tools": 0,
+        "tokens": 0,
+        "elapsed_ms": 250.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "reason": "verification_threshold_met"
+    },
+    {
+      "repeat": 3,
+      "policy": "dynamic",
+      "case": "arithmetic",
+      "expected": "323",
+      "answer": "323",
+      "status": "accepted",
+      "correct": true,
+      "usage": {
+        "units": 2,
+        "models": 0,
+        "tools": 1,
+        "tokens": 0,
+        "elapsed_ms": 0.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "reason": "verification_threshold_met"
+    },
+    {
+      "repeat": 3,
+      "policy": "dynamic",
+      "case": "catalog",
+      "expected": "lower by 44 ms",
+      "answer": "relay: 18 ms. atlas: 62 ms. relay is lower by 44 ms.",
+      "status": "accepted",
+      "correct": true,
+      "usage": {
+        "units": 3,
+        "models": 0,
+        "tools": 2,
+        "tokens": 0,
+        "elapsed_ms": 0.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "reason": "verification_threshold_met"
+    },
+    {
+      "repeat": 3,
+      "policy": "dynamic",
+      "case": "ambiguous_catalog",
+      "expected": null,
+      "answer": null,
+      "status": "abstained",
+      "correct": true,
+      "usage": {
+        "units": 2,
+        "models": 0,
+        "tools": 2,
+        "tokens": 0,
+        "elapsed_ms": 0.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "reason": "no_eligible_graph"
+    },
+    {
+      "repeat": 3,
+      "policy": "dynamic",
+      "case": "ambiguous_document",
+      "expected": null,
+      "answer": null,
+      "status": "abstained",
+      "correct": true,
+      "usage": {
+        "units": 6,
+        "models": 0,
+        "tools": 0,
+        "tokens": 0,
+        "elapsed_ms": 0.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "reason": "no_eligible_graph"
+    },
+    {
+      "repeat": 3,
+      "policy": "dynamic",
+      "case": "red",
+      "expected": "red",
+      "answer": " The color red.",
+      "status": "accepted",
+      "correct": true,
+      "usage": {
+        "units": 9,
+        "models": 1,
+        "tools": 0,
+        "tokens": 173,
+        "elapsed_ms": 94.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "reason": "verification_threshold_met"
+    },
+    {
+      "repeat": 3,
+      "policy": "dynamic",
+      "case": "blue",
+      "expected": "blue",
+      "answer": " Blue",
+      "status": "accepted",
+      "correct": true,
+      "usage": {
+        "units": 9,
+        "models": 1,
+        "tools": 0,
+        "tokens": 170,
+        "elapsed_ms": 47.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "reason": "verification_threshold_met"
+    }
+  ]
+}

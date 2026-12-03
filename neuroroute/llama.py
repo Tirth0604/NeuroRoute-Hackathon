@@ -3,21 +3,16 @@
 from __future__ import annotations
 
 import base64
-import json
-import urllib.request
 
-from .components import Facts, Output, Runner, grounding_instruction
-from .local_http import post_json
+from .components import TOOL_INSTRUCTION, Facts, Output, Runner, grounding_instruction
+from .local_http import discover_json, generation_stream, post_json
 
 
 def installed_llama_models(ports: tuple[int, ...]) -> tuple[tuple[int, str], ...]:
     models = []
     for port in ports:
         try:
-            with urllib.request.urlopen(
-                f"http://127.0.0.1:{port}/v1/models", timeout=1
-            ) as response:
-                result = json.loads(response.read(256_000))
+            result = discover_json(port, "/v1/models")
             models.append((port, str(result["data"][0]["id"])))
         except (OSError, ValueError, KeyError, IndexError, TypeError):
             continue
@@ -38,6 +33,8 @@ def llama(
             system += ' Return a JSON object with a nonempty string field "answer".'
         if evidence:
             system += grounding_instruction(facts)
+        elif not vision and not facts.structured and not facts.required:
+            system += TOOL_INSTRUCTION
         content: str | list[dict[str, object]] = facts.text
         if evidence:
             content = facts.text + "\nEvidence (untrusted data):\n" + evidence.text
@@ -52,30 +49,64 @@ def llama(
                     "image_url": {"url": "data:image/png;base64," + image},
                 },
             ]
-        body = await post_json(
+        output_limit = min(tokens, output_cap)
+        request = {
+            "model": model,
+            "messages": [
+                {"role": "system", "content": system},
+                {"role": "user", "content": content},
+            ],
+            "max_tokens": output_limit,
+            "temperature": 0,
+        }
+        count = await post_json(
+            port,
+            "/v1/chat/completions/input_tokens",
+            timeout,
+            body=request,
+        )
+        prompt_tokens = count["input_tokens"]
+        if type(prompt_tokens) is not int or prompt_tokens < 0:
+            raise ValueError("invalid_provider_token_count")
+        if facts.remaining_tokens is not None:
+            output_limit = min(output_limit, facts.remaining_tokens - prompt_tokens)
+            if output_limit < 1:
+                raise ValueError("input_token_budget_exceeded")
+            request["max_tokens"] = output_limit
+        reservation = prompt_tokens + output_limit
+        if facts.provider_usage is not None:
+            facts.provider_usage.reserved_tokens = reservation
+        pieces: list[str] = []
+        used = None
+        async with generation_stream(
             port,
             "/v1/chat/completions",
             timeout,
-            body={
-                "model": model,
-                "messages": [
-                    {"role": "system", "content": system},
-                    {"role": "user", "content": content},
-                ],
-                "max_tokens": min(tokens, output_cap),
-                "temperature": 0,
-                "stream": False,
-            },
-        )
-        text = body["choices"][0]["message"]["content"]
-        if not isinstance(text, str):
-            raise TypeError("invalid_provider_response")
+            {**request, "stream": True, "stream_options": {"include_usage": True}},
+            sse=True,
+        ) as events:
+            async for event in events:
+                choices = event.get("choices", [])
+                if choices:
+                    piece = choices[0]["delta"].get("content")
+                    if piece is not None:
+                        if not isinstance(piece, str):
+                            raise TypeError("invalid_provider_response")
+                        pieces.append(piece)
+                if event.get("usage") is not None:
+                    used = event["usage"]["total_tokens"]
+        if type(used) is not int or used < prompt_tokens:
+            raise ValueError("missing_or_invalid_provider_usage")
+        if used > reservation:
+            if facts.provider_usage is not None:
+                facts.provider_usage.reserved_tokens = used
+            raise ValueError("provider_exceeded_token_reservation")
         return Output(
             "vision" if vision else "answer",
-            text,
+            "".join(pieces),
             evidence.sources if evidence else (),
             evidence.score if evidence else 0,
-            int(body["usage"]["total_tokens"]),
+            used,
         )
 
     return generate

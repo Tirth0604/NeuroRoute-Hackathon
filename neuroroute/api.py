@@ -126,6 +126,22 @@ def create_app(path: Path | None = None, token: str | None = None) -> FastAPI:
     jobs: dict[str, Job] = {}
     active: dict[str, asyncio.Task[None]] = {}
     corpus = Corpus()
+    log_format = os.getenv("NEUROROUTE_LOG_FORMAT", "text").lower()
+    if log_format not in ("text", "json"):
+        raise ValueError("NEUROROUTE_LOG_FORMAT must be text or json")
+
+    def log_event(level: int, event: str, **fields: object) -> None:
+        if log_format == "json":
+            LOGGER.log(
+                level, json.dumps({"event": event, **fields}, separators=(",", ":"))
+            )
+        else:
+            LOGGER.log(
+                level,
+                "%s %s",
+                event,
+                " ".join(f"{key}={value}" for key, value in fields.items()),
+            )
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
@@ -204,9 +220,7 @@ def create_app(path: Path | None = None, token: str | None = None) -> FastAPI:
             try:
                 calibration = Calibration.load_many(Path(artifact))
             except (OSError, TypeError, ValueError, KeyError):
-                LOGGER.warning(
-                    "Unable to load confidence calibration; heuristic scores remain available"
-                )
+                log_event(logging.WARNING, "calibration_load_failed")
         app.state.engine = Engine(
             available_components, app.state.store.history(), calibration
         )
@@ -289,8 +303,17 @@ def create_app(path: Path | None = None, token: str | None = None) -> FastAPI:
             )
             cast(Store, app.state.store).save(result, engine.history)
             job.result = result
+            log_event(
+                logging.INFO,
+                "execution_finished",
+                id=id,
+                status=result["status"],
+                reason=result["reason"],
+            )
         except Exception as exc:  # noqa: BLE001 - finalize jobs without logging request data.
-            LOGGER.error("Execution %s failed (%s)", id, type(exc).__name__)
+            log_event(
+                logging.ERROR, "execution_failed", id=id, error_type=type(exc).__name__
+            )
             job.result = {
                 "id": id,
                 "status": "failed",

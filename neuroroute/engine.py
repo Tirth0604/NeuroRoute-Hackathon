@@ -11,7 +11,17 @@ from dataclasses import asdict, dataclass, field, replace
 from itertools import product
 
 from .calibration import Calibration
-from .components import CITATION, Component, Facts, Output, analyze, requested_modality
+from .components import (
+    CITATION,
+    Component,
+    Facts,
+    Output,
+    ProviderUsage,
+    analyze,
+    is_tool_request,
+    requested_modality,
+    requested_tool,
+)
 
 PROFILES = {
     "speed": (0.50, 0.55, 0.65),
@@ -250,7 +260,7 @@ async def execute(
     pending = {node.id: node for node in graph}
     resolved: dict[str, Output] = {}
 
-    async def run(node: Node) -> Output | None:
+    async def run(node: Node, token_share: int) -> Output | None:
         component = registry[node.id]
         if provenance[node.id] in cache:
             emit({"event": "node", "component": node.id, "status": "reused"})
@@ -259,17 +269,30 @@ async def execute(
         emit({"event": "node", "component": node.id, "status": "running"})
         status = "succeeded"
         output = None
+        provider_usage = ProviderUsage()
+        recorded_usage = False
         try:
             ledger.reserve(component)
             timeout = min(component.timeout, ledger.remaining_ms() / 1000)
             max_output = min(384, max(1, (ledger.budget.tokens - ledger.tokens) // 3))
             deps = tuple(resolved[parent] for parent in node.parents)
             candidate = await asyncio.wait_for(
-                component.run(facts, deps, max_output, timeout), timeout
+                component.run(
+                    replace(
+                        facts,
+                        remaining_tokens=token_share,
+                        provider_usage=provider_usage,
+                    ),
+                    deps,
+                    max_output,
+                    timeout,
+                ),
+                timeout,
             )
             if candidate.kind != component.output or candidate.tokens < 0:
                 raise ValueError("invalid_output_contract")
             ledger.tokens += candidate.tokens
+            recorded_usage = True
             if ledger.tokens > ledger.budget.tokens:
                 raise ValueError("token_budget_exceeded")
             output = candidate
@@ -282,6 +305,8 @@ async def execute(
         except (ArithmeticError, ValueError, OSError, KeyError, IndexError, TypeError):
             status = "failed"
         finally:
+            if not recorded_usage:
+                ledger.tokens += provider_usage.reserved_tokens
             emit(
                 {
                     "event": "node",
@@ -305,7 +330,8 @@ async def execute(
             ]
         if not ready:
             break
-        tasks = [asyncio.create_task(run(node)) for node in ready]
+        remaining = max(0, ledger.budget.tokens - ledger.tokens)
+        tasks = [asyncio.create_task(run(node, remaining)) for node in ready]
         try:
             results = await asyncio.gather(*tasks)
         finally:
@@ -522,6 +548,27 @@ class Engine:
                 verification = {"event": "verification", "status": "skipped"}
                 record(verification)
                 return finish("accepted", "verification_disabled", output)
+            if is_tool_request(output.text):
+                command = (
+                    requested_tool(facts.text, output.text)
+                    if not facts.required and modality == "text"
+                    else None
+                )
+                if command is None or policy != "dynamic":
+                    return finish("abstained", "tool_request_not_authorized")
+                if attempt + 1 == count:
+                    return finish("abstained", "tool_revision_budget_exhausted")
+                facts = analyze(command)
+                options = candidates(facts, self.registry)
+                cache.clear()
+                record(
+                    {
+                        "event": "tool_escalation",
+                        "reason": "missing_tool",
+                        "task": facts.task,
+                    }
+                )
+                continue
             accepted = confidence >= PROFILES[profile][2]
             verification = {
                 "event": "verification",

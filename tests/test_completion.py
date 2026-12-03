@@ -80,13 +80,14 @@ def test_vision_uses_validated_attachment_and_model_budget(tmp_path, monkeypatch
 
 def test_vision_transport_sends_png_and_reports_provider_tokens(monkeypatch):
     import base64
+    from contextlib import asynccontextmanager
     from dataclasses import replace
 
     from neuroroute.components import analyze
     from neuroroute.llama import llama
 
     async def post(port, path, timeout, *, body):
-        assert (port, path) == (11439, "/v1/chat/completions")
+        assert (port, path) == (11439, "/v1/chat/completions/input_tokens")
         assert body["max_tokens"] == 8
         parts = body["messages"][1]["content"]
         assert parts[0] == {"type": "text", "text": "What color?"}
@@ -96,12 +97,21 @@ def test_vision_transport_sends_png_and_reports_provider_tokens(monkeypatch):
                 "url": "data:image/png;base64," + base64.b64encode(b"image").decode()
             },
         }
-        return {
-            "choices": [{"message": {"content": "red"}}],
-            "usage": {"total_tokens": 74},
-        }
+        return {"input_tokens": 72}
+
+    @asynccontextmanager
+    async def stream(port, path, timeout, body, *, sse):
+        assert (port, path, sse) == (11439, "/v1/chat/completions", True)
+        assert body["max_tokens"] == 2
+
+        async def events():
+            yield {"choices": [{"delta": {"content": "red"}}]}
+            yield {"choices": [], "usage": {"total_tokens": 74}}
+
+        yield events()
 
     monkeypatch.setattr("neuroroute.llama.post_json", post)
-    facts = replace(analyze("What color?"), attachment=b"image")
+    monkeypatch.setattr("neuroroute.llama.generation_stream", stream)
+    facts = replace(analyze("What color?"), attachment=b"image", remaining_tokens=74)
     output = asyncio.run(llama(11439, "test", vision=True)(facts, (), 8, 10))
     assert (output.kind, output.text, output.tokens) == ("vision", "red", 74)

@@ -277,9 +277,12 @@ def main() -> None:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--routing-only", action="store_true")
     parser.add_argument("--cases", type=int)
+    parser.add_argument("--repeats", type=int, default=1)
     args = parser.parse_args()
     if args.cases is not None and args.cases < 1:
         parser.error("--cases must be positive")
+    if not 1 <= args.repeats <= 20:
+        parser.error("--repeats must be between 1 and 20")
     dynamic = (
         "static",
         "dynamic-unverified",
@@ -288,7 +291,37 @@ def main() -> None:
         "dynamic-warmed",
     )
     policies = dynamic if args.routing_only else ("light", "strong", *dynamic)
-    report = asyncio.run(evaluate(tuple(args.ports), policies, args.cases))
+
+    async def repeat() -> dict:
+        cycles = [
+            await evaluate(
+                tuple(args.ports),
+                policies if index % 2 == 0 else tuple(reversed(policies)),
+                args.cases,
+            )
+            for index in range(args.repeats)
+        ]
+        if len(cycles) == 1:
+            return cycles[0]
+        return {
+            "repeats": len(cycles),
+            "by_policy": {
+                name: {
+                    metric: [cycle["policies"][name][metric] for cycle in cycles]
+                    for metric in (
+                        "success_rate",
+                        "mean_ms",
+                        "p50_ms",
+                        "p95_ms",
+                        "mean_tokens",
+                    )
+                }
+                for name in policies
+            },
+            "runs": cycles,
+        }
+
+    report = asyncio.run(repeat())
     args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 
 
