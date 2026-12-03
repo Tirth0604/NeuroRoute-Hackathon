@@ -4,9 +4,9 @@
 
 - Current phase — acceptance and release validation
 - Last completed tasks — provider token preflight and cancellation, authorized tool escalation, structured logs, advisory CI and repeated evaluation
-- Current task — check the hosted workflows and record final evidence
+- Current task — acceptance evidence recorded
 - Next task — maintain release evidence as providers and dependencies change
-- Last completed benchmark — repeated routing, mixed media and real-model pilot comparisons
+- Last completed benchmark — two full CPU rounds across seven policies and 102 requests, plus three mixed media and ambiguity rounds
 
 ## Implementation tracker
 

@@ -21,7 +21,7 @@ This audit follows sections 1–22 of the original NeuroRoute master implementat
 | §11 Repository structure | Complete | Feature-oriented package, docs, tests, workflows and packaging. Exact layout was expressly illustrative. |
 | §12 API | Complete | Validated input, typed OpenAPI responses, lightweight polling, consistent errors and access controls. |
 | §13 Testing | Complete for listed scenarios | Isolated failure tests, real server cancellation, real provider tests, capacity regression and a one-minute HTTP/SQLite run. |
-| §14 Evaluation | Complete within evaluated scope | Seven-policy reference and ablation measurements, three repeated deterministic runs and a repeated real audio, vision and ambiguity suite. |
+| §14 Evaluation | Complete within evaluated scope | Two full real-model CPU rounds across seven policies, three deterministic rounds, and a repeated real audio, vision and ambiguity suite. |
 | §15 Security and reliability | Complete within supported deployment scope | Local bounds, auth, tool authorization, redaction, dependency advisory CI and configurable structured logs. |
 | §16 Implementation roadmap | Complete within documented scope | All eight phases have evidence and scope recorded in the [phase review](FINAL_AUDIT.md). |
 | §17 Demonstration | Complete within documented demo scope | Reproducible core, failure and provider scenarios, including a verified parallel catalog comparison. |
@@ -97,7 +97,7 @@ This audit follows sections 1–22 of the original NeuroRoute master implementat
 | §17 Live demonstration matrix | Complete within documented demo scope | The [demo guide](DEMO_GUIDE.md) includes an API-tested analytical comparison with two independent catalog calls, a dependent analysis node, verification and budget refusal. |
 | §18 Version control | Complete | Conventional commits, tracked documentation and authorized pushes to main. Weights and secrets are excluded. |
 | §19 Definition of done | Complete for core delivered scope | End-to-end real inference, three or more components, DAG routing, budgets, replanning, traces, benchmark evidence and reproducible deployment. |
-| §20 Final code audit | Complete with recorded follow-ups | [Final audit](FINAL_AUDIT.md), static checks, local tests and hosted workflows. Partial items in this document remain visible. |
+| §20 Final code audit | Complete within documented scope | [Final audit](FINAL_AUDIT.md), static checks, isolated regression tests, real provider checks and hosted workflows. |
 | §21 Persistent context and §22 execution instructions | Complete | Progress, ADRs, benchmark records, run commands and limits are tracked in Git. |
 
 General factual correctness without evidence, general-purpose confidence probabilities and production representativeness remain outside the validated evidence. The implementation currently answers the narrower question of whether a cited source supports a supplied claim.

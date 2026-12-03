@@ -2,6 +2,10 @@
 
 Use the [implementation plan](IMPLEMENTATION_PLAN.md) for acceptance criteria and the [requirements audit](REQUIREMENTS_AUDIT.md) for the corresponding master prompt sections.
 
+The closing verification covered 53 tests, 94% engine statement coverage, Ruff, mypy, provider-side cancellation on llama.cpp, and repeated real-model CPU and mixed media benchmarks. See [benchmark results](BENCHMARK_RESULTS.md) for the measured settings and [known limitations](KNOWN_LIMITATIONS.md) for compatibility and evaluation boundaries.
+
+GitHub verified the implementation on Python 3.10 and 3.12 and passed the Python dependency advisory audit. The packaged service, OCR and real vision checks also passed. [Validation and advisory](https://github.com/Tirth0604/NeuroRoute-Self-Optimizing-AI-Inference-/actions/runs/47078495401) · [Container](https://github.com/Tirth0604/NeuroRoute-Self-Optimizing-AI-Inference-/actions/runs/47078495358) · [OCR](https://github.com/Tirth0604/NeuroRoute-Self-Optimizing-AI-Inference-/actions/runs/47078495371) · [Vision](https://github.com/Tirth0604/NeuroRoute-Self-Optimizing-AI-Inference-/actions/runs/47078495334)
+
 | Phase | Status | Delivered evidence | Remaining acceptance work |
 | --- | --- | --- | --- |
 | 0 — Research and documentation | Complete | Docs-first Git history, architecture, research, ADRs, benchmark protocol, execution and data models, provider budget design and failure strategy | See the linked design references. |

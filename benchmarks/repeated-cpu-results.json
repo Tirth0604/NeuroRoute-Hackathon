@@ -1,0 +1,525 @@
+{
+  "repeats": 2,
+  "by_policy": {
+    "light": {
+      "success_rate": [
+        0.0588,
+        0.0588
+      ],
+      "mean_ms": [
+        162.99,
+        171.26
+      ],
+      "p50_ms": [
+        187.0,
+        188.0
+      ],
+      "p95_ms": [
+        218.0,
+        234.0
+      ],
+      "mean_tokens": [
+        56.42,
+        56.37
+      ]
+    },
+    "strong": {
+      "success_rate": [
+        0.1176,
+        0.1176
+      ],
+      "mean_ms": [
+        298.72,
+        349.41
+      ],
+      "p50_ms": [
+        250.0,
+        312.5
+      ],
+      "p95_ms": [
+        500.0,
+        579.0
+      ],
+      "mean_tokens": [
+        50.74,
+        50.68
+      ]
+    },
+    "static": {
+      "success_rate": [
+        0.902,
+        0.902
+      ],
+      "mean_ms": [
+        182.75,
+        159.63
+      ],
+      "p50_ms": [
+        0.0,
+        0.0
+      ],
+      "p95_ms": [
+        718.0,
+        609.0
+      ],
+      "mean_tokens": [
+        35.44,
+        35.44
+      ]
+    },
+    "dynamic-unverified": {
+      "success_rate": [
+        0.8725,
+        0.8725
+      ],
+      "mean_ms": [
+        26.35,
+        29.25
+      ],
+      "p50_ms": [
+        0.0,
+        0.0
+      ],
+      "p95_ms": [
+        234.0,
+        265.0
+      ],
+      "mean_tokens": [
+        8.02,
+        8.02
+      ]
+    },
+    "dynamic-verified": {
+      "success_rate": [
+        0.9706,
+        0.9706
+      ],
+      "mean_ms": [
+        28.95,
+        28.95
+      ],
+      "p50_ms": [
+        0.0,
+        0.0
+      ],
+      "p95_ms": [
+        265.0,
+        250.0
+      ],
+      "mean_tokens": [
+        8.02,
+        8.02
+      ]
+    },
+    "dynamic": {
+      "success_rate": [
+        0.9706,
+        0.9706
+      ],
+      "mean_ms": [
+        107.38,
+        94.06
+      ],
+      "p50_ms": [
+        0.0,
+        0.0
+      ],
+      "p95_ms": [
+        563.0,
+        484.0
+      ],
+      "mean_tokens": [
+        19.85,
+        19.85
+      ]
+    },
+    "dynamic-warmed": {
+      "success_rate": [
+        0.9706,
+        0.9706
+      ],
+      "mean_ms": [
+        88.08,
+        86.85
+      ],
+      "p50_ms": [
+        0.0,
+        0.0
+      ],
+      "p95_ms": [
+        453.0,
+        453.0
+      ],
+      "mean_tokens": [
+        19.85,
+        19.85
+      ]
+    }
+  },
+  "runs": [
+    {
+      "label": "Measured on 102 reference cases per policy with local CPU models.",
+      "platform": "Windows-10-10.0.26300-SP0",
+      "python": "3.10.11",
+      "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+      "logical_cpus": 12,
+      "models": [
+        "smollm2.gguf",
+        "smollm2-360m.gguf"
+      ],
+      "wall_clock_unix": 1796290813.7838378,
+      "policies": {
+        "light": {
+          "n": 102,
+          "success": 6,
+          "success_rate": 0.0588,
+          "mean_ms": 162.99,
+          "p50_ms": 187.0,
+          "p95_ms": 218.0,
+          "mean_tokens": 56.42,
+          "mean_units": 4,
+          "mean_cost_usd": 0.0,
+          "mean_nodes": 1,
+          "model_calls": 102,
+          "mean_planning_ms": 0.147,
+          "replans": 0,
+          "verified": 0,
+          "abstentions": 0,
+          "accepted_over_budget": 0,
+          "success_by_task": {
+            "arithmetic": 0,
+            "general": 6,
+            "knowledge": 0,
+            "lookup": 0
+          }
+        },
+        "strong": {
+          "n": 102,
+          "success": 12,
+          "success_rate": 0.1176,
+          "mean_ms": 298.72,
+          "p50_ms": 250.0,
+          "p95_ms": 500.0,
+          "mean_tokens": 50.74,
+          "mean_units": 9,
+          "mean_cost_usd": 0.0,
+          "mean_nodes": 1,
+          "model_calls": 102,
+          "mean_planning_ms": 0.0,
+          "replans": 0,
+          "verified": 0,
+          "abstentions": 0,
+          "accepted_over_budget": 0,
+          "success_by_task": {
+            "arithmetic": 0,
+            "general": 12,
+            "knowledge": 0,
+            "lookup": 0
+          }
+        },
+        "static": {
+          "n": 102,
+          "success": 92,
+          "success_rate": 0.902,
+          "mean_ms": 182.75,
+          "p50_ms": 0.0,
+          "p95_ms": 718.0,
+          "mean_tokens": 35.44,
+          "mean_units": 4.59,
+          "mean_cost_usd": 0.0,
+          "mean_nodes": 1.88,
+          "model_calls": 42,
+          "mean_planning_ms": 0.0,
+          "replans": 0,
+          "verified": 85,
+          "abstentions": 17,
+          "accepted_over_budget": 0,
+          "success_by_task": {
+            "arithmetic": 48,
+            "general": 6,
+            "knowledge": 26,
+            "lookup": 12
+          }
+        },
+        "dynamic-unverified": {
+          "n": 102,
+          "success": 89,
+          "success_rate": 0.8725,
+          "mean_ms": 26.35,
+          "p50_ms": 0.0,
+          "p95_ms": 234.0,
+          "mean_tokens": 8.02,
+          "mean_units": 2.82,
+          "mean_cost_usd": 0.0,
+          "mean_nodes": 1.88,
+          "model_calls": 12,
+          "mean_planning_ms": 0.0,
+          "replans": 0,
+          "verified": 0,
+          "abstentions": 0,
+          "accepted_over_budget": 0,
+          "success_by_task": {
+            "arithmetic": 48,
+            "general": 12,
+            "knowledge": 17,
+            "lookup": 12
+          }
+        },
+        "dynamic-verified": {
+          "n": 102,
+          "success": 99,
+          "success_rate": 0.9706,
+          "mean_ms": 28.95,
+          "p50_ms": 0.0,
+          "p95_ms": 265.0,
+          "mean_tokens": 8.02,
+          "mean_units": 2.82,
+          "mean_cost_usd": 0.0,
+          "mean_nodes": 1.88,
+          "model_calls": 12,
+          "mean_planning_ms": 0.157,
+          "replans": 0,
+          "verified": 87,
+          "abstentions": 15,
+          "accepted_over_budget": 0,
+          "success_by_task": {
+            "arithmetic": 48,
+            "general": 12,
+            "knowledge": 27,
+            "lookup": 12
+          }
+        },
+        "dynamic": {
+          "n": 102,
+          "success": 99,
+          "success_rate": 0.9706,
+          "mean_ms": 107.38,
+          "p50_ms": 0.0,
+          "p95_ms": 563.0,
+          "mean_tokens": 19.85,
+          "mean_units": 4.74,
+          "mean_cost_usd": 0.0,
+          "mean_nodes": 2.47,
+          "model_calls": 27,
+          "mean_planning_ms": 0.304,
+          "replans": 15,
+          "verified": 87,
+          "abstentions": 15,
+          "accepted_over_budget": 0,
+          "success_by_task": {
+            "arithmetic": 48,
+            "general": 12,
+            "knowledge": 27,
+            "lookup": 12
+          }
+        },
+        "dynamic-warmed": {
+          "n": 102,
+          "success": 99,
+          "success_rate": 0.9706,
+          "mean_ms": 88.08,
+          "p50_ms": 0.0,
+          "p95_ms": 453.0,
+          "mean_tokens": 19.85,
+          "mean_units": 4.74,
+          "mean_cost_usd": 0.0,
+          "mean_nodes": 2.47,
+          "model_calls": 27,
+          "mean_planning_ms": 0.0,
+          "replans": 15,
+          "verified": 87,
+          "abstentions": 15,
+          "accepted_over_budget": 0,
+          "success_by_task": {
+            "arithmetic": 48,
+            "general": 12,
+            "knowledge": 27,
+            "lookup": 12
+          }
+        }
+      }
+    },
+    {
+      "label": "Measured on 102 reference cases per policy with local CPU models.",
+      "platform": "Windows-10-10.0.26300-SP0",
+      "python": "3.10.11",
+      "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+      "logical_cpus": 12,
+      "models": [
+        "smollm2.gguf",
+        "smollm2-360m.gguf"
+      ],
+      "wall_clock_unix": 1796290908.8464046,
+      "policies": {
+        "dynamic-warmed": {
+          "n": 102,
+          "success": 99,
+          "success_rate": 0.9706,
+          "mean_ms": 86.85,
+          "p50_ms": 0.0,
+          "p95_ms": 453.0,
+          "mean_tokens": 19.85,
+          "mean_units": 4.74,
+          "mean_cost_usd": 0.0,
+          "mean_nodes": 2.47,
+          "model_calls": 27,
+          "mean_planning_ms": 0.0,
+          "replans": 15,
+          "verified": 87,
+          "abstentions": 15,
+          "accepted_over_budget": 0,
+          "success_by_task": {
+            "arithmetic": 48,
+            "general": 12,
+            "knowledge": 27,
+            "lookup": 12
+          }
+        },
+        "dynamic": {
+          "n": 102,
+          "success": 99,
+          "success_rate": 0.9706,
+          "mean_ms": 94.06,
+          "p50_ms": 0.0,
+          "p95_ms": 484.0,
+          "mean_tokens": 19.85,
+          "mean_units": 4.74,
+          "mean_cost_usd": 0.0,
+          "mean_nodes": 2.47,
+          "model_calls": 27,
+          "mean_planning_ms": 0.0,
+          "replans": 15,
+          "verified": 87,
+          "abstentions": 15,
+          "accepted_over_budget": 0,
+          "success_by_task": {
+            "arithmetic": 48,
+            "general": 12,
+            "knowledge": 27,
+            "lookup": 12
+          }
+        },
+        "dynamic-verified": {
+          "n": 102,
+          "success": 99,
+          "success_rate": 0.9706,
+          "mean_ms": 28.95,
+          "p50_ms": 0.0,
+          "p95_ms": 250.0,
+          "mean_tokens": 8.02,
+          "mean_units": 2.82,
+          "mean_cost_usd": 0.0,
+          "mean_nodes": 1.88,
+          "model_calls": 12,
+          "mean_planning_ms": 0.0,
+          "replans": 0,
+          "verified": 87,
+          "abstentions": 15,
+          "accepted_over_budget": 0,
+          "success_by_task": {
+            "arithmetic": 48,
+            "general": 12,
+            "knowledge": 27,
+            "lookup": 12
+          }
+        },
+        "dynamic-unverified": {
+          "n": 102,
+          "success": 89,
+          "success_rate": 0.8725,
+          "mean_ms": 29.25,
+          "p50_ms": 0.0,
+          "p95_ms": 265.0,
+          "mean_tokens": 8.02,
+          "mean_units": 2.82,
+          "mean_cost_usd": 0.0,
+          "mean_nodes": 1.88,
+          "model_calls": 12,
+          "mean_planning_ms": 0.157,
+          "replans": 0,
+          "verified": 0,
+          "abstentions": 0,
+          "accepted_over_budget": 0,
+          "success_by_task": {
+            "arithmetic": 48,
+            "general": 12,
+            "knowledge": 17,
+            "lookup": 12
+          }
+        },
+        "static": {
+          "n": 102,
+          "success": 92,
+          "success_rate": 0.902,
+          "mean_ms": 159.63,
+          "p50_ms": 0.0,
+          "p95_ms": 609.0,
+          "mean_tokens": 35.44,
+          "mean_units": 4.59,
+          "mean_cost_usd": 0.0,
+          "mean_nodes": 1.88,
+          "model_calls": 42,
+          "mean_planning_ms": 0.294,
+          "replans": 0,
+          "verified": 85,
+          "abstentions": 17,
+          "accepted_over_budget": 0,
+          "success_by_task": {
+            "arithmetic": 48,
+            "general": 6,
+            "knowledge": 26,
+            "lookup": 12
+          }
+        },
+        "strong": {
+          "n": 102,
+          "success": 12,
+          "success_rate": 0.1176,
+          "mean_ms": 349.41,
+          "p50_ms": 312.5,
+          "p95_ms": 579.0,
+          "mean_tokens": 50.68,
+          "mean_units": 9,
+          "mean_cost_usd": 0.0,
+          "mean_nodes": 1,
+          "model_calls": 102,
+          "mean_planning_ms": 0.0,
+          "replans": 0,
+          "verified": 0,
+          "abstentions": 0,
+          "accepted_over_budget": 0,
+          "success_by_task": {
+            "arithmetic": 0,
+            "general": 12,
+            "knowledge": 0,
+            "lookup": 0
+          }
+        },
+        "light": {
+          "n": 102,
+          "success": 6,
+          "success_rate": 0.0588,
+          "mean_ms": 171.26,
+          "p50_ms": 188.0,
+          "p95_ms": 234.0,
+          "mean_tokens": 56.37,
+          "mean_units": 4,
+          "mean_cost_usd": 0.0,
+          "mean_nodes": 1,
+          "model_calls": 102,
+          "mean_planning_ms": 0.0,
+          "replans": 0,
+          "verified": 0,
+          "abstentions": 0,
+          "accepted_over_budget": 0,
+          "success_by_task": {
+            "arithmetic": 0,
+            "general": 6,
+            "knowledge": 0,
+            "lookup": 0
+          }
+        }
+      }
+    }
+  ]
+}
