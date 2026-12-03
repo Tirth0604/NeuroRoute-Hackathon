@@ -2,7 +2,13 @@
 
 ## Unreleased
 
+### Changed
+
+- Reconciled all 22 master prompt sections and eight implementation phases against explicit acceptance criteria.
+
 ### Added
+
+- Concurrent HTTP inference capacity and recovery regression.
 
 - Budgeted independent ONNX entailment verification, multi-scope calibration reports and a requirement-by-requirement audit.
 

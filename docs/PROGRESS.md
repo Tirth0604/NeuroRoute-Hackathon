@@ -1,9 +1,12 @@
 # Progress
 
-## Current status
+## Current Status
 
-- Current phase — semantic verification and calibration follow-up
-- Last completed tasks — exact quote verification, vision adapter, release audit and demo updates
+- Current phase — master prompt phase acceptance review
+- Last completed task — concurrent HTTP capacity and recovery regression
+- Current task — track remaining acceptance criteria by master prompt section
+- Next task — complete registry metadata and typed API responses
+- Blockers — broader performance and calibration claims require additional representative measurements
 - Last completed benchmark — all seven policies ran the 102-case real-model reference set
 
 ## Implementation tracker
@@ -26,6 +29,8 @@
 
 ## Validation history
 
+- Phase acceptance review — 38 tests passed on Python 3.10, including HTTP capacity and recovery. Ruff lint, formatting and mypy passed. Coverage was 83% overall and 94% for the engine. See the [phase audit](FINAL_AUDIT.md) for outstanding acceptance criteria.
+
 - The local suite passed 32 tests with 93% coverage of the inference engine. Ruff 0.17.6 and mypy passed.
 - GitHub Actions built the container and passed health, dashboard and calculator checks. [Container run](https://github.com/Tirth0604/NeuroRoute-Self-Optimizing-AI-Inference-/actions/runs/46187457531)
 - Hosted Tesseract recognized the PNG fixture through the application API. Local whisper.cpp b5907 with Tiny English weights transcribed a four-second reference WAV through the same API. [OCR run](https://github.com/Tirth0604/NeuroRoute-Self-Optimizing-AI-Inference-/actions/runs/46187457604)
@@ -35,3 +40,9 @@
 - A local SmolLM2 instance answered the final text smoke request through the updated transport and reported token usage.
 
 - The real classifier passed the claim-source graph smoke cases. Calibration improved Brier score on ANLI and kept the raw score on the smaller in-domain fixtures. [Measurements](BENCHMARK_RESULTS.md) · [Requirements audit](REQUIREMENTS_AUDIT.md)
+
+## Next Steps
+
+1. Complete registry metadata and typed API contracts, then expose routing explanations and aggregate dashboard metrics.
+2. Close analyzer and escalation gaps and validate provider budget behavior.
+3. Fill the outstanding benchmark, reliability and live demonstration cases from the [phase audit](FINAL_AUDIT.md).

@@ -1,15 +1,17 @@
 # Final implementation audit
 
-| Phase | Delivery and validation |
-| --- | --- |
-| 0 — Research and documentation | Engineering rules, architecture, design decisions and benchmark protocol. |
-| 1 — Foundation | Typed Python package, validated API schemas, CI matrix, execution traces and SQLite summaries. |
-| 2 — Components | Calculator, catalog lookup, lexical and neural retrieval, local generation, OCR, transcription and an opt-in vision adapter. |
-| 3 — Adaptive inference | Capability DAG planning, DAG validation, budget ledger and bounded asynchronous execution. |
-| 4 — Verification and feedback | Schema checks, citation and quote checks, bounded replanning, abstention, historical routing adjustments and scoped confidence calibration. |
-| 5 — API and dashboard | Playground, execution timeline, graph revisions, resource use, benchmark comparison and trace inspection. |
-| 6 — Testing and benchmarks | Failure-injection tests and historical 102-case CPU comparison with fixed baselines and ablations. |
-| 7 — Deployment and demo | Packaged Compose launch, hosted container and OCR smoke tests, and reproducible local provider demonstrations. |
+Use the [implementation plan](IMPLEMENTATION_PLAN.md) for acceptance criteria and the [requirements audit](REQUIREMENTS_AUDIT.md) for the corresponding master prompt sections.
+
+| Phase | Status | Delivered evidence | Remaining acceptance work |
+| --- | --- | --- | --- |
+| 0 — Research and documentation | Mostly complete | Docs-first Git history, architecture, references, structured ADRs and benchmark protocol | Expand the remaining concise design references and document the verification signals that are currently unused. |
+| 1 — Foundation | Complete | Typed package, request schemas, CI matrix, traces and SQLite summaries | Phase 5 owns response schema coverage. |
+| 2 — Components | Mostly complete | Calculator, lookup, retrieval, real local models, OCR, transcription and vision | Finish registry metadata for availability, contracts, resource requirements, cost and reliability. |
+| 3 — Adaptive inference | Mostly complete | Distinct DAGs, contract checks, ledger and bounded async execution | Expand request domain and modality handling and verify provider-side budget enforcement. |
+| 4 — Verification and feedback | Mostly complete | Schema and attribution checks, independent entailment, revisions, abstention and operational adjustments | Close the missing-tool escalation gap and demonstrate addition of a verifier during replanning. Calibration is complete within evaluated scopes. |
+| 5 — API and dashboard | Mostly complete | Playground, timeline, revisions, resource use, baseline comparison and inspector | Type the API responses and expose score rationale and aggregate quality/escalation metrics. |
+| 6 — Testing and benchmarks | Partial | Failure injection, concurrent HTTP capacity regression and historical 102-case CPU baseline and ablations | Add sustained-load evidence, fill isolated failure cases and cover supported media and ambiguity in the baseline evaluation. Repeat full runs where practical. |
+| 7 — Deployment and demo | Mostly complete | Compose, hosted container/OCR/vision checks, provider demos and benchmark report | Record a verified multi-component example for the complex analytical demo. |
 
 The final change checks generated quotes against the actual cached evidence on the executed graph. Its regression case uses a real retrieved source and injects a false statement with a valid citation, then verifies that the engine replans to an extractive answer. Quote checks establish attribution to a retrieved chunk. The follow-up adds independent semantic entailment for cited claims and validates broader calibration. General factual verification and representative production calibration remain research limits. See the [requirement-by-requirement audit](REQUIREMENTS_AUDIT.md).
 
@@ -18,6 +20,8 @@ The vision route shares the PNG validation and budget limits of the existing API
 The published CPU comparison predates this final change. Compare [benchmark results](BENCHMARK_RESULTS.md), [demonstration scenarios](DEMO_GUIDE.md) and [known limits](KNOWN_LIMITATIONS.md).
 
 ## Closing validation
+
+- The phase review passed 38 tests on Python 3.10. Coverage was 83% overall and 94% for the inference engine. Ruff lint, formatting and mypy passed. The new capacity regression validates overlapping HTTP inference jobs, rejection when full and recovery.
 
 - The 32-test suite passed with 86% overall coverage and 93% inference-engine coverage. Ruff and mypy passed. GitHub repeated validation on Python 3.10 and 3.12. [Python validation](https://github.com/Tirth0604/NeuroRoute-Self-Optimizing-AI-Inference-/actions/runs/46238014557)
 - GitHub built and ran the packaged application and independently verified OCR with Tesseract. [Container smoke](https://github.com/Tirth0604/NeuroRoute-Self-Optimizing-AI-Inference-/actions/runs/46238014591) · [OCR smoke](https://github.com/Tirth0604/NeuroRoute-Self-Optimizing-AI-Inference-/actions/runs/46238014446)
