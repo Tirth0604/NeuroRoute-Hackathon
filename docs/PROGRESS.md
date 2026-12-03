@@ -3,7 +3,7 @@
 ## Current Status
 
 - Current phase — master prompt phase acceptance review
-- Last completed task — concurrent HTTP capacity and recovery regression
+- Last completed task — registry contracts, resource metadata and observed reliability API
 - Current task — track remaining acceptance criteria by master prompt section
 - Next task — complete registry metadata and typed API responses
 - Blockers — broader performance and calibration claims require additional representative measurements
@@ -43,6 +43,6 @@
 
 ## Next Steps
 
-1. Complete registry metadata and typed API contracts, then expose routing explanations and aggregate dashboard metrics.
+1. Complete typed API contracts, then expose routing explanations and aggregate dashboard metrics.
 2. Close analyzer and escalation gaps and validate provider budget behavior.
 3. Fill the outstanding benchmark, reliability and live demonstration cases from the [phase audit](FINAL_AUDIT.md).

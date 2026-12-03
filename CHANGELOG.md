@@ -8,6 +8,8 @@
 
 ### Added
 
+- Component contract schemas, explicit startup availability, resource estimates and per-task observed reliability through the registry API.
+
 - Concurrent HTTP inference capacity and recovery regression.
 
 - Budgeted independent ONNX entailment verification, multi-scope calibration reports and a requirement-by-requirement audit.

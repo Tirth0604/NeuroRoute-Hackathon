@@ -17,10 +17,17 @@ from typing import Annotated, Literal, cast
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse, Response
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, TypeAdapter
 
 from .calibration import Calibration
-from .components import Component, Corpus, installed_ollama_models, registry
+from .components import (
+    Component,
+    Corpus,
+    Facts,
+    Output,
+    installed_ollama_models,
+    registry,
+)
 from .embeddings import EmbeddingIndex
 from .engine import Budget, Engine, Outcome
 from .llama import installed_llama_models, llama
@@ -322,6 +329,7 @@ def create_app(path: Path | None = None, token: str | None = None) -> FastAPI:
 
     @app.get("/v1/components")
     async def components():
+        engine = cast(Engine, app.state.engine)
         return [
             {
                 "id": item.id,
@@ -332,8 +340,35 @@ def create_app(path: Path | None = None, token: str | None = None) -> FastAPI:
                 "family": item.family,
                 "timeout_seconds": item.timeout,
                 "modalities": item.modalities,
+                "capabilities": [item.output],
+                "availability": "registered",
+                "availability_basis": "startup_configuration_and_discovery",
+                "estimated_api_cost_usd": 0.0,
+                "resource_requirements": {
+                    "compute_units": item.units,
+                    "model_calls": int(item.family == "model"),
+                    "tool_calls": int(item.family == "tool"),
+                    "gpu_required": False,
+                    "memory_bytes": None,
+                },
+                "input_schema": {
+                    "request": TypeAdapter(Facts).json_schema(),
+                    "dependency_kinds": item.inputs,
+                },
+                "output_schema": TypeAdapter(Output).json_schema(),
+                "reliability_history": [
+                    {
+                        "task": task,
+                        "latency_ms": latency,
+                        "operational_success": reliability,
+                    }
+                    for (task, component), (latency, reliability) in sorted(
+                        engine.history.items()
+                    )
+                    if component == item.id
+                ],
             }
-            for item in cast(Engine, app.state.engine).registry.values()
+            for item in engine.registry.values()
         ]
 
     @app.get("/v1/metrics")
