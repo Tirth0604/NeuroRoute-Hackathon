@@ -18,3 +18,5 @@ For image, vision or audio set attachment_base64 to the encoded file bytes. PNG 
 Use modality vision for visual questions through a configured llama.cpp model. Use image for OCR. Both accept the same bounded PNG attachment.
 
 If an attachment is present and the modality field is omitted, the API identifies PNG or RIFF/WAVE from the decoded header and runs the same format checks as an explicit modality. PNG defaults to OCR. For visual questions, use the explicit vision modality.
+
+When modality is omitted, the request prefixes `OCR:`, `Transcribe:` and `Visual question:` also select the corresponding modality. Explicit modality takes precedence. The execution reports the inferred modality and a coarse domain label for catalog, arithmetic, corpus, media, sensitive, software or general requests.

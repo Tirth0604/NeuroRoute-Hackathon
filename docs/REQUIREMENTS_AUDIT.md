@@ -52,7 +52,7 @@ This audit follows sections 1–22 of the original NeuroRoute master implementat
 | Brief requirement | Status | Evidence or gap |
 | --- | --- | --- |
 | §8.1 Task, intent, length, tools, retrieval, risk and format | Complete | Deterministic [analysis](../neuroroute/components.py) distinguishes calculator, lookup, knowledge, general and analysis requests, with structured and sensitive signals. |
-| §8.1 Domain, modality and latency or compute constraints | Partial | Budgets are explicit. PNG and WAV attachments infer modality when the field is omitted. General domain classification and prose-only modality inference remain open. |
+| §8.1 Domain, modality and latency or compute constraints | Complete within supported request scope | The outcome records coarse domain and modality labels. The API infers media from PNG/WAV attachments or bounded prompt prefixes. Deadline and compute constraints are explicit budget fields. |
 | §8.2 Complexity estimator | Complete | Length, task/risk features and explicit attachment requirements influence routing. Historical feedback adjusts component utility. |
 | §8.3 Registry and three executable components | Complete | Calculator, lookup, retrieval, local generation, OCR, vision, transcription and the NLI verifier have executable paths and contract metadata. |
 | §8.3 Availability and resource or reliability metadata | Complete within documented provider scope | Registry output provides startup availability basis, schemas, capabilities, local cost, call and compute requirements, and per-task observed reliability and latency. Unmeasured memory requirements are null. Continuous health polling is an optional extension. |

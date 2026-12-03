@@ -8,6 +8,8 @@
 
 ### Added
 
+- Coarse request domain labels and modality inference from supported attachments and explicit prompt prefixes.
+
 - Typed API response contracts, graph selection score explanations and dashboard metrics for recent executions.
 - A parallel catalog comparison demo and a repeatable sustained HTTP/SQLite runner.
 

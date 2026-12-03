@@ -15,3 +15,7 @@ The optional ONNX MiniLM classifier evaluates entailment, contradiction and neut
 Semantic calibration estimates single-claim support under a labeled distribution. The evaluation fits isotonic and regularized logistic mappings on the training split, chooses on a separate validation split against the raw score, and evaluates once on the held-out split. A mapping must improve validation Brier score by at least 0.002. The raw score remains when there is no qualifying mapping. Lexical answer correctness and semantic entailment are distinct calibration scopes. The bundle can carry either or both maps. Raw entailment and any calibrated entailment probability are reported separately from routing confidence.
 
 This classifier checks what a supplied source supports. Source accuracy, response completeness, unsupported topics and multi-claim answer correctness are outside its measured probabilities. Published evaluations cover original held-out English fixtures and a separate adversarial human-labeled sample. They do not establish representative traffic calibration.
+
+## Signals outside the current verifier
+
+Agreement between multiple generated answers, provider-reported confidence and corpus source reputation do not affect the score. The engine has no independent signal for these inputs. OCR, transcription and vision check output presence and contract shape. Their correctness remains unverified unless assessed against labeled examples outside the inference flow.

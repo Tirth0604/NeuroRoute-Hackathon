@@ -66,6 +66,8 @@ class Verification(BaseModel):
 class Execution(GraphResponse, TraceResponse):
     status: Literal["running", "accepted", "abstained", "unsupported", "failed"]
     task: str | None = None
+    domain: str | None = None
+    modality: str | None = None
     complexity: float | None = None
     reason: str | None = None
     answer: str | None = None

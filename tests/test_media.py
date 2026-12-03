@@ -82,6 +82,14 @@ def test_media_routes_through_api_and_preserves_private_attachment(
             json={"text": item["text"], "attachment_base64": item["attachment_base64"]},
         ).json()
         assert inferred["task"] == "image" and inferred["answer"] == result["answer"]
+        missing = client.post(
+            "/v1/inference", json={"text": "OCR: read the label"}
+        ).json()
+        assert (missing["domain"], missing["modality"], missing["reason"]) == (
+            "media",
+            "image",
+            "attachment_required",
+        )
         assert (
             client.post("/v1/inference", json={**item, "modality": "text"}).status_code
             == 422

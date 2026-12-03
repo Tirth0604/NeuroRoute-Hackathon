@@ -11,7 +11,7 @@ from dataclasses import asdict, dataclass, field, replace
 from itertools import product
 
 from .calibration import Calibration
-from .components import CITATION, Component, Facts, Output, analyze
+from .components import CITATION, Component, Facts, Output, analyze, requested_modality
 
 PROFILES = {
     "speed": (0.50, 0.55, 0.65),
@@ -399,7 +399,7 @@ class Engine:
         text: str,
         profile: str = "balanced",
         budget: Budget = Budget(),
-        modality: str = "text",
+        modality: str | None = None,
         emit: Event | None = None,
         id: str | None = None,
         policy: str = "dynamic",
@@ -408,6 +408,7 @@ class Engine:
         run_id = id or uuid.uuid4().hex
         ledger = Ledger(budget)
         facts = analyze(text)
+        modality = modality or requested_modality(text)
         trace: list[Outcome] = []
         revisions: list[Outcome] = []
         cache: dict[Graph, Output] = {}
@@ -424,6 +425,8 @@ class Engine:
             return {
                 "id": run_id,
                 "task": facts.task,
+                "domain": "media" if modality != "text" else facts.domain,
+                "modality": modality,
                 "complexity": facts.complexity,
                 "status": status,
                 "reason": reason,

@@ -18,6 +18,7 @@ def test_parallel_catalog_analysis_and_tool_budget(tmp_path):
         assert run["status"] == "accepted"
         assert run["answer"] == "relay: 18 ms. atlas: 62 ms. relay is lower by 44 ms."
         assert run["verification"]["status"] == "passed"
+        assert run["domain"] == "catalog" and run["modality"] == "text"
         assert run["usage"]["tools"] == 2
         graph = run["graphs"][0]["nodes"]
         assert graph == [

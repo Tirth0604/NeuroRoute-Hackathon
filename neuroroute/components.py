@@ -44,6 +44,12 @@ STOP = {
     "how",
 }
 CATALOG = {"relay": "18 ms", "vector": "35 ms", "atlas": "62 ms"}
+MEDIA_COMMANDS = {"ocr": "image", "transcribe": "audio", "visual question": "vision"}
+
+
+def requested_modality(text: str) -> str:
+    command, separator, _ = text.partition(":")
+    return MEDIA_COMMANDS.get(command.strip().lower(), "text") if separator else "text"
 
 
 @dataclass(frozen=True)
@@ -56,6 +62,26 @@ class Facts:
     sensitive: bool = False
     attachment: bytes | None = None
     semantic_grounding: bool = False
+
+    @property
+    def domain(self) -> str:
+        if self.sensitive:
+            return "sensitive"
+        if self.task == "arithmetic":
+            return "mathematics"
+        if self.task in ("lookup", "catalog_comparison"):
+            return "catalog"
+        if self.task == "knowledge":
+            return "private_corpus"
+        if self.task in ("image", "audio", "vision"):
+            return "media"
+        if re.search(
+            r"\b(code|programming|python|javascript|algorithm)\b",
+            self.text,
+            re.IGNORECASE,
+        ):
+            return "software"
+        return "general"
 
 
 @dataclass(frozen=True)

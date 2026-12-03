@@ -40,6 +40,7 @@ from .components import (
     Output,
     installed_ollama_models,
     registry,
+    requested_modality,
 )
 from .embeddings import EmbeddingIndex
 from .engine import Budget, Engine, Outcome
@@ -334,12 +335,13 @@ def create_app(path: Path | None = None, token: str | None = None) -> FastAPI:
     async def inference(body: InferenceRequest, request: Request):
         if len(active) >= MAX_ACTIVE:
             raise HTTPException(429, "execution_capacity_reached")
-        modality: str = body.modality
+        explicit = "modality" in body.model_fields_set
+        modality = body.modality if explicit else requested_modality(body.text)
         attachment = None
         try:
             if body.attachment_base64 is not None:
                 data = attachment_bytes(body.attachment_base64)
-                if "modality" not in body.model_fields_set:
+                if not explicit and modality == "text":
                     modality = attachment_modality(data)
                 attachment = validate_attachment(modality, data)
         except ValueError as exc:
