@@ -77,6 +77,15 @@ def test_media_routes_through_api_and_preserves_private_attachment(
         ]
         assert encoded(png()) not in str(result)
         assert result["graphs"][0]["nodes"][0]["id"] == "ocr-png"
+        inferred = client.post(
+            "/v1/inference",
+            json={"text": item["text"], "attachment_base64": item["attachment_base64"]},
+        ).json()
+        assert inferred["task"] == "image" and inferred["answer"] == result["answer"]
+        assert (
+            client.post("/v1/inference", json={**item, "modality": "text"}).status_code
+            == 422
+        )
         assert (
             client.post(
                 "/v1/inference", json={**item, "attachment_base64": "garbage"}
@@ -99,11 +108,11 @@ def test_media_routes_through_api_and_preserves_private_attachment(
             "/v1/inference",
             json={
                 "text": "Transcribe the WAV",
-                "modality": "audio",
                 "attachment_base64": encoded(wav()),
             },
         ).json()
         assert sound["answer"] == "The spoken result."
+        assert sound["task"] == "audio"
         assert sound["usage"]["models"] == 1
         assert {
             row["id"]: row["modalities"] for row in client.get("/v1/components").json()

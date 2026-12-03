@@ -8,6 +8,9 @@
 
 ### Added
 
+- Typed API response contracts, graph selection score explanations and dashboard metrics for recent executions.
+- A parallel catalog comparison demo and a repeatable sustained HTTP/SQLite runner.
+
 - Component contract schemas, explicit startup availability, resource estimates and per-task observed reliability through the registry API.
 
 - Concurrent HTTP inference capacity and recovery regression.

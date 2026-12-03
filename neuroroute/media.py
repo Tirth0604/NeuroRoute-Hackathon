@@ -15,14 +15,31 @@ from .local_http import post_json
 
 MAX_ATTACHMENT = 512_000
 MAX_ATTACHMENT_B64 = 4 * ((MAX_ATTACHMENT + 2) // 3)
+PNG_HEADER = b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR"
 
 
-def decode_attachment(modality: str, encoded: str) -> bytes:
+def attachment_bytes(encoded: str) -> bytes:
     data = base64.b64decode(encoded, validate=True)
     if not data or len(data) > MAX_ATTACHMENT:
         raise ValueError("attachment_size")
+    return data
+
+
+def attachment_modality(data: bytes) -> str:
+    if data.startswith(PNG_HEADER):
+        return "image"
+    if data[:4] == b"RIFF" and data[8:12] == b"WAVE":
+        return "audio"
+    raise ValueError("unsupported_attachment")
+
+
+def decode_attachment(modality: str, encoded: str) -> bytes:
+    return validate_attachment(modality, attachment_bytes(encoded))
+
+
+def validate_attachment(modality: str, data: bytes) -> bytes:
     if modality in ("image", "vision"):
-        if data[:16] != b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR" or len(data) < 33:
+        if not data.startswith(PNG_HEADER) or len(data) < 33:
             raise ValueError("png_required")
         width, height = struct.unpack(">II", data[16:24])
         if not (

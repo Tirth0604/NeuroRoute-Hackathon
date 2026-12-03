@@ -1,5 +1,9 @@
 # Demo guide
 
+## Parallel catalog analysis
+
+Submit `Compare latency: relay, atlas` through the dashboard or `POST /v1/inference`. The graph opens two independent catalog lookups. The final comparison node waits for both measurements and computes the difference. The response is `relay: 18 ms. atlas: 62 ms. relay is lower by 44 ms.` and verification passes. Set the API budget to `{"tools":1}` and repeat to see controlled abstention before either lookup runs. The API regression checks the output, graph dependencies, unknown record handling and budget decision.
+
 1. Start the API and open the dashboard. Run Calculator, Catalog, and Handbook. Inspect each graph and the evidence or tool output.
 2. Run Docs: unicorns. The planner revises the graph after weak or missing evidence and eventually abstains. Run a calculation with a one-unit budget to observe pre-execution rejection.
 3. Select Image or Audio and submit text describing an input. The result reports modality availability explicitly.

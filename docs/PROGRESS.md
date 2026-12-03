@@ -3,9 +3,9 @@
 ## Current Status
 
 - Current phase — master prompt phase acceptance review
-- Last completed task — registry contracts, resource metadata and observed reliability API
+- Last completed tasks — typed API responses, dashboard metrics, routing explanations, media inference, parallel catalog analysis and the HTTP/SQLite soak run
 - Current task — track remaining acceptance criteria by master prompt section
-- Next task — complete registry metadata and typed API responses
+- Next task — close analyzer, escalation and benchmark gaps
 - Blockers — broader performance and calibration claims require additional representative measurements
 - Last completed benchmark — all seven policies ran the 102-case real-model reference set
 
@@ -43,6 +43,5 @@
 
 ## Next Steps
 
-1. Complete typed API contracts, then expose routing explanations and aggregate dashboard metrics.
-2. Close analyzer and escalation gaps and validate provider budget behavior.
-3. Fill the outstanding benchmark, reliability and live demonstration cases from the [phase audit](FINAL_AUDIT.md).
+1. Close analyzer and escalation gaps and validate provider budget behavior.
+2. Fill the outstanding benchmark and reliability cases in the [phase audit](FINAL_AUDIT.md).

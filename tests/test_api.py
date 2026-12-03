@@ -11,13 +11,51 @@ from neuroroute.components import Component, Output
 from neuroroute.engine import Engine
 
 
+def test_parallel_catalog_analysis_and_tool_budget(tmp_path):
+    with TestClient(create_app(tmp_path / "comparison.sqlite")) as client:
+        body = {"text": "Compare latency: relay, atlas"}
+        run = client.post("/v1/inference", json=body).json()
+        assert run["status"] == "accepted"
+        assert run["answer"] == "relay: 18 ms. atlas: 62 ms. relay is lower by 44 ms."
+        assert run["verification"]["status"] == "passed"
+        assert run["usage"]["tools"] == 2
+        graph = run["graphs"][0]["nodes"]
+        assert graph == [
+            {"id": "catalog-left", "parents": []},
+            {"id": "catalog-right", "parents": []},
+            {"id": "compare-latency", "parents": ["catalog-left", "catalog-right"]},
+        ]
+        assert (
+            client.post("/v1/inference", json={**body, "budget": {"tools": 1}}).json()[
+                "status"
+            ]
+            == "abstained"
+        )
+        assert (
+            client.post(
+                "/v1/inference", json={"text": "Compare latency: relay, unknown"}
+            ).json()["status"]
+            == "abstained"
+        )
+
+
 def test_http_lifecycle_and_redacted_persistence(tmp_path):
     path = tmp_path / "test.sqlite"
     with TestClient(
         create_app(path, "test-key"), headers={"Authorization": "Bearer test-key"}
     ) as client:
         assert client.get("/").status_code == 200
-        assert client.get("/openapi.json").status_code == 200
+        schema = client.get("/openapi.json").json()
+        responses = schema["paths"]["/v1/inference"]["post"]["responses"]
+        assert responses["200"]["content"]["application/json"]["schema"][
+            "$ref"
+        ].endswith("/Execution")
+        assert responses["202"]["content"]["application/json"]["schema"][
+            "$ref"
+        ].endswith("/AcceptedJob")
+        assert responses["422"]["content"]["application/json"]["schema"][
+            "$ref"
+        ].endswith("/ApiError")
         assert client.get("/ready").json()["components"] >= 3
         assert client.get("/v1/components").status_code == 200
         response = client.post(
@@ -33,9 +71,33 @@ def test_http_lifecycle_and_redacted_persistence(tmp_path):
                 break
             time.sleep(0.01)
         assert run["answer"] == "1683"
-        assert client.get(uri + "/graph").json()["graphs"]
+        revision = client.get(uri + "/graph").json()["graphs"][0]
+        rationale = revision["rationale"]
+        assert rationale["feasible_candidates"] >= 1
+        assert (
+            abs(
+                revision["utility"]
+                - rationale["quality_prior"]
+                + sum(
+                    rationale[penalty]
+                    for penalty in (
+                        "latency_penalty",
+                        "compute_penalty",
+                        "risk_penalty",
+                    )
+                )
+            )
+            < 0.001
+        )
         assert client.get(uri + "/trace").json()["trace"]
-        assert client.get("/v1/metrics").json()["sample"] == 1
+        metrics = client.get("/v1/metrics").json()
+        assert (
+            metrics["sample"]
+            == metrics["accepted"]
+            == metrics["verified"]
+            == metrics["verification_attempted"]
+            == 1
+        )
 
     with sqlite3.connect(path) as db:
         stored = db.execute("SELECT summary FROM executions").fetchone()[0]

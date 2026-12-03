@@ -1,5 +1,9 @@
 # Benchmark results
 
+## Sustained local HTTP and SQLite smoke test
+
+`python -m benchmarks.http_soak --seconds 60 --concurrency 4` completed 8,240 deterministic requests in 60.0 seconds on the local development machine with Python 3.10. The ASGI transport exercised the inference endpoint, engine, and durable SQLite writes with four independent workers. The runner checked every expected answer, execution ID uniqueness, recent API totals and the database row count. This measures local application behavior with calculator requests. Network, multi-process, model-backed and hostile-traffic load remain unmeasured.
+
 ## Offline routing run
 
 The deterministic suite ran 102 reference cases per policy with local models disabled. See [offline.json](../benchmarks/offline.json) for the measurements.

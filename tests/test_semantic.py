@@ -1,4 +1,5 @@
 import asyncio
+from dataclasses import replace
 
 from neuroroute.calibration import Calibration
 from neuroroute.components import Component, Corpus, Output, registry
@@ -83,3 +84,38 @@ def test_invalid_citation_or_unattributed_claim_is_rejected():
     assert not claim_pairs("[wrong#1] Claim.", evidence)
     assert not claim_pairs("[right#1] Claim.\nUnattributed extra claim.", evidence)
     assert claim_pairs("[right#1] Claim.", evidence) == [("Premise.", "Claim.")]
+
+
+def test_failed_extractive_answer_replans_to_independent_verifier():
+    async def incomplete(facts, deps, tokens, timeout):
+        return Output("answer", "Missing attribution")
+
+    async def draft(facts, deps, tokens, timeout):
+        return Output(
+            "answer",
+            "[routing#1] Relay serves interactive traffic.",
+            deps[0].sources,
+            deps[0].score,
+        )
+
+    def classifier(pairs, limit):
+        assert len(pairs) == 1
+        return [{"entailment": 0.95, "contradiction": 0.02, "neutral": 0.03}], 25
+
+    components = registry(Corpus())
+    components.pop("retrieve-wide")
+    components["extract-evidence"] = replace(
+        components["extract-evidence"], quality=1.0, run=incomplete
+    )
+    components["generator"] = Component(
+        "generator", ("evidence",), "answer", draft, 1.0, family="model"
+    )
+    attach_verifier(components, classifier)
+    run = asyncio.run(Engine(components).infer("Docs: interactive requests"))
+    assert run["status"] == "accepted"
+    assert [graph["nodes"][-1]["id"] for graph in run["graphs"]] == [
+        "extract-evidence",
+        "semantic-verifier",
+    ]
+    assert any(event.get("checks") == ["invalid_citations"] for event in run["trace"])
+    assert run["verification"]["semantic_entailment"] == 0.95

@@ -166,14 +166,16 @@ def select(
     profile: str,
     cached: dict[Graph, Output],
     history: History,
-) -> tuple[Graph, float] | None:
+) -> tuple[Graph, float, dict[str, float | int | str]] | None:
     speed, cost, _ = PROFILES[profile]
     ranked = []
+    rejected = 0
     for graph in options:
         provenance = paths(graph)
         pending = [node for node in graph if provenance[node.id] not in cached]
         components = [registry[node.id] for node in pending]
         if not ledger.fits(components):
+            rejected += 1
             continue
         elapsed: dict[str, float] = {}
         reliability = []
@@ -190,6 +192,7 @@ def select(
             reliability.append(success)
         estimate = elapsed[graph[-1].id]
         if estimate > ledger.remaining_ms():
+            rejected += 1
             continue
         quality = registry[graph[-1].id].quality
         if registry[graph[-1].id].family == "model" and quality < 0.8:
@@ -197,12 +200,42 @@ def select(
         if facts.required == ("evidence",):
             quality += 0.2 * (registry[graph[0].id].quality - 0.75)
         risk = (1 - min(reliability)) * (0.5 if facts.sensitive else 0.25)
-        utility = quality - speed * estimate / max(1, ledger.remaining_ms()) - risk
-        utility -= (
-            cost * sum(item.units for item in components) / max(1, ledger.budget.units)
+        latency_penalty = speed * estimate / max(1, ledger.remaining_ms())
+        units = sum(item.units for item in components)
+        compute_penalty = cost * units / max(1, ledger.budget.units)
+        utility = quality - latency_penalty - risk - compute_penalty
+        ranked.append(
+            (
+                graph,
+                utility,
+                quality,
+                estimate,
+                latency_penalty,
+                risk,
+                units,
+                compute_penalty,
+            )
         )
-        ranked.append((graph, utility))
-    return max(ranked, key=lambda item: item[1]) if ranked else None
+    if not ranked:
+        return None
+    graph, utility, quality, estimate, latency, risk, units, compute = max(
+        ranked, key=lambda item: item[1]
+    )
+    return (
+        graph,
+        utility,
+        {
+            "profile": profile,
+            "quality_prior": round(quality, 4),
+            "estimated_latency_ms": round(estimate, 3),
+            "latency_penalty": round(latency, 4),
+            "risk_penalty": round(risk, 4),
+            "compute_units": units,
+            "compute_penalty": round(compute, 4),
+            "feasible_candidates": len(ranked),
+            "budget_rejections": rejected,
+        },
+    )
 
 
 async def execute(
@@ -450,7 +483,7 @@ class Engine:
                 return finish(
                     "abstained", "no_feasible_graph" if options else "no_eligible_graph"
                 )
-            graph, utility = selection
+            graph, utility, rationale = selection
             options.remove(graph)
             if attempt:
                 record({"event": "replan", "attempt": attempt})
@@ -458,6 +491,7 @@ class Engine:
                 "event": "graph",
                 "revision": attempt,
                 "utility": round(utility, 4),
+                "rationale": rationale,
                 "nodes": [asdict(node) for node in graph],
             }
             revisions.append(revision)

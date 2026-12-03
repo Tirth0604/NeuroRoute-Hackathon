@@ -19,6 +19,19 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse, Response
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter
 
+from .api_contracts import (
+    AcceptedJob,
+    ApiError,
+    BenchmarkReport,
+    ComponentResponse,
+    Execution,
+    GraphResponse,
+    Health,
+    IndexedDocument,
+    Metrics,
+    Readiness,
+    TraceResponse,
+)
 from .calibration import Calibration
 from .components import (
     Component,
@@ -31,7 +44,14 @@ from .components import (
 from .embeddings import EmbeddingIndex
 from .engine import Budget, Engine, Outcome
 from .llama import installed_llama_models, llama
-from .media import MAX_ATTACHMENT_B64, decode_attachment, media_answer, media_components
+from .media import (
+    MAX_ATTACHMENT_B64,
+    attachment_bytes,
+    attachment_modality,
+    media_answer,
+    media_components,
+    validate_attachment,
+)
 from .semantic import attach_verifier, load_classifier
 from .storage import Store
 
@@ -249,7 +269,11 @@ def create_app(path: Path | None = None, token: str | None = None) -> FastAPI:
         return snapshot
 
     async def run(
-        id: str, job: Job, body: InferenceRequest, attachment: bytes | None
+        id: str,
+        job: Job,
+        body: InferenceRequest,
+        modality: str,
+        attachment: bytes | None,
     ) -> None:
         try:
             engine = cast(Engine, app.state.engine)
@@ -257,7 +281,7 @@ def create_app(path: Path | None = None, token: str | None = None) -> FastAPI:
                 body.text,
                 body.profile,
                 Budget(**body.budget.model_dump()),
-                body.modality,
+                modality,
                 job.events.append,
                 id,
                 attachment=attachment,
@@ -283,29 +307,46 @@ def create_app(path: Path | None = None, token: str | None = None) -> FastAPI:
     async def dashboard():
         return FileResponse(Path(__file__).with_name("dashboard.html"))
 
-    @app.get("/health")
+    @app.get("/health", response_model=Health)
     async def health():
         return {"status": "ok"}
 
-    @app.get("/ready")
+    @app.get("/ready", response_model=Readiness)
     async def ready():
         return {"status": "ready", "components": len(app.state.engine.registry)}
 
-    @app.post("/v1/inference")
+    @app.post(
+        "/v1/inference",
+        response_model=Execution,
+        response_model_exclude_unset=True,
+        responses={
+            202: {
+                "model": AcceptedJob,
+                "headers": {"Location": {"schema": {"type": "string"}}},
+            },
+            401: {"model": ApiError},
+            411: {"model": ApiError},
+            413: {"model": ApiError},
+            422: {"model": ApiError},
+            429: {"model": ApiError},
+        },
+    )
     async def inference(body: InferenceRequest, request: Request):
         if len(active) >= MAX_ACTIVE:
             raise HTTPException(429, "execution_capacity_reached")
+        modality: str = body.modality
+        attachment = None
         try:
-            attachment = (
-                decode_attachment(body.modality, body.attachment_base64)
-                if body.attachment_base64 is not None
-                else None
-            )
+            if body.attachment_base64 is not None:
+                data = attachment_bytes(body.attachment_base64)
+                if "modality" not in body.model_fields_set:
+                    modality = attachment_modality(data)
+                attachment = validate_attachment(modality, data)
         except ValueError as exc:
             raise HTTPException(422, "invalid_attachment") from exc
         id = uuid.uuid4().hex
         job = jobs[id] = Job()
-        active[id] = asyncio.create_task(run(id, job, body, attachment))
+        active[id] = asyncio.create_task(run(id, job, body, modality, attachment))
         if "respond-async" in request.headers.get("prefer", "").lower():
             return JSONResponse(
                 {"id": id, "status": "running"},
@@ -315,19 +356,38 @@ def create_app(path: Path | None = None, token: str | None = None) -> FastAPI:
         await asyncio.shield(active[id])
         return job.snapshot(id)
 
-    @app.get("/v1/executions/{id}")
+    @app.get(
+        "/v1/executions/{id}",
+        response_model=Execution,
+        response_model_exclude_unset=True,
+        responses={401: {"model": ApiError}, 404: {"model": ApiError}},
+    )
     async def execution(id: str):
         return get(id)
 
-    @app.get("/v1/executions/{id}/graph")
+    @app.get(
+        "/v1/executions/{id}/graph",
+        response_model=GraphResponse,
+        response_model_exclude_unset=True,
+        responses={401: {"model": ApiError}, 404: {"model": ApiError}},
+    )
     async def graph(id: str):
         return {"id": id, "graphs": get(id)["graphs"]}
 
-    @app.get("/v1/executions/{id}/trace")
+    @app.get(
+        "/v1/executions/{id}/trace",
+        response_model=TraceResponse,
+        response_model_exclude_unset=True,
+        responses={401: {"model": ApiError}, 404: {"model": ApiError}},
+    )
     async def trace(id: str):
         return {"id": id, "trace": get(id)["trace"]}
 
-    @app.get("/v1/components")
+    @app.get(
+        "/v1/components",
+        response_model=list[ComponentResponse],
+        responses={401: {"model": ApiError}},
+    )
     async def components():
         engine = cast(Engine, app.state.engine)
         return [
@@ -353,7 +413,7 @@ def create_app(path: Path | None = None, token: str | None = None) -> FastAPI:
                 },
                 "input_schema": {
                     "request": TypeAdapter(Facts).json_schema(),
-                    "dependency_kinds": item.inputs,
+                    "dependency_kinds": list(item.inputs),
                 },
                 "output_schema": TypeAdapter(Output).json_schema(),
                 "reliability_history": [
@@ -371,19 +431,26 @@ def create_app(path: Path | None = None, token: str | None = None) -> FastAPI:
             for item in engine.registry.values()
         ]
 
-    @app.get("/v1/metrics")
+    @app.get(
+        "/v1/metrics", response_model=Metrics, responses={401: {"model": ApiError}}
+    )
     async def metrics():
         rows = cast(Store, app.state.store).recent()
         usages = [cast(dict[str, float], row["usage"]) for row in rows]
-        verified = [
-            cast(dict[str, float], row["verification"]).get("confidence")
-            for row in rows
+        verification = [cast(Outcome, row["verification"]) for row in rows]
+        scores = [
+            cast(float, item["confidence"])
+            for item in verification
+            if "confidence" in item
         ]
-        scores = [value for value in verified if value is not None]
         return {
             "sample": len(rows),
             "accepted": sum(row["status"] == "accepted" for row in rows),
             "replanned": sum(len(cast(list, row["graphs"])) > 1 for row in rows),
+            "verified": sum(item.get("status") == "passed" for item in verification),
+            "verification_attempted": sum(
+                item.get("status") in ("passed", "failed") for item in verification
+            ),
             "mean_confidence": sum(scores) / len(scores) if scores else None,
             "mean_usage": {
                 key: sum(usage[key] for usage in usages) / len(usages)
@@ -393,12 +460,21 @@ def create_app(path: Path | None = None, token: str | None = None) -> FastAPI:
             else {},
         }
 
-    @app.get("/v1/benchmark")
+    @app.get(
+        "/v1/benchmark",
+        response_model=BenchmarkReport | None,
+        responses={401: {"model": ApiError}},
+    )
     async def benchmark():
         file = Path(__file__).with_name("benchmark_summary.json")
         return json.loads(file.read_text(encoding="utf-8")) if file.exists() else None
 
-    @app.post("/v1/documents", status_code=201)
+    @app.post(
+        "/v1/documents",
+        status_code=201,
+        response_model=IndexedDocument,
+        responses={code: {"model": ApiError} for code in (401, 409, 411, 413, 422)},
+    )
     async def ingest(doc: Document):
         try:
             corpus.add(doc.id, doc.text)

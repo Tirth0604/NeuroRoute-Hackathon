@@ -97,6 +97,8 @@ def analyze(text: str) -> Facts:
         return Facts(text, "arithmetic", 0.22, ("arithmetic",))
     if lower.startswith("lookup:"):
         return Facts(text, "lookup", 0.15, ("record",))
+    if lower.startswith("compare latency:"):
+        return Facts(text, "catalog_comparison", 0.5, ("left_latency", "right_latency"))
     if lower.startswith("docs:") or "according to the handbook" in lower:
         return Facts(text, "knowledge", 0.45, ("evidence",), structured, sensitive)
     complexity = min(
@@ -213,6 +215,36 @@ async def lookup(
     return Output("record", value, score=1)
 
 
+def catalog_latency(position: int, kind: str) -> Runner:
+    async def read(
+        facts: Facts, deps: tuple[Output, ...], tokens: int, timeout: float
+    ) -> Output:
+        keys = [key.strip().lower() for key in facts.text.partition(":")[2].split(",")]
+        if len(keys) != 2 or any(key not in CATALOG for key in keys):
+            raise ValueError("unknown_comparison_record")
+        return Output(kind, CATALOG[keys[position]], score=1)
+
+    return read
+
+
+async def compare_latency(
+    facts: Facts, deps: tuple[Output, ...], tokens: int, timeout: float
+) -> Output:
+    left, right = [
+        key.strip().lower() for key in facts.text.partition(":")[2].split(",")
+    ]
+    first, second = (int(item.text.removesuffix(" ms")) for item in deps)
+    winner = left if first < second else right
+    comparison = (
+        "Both have the same latency."
+        if first == second
+        else f"{winner} is lower by {abs(first - second)} ms."
+    )
+    return Output(
+        "answer", f"{left}: {first} ms. {right}: {second} ms. {comparison}", score=1
+    )
+
+
 async def direct(
     facts: Facts, deps: tuple[Output, ...], tokens: int, timeout: float
 ) -> Output:
@@ -310,6 +342,29 @@ def registry(
     components = [
         Component("calculator", (), "arithmetic", calculate, 1, family="tool"),
         Component("catalog", (), "record", lookup, 1, family="tool"),
+        Component(
+            "catalog-left",
+            (),
+            "left_latency",
+            catalog_latency(0, "left_latency"),
+            1,
+            family="tool",
+        ),
+        Component(
+            "catalog-right",
+            (),
+            "right_latency",
+            catalog_latency(1, "right_latency"),
+            1,
+            family="tool",
+        ),
+        Component(
+            "compare-latency",
+            ("left_latency", "right_latency"),
+            "answer",
+            compare_latency,
+            1,
+        ),
         Component("retrieve", (), "evidence", retriever(corpus, 1), 0.75),
         Component("retrieve-wide", (), "evidence", retriever(corpus, 3), 0.8, 4, 3),
     ]

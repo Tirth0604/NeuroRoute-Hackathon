@@ -1,5 +1,9 @@
 # API specification
 
+OpenAPI describes the execution, graph, trace, component, metrics, benchmark and document responses. The async response documents its Location header. Trace events allow event-specific fields so clients can continue reading historical executions. Graph revisions include the selected plan's quality prior, latency, risk and compute penalties, plus feasible and budget-rejected candidate counts. Older persisted revisions may omit the rationale.
+
+The recent metrics panel reports acceptance and replanning as shares of completed executions, and verification passes as a share of executions where verification ran. These operational metrics do not represent benchmark accuracy.
+
 OpenAPI is served at /docs and /openapi.json. POST /v1/inference accepts text, profile (speed, balanced or quality), modality (text, image or audio), and an optional budget object with timeout_ms, units, tokens, models, tools and revisions. Values are bounded by the OpenAPI schema. Responses contain status, termination reason, answer where available, sources, graph revisions, verification, tokens and trace events.
 
 POST returns the terminal JSON response by default. Send Prefer: respond-async to receive 202, then poll the Location header for live events and terminal state. GET /v1/executions/{id}/graph and /trace inspect particular parts of the record. SQLite records omit answer text and preserve the sanitized trace.
@@ -12,3 +16,5 @@ The component registry includes capability identifiers, dataclass JSON schemas f
 
 For image, vision or audio set attachment_base64 to the encoded file bytes. PNG supports at most 4 million pixels with each side at most 4096 pixels. WAV supports 16-bit mono PCM at 16 kHz for up to 15 seconds. Attachments are capped at 512,000 bytes before encoding. Invalid files return 422. The API accepts media only with a corresponding configured provider. It executes recognition as a graph node, with OCR using tool budget and transcription using model budget. Attachments and recognized text are ephemeral. Media confidence is a heuristic.
 Use modality vision for visual questions through a configured llama.cpp model. Use image for OCR. Both accept the same bounded PNG attachment.
+
+If an attachment is present and the modality field is omitted, the API identifies PNG or RIFF/WAVE from the decoded header and runs the same format checks as an explicit modality. PNG defaults to OCR. For visual questions, use the explicit vision modality.
