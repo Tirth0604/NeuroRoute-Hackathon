@@ -47,3 +47,18 @@ ffmpeg -ss 4 -t 4 -i jfk.wav -ac 1 -ar 16000 -c:a pcm_s16le jfk-short.wav
 whisper-server -m ggml-tiny.en.bin --host 127.0.0.1 --port 11438 -t 3 -ng -ac 576 -bs 1 -bo 1 -nf
 python -m benchmarks.media_smoke audio jfk-short.wav "what your country can do"
 ~~~
+
+## Visual questions
+
+Use a llama.cpp vision-capable model and projector. Set NEUROROUTE_VISION_PORT=11439 before starting the API. Choose Visual question in the dashboard, upload a PNG and ask an image question. The API records the vision model call and token usage. The confidence field remains heuristic.
+
+~~~sh
+llama-server -m SmolVLM-256M-Instruct-Q8_0.gguf --mmproj mmproj-SmolVLM-256M-Instruct-Q8_0.gguf --host 127.0.0.1 --port 11439 -ngl 0 --no-mmproj-offload -c 2048
+python -m benchmarks.vision_smoke
+~~~
+
+The smoke command generates two solid-color PNGs and checks both model responses. [SmolVLM weights and projector](https://huggingface.co/ggml-org/SmolVLM-256M-Instruct-GGUF/tree/main)
+
+## Demonstrate a failed verification
+
+Run pytest tests/test_completion.py -k invents_a_quote. The fixture uses the real corpus and injects a model answer that states the opposite of the retrieved text while keeping its source ID. The trace records citation_quote_mismatch, then a revised graph supplies the matching source extract.

@@ -19,7 +19,7 @@
 <label>Request<textarea id="prompt" required maxlength="4000" placeholder="Ask a question or choose an example"></textarea></label>
 <div class="fields">
 <label>Optimization profile<select id="profile"><option value="balanced">Balanced</option><option value="speed">Speed</option><option value="quality">Quality</option></select></label>
-<label>Input modality<select id="modality"><option value="text">Text</option><option value="image">Image</option><option value="audio">Audio</option></select></label>
+<label>Input modality<select id="modality"><option value="text">Text</option><option value="image">Image OCR</option><option value="vision">Visual question</option><option value="audio">Audio</option></select></label>
 <label>Compute units<input id="units" type="number" value="20" min="0" max="100" required></label>
 <label>Time limit (ms)<input id="timeout" type="number" value="8000" min="10" max="30000" required></label>
 </div>
@@ -126,7 +126,7 @@ document.querySelectorAll("[data-prompt]").forEach(button => button.onclick = ()
 el("modality").onchange = () => {
   const mode = el("modality").value;
   el("attachment").value = "";
-  el("attachment").accept = mode === "image" ? "image/png" : "audio/wav,.wav";
+  el("attachment").accept = mode !== "audio" ? "image/png" : "audio/wav,.wav";
   el("attachment-field").hidden = mode === "text";
 };
 async function readAttachment() {

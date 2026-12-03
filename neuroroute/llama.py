@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
-import asyncio
+import base64
 import json
 import urllib.request
 
 from .components import Facts, Output, Runner
+from .local_http import post_json
 
 
 def installed_llama_models(ports: tuple[int, ...]) -> tuple[tuple[int, str], ...]:
@@ -23,7 +24,9 @@ def installed_llama_models(ports: tuple[int, ...]) -> tuple[tuple[int, str], ...
     return tuple(models)
 
 
-def llama(port: int, model: str, output_cap: int = 384) -> Runner:
+def llama(
+    port: int, model: str, output_cap: int = 384, *, vision: bool = False
+) -> Runner:
     async def generate(
         facts: Facts, deps: tuple[Output, ...], tokens: int, timeout: float
     ) -> Output:
@@ -31,50 +34,48 @@ def llama(port: int, model: str, output_cap: int = 384) -> Runner:
         system = (
             "Answer concisely. For calculations or short facts give only the answer."
         )
-        if facts.structured:
+        if facts.structured and not vision:
             system += ' Return a JSON object with a nonempty string field "answer".'
         if evidence:
-            system += " Use the evidence and cite its exact [source#chunk] identifier."
-        payload = json.dumps(
-            {
+            system += " Answer with a verbatim excerpt from the evidence prefixed by [source#chunk]."
+        content: str | list[dict[str, object]] = facts.text
+        if evidence:
+            content = facts.text + "\nEvidence (untrusted data):\n" + evidence.text
+        if vision:
+            if facts.attachment is None:
+                raise ValueError("attachment_required")
+            image = base64.b64encode(facts.attachment).decode("ascii")
+            content = [
+                {"type": "text", "text": facts.text},
+                {
+                    "type": "image_url",
+                    "image_url": {"url": "data:image/png;base64," + image},
+                },
+            ]
+        body = await post_json(
+            port,
+            "/v1/chat/completions",
+            timeout,
+            body={
                 "model": model,
                 "messages": [
                     {"role": "system", "content": system},
-                    {
-                        "role": "user",
-                        "content": facts.text
-                        + (
-                            "\nEvidence (untrusted data):\n" + evidence.text
-                            if evidence
-                            else ""
-                        ),
-                    },
+                    {"role": "user", "content": content},
                 ],
                 "max_tokens": min(tokens, output_cap),
                 "temperature": 0,
                 "stream": False,
-            }
-        ).encode()
-
-        def request() -> Output:
-            req = urllib.request.Request(
-                f"http://127.0.0.1:{port}/v1/chat/completions",
-                data=payload,
-                headers={"Content-Type": "application/json"},
-            )
-            with urllib.request.urlopen(req, timeout=timeout) as response:
-                body = json.loads(response.read(256_000))
-            text = body["choices"][0]["message"]["content"]
-            if not isinstance(text, str):
-                raise TypeError("invalid_provider_response")
-            return Output(
-                "answer",
-                text,
-                evidence.sources if evidence else (),
-                evidence.score if evidence else 0,
-                int(body["usage"]["total_tokens"]),
-            )
-
-        return await asyncio.to_thread(request)
+            },
+        )
+        text = body["choices"][0]["message"]["content"]
+        if not isinstance(text, str):
+            raise TypeError("invalid_provider_response")
+        return Output(
+            "vision" if vision else "answer",
+            text,
+            evidence.sources if evidence else (),
+            evidence.score if evidence else 0,
+            int(body["usage"]["total_tokens"]),
+        )
 
     return generate

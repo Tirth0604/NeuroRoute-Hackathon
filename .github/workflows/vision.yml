@@ -1,0 +1,47 @@
+name: Vision smoke
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/vision.yml"
+      - "benchmarks/vision_smoke.py"
+      - "neuroroute/llama.py"
+permissions:
+  contents: read
+jobs:
+  vision:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install .
+      - name: Download the CPU runtime and SmolVLM
+        run: |
+          mkdir -p "$RUNNER_TEMP/vision"
+          cd "$RUNNER_TEMP/vision"
+          release=https://api.github.com/repos/ggml-org/llama.cpp/releases/tags/b12835
+          asset=$(curl -fsSL "$release" | jq -er '.assets[] | select(.name | endswith("-bin-ubuntu-x64.tar.gz")) | .browser_download_url')
+          curl -fsSL --retry 2 --max-time 120 "$asset" -o runtime.tar.gz
+          tar -xzf runtime.tar.gz
+          hub=https://huggingface.co/ggml-org/SmolVLM-256M-Instruct-GGUF/resolve/b9e4379
+          curl -fsSL --retry 2 --max-time 120 "$hub/SmolVLM-256M-Instruct-Q8_0.gguf?download=true" -o model.gguf
+          curl -fsSL --retry 2 --max-time 120 "$hub/mmproj-SmolVLM-256M-Instruct-Q8_0.gguf?download=true" -o projector.gguf
+      - name: Ask visual questions through the API
+        env:
+          NEUROROUTE_VISION_PORT: "11439"
+        run: |
+          root="$RUNNER_TEMP/vision"
+          server=$(find "$root" -type f -name llama-server -print -quit)
+          test -x "$server"
+          export LD_LIBRARY_PATH=$(dirname "$server")
+          "$server" -m "$root/model.gguf" --mmproj "$root/projector.gguf" --host 127.0.0.1 --port 11439 -ngl 0 --no-mmproj-offload -t 4 -c 2048 -np 1 > "$root/server.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          curl --fail --silent --show-error --retry 15 --retry-all-errors --retry-delay 2 http://127.0.0.1:11439/health
+          python -m benchmarks.vision_smoke
+      - if: failure()
+        run: |
+          if test -f "$RUNNER_TEMP/vision/server.log"; then tail -n 80 "$RUNNER_TEMP/vision/server.log"; fi

@@ -8,4 +8,5 @@ GET /v1/components shows the available capabilities. GET /v1/metrics summarizes 
 
 ## Media attachments
 
-For image or audio set attachment_base64 to the encoded file bytes. PNG supports at most 4 million pixels with each side at most 4096 pixels. WAV supports 16-bit mono PCM at 16 kHz for up to 15 seconds. Attachments are capped at 512,000 bytes before encoding. Invalid files return 422. The API accepts media only with a corresponding configured provider. It executes recognition as a graph node, with OCR using tool budget and transcription using model budget. Attachments and recognized text are ephemeral. Media confidence is a heuristic.
+For image, vision or audio set attachment_base64 to the encoded file bytes. PNG supports at most 4 million pixels with each side at most 4096 pixels. WAV supports 16-bit mono PCM at 16 kHz for up to 15 seconds. Attachments are capped at 512,000 bytes before encoding. Invalid files return 422. The API accepts media only with a corresponding configured provider. It executes recognition as a graph node, with OCR using tool budget and transcription using model budget. Attachments and recognized text are ephemeral. Media confidence is a heuristic.
+Use modality vision for visual questions through a configured llama.cpp model. Use image for OCR. Both accept the same bounded PNG attachment.

@@ -21,7 +21,7 @@ def decode_attachment(modality: str, encoded: str) -> bytes:
     data = base64.b64decode(encoded, validate=True)
     if not data or len(data) > MAX_ATTACHMENT:
         raise ValueError("attachment_size")
-    if modality == "image":
+    if modality in ("image", "vision"):
         if data[:16] != b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR" or len(data) < 33:
             raise ValueError("png_required")
         width, height = struct.unpack(">II", data[16:24])

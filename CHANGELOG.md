@@ -4,6 +4,8 @@
 
 ### Added
 
+- Optional PNG visual question answering and executed-evidence quote checks for grounded model responses.
+
 - Opt-in lexical confidence calibration with held-out Brier and calibration-error reporting.
 - Bounded PNG OCR and WAV transcription with opt-in local providers and dashboard uploads.
 - Optional Nomic embeddings for paraphrase retrieval with a bounded, invalidating corpus cache.

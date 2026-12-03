@@ -284,8 +284,30 @@ async def execute(
     return resolved.get(graph[-1].id)
 
 
-def verify(output: Output, facts: Facts) -> tuple[float, list[str]]:
-    if not output.text.strip():
+def quotes_match_sources(answer: str, evidence: tuple[Output, ...]) -> bool:
+    chunks = {}
+    for retrieved in evidence:
+        for line in retrieved.text.splitlines():
+            match = CITATION.match(line)
+            if match:
+                chunks[match[1]] = " ".join(line[match.end() :].split())
+    lines = answer.strip().splitlines()
+    for line in lines:
+        match = CITATION.match(line.strip())
+        if match is None:
+            return False
+        quote = " ".join(line.strip()[match.end() :].split())
+        source = chunks.get(match[1], "")
+        if not quote or f" {quote} " not in f" {source} ":
+            return False
+    return bool(lines)
+
+
+def verify(
+    output: Output, facts: Facts, grounding: tuple[Output, ...] | None = None
+) -> tuple[float, list[str]]:
+    answer = output.text
+    if not answer.strip():
         return 0, ["empty_answer"]
     if facts.structured:
         try:
@@ -298,15 +320,20 @@ def verify(output: Output, facts: Facts) -> tuple[float, list[str]]:
             or not value["answer"].strip()
         ):
             return 0, ["invalid_answer_schema"]
+        answer = value["answer"]
     if facts.sensitive:
         return 0, ["independent_verification_unavailable"]
     if facts.required == ("evidence",):
-        cited = set(CITATION.findall(output.text))
+        cited = set(CITATION.findall(answer))
         if not cited or not cited <= set(output.sources):
             return 0, ["invalid_citations"]
         if output.score < 0.23:
             return 0.45, ["weak_retrieval_match"]
+        if grounding is not None and not quotes_match_sources(answer, grounding):
+            return 0, ["citation_quote_mismatch"]
         return min(0.96, 0.69 + output.score / 2), []
+    if facts.task == "vision":
+        return 0.82, ["visual_answer_correctness_unverified"]
     if facts.task in ("image", "audio"):
         return 0.82, ["recognition_correctness_unverified"]
     if facts.required:
@@ -385,7 +412,9 @@ class Engine:
             options = [
                 (Node(item.id),)
                 for item in self.registry.values()
-                if item.family == "model" and not item.inputs
+                if item.family == "model"
+                and item.output == "answer"
+                and not item.inputs
             ]
             baseline_facts = replace(facts, required=())
             for graph in options:
@@ -427,7 +456,16 @@ class Engine:
             output = await execute(graph, self.registry, ledger, facts, cache, record)
             if output is None:
                 continue
-            confidence, checks = verify(output, facts)
+            grounding = None
+            if (
+                facts.required == ("evidence",)
+                and self.registry[graph[-1].id].family == "model"
+            ):
+                provenance = paths(graph)
+                grounding = tuple(
+                    cache[provenance[parent]] for parent in graph[-1].parents
+                )
+            confidence, checks = verify(output, facts, grounding)
             if (
                 modality == "text"
                 and policy in ("light", "strong")

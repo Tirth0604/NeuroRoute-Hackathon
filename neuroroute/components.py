@@ -236,9 +236,7 @@ def ollama(model: str) -> Runner:
                 ' Return a JSON object with a nonempty string field "answer".'
             )
         if evidence:
-            instruction += (
-                " Cite relevant evidence using its exact [source#chunk] identifier."
-            )
+            instruction += " Answer with a verbatim excerpt from the evidence prefixed by [source#chunk]."
         prompt = json.dumps(
             {
                 "request": facts.text,

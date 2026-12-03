@@ -24,7 +24,7 @@ from .components import Component, Corpus, installed_ollama_models, registry
 from .embeddings import EmbeddingIndex
 from .engine import Budget, Engine, Outcome
 from .llama import installed_llama_models, llama
-from .media import MAX_ATTACHMENT_B64, decode_attachment, media_components
+from .media import MAX_ATTACHMENT_B64, decode_attachment, media_answer, media_components
 from .storage import Store
 
 MAX_BODY = 48_000
@@ -46,7 +46,7 @@ class InferenceRequest(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
     text: str = Field(min_length=1, max_length=4000, pattern=r"\S")
     profile: Literal["speed", "balanced", "quality"] = "balanced"
-    modality: Literal["text", "image", "audio"] = "text"
+    modality: Literal["text", "image", "audio", "vision"] = "text"
     budget: Limits = Limits()
     attachment_base64: str | None = Field(
         default=None, max_length=MAX_ATTACHMENT_B64, repr=False
@@ -143,6 +143,29 @@ def create_app(path: Path | None = None, token: str | None = None) -> FastAPI:
                 optional_port("NEUROROUTE_WHISPER_PORT"),
             )
         )
+        vision_port = optional_port("NEUROROUTE_VISION_PORT")
+        if vision_port is not None:
+            for port, model in installed_llama_models((vision_port,)):
+                available_components["vision-model"] = Component(
+                    "vision-model",
+                    (),
+                    "vision",
+                    llama(port, model, 96, vision=True),
+                    0.8,
+                    3000,
+                    8,
+                    "model",
+                    29,
+                    ("vision",),
+                )
+                available_components["vision-answer"] = Component(
+                    "vision-answer",
+                    ("vision",),
+                    "answer",
+                    media_answer,
+                    0.83,
+                    modalities=("vision",),
+                )
         calibration = None
         artifact = os.getenv("NEUROROUTE_CALIBRATION_FILE")
         if artifact:
