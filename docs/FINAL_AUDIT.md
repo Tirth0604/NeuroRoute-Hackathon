@@ -16,3 +16,10 @@ The final change checks generated quotes against the actual cached evidence on t
 The vision route shares the PNG validation and budget limits of the existing API. The llama.cpp request uses the bounded loopback HTTP transport with environment proxies and redirects disabled. Attachment data stays in request memory. Graph retries remain bounded by the request's deadline and revision budget.
 
 The published CPU comparison predates this final change. Compare [benchmark results](BENCHMARK_RESULTS.md), [demonstration scenarios](DEMO_GUIDE.md) and [known limits](KNOWN_LIMITATIONS.md).
+
+## Closing validation
+
+- The 32-test suite passed with 86% overall coverage and 93% inference-engine coverage. Ruff and mypy passed. GitHub repeated validation on Python 3.10 and 3.12. [Python validation](https://github.com/Tirth0604/NeuroRoute-Self-Optimizing-AI-Inference-/actions/runs/46238014557)
+- GitHub built and ran the packaged application and independently verified OCR with Tesseract. [Container smoke](https://github.com/Tirth0604/NeuroRoute-Self-Optimizing-AI-Inference-/actions/runs/46238014591) · [OCR smoke](https://github.com/Tirth0604/NeuroRoute-Self-Optimizing-AI-Inference-/actions/runs/46238014446)
+- The local SmolVLM download timed out. The hosted CPU smoke test ran the real model and correctly identified both PNG colors through the NeuroRoute API. [Vision smoke](https://github.com/Tirth0604/NeuroRoute-Self-Optimizing-AI-Inference-/actions/runs/46238014636)
+- A local SmolLM2 135M server answered the capital-of-France request through the closing text adapter and reported 43 tokens.
