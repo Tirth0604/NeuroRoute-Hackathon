@@ -77,3 +77,5 @@ On the original fixtures, the raw 0.80 support gate accepted 10 of 16 entailed c
 A separate engine smoke test used the real MiniLM classifier with scripted drafts for the same retrieved library rule. It accepted the one-week paraphrase and replanned to an extractive answer when the draft claimed a one-day loan or online renewal. It recorded support scores of 0.9444, 0.0024 and 0.0207 respectively. The generator in that smoke test is scripted.
 
 [Fixture results](../benchmarks/semantic-fixtures-results.json) · [ANLI results](../benchmarks/semantic-anli-results.json) · [Reproduction commands](DEMO_GUIDE.md)
+
+The full API smoke test also accepted a grounded response from real SmolLM2 360M generation followed by the independent MiniLM node. The handbook question about interactive requests cited routing#1. The trace recorded two model calls, 129 total tokens and a 0.9895 raw entailment score. The scripted cases above separately exercise rejection and fallback.
