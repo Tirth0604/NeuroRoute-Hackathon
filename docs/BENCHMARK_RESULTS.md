@@ -62,3 +62,18 @@ Dynamic routing with verification and replanning scored 99/102, versus 86/102 fo
 ~~~sh
 python -m benchmarks.run --ports 11435 11436 --output benchmark-full.json
 ~~~
+
+## Independent semantic verification and broader calibration
+
+The CPU evaluation used the AVX2 quantized MiniLM entailment classifier at revision c847a3c, ONNX Runtime 1.23.2, one intra-op thread and the model SHA-256 44391a5241a62e0083c1a8899a71e69a092b95aea5ba89e14062925468eceac7. Training, method selection and final evaluation used disjoint premises in each study. Probabilities are for single-claim entailment against a supplied premise.
+
+| Evaluation | Train / validation / held-out | Selected method | Held-out label accuracy | Brier raw → selected | ECE raw → selected |
+| --- | ---: | --- | ---: | ---: | ---: |
+| Original English fixtures | 36 / 36 / 48 | Raw | 42/48 | 0.0473 → 0.0473 | 0.0765 → 0.0765 |
+| Human-labeled ANLI 1.0 sample | 180 / 180 / 180 | Isotonic | 54/180 | 0.3379 → 0.2410 | 0.3225 → 0.0813 |
+
+On the original fixtures, the raw 0.80 support gate accepted 10 of 16 entailed claims and zero of 32 unsupported claims. On the adversarial sample, it accepted 3 of 60 entailed claims and 19 of 120 unsupported claims. Improved calibration describes the quality of the probability estimates. It does not improve label accuracy or establish the safety of the routing threshold. ANLI calibration is an experimental annotation and the application loads no semantic mapping by default.
+
+A separate engine smoke test used the real MiniLM classifier with scripted drafts for the same retrieved library rule. It accepted the one-week paraphrase and replanned to an extractive answer when the draft claimed a one-day loan or online renewal. It recorded support scores of 0.9444, 0.0024 and 0.0207 respectively. The generator in that smoke test is scripted.
+
+[Fixture results](../benchmarks/semantic-fixtures-results.json) · [ANLI results](../benchmarks/semantic-anli-results.json) · [Reproduction commands](DEMO_GUIDE.md)

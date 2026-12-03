@@ -62,3 +62,14 @@ The smoke command generates two solid-color PNGs and checks both model responses
 ## Demonstrate a failed verification
 
 Run pytest tests/test_completion.py -k invents_a_quote. The fixture uses the real corpus and injects a model answer that states the opposite of the retrieved text while keeping its source ID. The trace records citation_quote_mismatch, then a revised graph supplies the matching source extract.
+
+## Independent semantic verification
+
+Install the CPU extra with python -m pip install -e ".[nli]". Download config.json, tokenizer.json and onnx/model_quint8_avx2.onnx from the pinned model revision. Save the ONNX file alongside the other two files. Set NEUROROUTE_NLI_DIR to that directory and configure a local text generator. A quality-profile document query can select the semantic-verifier node if its generation and verification both fit the budget. Set NEUROROUTE_CALIBRATION_FILE to a measured bundle if you want its scoped annotations.
+
+~~~sh
+python -m benchmarks.semantic --model-dir path/to/model --output semantic-local.json
+python -m benchmarks.semantic --model-dir path/to/model --anli-zip anli_v1.0.zip --output semantic-anli-local.json
+~~~
+
+[MiniLM model files](https://huggingface.co/cross-encoder/nli-MiniLM2-L6-H768/tree/c847a3c) · [ANLI dataset](https://github.com/facebookresearch/anli)

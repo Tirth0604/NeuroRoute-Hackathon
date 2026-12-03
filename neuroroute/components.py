@@ -14,6 +14,7 @@ from collections import Counter
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
 
+CITATION = re.compile(r"\[([A-Za-z0-9_-]+#\d+)\]")
 WORDS = re.compile(r"[a-z0-9]+")
 OPERATORS: dict[type, Callable[[float, float], float]] = {
     ast.Add: operator.add,
@@ -54,6 +55,7 @@ class Facts:
     structured: bool = False
     sensitive: bool = False
     attachment: bytes | None = None
+    semantic_grounding: bool = False
 
 
 @dataclass(frozen=True)
@@ -63,6 +65,10 @@ class Output:
     sources: tuple[str, ...] = ()
     score: float = 0.0
     tokens: int = 0
+    grounding: Output | None = None
+    verification_issue: str | None = None
+    semantic_entailment: float | None = None
+    semantic_claims: int = 0
 
 
 Runner = Callable[[Facts, tuple[Output, ...], int, float], Awaitable[Output]]
@@ -80,6 +86,7 @@ class Component:
     family: str = "internal"
     timeout: float = 5
     modalities: tuple[str, ...] = ("text",)
+    requirements: tuple[str, ...] | None = None
 
 
 def analyze(text: str) -> Facts:
@@ -225,6 +232,14 @@ def retriever(corpus: Corpus, limit: int) -> Runner:
     return retrieve
 
 
+def grounding_instruction(facts: Facts) -> str:
+    if facts.semantic_grounding:
+        return " Give one complete claim per line prefixed by its [source#chunk] identifier."
+    return (
+        " Answer with a verbatim excerpt from the evidence prefixed by [source#chunk]."
+    )
+
+
 def ollama(model: str) -> Runner:
     async def generate(
         facts: Facts, deps: tuple[Output, ...], tokens: int, timeout: float
@@ -236,7 +251,7 @@ def ollama(model: str) -> Runner:
                 ' Return a JSON object with a nonempty string field "answer".'
             )
         if evidence:
-            instruction += " Answer with a verbatim excerpt from the evidence prefixed by [source#chunk]."
+            instruction += grounding_instruction(facts)
         prompt = json.dumps(
             {
                 "request": facts.text,

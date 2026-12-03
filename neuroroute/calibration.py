@@ -18,8 +18,20 @@ class Calibration:
     lower: float
     bins: tuple[tuple[float, float], ...]
     version: str = "isotonic-v1"
+    scale: float = 1.0
+    bias: float = 0.0
 
     def __post_init__(self) -> None:
+        if self.version == "logistic-v1":
+            if (
+                not self.task
+                or self.lower != 0
+                or self.bins
+                or not 0 < self.scale <= 4
+                or not -4 <= self.bias <= 4
+            ):
+                raise ValueError("invalid_logistic_calibration")
+            return
         if self.version != "isotonic-v1" or not self.task or not self.bins:
             raise ValueError("invalid_calibration")
         previous_upper = -1.0
@@ -34,18 +46,52 @@ class Calibration:
             previous_upper, previous_probability = upper, probability
 
     def predict(self, task: str, score: float) -> float | None:
-        if task != self.task or not self.lower <= score <= self.bins[-1][0]:
+        if task != self.task or not 0 <= score <= 1:
+            return None
+        if self.version == "logistic-v1":
+            if score in (0, 1):
+                return score
+            logit = self.scale * math.log(score / (1 - score)) + self.bias
+            if logit < 0:
+                weight = math.exp(logit)
+                return weight / (1 + weight)
+            return 1 / (1 + math.exp(-logit))
+        if not self.lower <= score <= self.bins[-1][0]:
             return None
         index = bisect_left(self.bins, (score, -1.0))
         return self.bins[index][1]
 
     @classmethod
     def load(cls, path: Path) -> Calibration:
+        mappings = cls.load_many(path)
+        if len(mappings) != 1:
+            raise ValueError("expected_single_calibration")
+        return next(iter(mappings.values()))
+
+    @classmethod
+    def load_many(cls, path: Path) -> dict[str, Calibration]:
         with path.open("rb") as file:
             content = file.read(64_001)
         if len(content) > 64_000:
             raise ValueError("calibration_too_large")
-        data = json.loads(content)["calibration"]
+        report = json.loads(content)
+        if not isinstance(report, dict):
+            raise TypeError("invalid_calibration_report")
+        rows = (
+            report["calibrations"]
+            if "calibrations" in report
+            else [report["calibration"]]
+        )
+        result = {}
+        for row in rows:
+            calibration = cls.from_row(row)
+            if calibration.task in result:
+                raise ValueError("duplicate_calibration_task")
+            result[calibration.task] = calibration
+        return result
+
+    @classmethod
+    def from_row(cls, data: dict) -> Calibration:
         return cls(
             task=data["task"],
             lower=float(data["lower"]),
@@ -54,6 +100,8 @@ class Calibration:
                 for upper, probability in data["bins"]
             ),
             version=data["version"],
+            scale=float(data.get("scale", 1.0)),
+            bias=float(data.get("bias", 0.0)),
         )
 
     def json(self) -> dict[str, object]:
@@ -84,6 +132,32 @@ def fit(task: str, samples: list[Sample]) -> Calibration:
             )
     return Calibration(
         task, min(grouped), tuple((block[0], probability(block)) for block in blocks)
+    )
+
+
+def fit_logistic(task: str, samples: list[Sample]) -> Calibration:
+    if len(samples) < 12 or not 0 < sum(label for _, label in samples) < len(samples):
+        raise ValueError("calibration_requires_both_outcomes")
+    if any(not 0 <= score <= 1 for score, _ in samples):
+        raise ValueError("invalid_calibration_score")
+
+    def objective(mapping: Calibration) -> float:
+        error = 0.0
+        for score, label in samples:
+            probability = mapping.predict(task, score)
+            assert probability is not None
+            error += (probability - label) ** 2
+        return error / len(samples) + 0.005 * (
+            (mapping.scale - 1) ** 2 + mapping.bias**2
+        )
+
+    return min(
+        (
+            Calibration(task, 0, (), "logistic-v1", scale, bias)
+            for scale in (0.5, 0.75, 1, 1.25, 1.5, 2)
+            for bias in (-0.7, -0.35, 0, 0.35, 0.7)
+        ),
+        key=objective,
     )
 
 

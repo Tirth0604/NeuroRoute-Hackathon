@@ -25,6 +25,7 @@ from .embeddings import EmbeddingIndex
 from .engine import Budget, Engine, Outcome
 from .llama import installed_llama_models, llama
 from .media import MAX_ATTACHMENT_B64, decode_attachment, media_answer, media_components
+from .semantic import attach_verifier, load_classifier
 from .storage import Store
 
 MAX_BODY = 48_000
@@ -166,11 +167,14 @@ def create_app(path: Path | None = None, token: str | None = None) -> FastAPI:
                     0.83,
                     modalities=("vision",),
                 )
+        nli_path = os.getenv("NEUROROUTE_NLI_DIR")
+        if nli_path:
+            attach_verifier(available_components, load_classifier(Path(nli_path)))
         calibration = None
         artifact = os.getenv("NEUROROUTE_CALIBRATION_FILE")
         if artifact:
             try:
-                calibration = Calibration.load(Path(artifact))
+                calibration = Calibration.load_many(Path(artifact))
             except (OSError, TypeError, ValueError, KeyError):
                 LOGGER.warning(
                     "Unable to load confidence calibration; heuristic scores remain available"

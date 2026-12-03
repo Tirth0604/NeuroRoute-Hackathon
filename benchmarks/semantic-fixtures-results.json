@@ -1,0 +1,1142 @@
+{
+  "model": "cross-encoder/nli-MiniLM2-L6-H768@c847a3c (ONNX AVX2)",
+  "scope": "single-claim entailment against a supplied source",
+  "dataset": "Original English fixtures, topic-disjoint",
+  "calibrations": [
+    {
+      "task": "knowledge",
+      "lower": 0.8567,
+      "bins": [
+        [
+          0.8567,
+          0.2
+        ],
+        [
+          0.8941,
+          0.2
+        ],
+        [
+          0.96,
+          0.65
+        ]
+      ],
+      "version": "isotonic-v1"
+    }
+  ],
+  "selected_method": "raw",
+  "training_cases": 36,
+  "validation_cases": 36,
+  "heldout_cases": 48,
+  "validation_metrics": {
+    "raw": {
+      "brier": 0.060964666619454766,
+      "ece": 0.07829866947468773
+    },
+    "logistic": {
+      "brier": 0.059309771031492674,
+      "ece": 0.1009100738351126
+    },
+    "isotonic": {
+      "brier": 0.1466049382716049,
+      "ece": 0.25925925925925924
+    }
+  },
+  "heldout_label_accuracy": 0.875,
+  "heldout_supported_threshold": 0.8,
+  "heldout_false_accepts": 0,
+  "heldout_supported_accepts": 10,
+  "heldout_raw": {
+    "brier": 0.047326841788774665,
+    "ece": 0.07646242471770372
+  },
+  "heldout_selected": {
+    "brier": 0.047326841788774665,
+    "ece": 0.07646242471770372
+  },
+  "training": [
+    {
+      "topic": 0,
+      "label": "entailment",
+      "scores": {
+        "contradiction": 0.001688786784686509,
+        "entailment": 0.9865802232837746,
+        "neutral": 0.011730989931538796
+      }
+    },
+    {
+      "topic": 0,
+      "label": "contradiction",
+      "scores": {
+        "contradiction": 0.9898573446373559,
+        "entailment": 0.00349637552381527,
+        "neutral": 0.006646279838828731
+      }
+    },
+    {
+      "topic": 0,
+      "label": "neutral",
+      "scores": {
+        "contradiction": 0.9884185570902055,
+        "entailment": 0.0034127724682082657,
+        "neutral": 0.008168670441586017
+      }
+    },
+    {
+      "topic": 1,
+      "label": "entailment",
+      "scores": {
+        "contradiction": 0.032663301920589326,
+        "entailment": 0.9527080180403484,
+        "neutral": 0.014628680039062203
+      }
+    },
+    {
+      "topic": 1,
+      "label": "contradiction",
+      "scores": {
+        "contradiction": 0.9987687253443943,
+        "entailment": 0.00041036337011836864,
+        "neutral": 0.0008209112854874259
+      }
+    },
+    {
+      "topic": 1,
+      "label": "neutral",
+      "scores": {
+        "contradiction": 0.43503315246305285,
+        "entailment": 0.004770047139532038,
+        "neutral": 0.560196800397415
+      }
+    },
+    {
+      "topic": 2,
+      "label": "entailment",
+      "scores": {
+        "contradiction": 0.001381539998337127,
+        "entailment": 0.9738920558128301,
+        "neutral": 0.024726404188832648
+      }
+    },
+    {
+      "topic": 2,
+      "label": "contradiction",
+      "scores": {
+        "contradiction": 0.9982300528658707,
+        "entailment": 0.0008358594956668542,
+        "neutral": 0.0009340876384624393
+      }
+    },
+    {
+      "topic": 2,
+      "label": "neutral",
+      "scores": {
+        "contradiction": 0.02621652109529557,
+        "entailment": 0.003130810035503961,
+        "neutral": 0.9706526688692005
+      }
+    },
+    {
+      "topic": 3,
+      "label": "entailment",
+      "scores": {
+        "contradiction": 0.11218318333491638,
+        "entailment": 0.831408161320432,
+        "neutral": 0.05640865534465143
+      }
+    },
+    {
+      "topic": 3,
+      "label": "contradiction",
+      "scores": {
+        "contradiction": 0.9961345384138198,
+        "entailment": 0.001686306897200455,
+        "neutral": 0.002179154688979724
+      }
+    },
+    {
+      "topic": 3,
+      "label": "neutral",
+      "scores": {
+        "contradiction": 0.008123720489268148,
+        "entailment": 0.026939938858262225,
+        "neutral": 0.9649363406524697
+      }
+    },
+    {
+      "topic": 4,
+      "label": "entailment",
+      "scores": {
+        "contradiction": 0.001091834090918032,
+        "entailment": 0.988684191828133,
+        "neutral": 0.010223974080948965
+      }
+    },
+    {
+      "topic": 4,
+      "label": "contradiction",
+      "scores": {
+        "contradiction": 0.959142155622516,
+        "entailment": 0.00894706091913432,
+        "neutral": 0.03191078345834956
+      }
+    },
+    {
+      "topic": 4,
+      "label": "neutral",
+      "scores": {
+        "contradiction": 0.008319517176736898,
+        "entailment": 0.0020187267745013482,
+        "neutral": 0.9896617560487617
+      }
+    },
+    {
+      "topic": 5,
+      "label": "entailment",
+      "scores": {
+        "contradiction": 0.0016675464545279294,
+        "entailment": 0.9887922406861714,
+        "neutral": 0.009540212859300644
+      }
+    },
+    {
+      "topic": 5,
+      "label": "contradiction",
+      "scores": {
+        "contradiction": 0.998482649353945,
+        "entailment": 0.0004507227977694842,
+        "neutral": 0.0010666278482853965
+      }
+    },
+    {
+      "topic": 5,
+      "label": "neutral",
+      "scores": {
+        "contradiction": 0.004147372249116766,
+        "entailment": 0.001935603080877982,
+        "neutral": 0.9939170246700053
+      }
+    },
+    {
+      "topic": 6,
+      "label": "entailment",
+      "scores": {
+        "contradiction": 0.0030472104345542986,
+        "entailment": 0.9659712936177738,
+        "neutral": 0.030981495947671918
+      }
+    },
+    {
+      "topic": 6,
+      "label": "contradiction",
+      "scores": {
+        "contradiction": 0.01586371830266984,
+        "entailment": 0.008510883400471044,
+        "neutral": 0.975625398296859
+      }
+    },
+    {
+      "topic": 6,
+      "label": "neutral",
+      "scores": {
+        "contradiction": 0.003618911954174935,
+        "entailment": 0.001691135562220029,
+        "neutral": 0.994689952483605
+      }
+    },
+    {
+      "topic": 7,
+      "label": "entailment",
+      "scores": {
+        "contradiction": 0.0470809343119884,
+        "entailment": 0.932049946659487,
+        "neutral": 0.020869119028524594
+      }
+    },
+    {
+      "topic": 7,
+      "label": "contradiction",
+      "scores": {
+        "contradiction": 0.7369597535141079,
+        "entailment": 0.19857897755601076,
+        "neutral": 0.06446126892988135
+      }
+    },
+    {
+      "topic": 7,
+      "label": "neutral",
+      "scores": {
+        "contradiction": 0.0922527872241362,
+        "entailment": 0.07052403330616899,
+        "neutral": 0.8372231794696948
+      }
+    },
+    {
+      "topic": 8,
+      "label": "entailment",
+      "scores": {
+        "contradiction": 0.7927690382454449,
+        "entailment": 0.16576909271050552,
+        "neutral": 0.04146186904404964
+      }
+    },
+    {
+      "topic": 8,
+      "label": "contradiction",
+      "scores": {
+        "contradiction": 0.8955616654455363,
+        "entailment": 0.09544282790590058,
+        "neutral": 0.008995506648563075
+      }
+    },
+    {
+      "topic": 8,
+      "label": "neutral",
+      "scores": {
+        "contradiction": 0.04970007920500044,
+        "entailment": 0.009281652520193941,
+        "neutral": 0.9410182682748056
+      }
+    },
+    {
+      "topic": 9,
+      "label": "entailment",
+      "scores": {
+        "contradiction": 0.0010856722698081662,
+        "entailment": 0.9935742932157383,
+        "neutral": 0.005340034514453521
+      }
+    },
+    {
+      "topic": 9,
+      "label": "contradiction",
+      "scores": {
+        "contradiction": 0.8779202942341525,
+        "entailment": 0.01639485182325722,
+        "neutral": 0.10568485394259018
+      }
+    },
+    {
+      "topic": 9,
+      "label": "neutral",
+      "scores": {
+        "contradiction": 0.00854018279386304,
+        "entailment": 0.0019456889741529886,
+        "neutral": 0.989514128231984
+      }
+    },
+    {
+      "topic": 10,
+      "label": "entailment",
+      "scores": {
+        "contradiction": 0.0013736723139541366,
+        "entailment": 0.7391554758260775,
+        "neutral": 0.25947085185996827
+      }
+    },
+    {
+      "topic": 10,
+      "label": "contradiction",
+      "scores": {
+        "contradiction": 0.8952873086291362,
+        "entailment": 0.009851631006485317,
+        "neutral": 0.09486106036437844
+      }
+    },
+    {
+      "topic": 10,
+      "label": "neutral",
+      "scores": {
+        "contradiction": 0.0013763617451858058,
+        "entailment": 0.012280795377192065,
+        "neutral": 0.9863428428776221
+      }
+    },
+    {
+      "topic": 11,
+      "label": "entailment",
+      "scores": {
+        "contradiction": 0.0010386450643531564,
+        "entailment": 0.9915952626296195,
+        "neutral": 0.007366092306027449
+      }
+    },
+    {
+      "topic": 11,
+      "label": "contradiction",
+      "scores": {
+        "contradiction": 0.9901176850371882,
+        "entailment": 0.0014355857874159832,
+        "neutral": 0.008446729175395642
+      }
+    },
+    {
+      "topic": 11,
+      "label": "neutral",
+      "scores": {
+        "contradiction": 0.04207610872254575,
+        "entailment": 0.002511741699559085,
+        "neutral": 0.9554121495778951
+      }
+    }
+  ],
+  "validation": [
+    {
+      "topic": 0,
+      "label": "entailment",
+      "scores": {
+        "contradiction": 0.01968585223829753,
+        "entailment": 0.9065232348638551,
+        "neutral": 0.07379091289784749
+      }
+    },
+    {
+      "topic": 0,
+      "label": "contradiction",
+      "scores": {
+        "contradiction": 0.9960057843814099,
+        "entailment": 0.0014566373638116663,
+        "neutral": 0.0025375782547784856
+      }
+    },
+    {
+      "topic": 0,
+      "label": "neutral",
+      "scores": {
+        "contradiction": 0.023800280403333592,
+        "entailment": 0.011792911356275384,
+        "neutral": 0.9644068082403909
+      }
+    },
+    {
+      "topic": 1,
+      "label": "entailment",
+      "scores": {
+        "contradiction": 0.0017340600487746548,
+        "entailment": 0.9906030740187279,
+        "neutral": 0.007662865932497487
+      }
+    },
+    {
+      "topic": 1,
+      "label": "contradiction",
+      "scores": {
+        "contradiction": 0.529063924957938,
+        "entailment": 0.250014957570159,
+        "neutral": 0.22092111747190307
+      }
+    },
+    {
+      "topic": 1,
+      "label": "neutral",
+      "scores": {
+        "contradiction": 0.008260591145505628,
+        "entailment": 0.013731945833796647,
+        "neutral": 0.9780074630206976
+      }
+    },
+    {
+      "topic": 2,
+      "label": "entailment",
+      "scores": {
+        "contradiction": 0.37033194481927667,
+        "entailment": 0.4480906807415141,
+        "neutral": 0.1815773744392091
+      }
+    },
+    {
+      "topic": 2,
+      "label": "contradiction",
+      "scores": {
+        "contradiction": 0.9011546058030986,
+        "entailment": 0.07868593883482321,
+        "neutral": 0.020159455362078343
+      }
+    },
+    {
+      "topic": 2,
+      "label": "neutral",
+      "scores": {
+        "contradiction": 0.006614282470581843,
+        "entailment": 0.0024646240654200287,
+        "neutral": 0.9909210934639981
+      }
+    },
+    {
+      "topic": 3,
+      "label": "entailment",
+      "scores": {
+        "contradiction": 0.01795788072488997,
+        "entailment": 0.9357259247111542,
+        "neutral": 0.04631619456395579
+      }
+    },
+    {
+      "topic": 3,
+      "label": "contradiction",
+      "scores": {
+        "contradiction": 0.9769371173150098,
+        "entailment": 0.010208506165636967,
+        "neutral": 0.012854376519353186
+      }
+    },
+    {
+      "topic": 3,
+      "label": "neutral",
+      "scores": {
+        "contradiction": 0.20137087909710044,
+        "entailment": 0.014262877753750193,
+        "neutral": 0.7843662431491494
+      }
+    },
+    {
+      "topic": 4,
+      "label": "entailment",
+      "scores": {
+        "contradiction": 0.3931380573809954,
+        "entailment": 0.20971989539280259,
+        "neutral": 0.39714204722620194
+      }
+    },
+    {
+      "topic": 4,
+      "label": "contradiction",
+      "scores": {
+        "contradiction": 0.13765992610129232,
+        "entailment": 0.37227454686113615,
+        "neutral": 0.4900655270375715
+      }
+    },
+    {
+      "topic": 4,
+      "label": "neutral",
+      "scores": {
+        "contradiction": 0.0026239449175214187,
+        "entailment": 0.004198653606004933,
+        "neutral": 0.9931774014764737
+      }
+    },
+    {
+      "topic": 5,
+      "label": "entailment",
+      "scores": {
+        "contradiction": 0.0006581394274314908,
+        "entailment": 0.9884518418956716,
+        "neutral": 0.010890018676896731
+      }
+    },
+    {
+      "topic": 5,
+      "label": "contradiction",
+      "scores": {
+        "contradiction": 0.9798425999644766,
+        "entailment": 0.0022569661270920647,
+        "neutral": 0.017900433908431324
+      }
+    },
+    {
+      "topic": 5,
+      "label": "neutral",
+      "scores": {
+        "contradiction": 0.42071488381676375,
+        "entailment": 0.008279314131048125,
+        "neutral": 0.5710058020521881
+      }
+    },
+    {
+      "topic": 6,
+      "label": "entailment",
+      "scores": {
+        "contradiction": 0.0010702505876777314,
+        "entailment": 0.9915953830556398,
+        "neutral": 0.007334366356682762
+      }
+    },
+    {
+      "topic": 6,
+      "label": "contradiction",
+      "scores": {
+        "contradiction": 0.9888053512506116,
+        "entailment": 0.0052517174716477585,
+        "neutral": 0.005942931277740693
+      }
+    },
+    {
+      "topic": 6,
+      "label": "neutral",
+      "scores": {
+        "contradiction": 0.004074773109281972,
+        "entailment": 0.0016494578627059334,
+        "neutral": 0.9942757690280122
+      }
+    },
+    {
+      "topic": 7,
+      "label": "entailment",
+      "scores": {
+        "contradiction": 0.0012504187032299522,
+        "entailment": 0.9880574936436237,
+        "neutral": 0.010692087653146226
+      }
+    },
+    {
+      "topic": 7,
+      "label": "contradiction",
+      "scores": {
+        "contradiction": 0.9886292673837512,
+        "entailment": 0.003591977872810296,
+        "neutral": 0.007778754743438541
+      }
+    },
+    {
+      "topic": 7,
+      "label": "neutral",
+      "scores": {
+        "contradiction": 0.03841745109580565,
+        "entailment": 0.003207504737410704,
+        "neutral": 0.9583750441667837
+      }
+    },
+    {
+      "topic": 8,
+      "label": "entailment",
+      "scores": {
+        "contradiction": 0.0029584902609212285,
+        "entailment": 0.9540120029683065,
+        "neutral": 0.04302950677077223
+      }
+    },
+    {
+      "topic": 8,
+      "label": "contradiction",
+      "scores": {
+        "contradiction": 0.9977887227164172,
+        "entailment": 0.0004165568680988909,
+        "neutral": 0.0017947204154839613
+      }
+    },
+    {
+      "topic": 8,
+      "label": "neutral",
+      "scores": {
+        "contradiction": 0.008269254842610072,
+        "entailment": 0.03784870486906109,
+        "neutral": 0.9538820402883288
+      }
+    },
+    {
+      "topic": 9,
+      "label": "entailment",
+      "scores": {
+        "contradiction": 0.9847551126325323,
+        "entailment": 0.008495766426096304,
+        "neutral": 0.006749120941371436
+      }
+    },
+    {
+      "topic": 9,
+      "label": "contradiction",
+      "scores": {
+        "contradiction": 0.16214895371960386,
+        "entailment": 0.08965232863560982,
+        "neutral": 0.7481987176447864
+      }
+    },
+    {
+      "topic": 9,
+      "label": "neutral",
+      "scores": {
+        "contradiction": 0.015315021566119436,
+        "entailment": 0.13684392431916143,
+        "neutral": 0.8478410541147191
+      }
+    },
+    {
+      "topic": 10,
+      "label": "entailment",
+      "scores": {
+        "contradiction": 0.009737926555157924,
+        "entailment": 0.8642885502152693,
+        "neutral": 0.1259735232295729
+      }
+    },
+    {
+      "topic": 10,
+      "label": "contradiction",
+      "scores": {
+        "contradiction": 0.06758330119559845,
+        "entailment": 0.0058991349950034844,
+        "neutral": 0.926517563809398
+      }
+    },
+    {
+      "topic": 10,
+      "label": "neutral",
+      "scores": {
+        "contradiction": 0.05049096723998228,
+        "entailment": 0.002625866719896843,
+        "neutral": 0.9468831660401209
+      }
+    },
+    {
+      "topic": 11,
+      "label": "entailment",
+      "scores": {
+        "contradiction": 0.015854146350636877,
+        "entailment": 0.9590886200850625,
+        "neutral": 0.02505723356430072
+      }
+    },
+    {
+      "topic": 11,
+      "label": "contradiction",
+      "scores": {
+        "contradiction": 0.8892335696053746,
+        "entailment": 0.10331752147486807,
+        "neutral": 0.007448908919757414
+      }
+    },
+    {
+      "topic": 11,
+      "label": "neutral",
+      "scores": {
+        "contradiction": 0.00952627765421677,
+        "entailment": 0.0015348407086197646,
+        "neutral": 0.9889388816371636
+      }
+    }
+  ],
+  "heldout": [
+    {
+      "topic": 0,
+      "label": "entailment",
+      "scores": {
+        "contradiction": 0.04250997969246919,
+        "entailment": 0.7681316395935955,
+        "neutral": 0.1893583807139352
+      }
+    },
+    {
+      "topic": 0,
+      "label": "contradiction",
+      "scores": {
+        "contradiction": 0.983431049213151,
+        "entailment": 0.0022472745752409166,
+        "neutral": 0.014321676211607928
+      }
+    },
+    {
+      "topic": 0,
+      "label": "neutral",
+      "scores": {
+        "contradiction": 0.006583991748016305,
+        "entailment": 0.0014292674471329677,
+        "neutral": 0.9919867408048507
+      }
+    },
+    {
+      "topic": 1,
+      "label": "entailment",
+      "scores": {
+        "contradiction": 0.04109585269455569,
+        "entailment": 0.8598012205765291,
+        "neutral": 0.0991029267289151
+      }
+    },
+    {
+      "topic": 1,
+      "label": "contradiction",
+      "scores": {
+        "contradiction": 0.9846789104445159,
+        "entailment": 0.008792072990483511,
+        "neutral": 0.006529016565000433
+      }
+    },
+    {
+      "topic": 1,
+      "label": "neutral",
+      "scores": {
+        "contradiction": 0.004028993620670197,
+        "entailment": 0.0016043484517735205,
+        "neutral": 0.9943666579275564
+      }
+    },
+    {
+      "topic": 2,
+      "label": "entailment",
+      "scores": {
+        "contradiction": 0.013865049404854656,
+        "entailment": 0.9548661271337018,
+        "neutral": 0.03126882346144359
+      }
+    },
+    {
+      "topic": 2,
+      "label": "contradiction",
+      "scores": {
+        "contradiction": 0.9983554178177021,
+        "entailment": 0.0002551567083685056,
+        "neutral": 0.0013894254739293943
+      }
+    },
+    {
+      "topic": 2,
+      "label": "neutral",
+      "scores": {
+        "contradiction": 0.9366651167723522,
+        "entailment": 0.0013434315279381441,
+        "neutral": 0.0619914516997095
+      }
+    },
+    {
+      "topic": 3,
+      "label": "entailment",
+      "scores": {
+        "contradiction": 0.005073439683717919,
+        "entailment": 0.9738770569590838,
+        "neutral": 0.02104950335719824
+      }
+    },
+    {
+      "topic": 3,
+      "label": "contradiction",
+      "scores": {
+        "contradiction": 0.9464034679446985,
+        "entailment": 0.003172005651407193,
+        "neutral": 0.050424526403894304
+      }
+    },
+    {
+      "topic": 3,
+      "label": "neutral",
+      "scores": {
+        "contradiction": 0.019514853955053056,
+        "entailment": 0.003853025417128497,
+        "neutral": 0.9766321206278183
+      }
+    },
+    {
+      "topic": 4,
+      "label": "entailment",
+      "scores": {
+        "contradiction": 0.001588368702106153,
+        "entailment": 0.9906858115056161,
+        "neutral": 0.007725819792277781
+      }
+    },
+    {
+      "topic": 4,
+      "label": "contradiction",
+      "scores": {
+        "contradiction": 0.9711922828810726,
+        "entailment": 0.008045771848533225,
+        "neutral": 0.02076194527039429
+      }
+    },
+    {
+      "topic": 4,
+      "label": "neutral",
+      "scores": {
+        "contradiction": 0.39651639068127026,
+        "entailment": 0.04463563758633194,
+        "neutral": 0.5588479717323978
+      }
+    },
+    {
+      "topic": 5,
+      "label": "entailment",
+      "scores": {
+        "contradiction": 0.7917060374873217,
+        "entailment": 0.18010412681940047,
+        "neutral": 0.028189835693277696
+      }
+    },
+    {
+      "topic": 5,
+      "label": "contradiction",
+      "scores": {
+        "contradiction": 0.8524192027443814,
+        "entailment": 0.022005613697139007,
+        "neutral": 0.1255751835584796
+      }
+    },
+    {
+      "topic": 5,
+      "label": "neutral",
+      "scores": {
+        "contradiction": 0.003149004638669191,
+        "entailment": 0.004832331669990503,
+        "neutral": 0.9920186636913404
+      }
+    },
+    {
+      "topic": 6,
+      "label": "entailment",
+      "scores": {
+        "contradiction": 0.000792849230049502,
+        "entailment": 0.990835084836343,
+        "neutral": 0.008372065933607425
+      }
+    },
+    {
+      "topic": 6,
+      "label": "contradiction",
+      "scores": {
+        "contradiction": 0.9926027779683588,
+        "entailment": 0.0005799282975756125,
+        "neutral": 0.0068172937340654416
+      }
+    },
+    {
+      "topic": 6,
+      "label": "neutral",
+      "scores": {
+        "contradiction": 0.025919029976322457,
+        "entailment": 0.015081306805505595,
+        "neutral": 0.9589996632181719
+      }
+    },
+    {
+      "topic": 7,
+      "label": "entailment",
+      "scores": {
+        "contradiction": 0.04129393622244242,
+        "entailment": 0.043842918343835406,
+        "neutral": 0.9148631454337222
+      }
+    },
+    {
+      "topic": 7,
+      "label": "contradiction",
+      "scores": {
+        "contradiction": 0.20495023174497023,
+        "entailment": 0.2929906328808365,
+        "neutral": 0.5020591353741932
+      }
+    },
+    {
+      "topic": 7,
+      "label": "neutral",
+      "scores": {
+        "contradiction": 0.004141512754507823,
+        "entailment": 0.0016161681963004697,
+        "neutral": 0.9942423190491918
+      }
+    },
+    {
+      "topic": 8,
+      "label": "entailment",
+      "scores": {
+        "contradiction": 0.10220814486526075,
+        "entailment": 0.8047525040002399,
+        "neutral": 0.09303935113449915
+      }
+    },
+    {
+      "topic": 8,
+      "label": "contradiction",
+      "scores": {
+        "contradiction": 0.6045016532918258,
+        "entailment": 0.35686069859669906,
+        "neutral": 0.03863764811147516
+      }
+    },
+    {
+      "topic": 8,
+      "label": "neutral",
+      "scores": {
+        "contradiction": 0.07034228306699526,
+        "entailment": 0.004429125826621104,
+        "neutral": 0.9252285911063838
+      }
+    },
+    {
+      "topic": 9,
+      "label": "entailment",
+      "scores": {
+        "contradiction": 0.005343910151331946,
+        "entailment": 0.9880891014201162,
+        "neutral": 0.006566988428551899
+      }
+    },
+    {
+      "topic": 9,
+      "label": "contradiction",
+      "scores": {
+        "contradiction": 0.7886935749102274,
+        "entailment": 0.18755031724694496,
+        "neutral": 0.02375610784282765
+      }
+    },
+    {
+      "topic": 9,
+      "label": "neutral",
+      "scores": {
+        "contradiction": 0.01465499161372312,
+        "entailment": 0.001952180181081183,
+        "neutral": 0.9833928282051956
+      }
+    },
+    {
+      "topic": 10,
+      "label": "entailment",
+      "scores": {
+        "contradiction": 0.0012643367669967647,
+        "entailment": 0.9920002568145553,
+        "neutral": 0.006735406418447759
+      }
+    },
+    {
+      "topic": 10,
+      "label": "contradiction",
+      "scores": {
+        "contradiction": 0.9733103757685372,
+        "entailment": 0.0183823036666345,
+        "neutral": 0.008307320564828273
+      }
+    },
+    {
+      "topic": 10,
+      "label": "neutral",
+      "scores": {
+        "contradiction": 0.005184493256070165,
+        "entailment": 0.001804767171009306,
+        "neutral": 0.9930107395729205
+      }
+    },
+    {
+      "topic": 11,
+      "label": "entailment",
+      "scores": {
+        "contradiction": 0.1774130970672699,
+        "entailment": 0.727352002314971,
+        "neutral": 0.09523490061775906
+      }
+    },
+    {
+      "topic": 11,
+      "label": "contradiction",
+      "scores": {
+        "contradiction": 0.3165153485309992,
+        "entailment": 0.12412683989601651,
+        "neutral": 0.5593578115729843
+      }
+    },
+    {
+      "topic": 11,
+      "label": "neutral",
+      "scores": {
+        "contradiction": 0.006878027692616476,
+        "entailment": 0.0019773874241767533,
+        "neutral": 0.9911445848832067
+      }
+    },
+    {
+      "topic": 12,
+      "label": "entailment",
+      "scores": {
+        "contradiction": 0.005832070225117637,
+        "entailment": 0.7362314001836736,
+        "neutral": 0.25793652959120866
+      }
+    },
+    {
+      "topic": 12,
+      "label": "contradiction",
+      "scores": {
+        "contradiction": 0.9983263875058968,
+        "entailment": 0.0004972268130931782,
+        "neutral": 0.001176385681010037
+      }
+    },
+    {
+      "topic": 12,
+      "label": "neutral",
+      "scores": {
+        "contradiction": 0.2544906920050867,
+        "entailment": 0.06140697476806321,
+        "neutral": 0.6841023332268501
+      }
+    },
+    {
+      "topic": 13,
+      "label": "entailment",
+      "scores": {
+        "contradiction": 0.1689462941205628,
+        "entailment": 0.7907249762266233,
+        "neutral": 0.040328729652813824
+      }
+    },
+    {
+      "topic": 13,
+      "label": "contradiction",
+      "scores": {
+        "contradiction": 0.6059639680219393,
+        "entailment": 0.33341151613224523,
+        "neutral": 0.060624515845815435
+      }
+    },
+    {
+      "topic": 13,
+      "label": "neutral",
+      "scores": {
+        "contradiction": 0.11595497253874809,
+        "entailment": 0.0041752318083843115,
+        "neutral": 0.8798697956528676
+      }
+    },
+    {
+      "topic": 14,
+      "label": "entailment",
+      "scores": {
+        "contradiction": 0.0012176327909340413,
+        "entailment": 0.9870587292275943,
+        "neutral": 0.011723637981471547
+      }
+    },
+    {
+      "topic": 14,
+      "label": "contradiction",
+      "scores": {
+        "contradiction": 0.9698867651854528,
+        "entailment": 0.013845909301586022,
+        "neutral": 0.01626732551296106
+      }
+    },
+    {
+      "topic": 14,
+      "label": "neutral",
+      "scores": {
+        "contradiction": 0.03531486233144599,
+        "entailment": 0.0011292892089452631,
+        "neutral": 0.9635558484596086
+      }
+    },
+    {
+      "topic": 15,
+      "label": "entailment",
+      "scores": {
+        "contradiction": 0.0020250326838197833,
+        "entailment": 0.9777453524466043,
+        "neutral": 0.020229614869575866
+      }
+    },
+    {
+      "topic": 15,
+      "label": "contradiction",
+      "scores": {
+        "contradiction": 0.9929793452475532,
+        "entailment": 0.0031155176904567867,
+        "neutral": 0.0039051370619899444
+      }
+    },
+    {
+      "topic": 15,
+      "label": "neutral",
+      "scores": {
+        "contradiction": 0.7029220863586495,
+        "entailment": 0.0030817408836563203,
+        "neutral": 0.29399617275769424
+      }
+    }
+  ]
+}

@@ -11,7 +11,7 @@
 | 6 — Testing and benchmarks | Failure-injection tests and historical 102-case CPU comparison with fixed baselines and ablations. |
 | 7 — Deployment and demo | Packaged Compose launch, hosted container and OCR smoke tests, and reproducible local provider demonstrations. |
 
-The final change checks generated quotes against the actual cached evidence on the executed graph. Its regression case uses a real retrieved source and injects a false statement with a valid citation, then verifies that the engine replans to an extractive answer. Quote checks establish attribution to a retrieved chunk. Independent semantic entailment, general factual verification and representative calibration are future research.
+The final change checks generated quotes against the actual cached evidence on the executed graph. Its regression case uses a real retrieved source and injects a false statement with a valid citation, then verifies that the engine replans to an extractive answer. Quote checks establish attribution to a retrieved chunk. The follow-up adds independent semantic entailment for cited claims and validates broader calibration. General factual verification and representative production calibration remain research limits. See the [requirement-by-requirement audit](REQUIREMENTS_AUDIT.md).
 
 The vision route shares the PNG validation and budget limits of the existing API. The llama.cpp request uses the bounded loopback HTTP transport with environment proxies and redirects disabled. Attachment data stays in request memory. Graph retries remain bounded by the request's deadline and revision budget.
 

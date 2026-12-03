@@ -53,3 +53,18 @@ def test_api_annotation_is_opt_in_and_does_not_change_routing(tmp_path, monkeypa
         assert result["verification"]["confidence"] != 0.61
         tool = client.post("/v1/inference", json={"text": "Calculate: 6 * 7"}).json()
         assert "calibrated_probability" not in tool["verification"]
+
+
+def test_multi_scope_calibration_bundle_and_logistic_bounds(tmp_path):
+    lexical = Calibration("knowledge", 0.0, ((1.0, 0.71),))
+    semantic = Calibration("semantic_entailment", 0.0, (), "logistic-v1", 2.0, 0.0)
+    report = tmp_path / "multi.json"
+    report.write_text(json.dumps({"calibrations": [lexical.json(), semantic.json()]}))
+    mappings = Calibration.load_many(report)
+    assert mappings == {"knowledge": lexical, "semantic_entailment": semantic}
+    assert semantic.predict("knowledge", 0.9) is None
+    assert semantic.predict("semantic_entailment", 0.5) == 0.5
+    assert semantic.predict("semantic_entailment", 5e-324) == 0
+    report.write_text(json.dumps({"calibrations": [lexical.json(), lexical.json()]}))
+    with pytest.raises(ValueError, match="duplicate_calibration_task"):
+        Calibration.load_many(report)

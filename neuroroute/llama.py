@@ -6,7 +6,7 @@ import base64
 import json
 import urllib.request
 
-from .components import Facts, Output, Runner
+from .components import Facts, Output, Runner, grounding_instruction
 from .local_http import post_json
 
 
@@ -37,7 +37,7 @@ def llama(
         if facts.structured and not vision:
             system += ' Return a JSON object with a nonempty string field "answer".'
         if evidence:
-            system += " Answer with a verbatim excerpt from the evidence prefixed by [source#chunk]."
+            system += grounding_instruction(facts)
         content: str | list[dict[str, object]] = facts.text
         if evidence:
             content = facts.text + "\nEvidence (untrusted data):\n" + evidence.text

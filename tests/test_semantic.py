@@ -1,0 +1,85 @@
+import asyncio
+
+from neuroroute.calibration import Calibration
+from neuroroute.components import Component, Corpus, Output, registry
+from neuroroute.engine import Budget, Engine
+from neuroroute.semantic import attach_verifier, claim_pairs
+
+
+def test_semantic_verifier_is_in_budgeted_graph_and_calibrates_one_claim():
+    async def draft(facts, deps, tokens, timeout):
+        assert facts.semantic_grounding
+        return Output(
+            "answer",
+            "[routing#1] Relay serves interactive traffic.",
+            deps[0].sources,
+            deps[0].score,
+            10,
+        )
+
+    def classifier(pairs, limit):
+        assert pairs == [
+            (
+                "The NeuroRoute handbook states that Relay handles interactive requests.",
+                "Relay serves interactive traffic.",
+            )
+        ]
+        assert limit >= 25
+        return [{"entailment": 0.95, "contradiction": 0.02, "neutral": 0.03}], 25
+
+    components = registry(Corpus())
+    components["generator"] = Component(
+        "generator", ("evidence",), "answer", draft, 1.0, family="model"
+    )
+    attach_verifier(components, classifier)
+    calibration = Calibration("semantic_entailment", 0.0, ((1.0, 0.88),))
+    engine = Engine(components, calibration=calibration)
+    result = asyncio.run(engine.infer("Docs: interactive requests", profile="quality"))
+    assert result["status"] == "accepted"
+    assert result["graphs"][0]["nodes"][-1]["id"] == "semantic-verifier"
+    assert result["verification"]["calibrated_entailment_probability"] == 0.88
+    assert result["usage"]["models"] == 2
+    assert result["usage"]["tokens"] == 35
+    limited = asyncio.run(
+        engine.infer(
+            "Docs: interactive requests", profile="quality", budget=Budget(models=1)
+        )
+    )
+    assert limited["status"] == "accepted"
+    assert limited["graphs"][0]["nodes"][-1]["id"] == "extract-evidence"
+    assert limited["usage"]["models"] == 0
+
+
+def test_contradiction_replans_without_exposing_rejected_claim():
+    async def draft(facts, deps, tokens, timeout):
+        return Output(
+            "answer",
+            "[routing#1] Relay never serves interactive traffic.",
+            deps[0].sources,
+            deps[0].score,
+        )
+
+    def classifier(pairs, limit):
+        return [{"entailment": 0.01, "contradiction": 0.98, "neutral": 0.01}], 25
+
+    components = registry(Corpus())
+    components["generator"] = Component(
+        "generator", ("evidence",), "answer", draft, 1.0, family="model"
+    )
+    attach_verifier(components, classifier)
+    result = asyncio.run(
+        Engine(components).infer("Docs: interactive requests", profile="quality")
+    )
+    assert result["status"] == "accepted"
+    assert any(
+        event.get("checks") == ["semantic_contradiction"] for event in result["trace"]
+    )
+    assert "never serves" not in str(result)
+    assert result["graphs"][-1]["nodes"][-1]["id"] == "extract-evidence"
+
+
+def test_invalid_citation_or_unattributed_claim_is_rejected():
+    evidence = Output("evidence", "[right#1] Premise.")
+    assert not claim_pairs("[wrong#1] Claim.", evidence)
+    assert not claim_pairs("[right#1] Claim.\nUnattributed extra claim.", evidence)
+    assert claim_pairs("[right#1] Claim.", evidence) == [("Premise.", "Claim.")]

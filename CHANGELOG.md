@@ -4,6 +4,8 @@
 
 ### Added
 
+- Budgeted independent ONNX entailment verification, multi-scope calibration reports and a requirement-by-requirement audit.
+
 - Optional PNG visual question answering and executed-evidence quote checks for grounded model responses.
 
 - Opt-in lexical confidence calibration with held-out Brier and calibration-error reporting.

@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import asyncio
 import json
-import re
 import time
 import uuid
 from collections.abc import Callable
@@ -12,14 +11,13 @@ from dataclasses import asdict, dataclass, field, replace
 from itertools import product
 
 from .calibration import Calibration
-from .components import Component, Facts, Output, analyze
+from .components import CITATION, Component, Facts, Output, analyze
 
 PROFILES = {
     "speed": (0.50, 0.55, 0.65),
     "balanced": (0.23, 0.25, 0.72),
     "quality": (0.08, 0.07, 0.80),
 }
-CITATION = re.compile(r"\[([A-Za-z0-9_-]+#\d+)\]")
 
 
 @dataclass(frozen=True)
@@ -119,7 +117,12 @@ def candidates(facts: Facts, registry: dict[str, Component]) -> list[Graph]:
         for component in registry.values():
             if component.output != kind or component.id in visited:
                 continue
-            if kind == "answer" and required != set(component.inputs):
+            needs = (
+                component.inputs
+                if component.requirements is None
+                else component.requirements
+            )
+            if kind == "answer" and required != set(needs):
                 continue
             options = [
                 resolve(kind, set(), visited | {component.id})
@@ -327,6 +330,8 @@ def verify(
         cited = set(CITATION.findall(answer))
         if not cited or not cited <= set(output.sources):
             return 0, ["invalid_citations"]
+        if output.verification_issue:
+            return 0, [output.verification_issue]
         if output.score < 0.23:
             return 0.45, ["weak_retrieval_match"]
         if grounding is not None and not quotes_match_sources(answer, grounding):
@@ -346,11 +351,15 @@ class Engine:
         self,
         registry: dict[str, Component],
         history: History | None = None,
-        calibration: Calibration | None = None,
+        calibration: Calibration | dict[str, Calibration] | None = None,
     ) -> None:
         self.registry = registry
         self.history = {} if history is None else history
-        self.calibration = calibration
+        self.calibrations = (
+            {calibration.task: calibration}
+            if isinstance(calibration, Calibration)
+            else calibration or {}
+        )
 
     async def infer(
         self,
@@ -482,15 +491,34 @@ class Engine:
                 "status": "passed" if accepted else "failed",
                 "confidence": round(confidence, 4),
                 "checks": checks,
+                "next_action": "accept"
+                if accepted
+                else "replan"
+                if attempt + 1 < count and options
+                else "abstain",
                 "sources": output.sources,
             }
+            if output.semantic_entailment is not None:
+                verification["semantic_entailment"] = round(
+                    output.semantic_entailment, 4
+                )
+                semantic_calibration = self.calibrations.get("semantic_entailment")
+                if output.semantic_claims == 1 and semantic_calibration is not None:
+                    probability = semantic_calibration.predict(
+                        "semantic_entailment", output.semantic_entailment
+                    )
+                    if probability is not None:
+                        verification["calibrated_entailment_probability"] = round(
+                            probability, 4
+                        )
+            lexical_calibration = self.calibrations.get(facts.task)
             if (
                 accepted
-                and self.calibration is not None
+                and lexical_calibration is not None
                 and graph[0].id in ("retrieve", "retrieve-wide")
                 and graph[-1].id == "extract-evidence"
             ):
-                probability = self.calibration.predict(facts.task, confidence)
+                probability = lexical_calibration.predict(facts.task, confidence)
                 if probability is not None:
                     verification["calibrated_probability"] = round(probability, 4)
             record(verification)

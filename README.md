@@ -42,3 +42,5 @@ coverage report -m
 Follow the [demo guide](docs/DEMO_GUIDE.md) to run real CPU inference. The [evaluation protocol](docs/EVALUATION_FRAMEWORK.md) describes reference scoring, fixed-model baselines and ablations. [Benchmark results](docs/BENCHMARK_RESULTS.md) records measured outcomes and limitations.
 
 [Architecture](docs/ARCHITECTURE.md) · [Implementation progress](docs/PROGRESS.md) · [Known limitations](docs/KNOWN_LIMITATIONS.md)
+
+See the [requirement-by-requirement audit](docs/REQUIREMENTS_AUDIT.md) for implementation evidence and open items.

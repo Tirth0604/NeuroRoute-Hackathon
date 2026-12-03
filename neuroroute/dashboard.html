@@ -75,6 +75,8 @@ function render(run) {
                      ["Model calls", usage.models], ["API cost", "$" + usage.estimated_api_cost_usd]];
     if (run.verification?.confidence !== undefined) entries.push(["Heuristic score", run.verification.confidence]);
     if (run.verification?.calibrated_probability !== undefined) entries.push(["Calibrated score", run.verification.calibrated_probability]);
+    if (run.verification?.semantic_entailment !== undefined) entries.push(["Entailment score", run.verification.semantic_entailment]);
+    if (run.verification?.calibrated_entailment_probability !== undefined) entries.push(["Calibrated entailment", run.verification.calibrated_entailment_probability]);
     for (const [label, value] of entries) {
       const item = node("div"); item.append(node("small", label), node("b", value)); el("metrics").append(item);
     }
