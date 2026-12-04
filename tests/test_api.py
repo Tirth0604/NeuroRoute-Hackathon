@@ -78,9 +78,11 @@ def test_auto_profile_routes_simple_complex_and_named_sources(tmp_path, monkeypa
         assert easy["graphs"][0]["rationale"]["profile"] == "speed"
         assert easy["graphs"][0]["nodes"][-1]["model_name"] == "small.gguf"
         assert harder["graphs"][0]["nodes"][-1]["model_name"] == "large.gguf"
-        assert easy["reason"] == "answer_released_unverified"
-        assert easy["verification"]["status"] == "unverified"
-        assert easy["verification"]["confidence"] is None
+        # Two agreeing samples from the small model pass the self-check.
+        assert easy["reason"] == "verification_threshold_met"
+        assert easy["verification"]["method"] == "self_consistency"
+        assert easy["verification"]["confidence"] == 1
+        assert easy["usage"]["models"] == 2 and len(easy["graphs"]) == 1
         assert "test-weights" not in str(easy)
         assert (
             client.post(
@@ -95,7 +97,7 @@ def test_auto_profile_routes_simple_complex_and_named_sources(tmp_path, monkeypa
             event.get("checks") == ["requested_source_missing"]
             for event in grounded["trace"]
         )
-        assert client.get("/v1/metrics").json()["verification_attempted"] == 2
+        assert client.get("/v1/metrics").json()["verification_attempted"] == 3
 
 
 def test_recovery_comparison_keeps_first_graph_and_isolates_history(tmp_path):

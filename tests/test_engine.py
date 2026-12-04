@@ -218,3 +218,57 @@ def test_directory_corpus_indexes_markdown_with_the_handbook(tmp_path):
         Engine(registry(corpus)).infer("Docs: when do pager rotations change?")
     )
     assert result["sources"] == ("guides-on-call#1",)
+
+
+def cascade_registry(small_answers, large_answer="Paris is the capital of France."):
+    calls = []
+    answers = iter(small_answers)
+
+    def provider(name, reply):
+        async def generate(facts, deps, tokens, timeout):
+            calls.append((name, facts.sample))
+            return Output("answer", reply() if callable(reply) else reply, tokens=10)
+
+        return generate
+
+    components = registry(
+        Corpus(),
+        providers=(
+            provider("small", lambda: next(answers)),
+            provider("large", large_answer),
+        ),
+    )
+    return components, calls
+
+
+def test_disagreeing_small_samples_escalate_to_the_larger_model():
+    components, calls = cascade_registry(["Paris.", "It is Lyon."])
+    result = asyncio.run(Engine(components).infer("What is the capital of France?"))
+    assert calls == [("small", 0), ("small", 1), ("large", 0)]
+    assert result["status"] == "accepted" and result["answer"].startswith("Paris")
+    assert result["graphs"][0]["rationale"]["strategy"] == "cascade"
+    assert result["graphs"][1]["nodes"][-1]["id"] == "model-1"
+    check = next(
+        event for event in result["trace"] if event.get("agreement") is not None
+    )
+    assert check["event"] == "self_check" and check["agreement"] == 0
+    assert result["usage"]["models"] == 3
+
+
+def test_agreeing_small_samples_stop_without_the_larger_model():
+    components, calls = cascade_registry(["Paris.", "The capital is Paris."])
+    result = asyncio.run(Engine(components).infer("What is the capital of France?"))
+    assert [name for name, _ in calls] == ["small", "small"]
+    assert result["verification"]["method"] == "self_consistency"
+    assert result["answer"] == "Paris."
+
+
+def test_cascade_needs_budget_for_the_check_and_escalation():
+    components, _ = cascade_registry(["Paris.", "Lyon."])
+    result = asyncio.run(
+        Engine(components).infer(
+            "What is the capital of France?", budget=Budget(models=2)
+        )
+    )
+    assert result["graphs"][0]["rationale"]["strategy"] == "utility"
+    assert "self_check" not in {event["event"] for event in result["trace"]}

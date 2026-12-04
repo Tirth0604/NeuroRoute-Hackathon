@@ -69,6 +69,9 @@ class Facts:
     provider_usage: ProviderUsage | None = None
     router: str = "rule"
     route_confidence: float | None = None
+    # 0 requests the provider's deterministic answer; other values request an
+    # independent sample with that seed, used by the self-consistency check.
+    sample: int = 0
 
     @property
     def domain(self) -> str:
@@ -512,7 +515,11 @@ def ollama(model: str) -> Runner:
             "system": instruction,
             "prompt": prompt,
             "stream": True,
-            "options": {"num_predict": tokens},
+            "options": {
+                "num_predict": tokens,
+                "temperature": 0.7 if facts.sample else 0,
+                "seed": facts.sample,
+            },
         }
         pieces: list[str] = []
         used = None

@@ -12,6 +12,7 @@
 
 ### Added
 
+- Escalate easy open-ended requests from the smallest model to a stronger one when two samples of the small model disagree. The default model-call budget rises from 2 to 3 to cover the check.
 - Draw each execution graph as connected nodes laid out by dependency depth, show a confidence gauge against the profile's acceptance threshold, and label how the request was routed.
 - Index a folder of Markdown documents at startup with `NEUROROUTE_CORPUS_DIR`, and measure retrieval over the project documentation.
 - Add a 235-case natural-language evaluation without command prefixes, a rules-versus-learned routing comparison, and an accuracy-against-cost chart.

@@ -63,6 +63,7 @@ class Verification(BaseModel):
     confidence: float | None = None
     checks: list[str] | None = None
     next_action: str | None = None
+    method: str | None = None
     sources: tuple[str, ...] | None = None
     calibrated_probability: float | None = None
     semantic_entailment: float | None = None

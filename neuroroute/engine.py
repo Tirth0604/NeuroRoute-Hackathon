@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import re
 import time
 import uuid
 from collections.abc import Callable
@@ -13,6 +14,7 @@ from itertools import product
 from .calibration import Calibration
 from .components import (
     CITATION,
+    STOP,
     Component,
     Facts,
     Output,
@@ -36,7 +38,7 @@ class Budget:
     timeout_ms: int = 8000
     units: int = 20
     tokens: int = 2048
-    models: int = 2
+    models: int = 3
     tools: int = 2
     revisions: int = 2
 
@@ -183,6 +185,7 @@ def select(
     cached: dict[Graph, Output],
     history: History,
     extra_compute_weight: float = 0.0,
+    cascade: bool = False,
 ) -> tuple[Graph, float, dict[str, float | int | str]] | None:
     speed, cost, _ = PROFILES[profile]
     ranked = []
@@ -237,9 +240,29 @@ def select(
         )
     if not ranked:
         return None
-    graph, utility, quality, estimate, latency, risk, units, compute = max(
-        ranked, key=lambda item: item[1]
-    )
+    best = max(ranked, key=lambda item: item[1])
+    strategy = "utility"
+    if cascade:
+        # Start an easy open-ended request on the cheapest model when the budget
+        # also covers a self-check and one stronger model to escalate to.
+        models = sorted(
+            (item for item in ranked if registry[item[0][-1].id].family == "model"),
+            key=lambda item: item[6],
+        )
+        for item in models[:1]:
+            first = registry[item[0][-1].id]
+            stronger = [
+                other
+                for other in models
+                if registry[other[0][-1].id].quality > first.quality
+            ]
+            if stronger and ledger.fits(
+                [registry[node.id] for node in item[0]]
+                + [first]
+                + [registry[node.id] for node in stronger[0][0]]
+            ):
+                best, strategy = item, "cascade"
+    graph, utility, quality, estimate, latency, risk, units, compute = best
     return (
         graph,
         utility,
@@ -251,6 +274,7 @@ def select(
             "risk_penalty": round(risk, 4),
             "compute_units": units,
             "compute_penalty": round(compute, 4),
+            "strategy": strategy,
             "feasible_candidates": len(ranked),
             "budget_rejections": rejected,
             "history_observations": sum(
@@ -375,6 +399,82 @@ def quotes_match_sources(answer: str, evidence: tuple[Output, ...]) -> bool:
         if not quote or f" {quote} " not in f" {source} ":
             return False
     return bool(lines)
+
+
+TERMS = re.compile(r"[a-z0-9]+(?:\.[0-9]+)?")
+
+
+def agreement(first: str, second: str, structured: bool = False) -> float:
+    """Share of the shorter answer's content words that the other answer repeats."""
+
+    def terms(text: str) -> set[str]:
+        if structured:
+            try:
+                value = json.loads(text)
+            except ValueError:
+                value = None
+            if isinstance(value, dict):
+                text = str(value.get("answer", ""))
+        return {word for word in TERMS.findall(text.lower()) if word not in STOP}
+
+    left, right = terms(first), terms(second)
+    if not left or not right:
+        return 0.0
+    return len(left & right) / min(len(left), len(right))
+
+
+async def self_check(
+    component: Component,
+    facts: Facts,
+    first: Output,
+    ledger: Ledger,
+    emit: Event,
+) -> float | None:
+    """Sample the same model again and score agreement with its first answer."""
+    start = time.monotonic()
+    usage = ProviderUsage()
+    recorded = False
+    status = "failed"
+    score = None
+    emit({"event": "self_check", "component": component.id, "status": "running"})
+    try:
+        ledger.reserve(component)
+        timeout = min(component.timeout, ledger.remaining_ms() / 1000)
+        remaining = max(0, ledger.budget.tokens - ledger.tokens)
+        second = await asyncio.wait_for(
+            component.run(
+                replace(
+                    facts, sample=1, remaining_tokens=remaining, provider_usage=usage
+                ),
+                (),
+                min(384, max(1, remaining // 3)),
+                timeout,
+            ),
+            timeout,
+        )
+        if second.kind != "answer" or second.tokens < 0:
+            raise ValueError("invalid_output_contract")
+        ledger.charge(component, second.tokens)
+        recorded = True
+        score = agreement(first.text, second.text, facts.structured)
+        status = "succeeded"
+    except asyncio.TimeoutError:
+        status = "timed_out"
+    except (ArithmeticError, ValueError, OSError, KeyError, IndexError, TypeError):
+        status = "failed"
+    finally:
+        if not recorded:
+            ledger.charge(component, usage.reserved_tokens)
+        emit(
+            {
+                "event": "self_check",
+                "component": component.id,
+                "status": status,
+                "agreement": None if score is None else round(score, 4),
+                "elapsed_ms": round((time.monotonic() - start) * 1000, 3),
+            }
+        )
+    return score
 
 
 def verify(
@@ -560,6 +660,12 @@ class Engine:
                 reverse=facts.complexity >= 0.3,
             )[:1]
         count = budget.revisions + 1 if policy == "dynamic" else 1
+        cascade = (
+            policy == "dynamic"
+            and modality == "text"
+            and facts.task == "general"
+            and not facts.required
+        )
         for attempt in range(count):
             close_attempt()
             start = time.monotonic()
@@ -572,6 +678,7 @@ class Engine:
                 cache,
                 history,
                 extra_compute_weight=0.30 if prefer_light else 0,
+                cascade=cascade and attempt == 0,
             )
             planner_ms += (time.monotonic() - start) * 1000
             if selection is None:
@@ -667,6 +774,45 @@ class Engine:
                     }
                 )
                 continue
+            terminal = self.registry[graph[-1].id]
+            method = None
+            stronger = [
+                option
+                for option in options
+                if self.registry[option[-1].id].family == "model"
+                and self.registry[option[-1].id].quality > terminal.quality
+            ]
+            if (
+                policy == "dynamic"
+                and confidence is None
+                and checks == ["answer_correctness_unverified"]
+                and terminal.family == "model"
+                and not terminal.inputs
+                and attempt + 1 < count
+                and stronger
+                and ledger.fits(
+                    [terminal]
+                    + [
+                        self.registry[node.id]
+                        for node in min(
+                            stronger,
+                            key=lambda g: sum(self.registry[n.id].units for n in g),
+                        )
+                    ]
+                )
+            ):
+                score = await self_check(terminal, facts, output, ledger, record)
+                if score is not None:
+                    method = "self_consistency"
+                    confidence = score
+                    checks = (
+                        []
+                        if score >= PROFILES[profile][2]
+                        else ["self_consistency_low"]
+                    )
+                    if checks:
+                        # Escalate only to a model with a higher quality prior.
+                        options = stronger
             accepted = confidence is None or confidence >= PROFILES[profile][2]
             verification = {
                 "event": "verification",
@@ -682,6 +828,8 @@ class Engine:
                 else "abstain",
                 "sources": output.sources,
             }
+            if method:
+                verification["method"] = method
             if output.semantic_entailment is not None:
                 verification["semantic_entailment"] = round(
                     output.semantic_entailment, 4

@@ -57,8 +57,10 @@ def llama(
                 {"role": "user", "content": content},
             ],
             "max_tokens": output_limit,
-            "temperature": 0,
+            "temperature": 0.7 if facts.sample else 0,
         }
+        if facts.sample:
+            request["seed"] = facts.sample
         count = await post_json(
             port,
             "/v1/chat/completions/input_tokens",

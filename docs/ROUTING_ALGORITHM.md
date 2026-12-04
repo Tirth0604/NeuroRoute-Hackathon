@@ -16,4 +16,4 @@ while a permitted attempt remains:
 terminate with controlled abstention
 ```
 
-An absent capability produces no eligible graph. A valid graph can still exceed the remaining budget. Cycles, forward dependencies, missing components and incompatible contracts are invalid. The analyzer honours explicit command prefixes, then classifies other requests with a learned task, sensitivity and complexity model ([ADR 008](adr/ADR-008.md)). Modality still comes from explicit fields.
+An absent capability produces no eligible graph. A valid graph can still exceed the remaining budget. Cycles, forward dependencies, missing components and incompatible contracts are invalid. The analyzer honours explicit command prefixes, then classifies other requests with a learned task, sensitivity and complexity model ([ADR 008](adr/ADR-008.md)). Modality still comes from explicit fields. Under the dynamic policy, an easy open-ended request (complexity below 0.3) starts on the cheapest model when the budget also covers a self-check and a stronger model, and escalates when the two samples disagree ([ADR 009](adr/ADR-009.md)).
