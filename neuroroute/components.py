@@ -6,6 +6,7 @@ import ast
 import json
 import math
 import operator
+import os
 import re
 from collections import Counter
 from collections.abc import Awaitable, Callable
@@ -125,6 +126,10 @@ class Component:
     modalities: tuple[str, ...] = ("text",)
     requirements: tuple[str, ...] | None = None
     model_name: str | None = None
+    # Price applied to the tokens this component reports, for cost tracking.
+    usd_per_1k_tokens: float = 0.0
+    # Retrievers sharing an index and scoring return the same top matches.
+    retrieval_index: str | None = None
 
 
 EXPRESSION = re.compile(r"[0-9+*/%(). \-]+")
@@ -528,6 +533,22 @@ def installed_ollama_models() -> set[str]:
         return set()
 
 
+# Illustrative per-1k-token prices for the small and larger model tiers, used to
+# compare policies by cost. Override with NEUROROUTE_MODEL_PRICES (comma
+# separated, ascending tiers); set 0,0 to report only direct local API fees.
+DEFAULT_MODEL_PRICES = (0.0001, 0.0006)
+
+
+def model_prices() -> tuple[float, ...]:
+    configured = os.getenv("NEUROROUTE_MODEL_PRICES", "")
+    if not configured.strip():
+        return DEFAULT_MODEL_PRICES
+    prices = tuple(float(item) for item in configured.split(","))
+    if not prices or any(not math.isfinite(item) or item < 0 for item in prices):
+        raise ValueError("NEUROROUTE_MODEL_PRICES must be non-negative numbers")
+    return prices
+
+
 def registry(
     corpus: Corpus,
     models: tuple[str, ...] = (),
@@ -535,6 +556,7 @@ def registry(
     *,
     provider_names: tuple[str, ...] = (),
 ) -> dict[str, Component]:
+    prices = model_prices()
     components = [
         Component("calculator", (), "arithmetic", calculate, 1, family="tool"),
         Component("catalog", (), "record", lookup, 1, family="tool"),
@@ -561,8 +583,24 @@ def registry(
             compare_latency,
             1,
         ),
-        Component("retrieve", (), "evidence", retriever(corpus, 1), 0.75),
-        Component("retrieve-wide", (), "evidence", retriever(corpus, 3), 0.8, 4, 3),
+        Component(
+            "retrieve",
+            (),
+            "evidence",
+            retriever(corpus, 1),
+            0.75,
+            retrieval_index="lexical",
+        ),
+        Component(
+            "retrieve-wide",
+            (),
+            "evidence",
+            retriever(corpus, 3),
+            0.8,
+            4,
+            3,
+            retrieval_index="lexical",
+        ),
     ]
     for kind in ("arithmetic", "record", "evidence"):
         components.append(
@@ -591,6 +629,7 @@ def registry(
                     "model",
                     30,
                     model_name=name,
+                    usd_per_1k_tokens=prices[min(index, len(prices) - 1)],
                 )
             )
     return {component.id: component for component in components}

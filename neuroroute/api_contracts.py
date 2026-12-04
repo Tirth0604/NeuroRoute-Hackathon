@@ -150,6 +150,7 @@ class ComponentResponse(BaseModel):
     availability: str
     availability_basis: str
     estimated_api_cost_usd: float
+    usd_per_1k_tokens: float = 0.0
     resource_requirements: Resources
     input_schema: dict[str, JsonValue]
     output_schema: dict[str, JsonValue]

@@ -200,6 +200,7 @@ def create_app(path: Path | None = None, token: str | None = None) -> FastAPI:
                     450,
                     4,
                     timeout=12,
+                    retrieval_index="neural",
                 )
         command = os.getenv("NEUROROUTE_OCR_COMMAND")
         whisper_port = optional_port("NEUROROUTE_WHISPER_PORT")
@@ -508,6 +509,7 @@ def create_app(path: Path | None = None, token: str | None = None) -> FastAPI:
                 "availability": "registered",
                 "availability_basis": "startup_configuration_and_discovery",
                 "estimated_api_cost_usd": 0.0,
+                "usd_per_1k_tokens": item.usd_per_1k_tokens,
                 "resource_requirements": {
                     "compute_units": item.units,
                     "model_calls": int(item.family == "model"),

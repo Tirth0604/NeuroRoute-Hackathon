@@ -178,3 +178,30 @@ def test_timeout_and_fallback():
     assert time.monotonic() - start < 0.8
     assert result["answer"] == "fallback"
     assert any(event.get("status") == "timed_out" for event in result["trace"])
+
+
+def test_empty_retrieval_stops_without_trying_the_same_index_again():
+    result = infer("Docs: comets")
+    assert (result["status"], result["reason"]) == ("abstained", "no_matching_evidence")
+    assert len(result["graphs"]) == 1
+
+
+def test_full_policy_runs_the_most_expensive_graph():
+    result = infer("Docs: which tier handles interactive requests?", policy="full")
+    assert result["graphs"][0]["nodes"][0]["id"] == "retrieve-wide"
+    assert len(result["graphs"]) == 1
+
+
+def test_model_tokens_are_priced(monkeypatch):
+    async def generate(facts, deps, tokens, timeout):
+        return Output("answer", "A short answer.", tokens=200)
+
+    components = registry(Corpus())
+    components["generator"] = Component(
+        "generator", (), "answer", generate, 0.9, family="model", usd_per_1k_tokens=0.5
+    )
+    result = asyncio.run(Engine(components).infer("Write a letter"))
+    assert result["usage"]["estimated_api_cost_usd"] == 0.1
+    monkeypatch.setenv("NEUROROUTE_MODEL_PRICES", "0.001,-1")
+    with pytest.raises(ValueError):
+        registry(Corpus())

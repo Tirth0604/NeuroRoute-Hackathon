@@ -61,6 +61,11 @@ class Ledger:
     models: int = 0
     tools: int = 0
     tokens: int = 0
+    cost_usd: float = 0.0
+
+    def charge(self, component: Component, tokens: int) -> None:
+        self.tokens += tokens
+        self.cost_usd += tokens * component.usd_per_1k_tokens / 1000
 
     def remaining_ms(self) -> float:
         return max(0, self.budget.timeout_ms - (time.monotonic() - self.start) * 1000)
@@ -91,7 +96,7 @@ class Ledger:
             "tools": self.tools,
             "tokens": self.tokens,
             "elapsed_ms": round((time.monotonic() - self.start) * 1000, 3),
-            "estimated_api_cost_usd": 0.0,
+            "estimated_api_cost_usd": round(self.cost_usd, 8),
         }
 
 
@@ -298,7 +303,7 @@ async def execute(
             )
             if candidate.kind != component.output or candidate.tokens < 0:
                 raise ValueError("invalid_output_contract")
-            ledger.tokens += candidate.tokens
+            ledger.charge(component, candidate.tokens)
             recorded_usage = True
             if ledger.tokens > ledger.budget.tokens:
                 raise ValueError("token_budget_exceeded")
@@ -313,7 +318,7 @@ async def execute(
             status = "failed"
         finally:
             if not recorded_usage:
-                ledger.tokens += provider_usage.reserved_tokens
+                ledger.charge(component, provider_usage.reserved_tokens)
             emit(
                 {
                     "event": "node",
@@ -457,6 +462,7 @@ class Engine:
         planner_ms = 0.0
         attempt_usage: tuple[int, float, int] | None = None
         history = self.history if use_history else {}
+        exhausted: set[str] = set()
 
         def record(event: Outcome) -> None:
             trace.append(event)
@@ -540,6 +546,13 @@ class Engine:
                 key=lambda g: self.registry[g[-1].id].units,
                 reverse=policy == "strong",
             )[:1]
+        elif policy == "full":
+            # Fixed maximal pipeline: always the most expensive eligible graph.
+            options = sorted(
+                options,
+                key=lambda g: sum(self.registry[node.id].units for node in g),
+                reverse=True,
+            )[:1]
         elif policy == "static":
             options = sorted(
                 options,
@@ -563,7 +576,12 @@ class Engine:
             planner_ms += (time.monotonic() - start) * 1000
             if selection is None:
                 return finish(
-                    "abstained", "no_feasible_graph" if options else "no_eligible_graph"
+                    "abstained",
+                    "no_feasible_graph"
+                    if options
+                    else "no_matching_evidence"
+                    if exhausted
+                    else "no_eligible_graph",
                 )
             graph, utility, rationale = selection
             options.remove(graph)
@@ -590,6 +608,23 @@ class Engine:
             attempt_usage = attempt, start, ledger.models
             record(revision)
             output = await execute(graph, self.registry, ledger, facts, cache, record)
+            # A retriever that matched nothing means every retriever on the same
+            # index will too, so stop paying for graphs that depend on it.
+            provenance = paths(graph)
+            for node in graph:
+                index = self.registry[node.id].retrieval_index
+                found = cache.get(provenance[node.id])
+                if index and found is not None and not found.sources:
+                    exhausted.add(index)
+            if exhausted:
+                options = [
+                    option
+                    for option in options
+                    if not any(
+                        self.registry[node.id].retrieval_index in exhausted
+                        for node in option
+                    )
+                ]
             if output is None:
                 continue
             grounding = None
@@ -597,7 +632,6 @@ class Engine:
                 facts.required == ("evidence",)
                 and self.registry[graph[-1].id].family == "model"
             ):
-                provenance = paths(graph)
                 grounding = tuple(
                     cache[provenance[parent]] for parent in graph[-1].parents
                 )

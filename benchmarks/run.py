@@ -217,7 +217,12 @@ async def evaluate(
             "p95_ms": round(latencies[math.ceil(0.95 * len(rows)) - 1], 2),
             "mean_tokens": round(statistics.mean(item["tokens"] for item in usages), 2),
             "mean_units": round(statistics.mean(item["units"] for item in usages), 2),
-            "mean_cost_usd": 0.0,
+            "mean_cost_usd": round(
+                statistics.mean(item["estimated_api_cost_usd"] for item in usages), 8
+            ),
+            "total_cost_usd": round(
+                sum(item["estimated_api_cost_usd"] for item in usages), 8
+            ),
             "mean_nodes": round(
                 statistics.mean(
                     sum(len(graph["nodes"]) for graph in cast(list, result["graphs"]))
@@ -284,6 +289,7 @@ def main() -> None:
     if not 1 <= args.repeats <= 20:
         parser.error("--repeats must be between 1 and 20")
     dynamic = (
+        "full",
         "static",
         "dynamic-unverified",
         "dynamic-verified",
