@@ -10,6 +10,8 @@ NeuroRoute builds an inference graph for each request under a time, token, and c
 
 ## Results
 
+Requests need no command prefixes. A learned analyzer predicts the task, complexity and advice sensitivity. On 235 unprefixed requests it chose the correct route for **234**, against **100** for the original keyword rules. It recognised **23 of 25** personal advice requests, against none for the rules, and raised one false sensitivity flag in 210, against 11. End to end it scored **157/160** checkable outcomes, against **0/160** for the rules. Dynamic routing matched the always-run-everything pipeline with **19% fewer compute units**. [Natural-language results](BENCHMARK_RESULTS.md#natural-language-routing)
+
 On two 102-case CPU runs, dynamic routing scored **99/102** versus **92/102** for static routing with the same component registry. It used **27 versus 42 model calls** per round and averaged **107.38 and 94.06 ms** versus **182.75 and 159.63 ms**. Case scores include correct abstentions. On the same suite, verification without revisions also scored **99/102**, using 12 model calls. A separate failure-injection benchmark isolates when revisions can recover a failed answer.
 
 The repeated media and ambiguity evaluation scored **21/21** for each policy. This establishes that the tested workflows worked with the recorded providers. Sensitive requests abstain. The independent verifier covers claims against supplied evidence, with a separately measured false-acceptance and coverage tradeoff. [Benchmark methods and results](BENCHMARK_RESULTS.md) · [Failure-injection runner](../benchmarks/replanning.py)
@@ -56,13 +58,13 @@ Show the contradictory-draft row and the replacement graph, then show the unreco
 
 | Deliverable | Evidence |
 | --- | --- |
-| Input and complexity estimation | API validation and task, modality, scope, and complexity signals |
+| Input and complexity estimation | Learned task, complexity and sensitivity analysis with no command prefixes, plus explicit commands as a fast path |
 | At least three executable components | Calculator, catalog, retrieval, local text generation, OCR, vision, and transcription |
 | Dynamic routing | Typed graph generation, budget-aware candidate ranking, parallel lookup, and trace rationale |
 | Confidence estimation | Structural and evidence checks, scoped calibration, and opt-in independent entailment |
-| Cost and latency tracking | Per-node timing, elapsed time, model and tool calls, tokens, compute units, and local API spend |
+| Cost and latency tracking | Per-node timing, elapsed time, model and tool calls, tokens, compute units, and estimated cost from per-token prices |
 | Automatic escalation and stop | Model or retrieval changes, authorized tool proposals, deadline and budget limits, and abstention |
-| Measured improvement | Fixed-model and static routing baselines, repeated CPU runs, and verification and revision ablations |
+| Measured improvement | Full-pipeline, fixed-model and static baselines, a natural-language set, repeated CPU runs, and verification and revision ablations |
 
 The standard configuration runs locally and records zero API fees. Hardware and electricity costs are outside these results. The supported document path retrieves indexed text and can fall back to a cited excerpt. The media and cited-claim workflows depend on installed providers. General model answers remain heuristic. Sensitive requests may abstain, and verified financial advice is outside the demonstrated scope.
 

@@ -4,6 +4,7 @@
 
 ### Changed
 
+- Shorten the README to the problem, architecture, headline results chart and how to run it.
 - Cap FastAPI below 0.116 so fresh installs do not pull Starlette 1.x, which broke the API lifespan and 13 tests.
 - Expose model and tool call budgets in the dashboard and use separate independent-verifier support and contradiction thresholds.
 

@@ -1,54 +1,36 @@
 # NeuroRoute
 
-[Hackathon submission and judge walkthrough](docs/HACKATHON_SUBMISSION.md)
-
-## Start here
-
-On Windows, open this folder and run `start-demo.cmd` (or double-click it). It creates a project-local environment on first run, installs the required packages if needed, and opens the dashboard. First-time installation needs access to the Python package index.
-
-Choose **Try 2 + 2** to see a question answered by a calculator, or **Watch recorded retry** to see a real model answer rejected and replaced by a cited answer. Both work without downloading model weights. **Which examples can I run?** shows optional tools that are available. On other platforms, install with `python -m pip install -e .` and run `python -m neuroroute --discover --open`.
-
-NeuroRoute builds and executes a request-specific inference graph under a latency and compute budget. It can use a calculator, look up a structured record, retrieve handbook evidence, or run a local language model. The verifier can accept a response, select a different feasible graph, or abstain. The dashboard exposes the decisions, node timing and resource use for each request. Optional local providers add semantic retrieval, image text recognition and WAV transcription.
+A fixed pipeline spends the same compute on "what is 6 × 7" as on "design a rate limiter". NeuroRoute builds a request-specific inference graph instead. It estimates the task and complexity, chooses tools, retrieval and local models under a time, token and cost budget, checks the answer, and then accepts it, revises the graph or abstains.
 
 ~~~mermaid
 flowchart LR
-    Input --> Analyze --> Plan --> Execute --> Verify
-    Components --> Plan
-    Execute --> Trace
+    Input --> Analyze["Analyze: learned task, complexity, sensitivity"] --> Plan["Plan: budget-aware graph"] --> Execute --> Verify
     Verify -->|Revise| Plan
     Verify -->|Accept or abstain| Result
-    Trace --> History --> Plan
+    Execute --> Trace --> History --> Plan
 ~~~
 
-## Run locally
+## Results
 
-Use Python 3.10 or newer.
+On 235 natural-language requests with no command prefixes, learned analysis chose the correct route for 234. The original keyword rules chose correctly for 100. With learned analysis, 157 of 160 checkable outcomes were correct. Dynamic routing matched the always-run-everything pipeline with 19% fewer compute units. The chart has one point per analyzer and routing policy.
+
+![Accuracy against compute units for each analyzer and policy](docs/natural-frontier.svg)
+
+On the 102-case CPU suite with two local models, dynamic routing scored 99/102 against 92/102 for static routing, using 27 model calls against 42. [All benchmark results and limitations](docs/BENCHMARK_RESULTS.md)
+
+## Run it
+
+On Windows, run `start-demo.cmd`. On other platforms, use Python 3.10 or newer:
 
 ~~~sh
-python -m pip install -e ".[dev]"
-python -m uvicorn neuroroute.api:app
+python -m pip install -e .
+python -m neuroroute --discover --open
 ~~~
 
-Open [the dashboard](http://127.0.0.1:8000) or [the API reference](http://127.0.0.1:8000/docs). Try **Calculate: 6 * (4 + 3)**, **Lookup: relay**, and **Docs: which tier handles interactive requests?**. Set compute units to 1 to see controlled abstention.
+Try **What's 15% of 240?**, **is relay faster than atlas?** and **Which tier handles interactive requests?**. These run on tools and retrieval without model weights. General questions need a local model server; see the [demo guide](docs/DEMO_GUIDE.md).
 
-~~~sh
-curl -H "Content-Type: application/json" -d '{"text":"Calculate: 6 * (4 + 3)"}' http://127.0.0.1:8000/v1/inference
-~~~
+## More
 
-No network or model weights are needed for the deterministic routes. General text generation requires local model servers. Configure NEUROROUTE_LLAMA_PORTS or NEUROROUTE_OLLAMA_MODELS before starting the API. The demo guide covers the additional provider settings and sample files. Use an API token and an access-controlled TLS proxy for nonlocal deployment. [Deployment](docs/DEPLOYMENT.md) · [API contract](docs/API_SPECIFICATION.md)
+[Hackathon walkthrough](docs/HACKATHON_SUBMISSION.md) · [Architecture](docs/ARCHITECTURE.md) · [API](docs/API_SPECIFICATION.md) · [Deployment](docs/DEPLOYMENT.md) · [Known limitations](docs/KNOWN_LIMITATIONS.md) · [Decisions](docs/DECISION_LOG.md)
 
-## Validate and demonstrate
-
-~~~sh
-ruff format --check neuroroute tests benchmarks
-ruff check neuroroute tests benchmarks
-mypy neuroroute
-coverage run --source=neuroroute -m pytest -q
-coverage report -m
-~~~
-
-Follow the [demo guide](docs/DEMO_GUIDE.md) to run real CPU inference. The [evaluation protocol](docs/EVALUATION_FRAMEWORK.md) describes reference scoring, fixed-model baselines and ablations. [Benchmark results](docs/BENCHMARK_RESULTS.md) records measured outcomes and limitations.
-
-[Architecture](docs/ARCHITECTURE.md) · [Implementation progress](docs/PROGRESS.md) · [Known limitations](docs/KNOWN_LIMITATIONS.md)
-
-See the [requirement-by-requirement audit](docs/REQUIREMENTS_AUDIT.md) for implementation evidence and open items.
+Development checks: `ruff check neuroroute tests benchmarks`, `mypy neuroroute`, `pytest -q`.
