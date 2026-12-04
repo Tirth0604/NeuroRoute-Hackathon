@@ -28,6 +28,8 @@
 
 ## Validation history
 
+- Guided workspace — added one-click calculator and recorded rescue demo, optional provider readiness, named-source time and count relevance checks, and separate cold-versus-learned evidence.
+
 - Inference workspace — automatic routing verified with the calculator and both SmolLM2 tiers in the live dashboard, plus local text indexing and the recovery comparison. The named-source regression rerun scored 36/36 versus 27/36 with revisions off, with equal model-call counts.
 
 - Live judge comparison — real SmolLM2 quote rejection recovered via cited extraction in the dashboard, with zero additional model calls. The separate paired benchmark recovered six of 36 cases compared with no revisions and recorded all failures.

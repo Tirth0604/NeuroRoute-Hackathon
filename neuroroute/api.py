@@ -46,6 +46,7 @@ from .components import (
 from .embeddings import EmbeddingIndex
 from .engine import Budget, Engine, Outcome
 from .llama import installed_llama_models, llama
+from .local_http import discover_json
 from .media import (
     MAX_ATTACHMENT_B64,
     attachment_bytes,
@@ -201,10 +202,11 @@ def create_app(path: Path | None = None, token: str | None = None) -> FastAPI:
                     timeout=12,
                 )
         command = os.getenv("NEUROROUTE_OCR_COMMAND")
+        whisper_port = optional_port("NEUROROUTE_WHISPER_PORT")
         available_components.update(
             media_components(
                 shutil.which(command) if command else None,
-                optional_port("NEUROROUTE_WHISPER_PORT"),
+                whisper_port,
             )
         )
         vision_port = optional_port("NEUROROUTE_VISION_PORT")
@@ -244,6 +246,12 @@ def create_app(path: Path | None = None, token: str | None = None) -> FastAPI:
         app.state.engine = Engine(
             available_components, app.state.store.history(), calibration
         )
+        app.state.demo_ports = (
+            tuple(port for port, _ in discovered),
+            vision_port,
+            whisper_port,
+        )
+        app.state.demo_ollama = models
         yield
         tasks = tuple(active.values())
         for task in tasks:
@@ -353,6 +361,51 @@ def create_app(path: Path | None = None, token: str | None = None) -> FastAPI:
     @app.get("/", include_in_schema=False)
     async def dashboard():
         return FileResponse(Path(__file__).with_name("dashboard.html"))
+
+    @app.get("/v1/demo/replay", include_in_schema=False)
+    async def demo_replay():
+        return FileResponse(
+            Path(__file__).with_name("demo_replay.json"), media_type="application/json"
+        )
+
+    @app.get("/v1/demo/status", include_in_schema=False)
+    async def demo_status():
+        text_ports, vision_port, whisper_port = app.state.demo_ports
+        components = cast(Engine, app.state.engine).registry
+
+        def audio_up() -> bool:
+            if whisper_port is None:
+                return False
+            try:
+                return discover_json(whisper_port, "/health").get("status") == "ok"
+            except (OSError, TypeError, ValueError):
+                return False
+
+        text, vision, audio, ollama = await asyncio.gather(
+            asyncio.to_thread(installed_llama_models, text_ports),
+            asyncio.to_thread(
+                installed_llama_models,
+                (vision_port,) if vision_port and "vision-model" in components else (),
+            ),
+            asyncio.to_thread(audio_up),
+            asyncio.to_thread(installed_ollama_models)
+            if app.state.demo_ollama
+            else asyncio.sleep(0, result=set()),
+        )
+
+        def state(registered: bool, online: bool) -> str:
+            return "ready" if online else "offline" if registered else "setup_required"
+
+        return {
+            "text": state(
+                bool(text_ports or app.state.demo_ollama),
+                bool(text or set(app.state.demo_ollama) & ollama),
+            ),
+            "vision": state("vision-model" in components, bool(vision)),
+            "ocr": "ready" if "ocr-png" in components else "setup_required",
+            "audio": state(whisper_port is not None, audio),
+            "replay": True,
+        }
 
     @app.get("/health", response_model=Health)
     async def health():

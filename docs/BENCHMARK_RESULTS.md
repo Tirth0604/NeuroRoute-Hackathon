@@ -1,5 +1,22 @@
 # Benchmark results
 
+## Cold versus learned routing
+
+The [runner](../benchmarks/learned_routing.py) records observations from eight training prompts per condition using the same SQLite update path as the service. It then freezes those observations and alternates which arm runs first across seven disjoint reference cases and three rounds. Both arms use the same SmolLM2 135M and 360M CPU providers, calculator and lookup tools, quality profile, request budgets, and reference scorer. The two conditions are normal provider operation and a controlled 150 ms failure injected into the primary provider. Successful calls still use the actual local models.
+
+| Condition | History | Correct | Model attempts | Wall-clock p95 |
+| --- | --- | ---: | ---: | ---: |
+| Healthy | Off | 18/21 | 15 | 3,517 ms |
+| Healthy | On | 18/21 | 15 | 3,269 ms |
+| Injected failure | Off | 9/21 | 30 | 3,532 ms |
+| Injected failure | On | 11/21 | 15 | 5,018 ms |
+
+History halved model attempts under injected failure by routing away from the unreliable first model. Observed p95 rose by about 1.49 seconds in that condition. The small, keyword-scored set and non-isolated CPU timings do not establish a latency improvement or production answer accuracy. Use the [scored responses and selected graphs](../benchmarks/learned-routing-results.json) to inspect individual successes and misses.
+
+The initial lookup reference contained a transcription error. The saved outputs were rescored against the catalog value of 35 ms, adding three passes to each arm in both conditions. Model responses, graph selections, timing, and relative results are unchanged.
+
+Reproduce with `python -m benchmarks.learned_routing --ports 11435 11436 --repeats 3 --output learned-local.json` after starting the two providers in the [demo guide](DEMO_GUIDE.md#text-model-setup).
+
 ## Paired real-model recovery
 
 The [live recovery benchmark](../benchmarks/live_recovery.py) uses the normal inference API and compares zero revisions with two allowed revisions. Both arms use the quality profile, the same registry and evidence, a one-model-call budget, a 256-token budget, a 20-unit budget, and an eight-second deadline. Routing feedback is disabled for both arms. We ran 12 authored cases separate from the rehearsal and the original 102-case suite, repeated three times, alternating the execution order by case and round. These cases include false proposed answers, supported questions, missing evidence, and deterministic tool controls. A case passes on the exact reference answer or the expected abstention.

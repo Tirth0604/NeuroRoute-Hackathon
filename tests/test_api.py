@@ -11,6 +11,29 @@ from neuroroute.components import Component, Corpus, Output, registry
 from neuroroute.engine import Engine
 
 
+def test_demo_replay_available_without_providers(tmp_path, monkeypatch):
+    for setting in (
+        "NEUROROUTE_LLAMA_PORTS",
+        "NEUROROUTE_OLLAMA_MODELS",
+        "NEUROROUTE_VISION_PORT",
+        "NEUROROUTE_WHISPER_PORT",
+        "NEUROROUTE_OCR_COMMAND",
+    ):
+        monkeypatch.delenv(setting, raising=False)
+    with TestClient(create_app(tmp_path / "offline.sqlite", "")) as client:
+        assert client.get("/v1/demo/status").json() == {
+            "text": "setup_required",
+            "vision": "setup_required",
+            "ocr": "setup_required",
+            "audio": "setup_required",
+            "replay": True,
+        }
+        replay = client.get("/v1/demo/replay").json()["comparison"]
+        assert replay["off"]["status"] == "abstained"
+        assert replay["on"]["status"] == "accepted"
+        assert "routing#1" in replay["on"]["answer"]
+
+
 def test_auto_profile_routes_simple_complex_and_named_sources(tmp_path, monkeypatch):
     from neuroroute import api
 

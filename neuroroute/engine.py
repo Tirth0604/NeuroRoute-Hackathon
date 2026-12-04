@@ -22,6 +22,7 @@ from .components import (
     requested_modality,
     requested_tool,
 )
+from .relevance import relevant_answer, requirements
 
 PROFILES = {
     "speed": (0.50, 0.55, 0.65),
@@ -403,6 +404,10 @@ def verify(
             return 0.45, ["weak_retrieval_match"]
         if grounding is not None and not quotes_match_sources(answer, grounding):
             return 0, ["citation_quote_mismatch"]
+        if (clauses := requirements(facts.text)) and not relevant_answer(
+            answer, clauses
+        ):
+            return 0, ["answer_relevance_insufficient"]
         return min(0.96, 0.69 + output.score / 2), []
     if facts.task == "vision":
         return None, ["visual_answer_correctness_unverified"]

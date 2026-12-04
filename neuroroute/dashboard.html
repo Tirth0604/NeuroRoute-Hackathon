@@ -92,6 +92,12 @@ th { color: var(--muted); font-weight: 600; }
 .compare-answer { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 12px; }
 #compare-status { margin-top: 8px; }
 .panel.changed { animation: arrive .24s ease-out both; }
+.guide { background: var(--accent-soft); border-left: 4px solid var(--accent); padding: 14px 16px; }
+.guide p { margin: 4px 0 10px; }
+.guide .row { gap: 8px; }
+.availability { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,180px),1fr)); gap: 8px; margin-top: 8px; }
+.availability article { background: var(--surface); border: 1px solid var(--line); padding: 9px; }
+.availability article p { margin: 4px 0; }
 @keyframes breathe { 50% { opacity: .45; } }
 @keyframes arrive { from { opacity: .68; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 760px) {
@@ -110,8 +116,14 @@ th { color: var(--muted); font-weight: 600; }
 </div></header>
 <main>
 <section class="intro wide" aria-labelledby="workspace-title">
-<div><h1 id="workspace-title">Inference workspace</h1><p class="hint">Run a request, then inspect how it was routed, checked, and answered.</p></div>
+<div><h1 id="workspace-title">Ask a question. See how it was answered.</h1><p class="hint">NeuroRoute chooses the right tool or local model, then shows what it used and why.</p></div>
 <p id="runtime" class="runtime" role="status">Checking local components…</p>
+</section>
+<section class="wide guide" aria-labelledby="start-title">
+<h2 id="start-title">Start here</h2>
+<p>Try a calculation, or watch a real recorded example of NeuroRoute fixing a rejected answer. Both work without installing an AI model.</p>
+<div class="row"><button id="first-run" type="button" class="primary">Try 2 + 2</button><button id="watch-replay" type="button">Watch recorded retry</button></div>
+<details><summary>Which examples can I run?</summary><div id="availability" class="availability" aria-live="polite">Checking optional tools…</div></details>
 </section>
 <section class="panel">
 <div class="panel-head"><h2>Request</h2></div>
@@ -119,11 +131,11 @@ th { color: var(--muted); font-weight: 600; }
 <form id="play">
 <label>Question or task<textarea id="prompt" required maxlength="4000" placeholder="Ask a question or choose an example"></textarea></label>
 <div class="fields">
-<label>Optimization profile<select id="profile"><option value="auto">Automatic</option><option value="balanced">Balanced</option><option value="speed">Speed</option><option value="quality">Quality</option></select></label>
+<label>How should it decide?<select id="profile"><option value="auto">Automatic (recommended)</option><option value="balanced">Balanced</option><option value="speed">Prefer speed</option><option value="quality">Prefer quality</option></select></label>
 <label>Input modality<select id="modality"><option value="auto">Detect automatically</option><option value="text">Text</option><option value="image">Image OCR</option><option value="vision">Visual question</option><option value="audio">Audio</option></select></label>
 </div>
 <label id="attachment-field">Optional attachment (PNG or WAV)<input id="attachment" type="file" accept="image/png,audio/wav,.wav"></label>
-<details><summary>Execution limits and authentication</summary><div class="fields">
+<details><summary>Advanced limits and API token</summary><div class="fields">
 <label>Compute units<input id="units" type="number" value="20" min="0" max="100" required></label>
 <label>Model calls<input id="models" type="number" value="2" min="0" max="6" required></label>
 <label>Tool calls<input id="tools" type="number" value="2" min="0" max="4" required></label>
@@ -148,9 +160,13 @@ th { color: var(--muted); font-weight: 600; }
 <div id="metrics" class="metrics"></div>
 </section>
 <section class="panel wide" id="recovery">
-<h2>Recovery comparison</h2>
-<div class="row"><button id="rehearsal" type="button">Load model rehearsal</button><button class="primary" id="compare" type="button">Run with revisions off and on</button></div>
-<p id="compare-status" class="hint" role="status">Both runs use the same request and limits. Only the revision budget changes. Routing history is disabled for both.</p>
+<div class="panel-head"><h2>What happens when an answer fails?</h2></div>
+<p class="hint">With retries off, NeuroRoute stops. With retries on, it can try another route within the same resource limits.</p>
+<details><summary>Run your own comparison</summary>
+<div class="row"><button id="rehearsal" type="button">Load a live example</button><button class="primary" id="compare" type="button">Compare retries off and on</button></div>
+<p class="hint">Uses the question above. Both runs start without routing history.</p>
+</details>
+<p id="compare-status" class="hint" role="status"></p>
 <div id="comparison" class="compare-grid"></div>
 </section>
 <section class="panel wide" id="execution">
@@ -164,6 +180,10 @@ th { color: var(--muted); font-weight: 600; }
 <p id="paired-label" class="hint"></p>
 <div class="table"><table><thead><tr><th>Revisions</th><th>Correct</th><th>Model calls</th><th>P95 latency</th></tr></thead><tbody id="paired-rows"></tbody></table></div>
 </div>
+<details id="learning-benchmark" hidden><summary>Does NeuroRoute learn which model to use?</summary>
+<p class="hint">NeuroRoute remembers which tools worked and how long they took. In the failure test, the run without history tried the 360M model first, then the 135M model. With history, it went straight to the working model. That cut model attempts in half, but the slowest requests took longer.</p>
+<div class="table"><table><thead><tr><th>Provider condition</th><th>Routing history</th><th>Correct</th><th>Model attempts</th><th>P95 latency</th></tr></thead><tbody id="learning-rows"></tbody></table></div>
+</details>
 <details><summary>102-case reference suite</summary>
 <p id="benchmark" class="hint">Loading benchmark results…</p>
 <div class="table"><table id="baselines" hidden><thead><tr><th>Policy</th><th>Success</th><th>Mean latency</th><th>P95 latency</th><th>Mean tokens</th><th>Replans</th></tr></thead><tbody></tbody></table></div>
@@ -358,6 +378,20 @@ async function benchmark() {
       }
       el("paired-benchmark").hidden = false;
     }
+    if (report.learning) {
+      el("learning-rows").replaceChildren();
+      for (const [condition, label] of [["healthy", "Healthy"], ["injected_failure", "Injected failure"]]) {
+        for (const [mode, title] of [["cold", "Off"], ["learned", "On"]]) {
+          const stats = report.learning[condition][mode];
+          const row = node("tr");
+          for (const value of [label, title, `${stats.correct}/${stats.trials}`, stats.model_calls, Math.round(stats.p95_ms) + " ms"]) {
+            row.append(node("td", value));
+          }
+          el("learning-rows").append(row);
+        }
+      }
+      el("learning-benchmark").hidden = false;
+    }
     el("benchmark").textContent = report.label;
     const body = el("baselines").tBodies[0]; body.replaceChildren();
     for (const [policy, stats] of Object.entries(report.policies)) {
@@ -370,6 +404,35 @@ async function benchmark() {
   } catch (err) { el("benchmark").textContent = "Benchmark results unavailable."; }
 }
 document.querySelectorAll("[data-prompt]").forEach(button => button.onclick = () => { el("prompt").value = button.dataset.prompt; el("prompt").focus(); });
+function showSection(id) {
+  el(id).scrollIntoView({block:"start"});
+}
+el("first-run").onclick = () => {
+  el("prompt").value = "What is 2 + 2?";
+  el("profile").value = "auto";
+  el("modality").value = "auto";
+  el("modality").onchange();
+  el("play").requestSubmit();
+  showSection("response");
+};
+el("watch-replay").onclick = async () => {
+  el("watch-replay").disabled = true;
+  el("compare").disabled = true;
+  showSection("recovery");
+  try {
+    const replay = await request("/v1/demo/replay");
+    el("compare-status").textContent = "Recorded from a real local-model run. This replay uses no live model.";
+    el("comparison").replaceChildren(
+      comparisonArm("Recorded · Retries off", replay.comparison.off),
+      comparisonArm("Recorded · Retries on", replay.comparison.on)
+    );
+  } catch (err) {
+    el("compare-status").textContent = describe(err.message);
+  } finally {
+    el("watch-replay").disabled = false;
+    el("compare").disabled = false;
+  }
+};
 el("modality").onchange = () => {
   const mode = el("modality").value;
   el("attachment").value = "";
@@ -413,7 +476,7 @@ el("compare").onclick = async () => {
     el("compare-status").textContent = "Set Revisions to at least 1 in Execution limits.";
     return;
   }
-  for (const id of ["compare", "submit", "rehearsal"]) el(id).disabled = true;
+  for (const id of ["compare", "submit", "rehearsal", "watch-replay"]) el(id).disabled = true;
   el("comparison").replaceChildren();
   el("compare-status").textContent = "Running the request with revisions off…";
   try {
@@ -433,13 +496,14 @@ el("compare").onclick = async () => {
   } catch (err) {
     el("compare-status").textContent = err.message;
   } finally {
-    for (const id of ["compare", "submit", "rehearsal"]) el(id).disabled = false;
+    for (const id of ["compare", "submit", "rehearsal", "watch-replay"]) el(id).disabled = false;
     void recentMetrics();
   }
 };
 el("play").onsubmit = async event => {
   event.preventDefault(); el("submit").disabled = true;
   el("compare").disabled = true;
+  el("first-run").disabled = true;
   try {
     let run = await request("/v1/inference", {method:"POST", headers:{Prefer:"respond-async"}, body:JSON.stringify(await payload())});
     render(run);
@@ -448,7 +512,10 @@ el("play").onsubmit = async event => {
     }
     if (run.status === "running") error(new Error("Polling ended. The execution ID is available for inspection."));
   } catch (err) { error(err); }
-  finally { el("submit").disabled = false; el("compare").disabled = false; void recentMetrics(); }
+  finally {
+    el("submit").disabled = false; el("compare").disabled = false; el("first-run").disabled = false;
+    void recentMetrics();
+  }
 };
 el("load").onclick = async () => { try { render(await request("/v1/executions/" + encodeURIComponent(el("inspect").value.trim()))); } catch (err) { error(err); } };
 async function runtime() {
@@ -460,6 +527,42 @@ async function runtime() {
     display.title = [...models].join(", ");
   } catch {
     display.textContent = "Component status unavailable. Check service or API token.";
+  }
+}
+async function demoReadiness() {
+  const output = el("availability");
+  try {
+    const status = await request("/v1/demo/status");
+    output.replaceChildren();
+    const examples = [
+      ["text", "Ask a model", "What is the capital of France?", "text", "Ask a short general question."],
+      ["vision", "Describe a picture", "What colors are visible in this image?", "vision", "Choose a PNG after loading the example."],
+      ["ocr", "Read text in a picture", "Read the text in this image.", "image", "Choose a PNG containing clear printed words."],
+      ["audio", "Turn speech into text", "Transcribe this recording.", "audio", "Choose a short 16 kHz mono WAV with clear speech."]
+    ];
+    for (const [key, label, prompt, modality, help] of examples) {
+      const card = node("article");
+      const ready = status[key] === "ready";
+      card.append(node("strong", label), node("p", ready ? help : status[key] === "offline"
+        ? "The configured provider is offline. The recorded demo still works."
+        : "This example needs a local provider. The recorded demo still works.", "hint"));
+      if (ready) {
+        const button = node("button", "Load example");
+        button.type = "button";
+        button.setAttribute("aria-label", "Load example: " + label);
+        button.onclick = () => {
+          el("prompt").value = prompt;
+          el("profile").value = "auto";
+          el("modality").value = modality;
+          el("modality").onchange();
+          (modality === "text" ? el("prompt") : el("attachment")).focus();
+        };
+        card.append(button);
+      }
+      output.append(card);
+    }
+  } catch {
+    output.textContent = "Could not check providers. If the service uses an API token, enter it in Advanced limits.";
   }
 }
 el("index").onsubmit = async event => {
@@ -479,9 +582,11 @@ el("index").onsubmit = async event => {
 el("token").addEventListener("change", benchmark);
 el("token").addEventListener("change", recentMetrics);
 el("token").addEventListener("change", runtime);
+el("token").addEventListener("change", demoReadiness);
 benchmark();
 recentMetrics();
 runtime();
+demoReadiness();
 </script>
 </body>
 </html>

@@ -10,6 +10,9 @@
 
 ### Added
 
+- Add the first-run guide, local provider readiness, offline trace replay, and a Windows launcher.
+- Add source-specific relevance checks and a held-out comparison of cold and learned routing.
+
 - Add a responsive inference workspace with automatic profile selection, live model labels, indexed text queries, and reduced-motion support.
 - Prioritize and enforce explicitly requested source chunks in grounded runs.
 

@@ -2,6 +2,12 @@
 
 [Hackathon submission and judge walkthrough](docs/HACKATHON_SUBMISSION.md)
 
+## Start here
+
+On Windows, open this folder and run `start-demo.cmd` (or double-click it). It creates a project-local environment on first run, installs the required packages if needed, and opens the dashboard. First-time installation needs access to the Python package index.
+
+Choose **Try 2 + 2** to see a question answered by a calculator, or **Watch recorded retry** to see a real model answer rejected and replaced by a cited answer. Both work without downloading model weights. **Which examples can I run?** shows optional tools that are available. On other platforms, install with `python -m pip install -e .` and run `python -m neuroroute --discover --open`.
+
 NeuroRoute builds and executes a request-specific inference graph under a latency and compute budget. It can use a calculator, look up a structured record, retrieve handbook evidence, or run a local language model. The verifier can accept a response, select a different feasible graph, or abstain. The dashboard exposes the decisions, node timing and resource use for each request. Optional local providers add semantic retrieval, image text recognition and WAV transcription.
 
 ~~~mermaid

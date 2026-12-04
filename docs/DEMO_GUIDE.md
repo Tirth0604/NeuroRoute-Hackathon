@@ -1,5 +1,14 @@
 # Demo guide
 
+## First-time walkthrough
+
+1. On Windows, run `start-demo.cmd` from the repository root. The first run may install dependencies. On other platforms, install the package and run `python -m neuroroute --discover --open`.
+2. Select **Try 2 + 2**. The answer panel shows the result, the calculator path and zero model calls.
+3. Select **Watch recorded retry**. The left side shows why the original answer was withheld. The right side shows how retrieved evidence produced a cited answer. This is a saved model run. It works while every optional provider is offline.
+4. Open **Which examples can I run?** to see available text, picture, OCR and audio routes. **Load example** prepares the request and input mode. Picture and audio examples use your own PNG or short 16 kHz mono WAV. Start optional providers before launching the workspace so they are registered.
+
+The launcher uses loopback only and checks the documented demo ports. It never downloads model weights or starts a provider. Use `start-demo.cmd --port 8767` if port 8000 is already taken. Press Ctrl+C to stop the workspace.
+
 ## Provider and repeated benchmark checks
 
 With the single-slot llama.cpp server running SmolLM2 360M on port 11436, use `python -m benchmarks.provider_smoke --port 11436` to verify an in-budget answer, refusal above the prompt budget, and provider slot release after cancelling a live stream.
@@ -95,7 +104,7 @@ $env:NEUROROUTE_LLAMA_PORTS = "11435,11436"
 python -m uvicorn neuroroute.api:app --host 127.0.0.1 --port 8765
 ```
 
-Open the [local dashboard](http://127.0.0.1:8765/). Under **Recovery comparison**, select **Load model rehearsal**, then **Run with revisions off and on**. Point to the initial `model-1-grounded` graph and the quote mismatch in each arm. The left arm releases no answer because its revision budget is zero. The right arm changes to `extract-evidence`, reuses the retrieval node, and returns `[routing#1] The NeuroRoute handbook states that Relay handles interactive requests.`. The revised attempt uses zero model calls. The preset is a selected stress prompt aimed at the cited-evidence path. Results can vary with different weights or provider settings.
+Open the [local dashboard](http://127.0.0.1:8765/). Under **What happens when an answer fails?**, open **Run your own comparison**, select **Load a live example**, then **Compare retries off and on**. Point to the initial `model-1-grounded` graph and the quote mismatch in each arm. The left arm releases no answer because its revision budget is zero. The right arm changes to `extract-evidence`, reuses the retrieval node, and returns `[routing#1] The NeuroRoute handbook states that Relay handles interactive requests.`. The revised attempt uses zero model calls. The preset is a selected stress prompt aimed at the cited-evidence path. Results can vary with different weights or provider settings.
 
 To reproduce the recorded rehearsal and the separate paired benchmark through the API:
 

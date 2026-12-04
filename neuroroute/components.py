@@ -12,6 +12,7 @@ from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
 
 from .local_http import discover_json, generation_stream
+from .relevance import relevant_extract, requirements
 
 CITATION = re.compile(r"\[([A-Za-z0-9_-]+#\d+)\]")
 WORDS = re.compile(r"[a-z0-9]+")
@@ -309,10 +310,24 @@ async def direct(
     facts: Facts, deps: tuple[Output, ...], tokens: int, timeout: float
 ) -> Output:
     evidence = deps[0]
-    text = evidence.text.splitlines()[0] if evidence.text else ""
+    lines = evidence.text.splitlines()
+    sources = evidence.sources[:1]
+    if facts.required == ("evidence",) and (named := set(CITATION.findall(facts.text))):
+        lines = [
+            line
+            for line in lines
+            if (match := CITATION.match(line)) is not None and match[1] in named
+        ]
+        if clauses := requirements(facts.text):
+            # Keep unmatched excerpts available for the verifier to diagnose.
+            lines = relevant_extract("\n".join(lines), clauses) or lines
+        sources = tuple(CITATION.findall("\n".join(lines)))
+        text = "\n".join(lines)
+    else:
+        text = lines[0] if lines else ""
     if facts.structured and text:
         text = json.dumps({"answer": text})
-    return Output("answer", text, evidence.sources[:1], evidence.score)
+    return Output("answer", text, sources, evidence.score)
 
 
 def retriever(corpus: Corpus, limit: int) -> Runner:

@@ -1,5 +1,15 @@
 {
   "label": "Measured on 102 reference cases per policy with local CPU models.",
+  "learning": {
+    "healthy": {
+      "cold": {"correct": 18, "trials": 21, "model_calls": 15, "p95_ms": 3516.937},
+      "learned": {"correct": 18, "trials": 21, "model_calls": 15, "p95_ms": 3269.383}
+    },
+    "injected_failure": {
+      "cold": {"correct": 9, "trials": 21, "model_calls": 30, "p95_ms": 3532.241},
+      "learned": {"correct": 11, "trials": 21, "model_calls": 15, "p95_ms": 5017.759}
+    }
+  },
   "recovery": {
     "label": "12 separate local-model cases, three paired rounds",
     "off": {"correct": 27, "cases": 36, "model_calls": 30, "p95_ms": 531},
