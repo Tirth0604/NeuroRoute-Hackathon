@@ -10,6 +10,8 @@ With the Whisper service and short WAV fixture described below, run `python -m b
 
 Submit `Compare latency: relay, atlas` through the dashboard or `POST /v1/inference`. The graph opens two independent catalog lookups. The final comparison node waits for both measurements and computes the difference. The response is `relay: 18 ms. atlas: 62 ms. relay is lower by 44 ms.` and verification passes. Set the API budget to `{"tools":1}` and repeat to see controlled abstention before either lookup runs. The API regression checks the output, graph dependencies, unknown record handling and budget decision.
 
+## Text model setup
+
 1. Start the API and open the dashboard. Run Calculator, Catalog, and Handbook. Inspect each graph and the evidence or tool output.
 2. Run Docs: unicorns. The planner revises the graph after weak or missing evidence and eventually abstains. Run a calculation with a one-unit budget to observe pre-execution rejection.
 3. Select Image or Audio and submit text describing an input. The result reports modality availability explicitly.
@@ -83,3 +85,21 @@ python -m benchmarks.semantic --model-dir path/to/model --anli-zip anli_v1.0.zip
 ~~~
 
 [MiniLM model files](https://huggingface.co/cross-encoder/nli-MiniLM2-L6-H768/tree/c847a3c) · [ANLI dataset](https://github.com/facebookresearch/anli)
+
+## Live model recovery
+
+Start the two SmolLM2 llama.cpp servers from the [text model setup](#text-model-setup), using ports 11435 and 11436 in that order. Use llama.cpp b12835 and the matching quantized instruct weights. Run the dashboard with the two text providers configured and the optional NLI, neural retrieval and Ollama providers disabled for this rehearsal.
+
+```powershell
+$env:NEUROROUTE_LLAMA_PORTS = "11435,11436"
+python -m uvicorn neuroroute.api:app --host 127.0.0.1 --port 8765
+```
+
+Open the [local dashboard](http://127.0.0.1:8765/). Under **Recovery comparison**, select **Load model rehearsal**, then **Run with revisions off and on**. Point to the initial `model-1-grounded` graph and the quote mismatch in each arm. The left arm releases no answer because its revision budget is zero. The right arm changes to `extract-evidence`, reuses the retrieval node, and returns `[routing#1] The NeuroRoute handbook states that Relay handles interactive requests.`. The revised attempt uses zero model calls. The preset is a selected stress prompt aimed at the cited-evidence path. Results can vary with different weights or provider settings.
+
+To reproduce the recorded rehearsal and the separate paired benchmark through the API:
+
+```powershell
+python -m benchmarks.live_recovery --ports 11435 11436 --demo --output live-demo-local.json
+python -m benchmarks.live_recovery --ports 11435 11436 --repeats 3 --output live-recovery-local.json
+```

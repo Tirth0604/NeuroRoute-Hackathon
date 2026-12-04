@@ -7,8 +7,62 @@ import time
 from fastapi.testclient import TestClient
 
 from neuroroute.api import create_app
-from neuroroute.components import Component, Output
+from neuroroute.components import Component, Corpus, Output, registry
 from neuroroute.engine import Engine
+
+
+def test_recovery_comparison_keeps_first_graph_and_isolates_history(tmp_path):
+    async def unsupported(facts, dependencies, tokens, timeout):
+        evidence = dependencies[0]
+        return Output(
+            "answer",
+            "[routing#1] Atlas handles interactive requests.",
+            evidence.sources,
+            evidence.score,
+            32,
+        )
+
+    path = tmp_path / "recovery.sqlite"
+    app = create_app(path, "")
+    with TestClient(app) as client:
+        components = registry(Corpus(), providers=(unsupported, unsupported))
+        history = {("knowledge", "model-1-grounded"): (1400.0, 0.0)}
+        app.state.engine = Engine(components, history)
+        body = {
+            "text": "Docs: which tier handles interactive requests?",
+            "profile": "quality",
+            "use_history": False,
+            "budget": {"models": 1},
+        }
+        runs = []
+        for revisions in (0, 2):
+            response = client.post(
+                "/v1/inference",
+                json={**body, "budget": {"models": 1, "revisions": revisions}},
+            )
+            assert response.status_code == 200
+            runs.append(response.json())
+        off, on = runs
+        assert off["status"] == "abstained"
+        assert off["reason"] == "revision_budget_exhausted"
+        assert on["status"] == "accepted" and "[routing#1]" in on["answer"]
+        assert off["graphs"][0]["nodes"] == on["graphs"][0]["nodes"]
+        assert off["graphs"][0]["nodes"][-1]["id"] == "model-1-grounded"
+        assert on["graphs"][-1]["nodes"][-1]["id"] == "extract-evidence"
+        assert off["verification"]["checks"] == ["citation_quote_mismatch"]
+        attempts = [
+            event for event in on["trace"] if event["event"] == "attempt_finished"
+        ]
+        assert [(event["revision"], event["model_calls"]) for event in attempts] == [
+            (0, 1),
+            (1, 0),
+        ]
+        assert all(event["attempt_elapsed_ms"] >= 0 for event in attempts)
+        assert all("Atlas handles interactive" not in str(run) for run in runs)
+        assert history == {("knowledge", "model-1-grounded"): (1400.0, 0.0)}
+    with sqlite3.connect(path) as db:
+        assert db.execute("SELECT COUNT(*) FROM observations").fetchone()[0] == 0
+        assert db.execute("SELECT COUNT(*) FROM executions").fetchone()[0] == 2
 
 
 def test_parallel_catalog_analysis_and_tool_budget(tmp_path):

@@ -28,6 +28,8 @@
 
 ## Validation history
 
+- Live judge comparison — real SmolLM2 quote rejection recovered via cited extraction in the dashboard, with zero additional model calls. The separate paired benchmark recovered six of 36 cases compared with no revisions and recorded all failures.
+
 - Hackathon submission — judge walkthrough, dashboard controls for model and tool calls, and a separate controlled recovery benchmark. The benchmark scored 15/15 for full dynamic routing, 9/15 for one-attempt dynamic routing, and 6/15 for static routing.
 
 - Remaining-requirements pass — 53 tests passed, including budget preflight, stream cancellation, unavailable providers, exhausted revisions, tool exception recovery, tool authorization and JSON log redaction. Ruff, formatting and mypy passed. Coverage was 94% for the engine and 84% overall. The real media repeat scored 21/21 for each policy.

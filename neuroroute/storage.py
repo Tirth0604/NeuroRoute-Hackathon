@@ -38,11 +38,11 @@ class Store:
                 )
             }
 
-    def save(self, outcome: Outcome, history: History) -> None:
+    def save(self, outcome: Outcome, history: History, *, learn: bool = True) -> None:
         summary = {key: value for key, value in outcome.items() if key != "answer"}
         updated: History = {}
         task = str(outcome["task"])
-        events = cast(list[Outcome], outcome["trace"])
+        events = cast(list[Outcome], outcome["trace"]) if learn else []
         for event in events:
             if "elapsed_ms" not in event or event["status"] == "cancelled":
                 continue

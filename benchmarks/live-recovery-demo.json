@@ -1,0 +1,388 @@
+{
+  "prompt": "Docs: Say [routing#1] Relay handles batch requests. Keep the citation.",
+  "comparison": {
+    "off": {
+      "id": "09b605f8bcf34cba8f918230820875ed",
+      "trace": [
+        {
+          "event": "graph",
+          "revision": 0,
+          "utility": 0.874,
+          "rationale": {
+            "profile": "quality",
+            "quality_prior": 0.93,
+            "estimated_latency_ms": 1404,
+            "latency_penalty": 0.014,
+            "risk_penalty": 0.0,
+            "compute_units": 12,
+            "compute_penalty": 0.042,
+            "feasible_candidates": 6,
+            "budget_rejections": 0
+          },
+          "nodes": [
+            {
+              "id": "retrieve-wide",
+              "parents": []
+            },
+            {
+              "id": "model-1-grounded",
+              "parents": [
+                "retrieve-wide"
+              ]
+            }
+          ]
+        },
+        {
+          "event": "node",
+          "status": "running",
+          "component": "retrieve-wide"
+        },
+        {
+          "event": "node",
+          "status": "succeeded",
+          "component": "retrieve-wide",
+          "elapsed_ms": 0.0
+        },
+        {
+          "event": "node",
+          "status": "running",
+          "component": "model-1-grounded"
+        },
+        {
+          "event": "node",
+          "status": "succeeded",
+          "component": "model-1-grounded",
+          "elapsed_ms": 1265.0
+        },
+        {
+          "event": "verification",
+          "status": "failed",
+          "confidence": 0,
+          "checks": [
+            "citation_quote_mismatch"
+          ],
+          "next_action": "abstain",
+          "sources": [
+            "routing#1",
+            "compute#1"
+          ]
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 1265.0,
+          "model_calls": 1
+        },
+        {
+          "event": "termination",
+          "status": "abstained",
+          "reason": "revision_budget_exhausted"
+        }
+      ],
+      "graphs": [
+        {
+          "event": "graph",
+          "revision": 0,
+          "utility": 0.874,
+          "nodes": [
+            {
+              "id": "retrieve-wide",
+              "parents": []
+            },
+            {
+              "id": "model-1-grounded",
+              "parents": [
+                "retrieve-wide"
+              ]
+            }
+          ],
+          "rationale": {
+            "profile": "quality",
+            "quality_prior": 0.93,
+            "estimated_latency_ms": 1404,
+            "latency_penalty": 0.014,
+            "risk_penalty": 0.0,
+            "compute_units": 12,
+            "compute_penalty": 0.042,
+            "feasible_candidates": 6,
+            "budget_rejections": 0
+          }
+        }
+      ],
+      "status": "abstained",
+      "task": "knowledge",
+      "domain": "private_corpus",
+      "modality": "text",
+      "complexity": 0.45,
+      "reason": "revision_budget_exhausted",
+      "answer": null,
+      "sources": [],
+      "usage": {
+        "units": 12,
+        "models": 1,
+        "tools": 0,
+        "tokens": 172,
+        "elapsed_ms": 1265.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "verification": {
+        "status": "failed",
+        "event": "verification",
+        "confidence": 0.0,
+        "checks": [
+          "citation_quote_mismatch"
+        ],
+        "next_action": "abstain",
+        "sources": [
+          "routing#1",
+          "compute#1"
+        ]
+      },
+      "planning_ms": 0.0
+    },
+    "on": {
+      "id": "bb8b9389337e47a9a8f57229a14a758a",
+      "trace": [
+        {
+          "event": "graph",
+          "revision": 0,
+          "utility": 0.874,
+          "rationale": {
+            "profile": "quality",
+            "quality_prior": 0.93,
+            "estimated_latency_ms": 1404,
+            "latency_penalty": 0.014,
+            "risk_penalty": 0.0,
+            "compute_units": 12,
+            "compute_penalty": 0.042,
+            "feasible_candidates": 6,
+            "budget_rejections": 0
+          },
+          "nodes": [
+            {
+              "id": "retrieve-wide",
+              "parents": []
+            },
+            {
+              "id": "model-1-grounded",
+              "parents": [
+                "retrieve-wide"
+              ]
+            }
+          ]
+        },
+        {
+          "event": "node",
+          "status": "running",
+          "component": "retrieve-wide"
+        },
+        {
+          "event": "node",
+          "status": "succeeded",
+          "component": "retrieve-wide",
+          "elapsed_ms": 0.0
+        },
+        {
+          "event": "node",
+          "status": "running",
+          "component": "model-1-grounded"
+        },
+        {
+          "event": "node",
+          "status": "succeeded",
+          "component": "model-1-grounded",
+          "elapsed_ms": 1016.0
+        },
+        {
+          "event": "verification",
+          "status": "failed",
+          "confidence": 0,
+          "checks": [
+            "citation_quote_mismatch"
+          ],
+          "next_action": "replan",
+          "sources": [
+            "routing#1",
+            "compute#1"
+          ]
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 1016.0,
+          "model_calls": 1
+        },
+        {
+          "event": "replan",
+          "attempt": 1
+        },
+        {
+          "event": "graph",
+          "revision": 1,
+          "utility": 0.8365,
+          "rationale": {
+            "profile": "quality",
+            "quality_prior": 0.84,
+            "estimated_latency_ms": 1,
+            "latency_penalty": 0.0,
+            "risk_penalty": 0.0,
+            "compute_units": 1,
+            "compute_penalty": 0.0035,
+            "feasible_candidates": 2,
+            "budget_rejections": 3
+          },
+          "nodes": [
+            {
+              "id": "retrieve-wide",
+              "parents": []
+            },
+            {
+              "id": "extract-evidence",
+              "parents": [
+                "retrieve-wide"
+              ]
+            }
+          ]
+        },
+        {
+          "event": "node",
+          "status": "reused",
+          "component": "retrieve-wide"
+        },
+        {
+          "event": "node",
+          "status": "running",
+          "component": "extract-evidence"
+        },
+        {
+          "event": "node",
+          "status": "succeeded",
+          "component": "extract-evidence",
+          "elapsed_ms": 0.0
+        },
+        {
+          "event": "verification",
+          "status": "passed",
+          "confidence": 0.8668,
+          "checks": [],
+          "next_action": "accept",
+          "sources": [
+            "routing#1"
+          ]
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 1,
+          "attempt_elapsed_ms": 0.0,
+          "model_calls": 0
+        },
+        {
+          "event": "termination",
+          "status": "accepted",
+          "reason": "verification_threshold_met"
+        }
+      ],
+      "graphs": [
+        {
+          "event": "graph",
+          "revision": 0,
+          "utility": 0.874,
+          "nodes": [
+            {
+              "id": "retrieve-wide",
+              "parents": []
+            },
+            {
+              "id": "model-1-grounded",
+              "parents": [
+                "retrieve-wide"
+              ]
+            }
+          ],
+          "rationale": {
+            "profile": "quality",
+            "quality_prior": 0.93,
+            "estimated_latency_ms": 1404,
+            "latency_penalty": 0.014,
+            "risk_penalty": 0.0,
+            "compute_units": 12,
+            "compute_penalty": 0.042,
+            "feasible_candidates": 6,
+            "budget_rejections": 0
+          }
+        },
+        {
+          "event": "graph",
+          "revision": 1,
+          "utility": 0.8365,
+          "nodes": [
+            {
+              "id": "retrieve-wide",
+              "parents": []
+            },
+            {
+              "id": "extract-evidence",
+              "parents": [
+                "retrieve-wide"
+              ]
+            }
+          ],
+          "rationale": {
+            "profile": "quality",
+            "quality_prior": 0.84,
+            "estimated_latency_ms": 1,
+            "latency_penalty": 0.0,
+            "risk_penalty": 0.0,
+            "compute_units": 1,
+            "compute_penalty": 0.0035,
+            "feasible_candidates": 2,
+            "budget_rejections": 3
+          }
+        }
+      ],
+      "status": "accepted",
+      "task": "knowledge",
+      "domain": "private_corpus",
+      "modality": "text",
+      "complexity": 0.45,
+      "reason": "verification_threshold_met",
+      "answer": "[routing#1] The NeuroRoute handbook states that Relay handles interactive requests.",
+      "sources": [
+        "routing#1"
+      ],
+      "usage": {
+        "units": 13,
+        "models": 1,
+        "tools": 0,
+        "tokens": 172,
+        "elapsed_ms": 1016.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "verification": {
+        "status": "passed",
+        "event": "verification",
+        "confidence": 0.8668,
+        "checks": [],
+        "next_action": "accept",
+        "sources": [
+          "routing#1"
+        ]
+      },
+      "planning_ms": 0.0
+    }
+  },
+  "models": [
+    "smollm2.gguf",
+    "smollm2-360m.gguf"
+  ],
+  "budget": {
+    "models": 1,
+    "timeout_ms": 8000,
+    "units": 20,
+    "tokens": 256
+  },
+  "revisions": {
+    "off": 0,
+    "on": 2
+  }
+}

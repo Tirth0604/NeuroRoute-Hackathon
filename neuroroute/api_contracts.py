@@ -29,12 +29,15 @@ class GraphResponse(BaseModel):
 
 
 class TraceEvent(BaseModel):
-    model_config = ConfigDict(extra="allow")
+    model_config = ConfigDict(extra="allow", protected_namespaces=())
     event: str
     status: str | None = None
     reason: str | None = None
     component: str | None = None
     elapsed_ms: float | None = None
+    revision: int | None = None
+    attempt_elapsed_ms: float | None = None
+    model_calls: int | None = None
 
 
 class TraceResponse(BaseModel):

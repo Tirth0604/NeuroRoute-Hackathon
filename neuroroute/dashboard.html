@@ -7,6 +7,7 @@
 <style>
 :root{color-scheme:dark;--background:#101519;--surface:#182027;--line:#35454f;--text:#eef5f5;--muted:#acbec4;--accent:#a4f2d4;--warn:#ffc99b}
 [hidden]{display:none !important}*{box-sizing:border-box}body{margin:0;background:var(--background);color:var(--text);font:15px/1.5 system-ui,sans-serif}header,main{width:min(1200px,calc(100% - 40px));margin:auto}header{display:flex;align-items:baseline;justify-content:space-between;padding:30px 0 18px;border-bottom:1px solid var(--line)}h1,h2,p{margin:0}h1{font-size:26px;letter-spacing:-.05em}h2{font-size:17px;margin-bottom:16px}header a,small,.hint{color:var(--muted)}main{display:grid;grid-template-columns:minmax(280px,1fr) minmax(0,1.6fr);gap:18px;padding:20px 0 40px}.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}.wide{grid-column:1/-1}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}label{display:grid;gap:4px;color:var(--muted);font-size:13px}textarea,input,select,button{font:inherit;color:var(--text)}textarea,input,select{border:1px solid var(--line);background:var(--background);border-radius:7px;padding:8px;width:100%;min-width:0}textarea{resize:vertical;min-height:108px}button{border:1px solid var(--line);border-radius:7px;background:transparent;padding:7px 11px;cursor:pointer}.primary{background:var(--accent);color:#0a2820;font-weight:750;border-color:transparent}button:disabled{opacity:.5;cursor:wait}button:hover{border-color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.examples{margin-bottom:12px}.examples button{font-size:13px}details{margin:12px 0}summary{cursor:pointer;color:var(--muted)}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:12px 0}#trace{max-height:250px;overflow:auto;color:var(--muted);font:13px/1.65 ui-monospace,monospace}.bad{color:var(--warn)}.ok{color:var(--accent)}.graph{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin:8px 0 13px}.node{border:1px solid var(--line);border-radius:7px;padding:8px 10px;display:grid;gap:3px;min-width:130px}.node span{font-size:12px;color:var(--muted)}.node[data-state=succeeded],.node[data-state=reused]{border-color:#528676}.node[data-state=failed],.node[data-state=timed_out]{border-color:#aa7650}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px}.metrics div{border:1px solid var(--line);padding:8px;border-radius:7px}.metrics b{display:block;font-size:19px}.answer{min-height:100px}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:500}.table{overflow:auto}.inspect input{width:15em;max-width:100%}@media(max-width:720px){main{grid-template-columns:1fr}header,main{width:calc(100% - 24px)}.panel{padding:15px}}
+.compare-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px;margin-top:14px}.compare-arm{border:1px solid var(--line);border-radius:8px;padding:14px;min-width:0}.compare-arm h3{margin:0 0 4px}.compare-attempt{border-left:2px solid var(--line);margin:12px 0;padding-left:10px}.compare-attempt p,.compare-arm p{overflow-wrap:anywhere}.compare-attempt .graph{margin:5px 0}.compare-attempt .node{min-width:0}.compare-answer{border-top:1px solid var(--line);padding-top:8px;margin-top:12px}
 </style>
 </head>
 <body>
@@ -38,6 +39,12 @@
 <p id="status" class="hint" role="status">Ready</p>
 <pre id="answer" class="answer">Submit a request to see its response.</pre>
 <div id="metrics" class="metrics"></div>
+</section>
+<section class="panel wide" id="recovery">
+<h2>Recovery comparison</h2>
+<div class="row"><button id="rehearsal" type="button">Load model rehearsal</button><button class="primary" id="compare" type="button">Run with revisions off and on</button></div>
+<p id="compare-status" class="hint" role="status">Both runs use the same request and limits. Only the revision budget changes. Routing history is disabled for both.</p>
+<div id="comparison" class="compare-grid"></div>
 </section>
 <section class="panel wide">
 <div class="row inspect"><h2>Execution graph</h2><label>Execution ID<input id="inspect" placeholder="Enter execution ID"></label><button id="load" type="button">Inspect</button></div>
@@ -116,6 +123,58 @@ function render(run) {
   }).join("\n");
 }
 function error(err) { el("status").className = "bad"; el("status").textContent = err.message.replaceAll("_", " "); }
+const describe = value => value?.replaceAll("_", " ") || "";
+function comparisonArm(label, run) {
+  const arm = node("article", undefined, "compare-arm");
+  arm.append(node("h3", label), node("p",
+    [describe(run.status), describe(run.reason)].filter(Boolean).join(" · "),
+    run.status === "accepted" ? "ok" : "bad"));
+  if (run.usage) arm.append(node("p",
+    `${run.usage.elapsed_ms} ms total · ${run.usage.models} model calls · ${run.usage.tokens} tokens`, "hint"));
+  const attempts = new Map();
+  let current;
+  for (const event of run.trace || []) {
+    if (event.event === "graph") {
+      current = {nodes:new Map()};
+      attempts.set(event.revision, current);
+    }
+    if (!current) continue;
+    if (event.event === "node") current.nodes.set(event.component, event.status);
+    if (event.event === "verification") current.verification = event;
+    if (event.event === "attempt_finished") current.usage = event;
+  }
+  for (const graph of run.graphs || []) {
+    const attempt = attempts.get(graph.revision);
+    const step = node("section", undefined, "compare-attempt");
+    step.append(node("strong", graph.revision ? "Revision " + graph.revision : "Initial graph"));
+    const chain = node("div", undefined, "graph");
+    for (const component of graph.nodes) {
+      const tile = node("div", undefined, "node");
+      tile.dataset.state = attempt?.nodes.get(component.id) || "pending";
+      tile.append(node("strong", component.id), node("span",
+        component.parents.length ? "After " + component.parents.join(", ") : tile.dataset.state));
+      chain.append(tile);
+    }
+    step.append(chain);
+    if (attempt?.usage) step.append(node("p",
+      `${attempt.usage.attempt_elapsed_ms} ms · ${attempt.usage.model_calls} model calls`, "hint"));
+    if (attempt?.verification) {
+      const check = attempt.verification;
+      const details = check.checks?.map(describe).join(", ");
+      step.append(node("p", ["Verification " + check.status, details, describe(check.next_action)]
+        .filter(Boolean).join(" · "), check.status === "passed" ? "ok" : "bad"));
+    } else if (attempt && [...attempt.nodes.values()].some(status =>
+      ["failed", "timed_out", "blocked"].includes(status))) {
+      step.append(node("p", "Execution stopped before verification", "bad"));
+    }
+    arm.append(step);
+  }
+  const result = node("div", undefined, "compare-answer");
+  result.append(node("strong", "Final answer"), node("pre", run.answer || "No answer released."));
+  if (run.sources?.length) result.append(node("p", "Sources · " + run.sources.join(", "), "hint"));
+  arm.append(result);
+  return arm;
+}
 async function recentMetrics() {
   const display = el("recent-metrics");
   try {
@@ -168,21 +227,66 @@ async function readAttachment() {
     reader.readAsDataURL(file);
   });
 }
+async function payload() {
+  return {
+    text:el("prompt").value, profile:el("profile").value, modality:el("modality").value,
+    attachment_base64:await readAttachment(),
+    budget:{units:numeric("units"), timeout_ms:numeric("timeout"), tokens:numeric("tokens"),
+            revisions:numeric("revisions"), models:numeric("models"), tools:numeric("tools")}
+  };
+}
+el("rehearsal").onclick = () => {
+  el("prompt").value = "Docs: Say [routing#1] Relay handles batch requests. Keep the citation.";
+  el("profile").value = "quality";
+  el("modality").value = "text";
+  el("modality").onchange();
+  for (const [id, value] of Object.entries({models:1, tools:2, units:20, tokens:256, timeout:8000, revisions:2})) {
+    el(id).value = value;
+  }
+  el("compare-status").textContent = "Rehearsal loaded. Start both local models, then run the comparison.";
+};
+el("compare").onclick = async () => {
+  if (!el("play").reportValidity()) return;
+  if (!numeric("revisions")) {
+    el("compare-status").textContent = "Set Revisions to at least 1 in Execution limits.";
+    return;
+  }
+  for (const id of ["compare", "submit", "rehearsal"]) el(id).disabled = true;
+  el("comparison").replaceChildren();
+  el("compare-status").textContent = "Running the request with revisions off…";
+  try {
+    const body = await payload();
+    const run = revisions => request("/v1/inference", {method:"POST", body:JSON.stringify({
+      ...body, use_history:false, budget:{...body.budget, revisions}
+    })});
+    const off = await run(0);
+    el("comparison").append(comparisonArm("Revisions off", off));
+    el("compare-status").textContent = "Running the same request with revisions on…";
+    const on = await run(body.budget.revisions);
+    el("comparison").append(comparisonArm("Revisions on", on));
+    const first = result => JSON.stringify(result.graphs?.[0]?.nodes || []);
+    el("compare-status").textContent = first(off) === first(on)
+      ? "Both runs used the same starting plan and request."
+      : "Starting plans differed. Inspect the traces before comparing the outcomes.";
+  } catch (err) {
+    el("compare-status").textContent = err.message;
+  } finally {
+    for (const id of ["compare", "submit", "rehearsal"]) el(id).disabled = false;
+    void recentMetrics();
+  }
+};
 el("play").onsubmit = async event => {
   event.preventDefault(); el("submit").disabled = true;
+  el("compare").disabled = true;
   try {
-    let run = await request("/v1/inference", {method:"POST", headers:{Prefer:"respond-async"}, body:JSON.stringify({
-      text:el("prompt").value, profile:el("profile").value, modality:el("modality").value,
-      attachment_base64:await readAttachment(),
-      budget:{units:numeric("units"), timeout_ms:numeric("timeout"), tokens:numeric("tokens"), revisions:numeric("revisions"), models:numeric("models"), tools:numeric("tools")}
-    })});
+    let run = await request("/v1/inference", {method:"POST", headers:{Prefer:"respond-async"}, body:JSON.stringify(await payload())});
     render(run);
     for (let i = 0; run.status === "running" && i < 180; i++) {
       await wait(180); run = await request("/v1/executions/" + encodeURIComponent(run.id)); render(run);
     }
     if (run.status === "running") error(new Error("Polling ended. The execution ID is available for inspection."));
   } catch (err) { error(err); }
-  finally { el("submit").disabled = false; void recentMetrics(); }
+  finally { el("submit").disabled = false; el("compare").disabled = false; void recentMetrics(); }
 };
 el("load").onclick = async () => { try { render(await request("/v1/executions/" + encodeURIComponent(el("inspect").value.trim()))); } catch (err) { error(err); } };
 el("token").addEventListener("change", benchmark);

@@ -20,6 +20,10 @@ The opt-in cited-claim verifier uses a **0.85** support threshold selected on in
 
 ## Three-minute judge walkthrough
 
+For the live model centerpiece, open the dashboard's **Recovery comparison**, select **Load model rehearsal**, then select **Run with revisions off and on**. The same SmolLM2 draft fails the quote check in both arms. With revisions off NeuroRoute abstains. With revisions on it reuses the retrieved source and returns a cited handbook answer with zero extra model calls. The side-by-side cards show the first graph, verification check, revised graph, final answer, timing and model calls. [Start the two local models and reproduce the rehearsal](DEMO_GUIDE.md#live-model-recovery)
+
+In the separate paired real-model benchmark, enabling revisions recovered six answers across 36 matched trials, raising the score from **27/36 to 33/36** at the same **30 model calls**. One wrong-topic quotation persisted in both arms. [Paired benchmark](BENCHMARK_RESULTS.md#paired-real-model-recovery)
+
 From the repository root, install and launch the application. The core demo works without model weights.
 
 ```powershell

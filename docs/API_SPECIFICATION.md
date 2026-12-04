@@ -6,6 +6,8 @@ The recent metrics panel reports acceptance and replanning as shares of complete
 
 OpenAPI is served at /docs and /openapi.json. POST /v1/inference accepts text, profile (speed, balanced or quality), modality (text, image or audio), and an optional budget object with timeout_ms, units, tokens, models, tools and revisions. Values are bounded by the OpenAPI schema. Responses contain status, termination reason, answer where available, sources, graph revisions, verification, tokens and trace events.
 
+For paired runs, send `use_history: false` in both requests and change only `budget.revisions`. Both runs ignore learned observations for selection and leave those observations unchanged. The service still stores redacted execution summaries. Each completed graph emits an `attempt_finished` trace event with the revision, wall-clock attempt time in `attempt_elapsed_ms`, and `model_calls` charged in that attempt. Historical traces can omit these events.
+
 POST returns the terminal JSON response by default. Send Prefer: respond-async to receive 202, then poll the Location header for live events and terminal state. GET /v1/executions/{id}/graph and /trace inspect particular parts of the record. SQLite records omit answer text and preserve the sanitized trace.
 
 GET /v1/components shows the available capabilities. GET /v1/metrics summarizes the last 200 completed executions. GET /v1/benchmark returns the checked-in measured report when present. POST /v1/documents indexes a validated ID and body in the current process. /health and /ready are unauthenticated probes. Set NEUROROUTE_API_TOKEN to require a bearer token on /v1 routes. POST bodies require Content-Length. Document ingestion is capped at 48 kB. Inference permits a separately bounded attachment.

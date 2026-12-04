@@ -430,6 +430,8 @@ class Engine:
         id: str | None = None,
         policy: str = "dynamic",
         attachment: bytes | None = None,
+        *,
+        use_history: bool = True,
     ) -> Outcome:
         run_id = id or uuid.uuid4().hex
         ledger = Ledger(budget)
@@ -440,13 +442,32 @@ class Engine:
         cache: dict[Graph, Output] = {}
         verification: Outcome = {}
         planner_ms = 0.0
+        attempt_usage: tuple[int, float, int] | None = None
+        history = self.history if use_history else {}
 
         def record(event: Outcome) -> None:
             trace.append(event)
             if emit:
                 emit(event)
 
+        def close_attempt() -> None:
+            nonlocal attempt_usage
+            if attempt_usage is not None:
+                revision, start, models = attempt_usage
+                record(
+                    {
+                        "event": "attempt_finished",
+                        "revision": revision,
+                        "attempt_elapsed_ms": round(
+                            (time.monotonic() - start) * 1000, 3
+                        ),
+                        "model_calls": ledger.models - models,
+                    }
+                )
+                attempt_usage = None
+
         def finish(status: str, reason: str, answer: Output | None = None) -> Outcome:
+            close_attempt()
             record({"event": "termination", "status": status, "reason": reason})
             return {
                 "id": run_id,
@@ -503,9 +524,10 @@ class Engine:
             )[:1]
         count = budget.revisions + 1 if policy == "dynamic" else 1
         for attempt in range(count):
+            close_attempt()
             start = time.monotonic()
             selection = select(
-                options, self.registry, ledger, facts, profile, cache, self.history
+                options, self.registry, ledger, facts, profile, cache, history
             )
             planner_ms += (time.monotonic() - start) * 1000
             if selection is None:
@@ -524,6 +546,7 @@ class Engine:
                 "nodes": [asdict(node) for node in graph],
             }
             revisions.append(revision)
+            attempt_usage = attempt, start, ledger.models
             record(revision)
             output = await execute(graph, self.registry, ledger, facts, cache, record)
             if output is None:
@@ -608,4 +631,9 @@ class Engine:
             record(verification)
             if accepted:
                 return finish("accepted", "verification_threshold_met", output)
-        return finish("abstained", "execution_or_verification_failed")
+        reason = (
+            "revision_budget_exhausted"
+            if policy == "dynamic" and options
+            else "execution_or_verification_failed"
+        )
+        return finish("abstained", reason)

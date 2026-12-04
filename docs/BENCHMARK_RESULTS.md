@@ -1,5 +1,18 @@
 # Benchmark results
 
+## Paired real-model recovery
+
+The [live recovery benchmark](../benchmarks/live_recovery.py) uses the normal inference API and compares zero revisions with two allowed revisions. Both arms use the quality profile, the same registry and evidence, a one-model-call budget, a 256-token budget, a 20-unit budget, and an eight-second deadline. Routing feedback is disabled for both arms. We ran 12 authored cases separate from the rehearsal and the original 102-case suite, repeated three times, alternating the execution order by case and round. These cases include false proposed answers, supported questions, missing evidence, and deterministic tool controls. A case passes on the exact reference answer or the expected abstention.
+
+| Policy | Correct | Model calls | End-to-end engine p95 |
+| --- | ---: | ---: | ---: |
+| Revisions off | 27/36 | 30 | 547 ms |
+| Revisions on | 33/36 | 30 | 484 ms |
+
+All 36 pairs used identical starting graphs. Revisions recovered six failed answers across two unique cases, `false-frequency` and `loan-desk`, and introduced zero regressions. The fallback reused retrieved evidence and required zero extra model calls. Observed p95 was 63 ms lower with revisions, but the small sample and CPU scheduling variation do not establish a latency improvement. Both arms accepted a real but irrelevant quote for `false-time` in all three rounds. The reference scorer marked those answers wrong. Source attribution alone does not establish relevance.
+
+The run used llama.cpp b12835 with the project's quantized SmolLM2 135M and 360M models on Windows, three CPU threads and one slot per server. The starting graph used the 360M model on the document cases. The [per-case report](../benchmarks/live-recovery-results.json) retains outcomes, graphs, per-attempt timings and model-call counts. The separately selected [live rehearsal trace](../benchmarks/live-recovery-demo.json) demonstrates a real `citation_quote_mismatch` followed by reuse and a verified source extract. The rehearsal is excluded from the benchmark totals.
+
 ## Controlled replanning challenge
 
 Run `python -m benchmarks.replanning --repeats 3` for five synthetic scenarios separate from the 102-case reference suite. The registry is freshly constructed for each policy and the policy order reverses in alternating rounds. The suite covers weak retrieval, contradictory drafts, provider failure, an unrecoverable answer, and a clean control. A pass requires the exact cited answer or the expected abstention. The runner measures wall-clock timing, calls, graphs and revisions, and can save the per-case trace summary with `--output`.

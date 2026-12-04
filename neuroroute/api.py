@@ -77,6 +77,7 @@ class InferenceRequest(BaseModel):
     profile: Literal["speed", "balanced", "quality"] = "balanced"
     modality: Literal["text", "image", "audio", "vision"] = "text"
     budget: Limits = Limits()
+    use_history: bool = True
     attachment_base64: str | None = Field(
         default=None, max_length=MAX_ATTACHMENT_B64, repr=False
     )
@@ -300,8 +301,11 @@ def create_app(path: Path | None = None, token: str | None = None) -> FastAPI:
                 job.events.append,
                 id,
                 attachment=attachment,
+                use_history=body.use_history,
             )
-            cast(Store, app.state.store).save(result, engine.history)
+            cast(Store, app.state.store).save(
+                result, engine.history, learn=body.use_history
+            )
             job.result = result
             log_event(
                 logging.INFO,

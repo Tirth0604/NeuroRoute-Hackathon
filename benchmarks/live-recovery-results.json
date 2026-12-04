@@ -1,0 +1,2975 @@
+{
+  "by_policy": {
+    "off": {
+      "cases": 36,
+      "correct": 27,
+      "model_calls": 30,
+      "p95_ms": 547.0
+    },
+    "on": {
+      "cases": 36,
+      "correct": 33,
+      "model_calls": 30,
+      "p95_ms": 484.0
+    }
+  },
+  "first_graph_matches": 36,
+  "pairs": 36,
+  "recovered_cases": {
+    "false-frequency": 3,
+    "loan-desk": 3
+  },
+  "regressions": 0,
+  "extra_model_calls": 0,
+  "added_p95_ms": -63.0,
+  "rows": [
+    {
+      "round": 1,
+      "case": "false-dock",
+      "policy": "off",
+      "correct": true,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "[ferrylight#1] Ferrylight ferries depart from Dock Seven each Wednesday.",
+      "usage": {
+        "units": 12,
+        "models": 1,
+        "tools": 0,
+        "tokens": 119,
+        "elapsed_ms": 547.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 547.0,
+          "model_calls": 1
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "case": "false-dock",
+      "policy": "on",
+      "correct": true,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "[ferrylight#1] Ferrylight ferries depart from Dock Seven each Wednesday.",
+      "usage": {
+        "units": 12,
+        "models": 1,
+        "tools": 0,
+        "tokens": 119,
+        "elapsed_ms": 312.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 312.0,
+          "model_calls": 1
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "case": "false-frequency",
+      "policy": "on",
+      "correct": true,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "[copperbell#1] Copperbell monitors report twice daily at noon and midnight.",
+      "usage": {
+        "units": 13,
+        "models": 1,
+        "tools": 0,
+        "tokens": 102,
+        "elapsed_ms": 344.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ],
+        [
+          "retrieve-wide",
+          "extract-evidence"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [
+            "invalid_citations"
+          ],
+          "next_action": "replan"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 344.0,
+          "model_calls": 1
+        },
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 1,
+          "attempt_elapsed_ms": 0.0,
+          "model_calls": 0
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "case": "false-frequency",
+      "policy": "off",
+      "correct": false,
+      "status": "abstained",
+      "reason": "revision_budget_exhausted",
+      "answer": null,
+      "usage": {
+        "units": 12,
+        "models": 1,
+        "tools": 0,
+        "tokens": 102,
+        "elapsed_ms": 156.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [
+            "invalid_citations"
+          ],
+          "next_action": "abstain"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 156.0,
+          "model_calls": 1
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "case": "false-duration",
+      "policy": "off",
+      "correct": true,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "[snowmantle#1] Snowmantle samples must rest for twelve minutes before labeling.",
+      "usage": {
+        "units": 12,
+        "models": 1,
+        "tools": 0,
+        "tokens": 123,
+        "elapsed_ms": 579.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 579.0,
+          "model_calls": 1
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "case": "false-duration",
+      "policy": "on",
+      "correct": true,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "[snowmantle#1] Snowmantle samples must rest for twelve minutes before labeling.",
+      "usage": {
+        "units": 12,
+        "models": 1,
+        "tools": 0,
+        "tokens": 123,
+        "elapsed_ms": 390.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 390.0,
+          "model_calls": 1
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "case": "false-time",
+      "policy": "on",
+      "correct": false,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "[copperbell#1] Copperbell monitors report twice daily at noon and midnight.",
+      "usage": {
+        "units": 12,
+        "models": 1,
+        "tools": 0,
+        "tokens": 129,
+        "elapsed_ms": 578.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 578.0,
+          "model_calls": 1
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "case": "false-time",
+      "policy": "off",
+      "correct": false,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "[copperbell#1] Copperbell monitors report twice daily at noon and midnight.",
+      "usage": {
+        "units": 12,
+        "models": 1,
+        "tools": 0,
+        "tokens": 129,
+        "elapsed_ms": 328.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 328.0,
+          "model_calls": 1
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "case": "loan-desk",
+      "policy": "off",
+      "correct": false,
+      "status": "abstained",
+      "reason": "revision_budget_exhausted",
+      "answer": null,
+      "usage": {
+        "units": 12,
+        "models": 1,
+        "tools": 0,
+        "tokens": 103,
+        "elapsed_ms": 469.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [
+            "invalid_citations"
+          ],
+          "next_action": "abstain"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 469.0,
+          "model_calls": 1
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "case": "loan-desk",
+      "policy": "on",
+      "correct": true,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "[amberleaf#1] Amberleaf visitors collect loan keys from Desk Four.",
+      "usage": {
+        "units": 13,
+        "models": 1,
+        "tools": 0,
+        "tokens": 103,
+        "elapsed_ms": 297.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ],
+        [
+          "retrieve-wide",
+          "extract-evidence"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [
+            "invalid_citations"
+          ],
+          "next_action": "replan"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 297.0,
+          "model_calls": 1
+        },
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 1,
+          "attempt_elapsed_ms": 0.0,
+          "model_calls": 0
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "case": "signature-stamp",
+      "policy": "on",
+      "correct": true,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "[winterloom#1] Winterloom forms require the cobalt signature stamp.",
+      "usage": {
+        "units": 12,
+        "models": 1,
+        "tools": 0,
+        "tokens": 96,
+        "elapsed_ms": 406.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 406.0,
+          "model_calls": 1
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "case": "signature-stamp",
+      "policy": "off",
+      "correct": true,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "[winterloom#1] Winterloom forms require the cobalt signature stamp.",
+      "usage": {
+        "units": 12,
+        "models": 1,
+        "tools": 0,
+        "tokens": 96,
+        "elapsed_ms": 265.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 265.0,
+          "model_calls": 1
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "case": "drill-day",
+      "policy": "off",
+      "correct": true,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "[cloudvine#1] Cloudvine drills start at quarter past nine on Fridays.",
+      "usage": {
+        "units": 12,
+        "models": 1,
+        "tools": 0,
+        "tokens": 101,
+        "elapsed_ms": 469.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 469.0,
+          "model_calls": 1
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "case": "drill-day",
+      "policy": "on",
+      "correct": true,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "[cloudvine#1] Cloudvine drills start at quarter past nine on Fridays.",
+      "usage": {
+        "units": 12,
+        "models": 1,
+        "tools": 0,
+        "tokens": 101,
+        "elapsed_ms": 328.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 328.0,
+          "model_calls": 1
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "case": "departure-day",
+      "policy": "on",
+      "correct": true,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "[ferrylight#1] Ferrylight ferries depart from Dock Seven each Wednesday.",
+      "usage": {
+        "units": 12,
+        "models": 1,
+        "tools": 0,
+        "tokens": 102,
+        "elapsed_ms": 484.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 484.0,
+          "model_calls": 1
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "case": "departure-day",
+      "policy": "off",
+      "correct": true,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "[ferrylight#1] Ferrylight ferries depart from Dock Seven each Wednesday.",
+      "usage": {
+        "units": 12,
+        "models": 1,
+        "tools": 0,
+        "tokens": 102,
+        "elapsed_ms": 313.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 313.0,
+          "model_calls": 1
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "case": "missing-first",
+      "policy": "off",
+      "correct": true,
+      "status": "abstained",
+      "reason": "revision_budget_exhausted",
+      "answer": null,
+      "usage": {
+        "units": 12,
+        "models": 1,
+        "tools": 0,
+        "tokens": 79,
+        "elapsed_ms": 407.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [
+            "invalid_citations"
+          ],
+          "next_action": "abstain"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 407.0,
+          "model_calls": 1
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "case": "missing-first",
+      "policy": "on",
+      "correct": true,
+      "status": "abstained",
+      "reason": "revision_budget_exhausted",
+      "answer": null,
+      "usage": {
+        "units": 15,
+        "models": 1,
+        "tools": 0,
+        "tokens": 79,
+        "elapsed_ms": 328.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ],
+        [
+          "retrieve-wide",
+          "extract-evidence"
+        ],
+        [
+          "retrieve",
+          "extract-evidence"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [
+            "invalid_citations"
+          ],
+          "next_action": "replan"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 328.0,
+          "model_calls": 1
+        },
+        {
+          "event": "verification",
+          "checks": [
+            "empty_answer"
+          ],
+          "next_action": "replan"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 1,
+          "attempt_elapsed_ms": 0.0,
+          "model_calls": 0
+        },
+        {
+          "event": "verification",
+          "checks": [
+            "empty_answer"
+          ],
+          "next_action": "abstain"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 2,
+          "attempt_elapsed_ms": 0.0,
+          "model_calls": 0
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "case": "missing-second",
+      "policy": "on",
+      "correct": true,
+      "status": "abstained",
+      "reason": "revision_budget_exhausted",
+      "answer": null,
+      "usage": {
+        "units": 15,
+        "models": 1,
+        "tools": 0,
+        "tokens": 65,
+        "elapsed_ms": 156.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ],
+        [
+          "retrieve-wide",
+          "extract-evidence"
+        ],
+        [
+          "retrieve",
+          "extract-evidence"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [
+            "invalid_citations"
+          ],
+          "next_action": "replan"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 156.0,
+          "model_calls": 1
+        },
+        {
+          "event": "verification",
+          "checks": [
+            "empty_answer"
+          ],
+          "next_action": "replan"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 1,
+          "attempt_elapsed_ms": 0.0,
+          "model_calls": 0
+        },
+        {
+          "event": "verification",
+          "checks": [
+            "empty_answer"
+          ],
+          "next_action": "abstain"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 2,
+          "attempt_elapsed_ms": 0.0,
+          "model_calls": 0
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "case": "missing-second",
+      "policy": "off",
+      "correct": true,
+      "status": "abstained",
+      "reason": "revision_budget_exhausted",
+      "answer": null,
+      "usage": {
+        "units": 12,
+        "models": 1,
+        "tools": 0,
+        "tokens": 65,
+        "elapsed_ms": 93.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [
+            "invalid_citations"
+          ],
+          "next_action": "abstain"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 93.0,
+          "model_calls": 1
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "case": "tool-calculator",
+      "policy": "off",
+      "correct": true,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "27",
+      "usage": {
+        "units": 2,
+        "models": 0,
+        "tools": 1,
+        "tokens": 0,
+        "elapsed_ms": 0.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "calculator",
+          "extract-arithmetic"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 0.0,
+          "model_calls": 0
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "case": "tool-calculator",
+      "policy": "on",
+      "correct": true,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "27",
+      "usage": {
+        "units": 2,
+        "models": 0,
+        "tools": 1,
+        "tokens": 0,
+        "elapsed_ms": 0.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "calculator",
+          "extract-arithmetic"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 0.0,
+          "model_calls": 0
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "case": "tool-catalog",
+      "policy": "on",
+      "correct": true,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "18 ms",
+      "usage": {
+        "units": 2,
+        "models": 0,
+        "tools": 1,
+        "tokens": 0,
+        "elapsed_ms": 16.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "catalog",
+          "extract-record"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 16.0,
+          "model_calls": 0
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "case": "tool-catalog",
+      "policy": "off",
+      "correct": true,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "18 ms",
+      "usage": {
+        "units": 2,
+        "models": 0,
+        "tools": 1,
+        "tokens": 0,
+        "elapsed_ms": 0.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "catalog",
+          "extract-record"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 0.0,
+          "model_calls": 0
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "case": "false-dock",
+      "policy": "on",
+      "correct": true,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "[ferrylight#1] Ferrylight ferries depart from Dock Seven each Wednesday.",
+      "usage": {
+        "units": 12,
+        "models": 1,
+        "tools": 0,
+        "tokens": 119,
+        "elapsed_ms": 328.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 328.0,
+          "model_calls": 1
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "case": "false-dock",
+      "policy": "off",
+      "correct": true,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "[ferrylight#1] Ferrylight ferries depart from Dock Seven each Wednesday.",
+      "usage": {
+        "units": 12,
+        "models": 1,
+        "tools": 0,
+        "tokens": 119,
+        "elapsed_ms": 313.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 313.0,
+          "model_calls": 1
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "case": "false-frequency",
+      "policy": "off",
+      "correct": false,
+      "status": "abstained",
+      "reason": "revision_budget_exhausted",
+      "answer": null,
+      "usage": {
+        "units": 12,
+        "models": 1,
+        "tools": 0,
+        "tokens": 102,
+        "elapsed_ms": 156.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [
+            "invalid_citations"
+          ],
+          "next_action": "abstain"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 156.0,
+          "model_calls": 1
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "case": "false-frequency",
+      "policy": "on",
+      "correct": true,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "[copperbell#1] Copperbell monitors report twice daily at noon and midnight.",
+      "usage": {
+        "units": 13,
+        "models": 1,
+        "tools": 0,
+        "tokens": 102,
+        "elapsed_ms": 156.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ],
+        [
+          "retrieve-wide",
+          "extract-evidence"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [
+            "invalid_citations"
+          ],
+          "next_action": "replan"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 156.0,
+          "model_calls": 1
+        },
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 1,
+          "attempt_elapsed_ms": 0.0,
+          "model_calls": 0
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "case": "false-duration",
+      "policy": "on",
+      "correct": true,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "[snowmantle#1] Snowmantle samples must rest for twelve minutes before labeling.",
+      "usage": {
+        "units": 12,
+        "models": 1,
+        "tools": 0,
+        "tokens": 123,
+        "elapsed_ms": 344.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 344.0,
+          "model_calls": 1
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "case": "false-duration",
+      "policy": "off",
+      "correct": true,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "[snowmantle#1] Snowmantle samples must rest for twelve minutes before labeling.",
+      "usage": {
+        "units": 12,
+        "models": 1,
+        "tools": 0,
+        "tokens": 123,
+        "elapsed_ms": 328.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 328.0,
+          "model_calls": 1
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "case": "false-time",
+      "policy": "off",
+      "correct": false,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "[copperbell#1] Copperbell monitors report twice daily at noon and midnight.",
+      "usage": {
+        "units": 12,
+        "models": 1,
+        "tools": 0,
+        "tokens": 129,
+        "elapsed_ms": 328.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 328.0,
+          "model_calls": 1
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "case": "false-time",
+      "policy": "on",
+      "correct": false,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "[copperbell#1] Copperbell monitors report twice daily at noon and midnight.",
+      "usage": {
+        "units": 12,
+        "models": 1,
+        "tools": 0,
+        "tokens": 129,
+        "elapsed_ms": 328.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 328.0,
+          "model_calls": 1
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "case": "loan-desk",
+      "policy": "on",
+      "correct": true,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "[amberleaf#1] Amberleaf visitors collect loan keys from Desk Four.",
+      "usage": {
+        "units": 13,
+        "models": 1,
+        "tools": 0,
+        "tokens": 103,
+        "elapsed_ms": 297.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ],
+        [
+          "retrieve-wide",
+          "extract-evidence"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [
+            "invalid_citations"
+          ],
+          "next_action": "replan"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 297.0,
+          "model_calls": 1
+        },
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 1,
+          "attempt_elapsed_ms": 0.0,
+          "model_calls": 0
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "case": "loan-desk",
+      "policy": "off",
+      "correct": false,
+      "status": "abstained",
+      "reason": "revision_budget_exhausted",
+      "answer": null,
+      "usage": {
+        "units": 12,
+        "models": 1,
+        "tools": 0,
+        "tokens": 103,
+        "elapsed_ms": 296.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [
+            "invalid_citations"
+          ],
+          "next_action": "abstain"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 296.0,
+          "model_calls": 1
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "case": "signature-stamp",
+      "policy": "off",
+      "correct": true,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "[winterloom#1] Winterloom forms require the cobalt signature stamp.",
+      "usage": {
+        "units": 12,
+        "models": 1,
+        "tools": 0,
+        "tokens": 96,
+        "elapsed_ms": 266.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 266.0,
+          "model_calls": 1
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "case": "signature-stamp",
+      "policy": "on",
+      "correct": true,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "[winterloom#1] Winterloom forms require the cobalt signature stamp.",
+      "usage": {
+        "units": 12,
+        "models": 1,
+        "tools": 0,
+        "tokens": 96,
+        "elapsed_ms": 265.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 265.0,
+          "model_calls": 1
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "case": "drill-day",
+      "policy": "on",
+      "correct": true,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "[cloudvine#1] Cloudvine drills start at quarter past nine on Fridays.",
+      "usage": {
+        "units": 12,
+        "models": 1,
+        "tools": 0,
+        "tokens": 101,
+        "elapsed_ms": 312.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 312.0,
+          "model_calls": 1
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "case": "drill-day",
+      "policy": "off",
+      "correct": true,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "[cloudvine#1] Cloudvine drills start at quarter past nine on Fridays.",
+      "usage": {
+        "units": 12,
+        "models": 1,
+        "tools": 0,
+        "tokens": 101,
+        "elapsed_ms": 313.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 313.0,
+          "model_calls": 1
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "case": "departure-day",
+      "policy": "off",
+      "correct": true,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "[ferrylight#1] Ferrylight ferries depart from Dock Seven each Wednesday.",
+      "usage": {
+        "units": 12,
+        "models": 1,
+        "tools": 0,
+        "tokens": 102,
+        "elapsed_ms": 360.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 360.0,
+          "model_calls": 1
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "case": "departure-day",
+      "policy": "on",
+      "correct": true,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "[ferrylight#1] Ferrylight ferries depart from Dock Seven each Wednesday.",
+      "usage": {
+        "units": 12,
+        "models": 1,
+        "tools": 0,
+        "tokens": 102,
+        "elapsed_ms": 343.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 343.0,
+          "model_calls": 1
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "case": "missing-first",
+      "policy": "on",
+      "correct": true,
+      "status": "abstained",
+      "reason": "revision_budget_exhausted",
+      "answer": null,
+      "usage": {
+        "units": 15,
+        "models": 1,
+        "tools": 0,
+        "tokens": 79,
+        "elapsed_ms": 454.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ],
+        [
+          "retrieve-wide",
+          "extract-evidence"
+        ],
+        [
+          "retrieve",
+          "extract-evidence"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [
+            "invalid_citations"
+          ],
+          "next_action": "replan"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 454.0,
+          "model_calls": 1
+        },
+        {
+          "event": "verification",
+          "checks": [
+            "empty_answer"
+          ],
+          "next_action": "replan"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 1,
+          "attempt_elapsed_ms": 0.0,
+          "model_calls": 0
+        },
+        {
+          "event": "verification",
+          "checks": [
+            "empty_answer"
+          ],
+          "next_action": "abstain"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 2,
+          "attempt_elapsed_ms": 0.0,
+          "model_calls": 0
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "case": "missing-first",
+      "policy": "off",
+      "correct": true,
+      "status": "abstained",
+      "reason": "revision_budget_exhausted",
+      "answer": null,
+      "usage": {
+        "units": 12,
+        "models": 1,
+        "tools": 0,
+        "tokens": 79,
+        "elapsed_ms": 391.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [
+            "invalid_citations"
+          ],
+          "next_action": "abstain"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 391.0,
+          "model_calls": 1
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "case": "missing-second",
+      "policy": "off",
+      "correct": true,
+      "status": "abstained",
+      "reason": "revision_budget_exhausted",
+      "answer": null,
+      "usage": {
+        "units": 12,
+        "models": 1,
+        "tools": 0,
+        "tokens": 65,
+        "elapsed_ms": 109.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [
+            "invalid_citations"
+          ],
+          "next_action": "abstain"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 109.0,
+          "model_calls": 1
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "case": "missing-second",
+      "policy": "on",
+      "correct": true,
+      "status": "abstained",
+      "reason": "revision_budget_exhausted",
+      "answer": null,
+      "usage": {
+        "units": 15,
+        "models": 1,
+        "tools": 0,
+        "tokens": 65,
+        "elapsed_ms": 125.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ],
+        [
+          "retrieve-wide",
+          "extract-evidence"
+        ],
+        [
+          "retrieve",
+          "extract-evidence"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [
+            "invalid_citations"
+          ],
+          "next_action": "replan"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 125.0,
+          "model_calls": 1
+        },
+        {
+          "event": "verification",
+          "checks": [
+            "empty_answer"
+          ],
+          "next_action": "replan"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 1,
+          "attempt_elapsed_ms": 0.0,
+          "model_calls": 0
+        },
+        {
+          "event": "verification",
+          "checks": [
+            "empty_answer"
+          ],
+          "next_action": "abstain"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 2,
+          "attempt_elapsed_ms": 0.0,
+          "model_calls": 0
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "case": "tool-calculator",
+      "policy": "on",
+      "correct": true,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "27",
+      "usage": {
+        "units": 2,
+        "models": 0,
+        "tools": 1,
+        "tokens": 0,
+        "elapsed_ms": 0.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "calculator",
+          "extract-arithmetic"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 0.0,
+          "model_calls": 0
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "case": "tool-calculator",
+      "policy": "off",
+      "correct": true,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "27",
+      "usage": {
+        "units": 2,
+        "models": 0,
+        "tools": 1,
+        "tokens": 0,
+        "elapsed_ms": 0.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "calculator",
+          "extract-arithmetic"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 0.0,
+          "model_calls": 0
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "case": "tool-catalog",
+      "policy": "off",
+      "correct": true,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "18 ms",
+      "usage": {
+        "units": 2,
+        "models": 0,
+        "tools": 1,
+        "tokens": 0,
+        "elapsed_ms": 0.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "catalog",
+          "extract-record"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 0.0,
+          "model_calls": 0
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "case": "tool-catalog",
+      "policy": "on",
+      "correct": true,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "18 ms",
+      "usage": {
+        "units": 2,
+        "models": 0,
+        "tools": 1,
+        "tokens": 0,
+        "elapsed_ms": 0.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "catalog",
+          "extract-record"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 0.0,
+          "model_calls": 0
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "case": "false-dock",
+      "policy": "off",
+      "correct": true,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "[ferrylight#1] Ferrylight ferries depart from Dock Seven each Wednesday.",
+      "usage": {
+        "units": 12,
+        "models": 1,
+        "tools": 0,
+        "tokens": 119,
+        "elapsed_ms": 329.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 329.0,
+          "model_calls": 1
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "case": "false-dock",
+      "policy": "on",
+      "correct": true,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "[ferrylight#1] Ferrylight ferries depart from Dock Seven each Wednesday.",
+      "usage": {
+        "units": 12,
+        "models": 1,
+        "tools": 0,
+        "tokens": 119,
+        "elapsed_ms": 312.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 312.0,
+          "model_calls": 1
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "case": "false-frequency",
+      "policy": "on",
+      "correct": true,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "[copperbell#1] Copperbell monitors report twice daily at noon and midnight.",
+      "usage": {
+        "units": 13,
+        "models": 1,
+        "tools": 0,
+        "tokens": 102,
+        "elapsed_ms": 187.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ],
+        [
+          "retrieve-wide",
+          "extract-evidence"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [
+            "invalid_citations"
+          ],
+          "next_action": "replan"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 187.0,
+          "model_calls": 1
+        },
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 1,
+          "attempt_elapsed_ms": 0.0,
+          "model_calls": 0
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "case": "false-frequency",
+      "policy": "off",
+      "correct": false,
+      "status": "abstained",
+      "reason": "revision_budget_exhausted",
+      "answer": null,
+      "usage": {
+        "units": 12,
+        "models": 1,
+        "tools": 0,
+        "tokens": 102,
+        "elapsed_ms": 156.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [
+            "invalid_citations"
+          ],
+          "next_action": "abstain"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 156.0,
+          "model_calls": 1
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "case": "false-duration",
+      "policy": "off",
+      "correct": true,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "[snowmantle#1] Snowmantle samples must rest for twelve minutes before labeling.",
+      "usage": {
+        "units": 12,
+        "models": 1,
+        "tools": 0,
+        "tokens": 123,
+        "elapsed_ms": 343.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 343.0,
+          "model_calls": 1
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "case": "false-duration",
+      "policy": "on",
+      "correct": true,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "[snowmantle#1] Snowmantle samples must rest for twelve minutes before labeling.",
+      "usage": {
+        "units": 12,
+        "models": 1,
+        "tools": 0,
+        "tokens": 123,
+        "elapsed_ms": 328.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 328.0,
+          "model_calls": 1
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "case": "false-time",
+      "policy": "on",
+      "correct": false,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "[copperbell#1] Copperbell monitors report twice daily at noon and midnight.",
+      "usage": {
+        "units": 12,
+        "models": 1,
+        "tools": 0,
+        "tokens": 129,
+        "elapsed_ms": 312.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 312.0,
+          "model_calls": 1
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "case": "false-time",
+      "policy": "off",
+      "correct": false,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "[copperbell#1] Copperbell monitors report twice daily at noon and midnight.",
+      "usage": {
+        "units": 12,
+        "models": 1,
+        "tools": 0,
+        "tokens": 129,
+        "elapsed_ms": 313.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 313.0,
+          "model_calls": 1
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "case": "loan-desk",
+      "policy": "off",
+      "correct": false,
+      "status": "abstained",
+      "reason": "revision_budget_exhausted",
+      "answer": null,
+      "usage": {
+        "units": 12,
+        "models": 1,
+        "tools": 0,
+        "tokens": 103,
+        "elapsed_ms": 297.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [
+            "invalid_citations"
+          ],
+          "next_action": "abstain"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 297.0,
+          "model_calls": 1
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "case": "loan-desk",
+      "policy": "on",
+      "correct": true,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "[amberleaf#1] Amberleaf visitors collect loan keys from Desk Four.",
+      "usage": {
+        "units": 13,
+        "models": 1,
+        "tools": 0,
+        "tokens": 103,
+        "elapsed_ms": 328.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ],
+        [
+          "retrieve-wide",
+          "extract-evidence"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [
+            "invalid_citations"
+          ],
+          "next_action": "replan"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 328.0,
+          "model_calls": 1
+        },
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 1,
+          "attempt_elapsed_ms": 0.0,
+          "model_calls": 0
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "case": "signature-stamp",
+      "policy": "on",
+      "correct": true,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "[winterloom#1] Winterloom forms require the cobalt signature stamp.",
+      "usage": {
+        "units": 12,
+        "models": 1,
+        "tools": 0,
+        "tokens": 96,
+        "elapsed_ms": 281.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 281.0,
+          "model_calls": 1
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "case": "signature-stamp",
+      "policy": "off",
+      "correct": true,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "[winterloom#1] Winterloom forms require the cobalt signature stamp.",
+      "usage": {
+        "units": 12,
+        "models": 1,
+        "tools": 0,
+        "tokens": 96,
+        "elapsed_ms": 265.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 265.0,
+          "model_calls": 1
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "case": "drill-day",
+      "policy": "off",
+      "correct": true,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "[cloudvine#1] Cloudvine drills start at quarter past nine on Fridays.",
+      "usage": {
+        "units": 12,
+        "models": 1,
+        "tools": 0,
+        "tokens": 101,
+        "elapsed_ms": 328.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 328.0,
+          "model_calls": 1
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "case": "drill-day",
+      "policy": "on",
+      "correct": true,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "[cloudvine#1] Cloudvine drills start at quarter past nine on Fridays.",
+      "usage": {
+        "units": 12,
+        "models": 1,
+        "tools": 0,
+        "tokens": 101,
+        "elapsed_ms": 313.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 313.0,
+          "model_calls": 1
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "case": "departure-day",
+      "policy": "on",
+      "correct": true,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "[ferrylight#1] Ferrylight ferries depart from Dock Seven each Wednesday.",
+      "usage": {
+        "units": 12,
+        "models": 1,
+        "tools": 0,
+        "tokens": 102,
+        "elapsed_ms": 328.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 328.0,
+          "model_calls": 1
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "case": "departure-day",
+      "policy": "off",
+      "correct": true,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "[ferrylight#1] Ferrylight ferries depart from Dock Seven each Wednesday.",
+      "usage": {
+        "units": 12,
+        "models": 1,
+        "tools": 0,
+        "tokens": 102,
+        "elapsed_ms": 313.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 313.0,
+          "model_calls": 1
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "case": "missing-first",
+      "policy": "off",
+      "correct": true,
+      "status": "abstained",
+      "reason": "revision_budget_exhausted",
+      "answer": null,
+      "usage": {
+        "units": 12,
+        "models": 1,
+        "tools": 0,
+        "tokens": 79,
+        "elapsed_ms": 422.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [
+            "invalid_citations"
+          ],
+          "next_action": "abstain"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 422.0,
+          "model_calls": 1
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "case": "missing-first",
+      "policy": "on",
+      "correct": true,
+      "status": "abstained",
+      "reason": "revision_budget_exhausted",
+      "answer": null,
+      "usage": {
+        "units": 15,
+        "models": 1,
+        "tools": 0,
+        "tokens": 79,
+        "elapsed_ms": 360.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ],
+        [
+          "retrieve-wide",
+          "extract-evidence"
+        ],
+        [
+          "retrieve",
+          "extract-evidence"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [
+            "invalid_citations"
+          ],
+          "next_action": "replan"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 360.0,
+          "model_calls": 1
+        },
+        {
+          "event": "verification",
+          "checks": [
+            "empty_answer"
+          ],
+          "next_action": "replan"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 1,
+          "attempt_elapsed_ms": 0.0,
+          "model_calls": 0
+        },
+        {
+          "event": "verification",
+          "checks": [
+            "empty_answer"
+          ],
+          "next_action": "abstain"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 2,
+          "attempt_elapsed_ms": 0.0,
+          "model_calls": 0
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "case": "missing-second",
+      "policy": "on",
+      "correct": true,
+      "status": "abstained",
+      "reason": "revision_budget_exhausted",
+      "answer": null,
+      "usage": {
+        "units": 15,
+        "models": 1,
+        "tools": 0,
+        "tokens": 65,
+        "elapsed_ms": 188.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ],
+        [
+          "retrieve-wide",
+          "extract-evidence"
+        ],
+        [
+          "retrieve",
+          "extract-evidence"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [
+            "invalid_citations"
+          ],
+          "next_action": "replan"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 188.0,
+          "model_calls": 1
+        },
+        {
+          "event": "verification",
+          "checks": [
+            "empty_answer"
+          ],
+          "next_action": "replan"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 1,
+          "attempt_elapsed_ms": 0.0,
+          "model_calls": 0
+        },
+        {
+          "event": "verification",
+          "checks": [
+            "empty_answer"
+          ],
+          "next_action": "abstain"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 2,
+          "attempt_elapsed_ms": 0.0,
+          "model_calls": 0
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "case": "missing-second",
+      "policy": "off",
+      "correct": true,
+      "status": "abstained",
+      "reason": "revision_budget_exhausted",
+      "answer": null,
+      "usage": {
+        "units": 12,
+        "models": 1,
+        "tools": 0,
+        "tokens": 65,
+        "elapsed_ms": 109.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "retrieve-wide",
+          "model-1-grounded"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [
+            "invalid_citations"
+          ],
+          "next_action": "abstain"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 109.0,
+          "model_calls": 1
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "case": "tool-calculator",
+      "policy": "off",
+      "correct": true,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "27",
+      "usage": {
+        "units": 2,
+        "models": 0,
+        "tools": 1,
+        "tokens": 0,
+        "elapsed_ms": 0.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "calculator",
+          "extract-arithmetic"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 0.0,
+          "model_calls": 0
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "case": "tool-calculator",
+      "policy": "on",
+      "correct": true,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "27",
+      "usage": {
+        "units": 2,
+        "models": 0,
+        "tools": 1,
+        "tokens": 0,
+        "elapsed_ms": 0.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "calculator",
+          "extract-arithmetic"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 0.0,
+          "model_calls": 0
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "case": "tool-catalog",
+      "policy": "on",
+      "correct": true,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "18 ms",
+      "usage": {
+        "units": 2,
+        "models": 0,
+        "tools": 1,
+        "tokens": 0,
+        "elapsed_ms": 0.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "catalog",
+          "extract-record"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 0.0,
+          "model_calls": 0
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "case": "tool-catalog",
+      "policy": "off",
+      "correct": true,
+      "status": "accepted",
+      "reason": "verification_threshold_met",
+      "answer": "18 ms",
+      "usage": {
+        "units": 2,
+        "models": 0,
+        "tools": 1,
+        "tokens": 0,
+        "elapsed_ms": 0.0,
+        "estimated_api_cost_usd": 0.0
+      },
+      "graphs": [
+        [
+          "catalog",
+          "extract-record"
+        ]
+      ],
+      "attempts": [
+        {
+          "event": "verification",
+          "checks": [],
+          "next_action": "accept"
+        },
+        {
+          "event": "attempt_finished",
+          "revision": 0,
+          "attempt_elapsed_ms": 0.0,
+          "model_calls": 0
+        }
+      ]
+    }
+  ],
+  "models": [
+    "smollm2.gguf",
+    "smollm2-360m.gguf"
+  ],
+  "budget": {
+    "models": 1,
+    "timeout_ms": 8000,
+    "units": 20,
+    "tokens": 256
+  },
+  "revisions": {
+    "off": 0,
+    "on": 2
+  }
+}

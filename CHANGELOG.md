@@ -10,6 +10,8 @@
 
 ### Added
 
+- Add a live dashboard comparison for revision budgets, per-attempt resource traces, and a paired local-model recovery benchmark.
+
 - Add a judge-ready submission brief and a reproducible comparison of routing policies under injected failures.
 
 - llama.cpp prompt token preflight, cancellable generation streams and failure accounting for reserved tokens.
