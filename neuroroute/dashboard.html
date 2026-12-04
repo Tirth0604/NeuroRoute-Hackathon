@@ -5,38 +5,145 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NeuroRoute</title>
 <style>
-:root{color-scheme:dark;--background:#101519;--surface:#182027;--line:#35454f;--text:#eef5f5;--muted:#acbec4;--accent:#a4f2d4;--warn:#ffc99b}
-[hidden]{display:none !important}*{box-sizing:border-box}body{margin:0;background:var(--background);color:var(--text);font:15px/1.5 system-ui,sans-serif}header,main{width:min(1200px,calc(100% - 40px));margin:auto}header{display:flex;align-items:baseline;justify-content:space-between;padding:30px 0 18px;border-bottom:1px solid var(--line)}h1,h2,p{margin:0}h1{font-size:26px;letter-spacing:-.05em}h2{font-size:17px;margin-bottom:16px}header a,small,.hint{color:var(--muted)}main{display:grid;grid-template-columns:minmax(280px,1fr) minmax(0,1.6fr);gap:18px;padding:20px 0 40px}.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}.wide{grid-column:1/-1}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}label{display:grid;gap:4px;color:var(--muted);font-size:13px}textarea,input,select,button{font:inherit;color:var(--text)}textarea,input,select{border:1px solid var(--line);background:var(--background);border-radius:7px;padding:8px;width:100%;min-width:0}textarea{resize:vertical;min-height:108px}button{border:1px solid var(--line);border-radius:7px;background:transparent;padding:7px 11px;cursor:pointer}.primary{background:var(--accent);color:#0a2820;font-weight:750;border-color:transparent}button:disabled{opacity:.5;cursor:wait}button:hover{border-color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.examples{margin-bottom:12px}.examples button{font-size:13px}details{margin:12px 0}summary{cursor:pointer;color:var(--muted)}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:12px 0}#trace{max-height:250px;overflow:auto;color:var(--muted);font:13px/1.65 ui-monospace,monospace}.bad{color:var(--warn)}.ok{color:var(--accent)}.graph{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin:8px 0 13px}.node{border:1px solid var(--line);border-radius:7px;padding:8px 10px;display:grid;gap:3px;min-width:130px}.node span{font-size:12px;color:var(--muted)}.node[data-state=succeeded],.node[data-state=reused]{border-color:#528676}.node[data-state=failed],.node[data-state=timed_out]{border-color:#aa7650}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px}.metrics div{border:1px solid var(--line);padding:8px;border-radius:7px}.metrics b{display:block;font-size:19px}.answer{min-height:100px}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:500}.table{overflow:auto}.inspect input{width:15em;max-width:100%}@media(max-width:720px){main{grid-template-columns:1fr}header,main{width:calc(100% - 24px)}.panel{padding:15px}}
-.compare-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px;margin-top:14px}.compare-arm{border:1px solid var(--line);border-radius:8px;padding:14px;min-width:0}.compare-arm h3{margin:0 0 4px}.compare-attempt{border-left:2px solid var(--line);margin:12px 0;padding-left:10px}.compare-attempt p,.compare-arm p{overflow-wrap:anywhere}.compare-attempt .graph{margin:5px 0}.compare-attempt .node{min-width:0}.compare-answer{border-top:1px solid var(--line);padding-top:8px;margin-top:12px}
+:root {
+  color-scheme: light;
+  --paper: #f5f4ef;
+  --surface: #fffefa;
+  --line: #d8ddd5;
+  --ink: #1b2823;
+  --muted: #505e56;
+  --accent: #08604a;
+  --accent-soft: #e4f0e8;
+  --danger: #963b21;
+  --mono: "IBM Plex Mono", Consolas, ui-monospace, monospace;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-size: 15px; line-height: 1.5; }
+a { color: var(--accent); text-underline-offset: .22em; }
+button, input, textarea, select { font: inherit; color: inherit; }
+header { background: #17342d; color: #f5f4ef; border-bottom: 3px solid #75b391; }
+.masthead, main { width: min(1280px, calc(100% - 48px)); margin: auto; }
+.masthead { min-height: 69px; display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+.brand, nav, .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.mark { display: inline-grid; place-items: center; width: 33px; height: 33px; background: #a9d6b7; color: #17342d; font: bold 13px var(--mono); }
+.brand strong { font-size: 21px; letter-spacing: -.04em; }
+nav a { color: #e7f2ea; font-size: 13px; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 16px; padding: 24px 0 44px; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(30px, 4.5vw, 52px); letter-spacing: -.065em; line-height: 1.04; }
+h2 { font-size: 19px; letter-spacing: -.03em; }
+h3 { font-size: 16px; }
+.intro { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 10px 1px 16px; }
+.intro p { margin-top: 8px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--ink); padding: clamp(14px, 2vw, 22px); min-width: 0; }
+.wide { grid-column: 1 / -1; }
+.panel-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+.hint, small, label, summary { color: var(--muted); }
+.hint { font-size: 13px; }
+.runtime { min-height: 28px; padding: 4px 8px; border: 1px solid var(--line); font: 12px/1.5 var(--mono); overflow-wrap: anywhere; }
+.examples { margin-bottom: 14px; gap: 6px; }
+.examples button { font-size: 13px; }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
+label { display: grid; gap: 4px; font-size: 13px; font-weight: 600; }
+textarea, input, select { border: 1px solid var(--line); background: #f9f9f4; border-radius: 3px; padding: 8px; width: 100%; min-width: 0; }
+textarea { resize: vertical; min-height: 96px; }
+input[type=file] { padding: 6px; }
+#attachment-field { margin-top: 10px; }
+button { border: 1px solid var(--line); border-radius: 3px; background: var(--surface); padding: 7px 11px; cursor: pointer; transition: background-color .18s, border-color .18s, color .18s, transform .18s; }
+button:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); transform: translateY(-1px); }
+button:active:not(:disabled) { transform: translateY(0); }
+.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+.primary:hover:not(:disabled) { background: #074b3a; color: #fff; }
+button:disabled { opacity: .58; cursor: wait; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+header :focus-visible { outline-color: #a9d6b7; }
+details { margin: 12px 0; }
+summary { cursor: pointer; font-weight: 600; font-size: 13px; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; margin: 10px 0; }
+.answer { min-height: 72px; padding: 12px 0; font-size: clamp(16px, 2vw, 21px); font-weight: 540; }
+#trace { max-height: 230px; overflow: auto; color: var(--muted); font: 12px/1.7 var(--mono); }
+.bad { color: var(--danger); }
+.ok { color: var(--accent); }
+.state { font: 12px/1.5 var(--mono); }
+.state[data-state=running]::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: var(--accent); animation: breathe 1.4s ease-in-out infinite; }
+.route { padding: 10px 0; border-block: 1px solid var(--line); overflow-wrap: anywhere; }
+.graph { display: flex; align-items: stretch; gap: 8px; flex-wrap: wrap; margin: 8px 0 13px; }
+.node { border: 1px solid var(--line); border-left: 3px solid var(--line); padding: 7px 9px; display: grid; gap: 2px; min-width: 124px; max-width: 100%; overflow-wrap: anywhere; }
+.node strong { font: 700 13px/1.4 var(--mono); }
+.node span { font: 12px/1.4 var(--mono); color: var(--muted); }
+.node[data-state=succeeded], .node[data-state=reused] { border-left-color: var(--accent); }
+.node[data-state=failed], .node[data-state=timed_out] { border-left-color: var(--danger); }
+.node[data-state=running] { border-left-color: var(--accent); background: var(--accent-soft); }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit,minmax(105px,1fr)); gap: 7px; }
+.metrics div { border-top: 1px solid var(--line); padding: 8px 4px; }
+.metrics b { display: block; font: 700 18px/1.4 var(--mono); overflow-wrap: anywhere; }
+table { width: 100%; border-collapse: collapse; text-align: left; font-variant-numeric: tabular-nums; }
+th, td { padding: 8px; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 600; }
+.table { overflow: auto; }
+.inspect input { width: 15em; max-width: 100%; }
+.compare-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,330px),1fr)); gap: 14px; margin-top: 14px; }
+.compare-arm { border: 1px solid var(--line); padding: 14px; min-width: 0; animation: arrive .24s ease-out both; }
+.compare-attempt { border-left: 2px solid var(--line); margin: 12px 0; padding-left: 10px; }
+.compare-attempt p, .compare-arm p { overflow-wrap: anywhere; }
+.compare-attempt .graph { margin: 5px 0; }
+.compare-answer { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 12px; }
+#compare-status { margin-top: 8px; }
+.panel.changed { animation: arrive .24s ease-out both; }
+@keyframes breathe { 50% { opacity: .45; } }
+@keyframes arrive { from { opacity: .68; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 760px) {
+  main { grid-template-columns: minmax(0, 1fr); }
+  .masthead, main { width: calc(100% - 24px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
 </style>
 </head>
 <body>
-<header><h1>NeuroRoute</h1><a href="/docs">API reference</a></header>
+<header><div class="masthead">
+<div class="brand"><span class="mark" aria-hidden="true">NR</span><strong>NeuroRoute</strong></div>
+<nav aria-label="Workspace"><a href="#execution">Execution</a><a href="#recovery">Recovery</a><a href="#benchmarks">Benchmarks</a><a href="/docs">API</a></nav>
+</div></header>
 <main>
+<section class="intro wide" aria-labelledby="workspace-title">
+<div><h1 id="workspace-title">Inference workspace</h1><p class="hint">Run a request, then inspect how it was routed, checked, and answered.</p></div>
+<p id="runtime" class="runtime" role="status">Checking local components…</p>
+</section>
 <section class="panel">
-<h2>Inference playground</h2>
-<div class="row examples"><button type="button" data-prompt="Calculate: 6 * (4 + 3)">Calculator</button><button type="button" data-prompt="Docs: which tier handles interactive requests?">Handbook</button><button type="button" data-prompt="Lookup: relay">Catalog</button></div>
+<div class="panel-head"><h2>Request</h2></div>
+<div class="row examples"><button type="button" data-prompt="What is 2 + 2?">Math</button><button type="button" data-prompt="What is the capital of France?">Quick fact</button><button type="button" data-prompt="According to the handbook, which tier handles interactive requests?">Handbook</button><button type="button" data-prompt="Compare latency: relay, atlas">Parallel tools</button></div>
 <form id="play">
-<label>Request<textarea id="prompt" required maxlength="4000" placeholder="Ask a question or choose an example"></textarea></label>
+<label>Question or task<textarea id="prompt" required maxlength="4000" placeholder="Ask a question or choose an example"></textarea></label>
 <div class="fields">
-<label>Optimization profile<select id="profile"><option value="balanced">Balanced</option><option value="speed">Speed</option><option value="quality">Quality</option></select></label>
-<label>Input modality<select id="modality"><option value="text">Text</option><option value="image">Image OCR</option><option value="vision">Visual question</option><option value="audio">Audio</option></select></label>
+<label>Optimization profile<select id="profile"><option value="auto">Automatic</option><option value="balanced">Balanced</option><option value="speed">Speed</option><option value="quality">Quality</option></select></label>
+<label>Input modality<select id="modality"><option value="auto">Detect automatically</option><option value="text">Text</option><option value="image">Image OCR</option><option value="vision">Visual question</option><option value="audio">Audio</option></select></label>
+</div>
+<label id="attachment-field">Optional attachment (PNG or WAV)<input id="attachment" type="file" accept="image/png,audio/wav,.wav"></label>
+<details><summary>Execution limits and authentication</summary><div class="fields">
 <label>Compute units<input id="units" type="number" value="20" min="0" max="100" required></label>
 <label>Model calls<input id="models" type="number" value="2" min="0" max="6" required></label>
 <label>Tool calls<input id="tools" type="number" value="2" min="0" max="4" required></label>
 <label>Time limit (ms)<input id="timeout" type="number" value="8000" min="10" max="30000" required></label>
-</div>
-<label id="attachment-field" hidden>Attachment<input id="attachment" type="file"></label>
-<details><summary>Execution limits and authentication</summary><div class="fields">
 <label>Tokens<input id="tokens" type="number" value="2048" min="0" max="16000" required></label>
 <label>Revisions<input id="revisions" type="number" value="2" min="0" max="4" required></label>
 </div><label>API token<input id="token" type="password" autocomplete="off"></label></details>
 <button class="primary" id="submit">Run inference</button>
 </form>
+<details><summary>Index document text</summary>
+<form id="index">
+<div class="fields"><label>Document ID<input id="document-id" required pattern="[a-zA-Z0-9_\-]+" maxlength="48" placeholder="handbook-demo"></label></div>
+<label>Text (up to 8,000 characters)<textarea id="document-text" maxlength="8000" required></textarea></label>
+<p class="hint">Indexed text is available until this service is restarted.</p>
+<div class="row"><button type="submit" id="index-submit">Index text</button><span id="index-status" class="hint" role="status"></span></div>
+</form></details>
 </section>
-<section class="panel">
-<h2>Response</h2>
-<p id="status" class="hint" role="status">Ready</p>
+<section class="panel" id="response">
+<div class="panel-head"><h2>Response</h2><p id="status" class="state hint" role="status">Ready</p></div>
+<p id="route" class="hint route" hidden></p>
 <pre id="answer" class="answer">Submit a request to see its response.</pre>
 <div id="metrics" class="metrics"></div>
 </section>
@@ -46,13 +153,22 @@
 <p id="compare-status" class="hint" role="status">Both runs use the same request and limits. Only the revision budget changes. Routing history is disabled for both.</p>
 <div id="comparison" class="compare-grid"></div>
 </section>
-<section class="panel wide">
-<div class="row inspect"><h2>Execution graph</h2><label>Execution ID<input id="inspect" placeholder="Enter execution ID"></label><button id="load" type="button">Inspect</button></div>
+<section class="panel wide" id="execution">
+<div class="panel-head inspect"><h2>Execution graph</h2><div class="row"><label>Execution ID<input id="inspect" placeholder="Enter execution ID"></label><button id="load" type="button">Inspect</button></div></div>
 <div id="graph" class="hint">Graphs appear as execution progresses.</div>
 <details open><summary>Execution timeline</summary><pre id="trace"></pre></details>
 </section>
-<section class="panel wide"><h2>Benchmark comparison</h2><p id="benchmark" class="hint">Loading benchmark results…</p><div class="table"><table id="baselines" hidden><thead><tr><th>Policy</th><th>Success</th><th>Mean latency</th><th>P95 latency</th><th>Mean tokens</th><th>Replans</th></tr></thead><tbody></tbody></table></div></section>
-<section class="panel wide"><h2>Recent executions</h2><p class="hint" id="recent-metrics" aria-live="polite">Loading execution metrics…</p></section>
+<section class="panel wide" id="benchmarks">
+<div class="panel-head"><h2>Benchmark comparison</h2></div>
+<div id="paired-benchmark" hidden>
+<p id="paired-label" class="hint"></p>
+<div class="table"><table><thead><tr><th>Revisions</th><th>Correct</th><th>Model calls</th><th>P95 latency</th></tr></thead><tbody id="paired-rows"></tbody></table></div>
+</div>
+<details><summary>102-case reference suite</summary>
+<p id="benchmark" class="hint">Loading benchmark results…</p>
+<div class="table"><table id="baselines" hidden><thead><tr><th>Policy</th><th>Success</th><th>Mean latency</th><th>P95 latency</th><th>Mean tokens</th><th>Replans</th></tr></thead><tbody></tbody></table></div>
+</details></section>
+<section class="panel wide"><div class="panel-head"><h2>Recent executions</h2></div><p class="hint" id="recent-metrics" aria-live="polite">Loading execution metrics…</p></section>
 </main>
 <script>
 const el = id => document.getElementById(id);
@@ -72,21 +188,45 @@ async function request(path, options = {}) {
   if (!response.ok) throw new Error(body.error || "Request failed");
   return body;
 }
+const describe = value => value?.replaceAll("_", " ") || "";
+const modelCalls = count => count + (count === 1 ? " model call" : " model calls");
+const guidance = {
+  no_eligible_graph: "No installed component can answer this request. General questions need a running local text model.",
+  no_feasible_graph: "No route fits the remaining limits. Check the time, model calls, and compute budget.",
+  attachment_required: "Attach a supported PNG or WAV and run the request again.",
+  modality_unavailable: "This input needs a media provider that is not registered.",
+  independent_verification_unavailable: "The engine abstained because independent verification is unavailable for this request.",
+  revision_budget_exhausted: "A candidate was rejected and the revision budget was exhausted."
+};
 function render(run) {
+  const status = el("status");
+  const terminal = run.status !== "running";
+  if (terminal && (status.dataset.state !== run.status || el("inspect").value !== run.id)) {
+    el("response").classList.remove("changed");
+    requestAnimationFrame(() => el("response").classList.add("changed"));
+  }
   el("inspect").value = run.id;
-  el("status").textContent = run.status + (run.reason ? " · " + run.reason.replaceAll("_", " ") : "");
-  el("status").className = run.status === "accepted" ? "ok" : run.status === "running" ? "hint" : "bad";
-  el("answer").textContent = run.answer || (run.status === "running" ? "Executing…" : "No response text available.");
+  status.textContent = run.status + (run.reason ? " · " + describe(run.reason) : "");
+  status.dataset.state = run.status;
+  status.className = "state " + (run.status === "accepted" ? "ok" : terminal ? "bad" : "hint");
+  el("answer").textContent = run.answer || (terminal ? guidance[run.reason] || "No answer released. Check the execution trace." : "Executing…");
   if (run.sources?.length) el("answer").textContent += "\n\nSources · " + run.sources.join(", ");
+  const latest = run.graphs?.at(-1);
+  const classification = [describe(run.task), run.modality, run.complexity == null ? "" : `complexity ${run.complexity.toFixed(2)}`];
+  const chain = latest?.nodes.map(component => component.model_name || component.id).join(" → ");
+  const route = el("route");
+  const verification = run.verification?.checks?.filter(check => check.endsWith("_unverified")).map(describe) || [];
+  route.textContent = [...classification, latest?.rationale?.profile, chain, ...verification].filter(Boolean).join(" · ");
+  route.hidden = !route.textContent;
   el("metrics").replaceChildren();
   if (run.usage) {
     const usage = run.usage;
     const entries = [["Latency", usage.elapsed_ms + " ms"], ["Tokens", usage.tokens], ["Compute", usage.units],
-                     ["Model calls", usage.models], ["API cost", "$" + usage.estimated_api_cost_usd]];
-    if (run.verification?.confidence !== undefined) entries.push(["Heuristic score", run.verification.confidence]);
-    if (run.verification?.calibrated_probability !== undefined) entries.push(["Calibrated score", run.verification.calibrated_probability]);
-    if (run.verification?.semantic_entailment !== undefined) entries.push(["Entailment score", run.verification.semantic_entailment]);
-    if (run.verification?.calibrated_entailment_probability !== undefined) entries.push(["Calibrated entailment", run.verification.calibrated_entailment_probability]);
+                     ["Model calls", usage.models], ["Tool calls", usage.tools], ["Local API spend", "$" + usage.estimated_api_cost_usd]];
+    if (run.verification?.confidence != null) entries.push(["Heuristic score", run.verification.confidence]);
+    if (run.verification?.calibrated_probability != null) entries.push(["Calibrated score", run.verification.calibrated_probability]);
+    if (run.verification?.semantic_entailment != null) entries.push(["Entailment score", run.verification.semantic_entailment]);
+    if (run.verification?.calibrated_entailment_probability != null) entries.push(["Calibrated entailment", run.verification.calibrated_entailment_probability]);
     for (const [label, value] of entries) {
       const item = node("div"); item.append(node("small", label), node("b", value)); el("metrics").append(item);
     }
@@ -102,7 +242,8 @@ function render(run) {
     graphs.append(node("p", revision.revision === 0 ? "Initial plan" : "Revision " + revision.revision));
     if (revision.rationale) {
       const score = revision.rationale;
-      graphs.append(node("p", `${score.profile} · quality prior ${score.quality_prior} · latency penalty ${score.latency_penalty} · compute penalty ${score.compute_penalty} · risk penalty ${score.risk_penalty} · ${score.feasible_candidates} feasible · ${score.budget_rejections} over budget`, "hint"));
+      graphs.append(node("p", `${score.profile} · quality prior ${score.quality_prior} · latency penalty ${score.latency_penalty} · compute penalty ${score.compute_penalty} · risk penalty ${score.risk_penalty} · ${score.feasible_candidates} feasible · ${score.budget_rejections} over budget` +
+        (score.history_observations ? ` · history informed ${score.history_observations} components` : ""), "hint"));
     }
     const list = node("div", undefined, "graph");
     for (const component of revision.nodes) {
@@ -111,6 +252,7 @@ function render(run) {
       entry.dataset.state = observation?.status || "pending";
       entry.append(node("strong", component.id), node("span", entry.dataset.state +
         (observation?.elapsed_ms !== undefined ? " · " + observation.elapsed_ms + " ms" : "")));
+      if (component.model_name) entry.append(node("span", component.model_name));
       if (component.parents.length) entry.append(node("span", "After " + component.parents.join(", ")));
       list.append(entry);
     }
@@ -119,18 +261,22 @@ function render(run) {
   if (!run.graphs?.length) graphs.append(node("p", "No graph available."));
   el("trace").textContent = (run.trace || []).map(event => {
     if (event.event === "graph") return "graph " + event.revision + " · utility " + event.utility;
+    if (event.event === "attempt_finished") return `attempt complete · ${event.attempt_elapsed_ms} ms · ${modelCalls(event.model_calls)}`;
     return [event.event, event.component, event.status, event.reason, event.checks?.join(", ")].filter(Boolean).join(" · ");
   }).join("\n");
 }
-function error(err) { el("status").className = "bad"; el("status").textContent = err.message.replaceAll("_", " "); }
-const describe = value => value?.replaceAll("_", " ") || "";
+function error(err) {
+  el("status").className = "state bad";
+  el("status").dataset.state = "failed";
+  el("status").textContent = describe(err.message);
+}
 function comparisonArm(label, run) {
   const arm = node("article", undefined, "compare-arm");
   arm.append(node("h3", label), node("p",
     [describe(run.status), describe(run.reason)].filter(Boolean).join(" · "),
     run.status === "accepted" ? "ok" : "bad"));
   if (run.usage) arm.append(node("p",
-    `${run.usage.elapsed_ms} ms total · ${run.usage.models} model calls · ${run.usage.tokens} tokens`, "hint"));
+    `${run.usage.elapsed_ms} ms total · ${modelCalls(run.usage.models)} · ${run.usage.tokens} tokens`, "hint"));
   const attempts = new Map();
   let current;
   for (const event of run.trace || []) {
@@ -153,16 +299,17 @@ function comparisonArm(label, run) {
       tile.dataset.state = attempt?.nodes.get(component.id) || "pending";
       tile.append(node("strong", component.id), node("span",
         component.parents.length ? "After " + component.parents.join(", ") : tile.dataset.state));
+      if (component.model_name) tile.append(node("span", component.model_name));
       chain.append(tile);
     }
     step.append(chain);
     if (attempt?.usage) step.append(node("p",
-      `${attempt.usage.attempt_elapsed_ms} ms · ${attempt.usage.model_calls} model calls`, "hint"));
+      `${attempt.usage.attempt_elapsed_ms} ms · ${modelCalls(attempt.usage.model_calls)}`, "hint"));
     if (attempt?.verification) {
       const check = attempt.verification;
       const details = check.checks?.map(describe).join(", ");
       step.append(node("p", ["Verification " + check.status, details, describe(check.next_action)]
-        .filter(Boolean).join(" · "), check.status === "passed" ? "ok" : "bad"));
+        .filter(Boolean).join(" · "), check.status === "failed" ? "bad" : check.status === "passed" ? "ok" : "hint"));
     } else if (attempt && [...attempt.nodes.values()].some(status =>
       ["failed", "timed_out", "blocked"].includes(status))) {
       step.append(node("p", "Execution stopped before verification", "bad"));
@@ -198,6 +345,19 @@ async function benchmark() {
   try {
     const report = await request("/v1/benchmark");
     if (!report) { el("benchmark").textContent = "No measured results available."; return; }
+    if (report.recovery) {
+      const recovery = report.recovery;
+      el("paired-label").textContent = recovery.label;
+      el("paired-rows").replaceChildren();
+      for (const [label, stats] of [["Off", recovery.off], ["On", recovery.on]]) {
+        const row = node("tr");
+        for (const value of [label, `${stats.correct}/${stats.cases}`, stats.model_calls, `${stats.p95_ms} ms`]) {
+          row.append(node("td", value));
+        }
+        el("paired-rows").append(row);
+      }
+      el("paired-benchmark").hidden = false;
+    }
     el("benchmark").textContent = report.label;
     const body = el("baselines").tBodies[0]; body.replaceChildren();
     for (const [policy, stats] of Object.entries(report.policies)) {
@@ -213,7 +373,8 @@ document.querySelectorAll("[data-prompt]").forEach(button => button.onclick = ()
 el("modality").onchange = () => {
   const mode = el("modality").value;
   el("attachment").value = "";
-  el("attachment").accept = mode !== "audio" ? "image/png" : "audio/wav,.wav";
+  el("attachment").accept = mode === "auto" ? "image/png,audio/wav,.wav"
+    : mode === "audio" ? "audio/wav,.wav" : "image/png";
   el("attachment-field").hidden = mode === "text";
 };
 async function readAttachment() {
@@ -229,7 +390,8 @@ async function readAttachment() {
 }
 async function payload() {
   return {
-    text:el("prompt").value, profile:el("profile").value, modality:el("modality").value,
+    text:el("prompt").value, profile:el("profile").value,
+    modality:el("modality").value === "auto" ? undefined : el("modality").value,
     attachment_base64:await readAttachment(),
     budget:{units:numeric("units"), timeout_ms:numeric("timeout"), tokens:numeric("tokens"),
             revisions:numeric("revisions"), models:numeric("models"), tools:numeric("tools")}
@@ -289,10 +451,37 @@ el("play").onsubmit = async event => {
   finally { el("submit").disabled = false; el("compare").disabled = false; void recentMetrics(); }
 };
 el("load").onclick = async () => { try { render(await request("/v1/executions/" + encodeURIComponent(el("inspect").value.trim()))); } catch (err) { error(err); } };
+async function runtime() {
+  const display = el("runtime");
+  try {
+    const components = await request("/v1/components");
+    const models = new Set(components.filter(component => component.model_name).map(component => component.model_name));
+    display.textContent = `${components.length} components · ${models.size} named local models`;
+    display.title = [...models].join(", ");
+  } catch {
+    display.textContent = "Component status unavailable. Check service or API token.";
+  }
+}
+el("index").onsubmit = async event => {
+  event.preventDefault();
+  el("index-submit").disabled = true;
+  const status = el("index-status");
+  try {
+    const id = el("document-id").value.trim();
+    await request("/v1/documents", {method:"POST", body:JSON.stringify({id, text:el("document-text").value})});
+    status.textContent = `Indexed ${id}. Source [${id}#1] is ready to query.`;
+    el("prompt").value = `Docs: What does this document say? Use source [${id}#1].`;
+    el("modality").value = "auto";
+    el("modality").onchange();
+  } catch (err) { status.textContent = describe(err.message); }
+  finally { el("index-submit").disabled = false; }
+};
 el("token").addEventListener("change", benchmark);
 el("token").addEventListener("change", recentMetrics);
+el("token").addEventListener("change", runtime);
 benchmark();
 recentMetrics();
+runtime();
 </script>
 </body>
 </html>

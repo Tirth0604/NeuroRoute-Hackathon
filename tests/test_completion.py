@@ -72,6 +72,10 @@ def test_vision_uses_validated_attachment_and_model_budget(tmp_path, monkeypatch
         assert result["verification"]["checks"] == [
             "visual_answer_correctness_unverified"
         ]
+        inferred = {key: value for key, value in request.items() if key != "modality"}
+        result = client.post("/v1/inference", json=inferred).json()
+        assert result["answer"] == "Red"
+        assert result["modality"] == "vision"
         result = client.post(
             "/v1/inference", json={**request, "budget": {"models": 0}}
         ).json()

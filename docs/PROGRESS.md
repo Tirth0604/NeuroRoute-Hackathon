@@ -28,6 +28,8 @@
 
 ## Validation history
 
+- Inference workspace — automatic routing verified with the calculator and both SmolLM2 tiers in the live dashboard, plus local text indexing and the recovery comparison. The named-source regression rerun scored 36/36 versus 27/36 with revisions off, with equal model-call counts.
+
 - Live judge comparison — real SmolLM2 quote rejection recovered via cited extraction in the dashboard, with zero additional model calls. The separate paired benchmark recovered six of 36 cases compared with no revisions and recorded all failures.
 
 - Hackathon submission — judge walkthrough, dashboard controls for model and tool calls, and a separate controlled recovery benchmark. The benchmark scored 15/15 for full dynamic routing, 9/15 for one-attempt dynamic routing, and 6/15 for static routing.

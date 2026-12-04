@@ -6,6 +6,7 @@ import asyncio
 import json
 import logging
 import os
+import re
 import secrets
 import shutil
 import uuid
@@ -74,7 +75,7 @@ class Limits(BaseModel):
 class InferenceRequest(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
     text: str = Field(min_length=1, max_length=4000, pattern=r"\S")
-    profile: Literal["speed", "balanced", "quality"] = "balanced"
+    profile: Literal["auto", "speed", "balanced", "quality"] = "balanced"
     modality: Literal["text", "image", "audio", "vision"] = "text"
     budget: Limits = Limits()
     use_history: bool = True
@@ -115,6 +116,18 @@ def optional_port(name: str) -> int | None:
     if not 1024 <= port <= 65535:
         raise ValueError(f"{name} must be a loopback TCP port")
     return port
+
+
+def visual_intent(text: str) -> bool:
+    if re.search(r"\b(?:ocr|extract text|read text|transcribe)\b", text, re.IGNORECASE):
+        return False
+    return bool(
+        re.search(
+            r"\b(?:describe|analy[sz]e|identify|colou?r|objects?)\b",
+            text,
+            re.IGNORECASE,
+        )
+    )
 
 
 def create_app(path: Path | None = None, token: str | None = None) -> FastAPI:
@@ -163,11 +176,16 @@ def create_app(path: Path | None = None, token: str | None = None) -> FastAPI:
         )[:2]
         available = installed_ollama_models() if requested else set()
         models = tuple(name for name in requested if name in available)
-        providers = tuple(
-            llama(port, model)
-            for port, model in installed_llama_models(corpus_ports[:2])
+        discovered = installed_llama_models(corpus_ports[:2])
+        providers = tuple(llama(port, model) for port, model in discovered)
+        available_components = registry(
+            corpus,
+            models,
+            providers,
+            provider_names=tuple(
+                Path(model.replace("\\", "/")).name for _, model in discovered
+            ),
         )
-        available_components = registry(corpus, models, providers)
         embed_port = optional_port("NEUROROUTE_EMBED_PORT")
         if embed_port is not None:
             for port, model in installed_llama_models((embed_port,)):
@@ -203,6 +221,7 @@ def create_app(path: Path | None = None, token: str | None = None) -> FastAPI:
                     "model",
                     29,
                     ("vision",),
+                    model_name=Path(model.replace("\\", "/")).name,
                 )
                 available_components["vision-answer"] = Component(
                     "vision-answer",
@@ -370,6 +389,8 @@ def create_app(path: Path | None = None, token: str | None = None) -> FastAPI:
                 data = attachment_bytes(body.attachment_base64)
                 if not explicit and modality == "text":
                     modality = attachment_modality(data)
+                if modality == "image" and visual_intent(body.text):
+                    modality = "vision"
                 attachment = validate_attachment(modality, data)
         except ValueError as exc:
             raise HTTPException(422, "invalid_attachment") from exc
@@ -427,6 +448,7 @@ def create_app(path: Path | None = None, token: str | None = None) -> FastAPI:
                 "latency_ms": item.latency_ms,
                 "units": item.units,
                 "family": item.family,
+                "model_name": item.model_name,
                 "timeout_seconds": item.timeout,
                 "modalities": item.modalities,
                 "capabilities": [item.output],
@@ -470,7 +492,7 @@ def create_app(path: Path | None = None, token: str | None = None) -> FastAPI:
         scores = [
             cast(float, item["confidence"])
             for item in verification
-            if "confidence" in item
+            if item.get("confidence") is not None
         ]
         return {
             "sample": len(rows),

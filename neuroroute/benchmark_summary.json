@@ -1,5 +1,10 @@
 {
   "label": "Measured on 102 reference cases per policy with local CPU models.",
+  "recovery": {
+    "label": "12 separate local-model cases, three paired rounds",
+    "off": {"correct": 27, "cases": 36, "model_calls": 30, "p95_ms": 531},
+    "on": {"correct": 36, "cases": 36, "model_calls": 30, "p95_ms": 719}
+  },
   "platform": "Windows-11-10.0.26300-SP0",
   "python": "3.12.7",
   "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",

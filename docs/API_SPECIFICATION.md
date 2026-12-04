@@ -4,7 +4,11 @@ OpenAPI describes the execution, graph, trace, component, metrics, benchmark and
 
 The recent metrics panel reports acceptance and replanning as shares of completed executions, and verification passes as a share of executions where verification ran. These operational metrics do not represent benchmark accuracy.
 
-OpenAPI is served at /docs and /openapi.json. POST /v1/inference accepts text, profile (speed, balanced or quality), modality (text, image or audio), and an optional budget object with timeout_ms, units, tokens, models, tools and revisions. Values are bounded by the OpenAPI schema. Responses contain status, termination reason, answer where available, sources, graph revisions, verification, tokens and trace events.
+OpenAPI is served at /docs and /openapi.json. POST /v1/inference accepts text, profile (auto, speed, balanced or quality), modality (text, image, vision or audio), and an optional budget object with timeout_ms, units, tokens, models, tools and revisions. Values are bounded by the OpenAPI schema. Responses contain status, termination reason, answer where available, sources, graph revisions, verification, tokens and trace events.
+
+The API defaults to balanced when the profile is omitted. The dashboard defaults to automatic, which picks speed for simple text and quality for analytical, document and media tasks. Short general requests place extra weight on compute without changing the caller's hard limits. Omit modality to infer it from an explicit media command or the attachment. Text extraction requests favor OCR on PNG while visual description or color questions select vision. The chosen profile and available display names for model weights appear in the graph.
+
+When a structurally valid answer is released without an independent correctness signal, verification status is `unverified` and confidence is null. These releases count as accepted requests but do not count as verification attempts.
 
 For paired runs, send `use_history: false` in both requests and change only `budget.revisions`. Both runs ignore learned observations for selection and leave those observations unchanged. The service still stores redacted execution summaries. Each completed graph emits an `attempt_finished` trace event with the revision, wall-clock attempt time in `attempt_elapsed_ms`, and `model_calls` charged in that attempt. Historical traces can omit these events.
 

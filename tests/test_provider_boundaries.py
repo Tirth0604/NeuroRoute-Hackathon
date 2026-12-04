@@ -139,12 +139,22 @@ def test_tool_exception_isolated_to_request():
 @pytest.mark.parametrize(
     ("text", "proposal", "budget", "answer"),
     [
-        ("What is 8 * 7?", '{"need_tool":"calculator"}', Budget(), "56"),
+        ("Could you calculate 8 * 7?", '{"need_tool":"calculator"}', Budget(), "56"),
         ("What is the latency of relay?", '{"need_tool":"catalog"}', Budget(), "18 ms"),
-        ("What is 8 * 7?", '{"need_tool":"calculator"}', Budget(tools=0), None),
-        ("What is 8 * 7?", '{"need_tool":"calculator"}', Budget(revisions=0), None),
         (
-            "What is 8 * 7?",
+            "Could you calculate 8 * 7?",
+            '{"need_tool":"calculator"}',
+            Budget(tools=0),
+            None,
+        ),
+        (
+            "Could you calculate 8 * 7?",
+            '{"need_tool":"calculator"}',
+            Budget(revisions=0),
+            None,
+        ),
+        (
+            "Could you calculate 8 * 7?",
             '{"need_tool":"calculator","argument":"9*9"}',
             Budget(),
             None,

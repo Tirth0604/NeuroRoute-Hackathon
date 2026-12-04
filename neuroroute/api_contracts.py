@@ -11,8 +11,11 @@ class AcceptedJob(BaseModel):
 
 
 class GraphNode(BaseModel):
+    model_config = ConfigDict(protected_namespaces=())
+
     id: str
     parents: tuple[str, ...]
+    model_name: str | None = None
 
 
 class GraphRevision(BaseModel):
@@ -55,7 +58,7 @@ class Usage(BaseModel):
 
 
 class Verification(BaseModel):
-    status: Literal["passed", "failed", "skipped"] | None = None
+    status: Literal["passed", "failed", "skipped", "unverified"] | None = None
     event: Literal["verification"] | None = None
     confidence: float | None = None
     checks: list[str] | None = None
@@ -126,12 +129,15 @@ class Observation(BaseModel):
 
 
 class ComponentResponse(BaseModel):
+    model_config = ConfigDict(protected_namespaces=())
+
     id: str
     inputs: tuple[str, ...]
     output: str
     latency_ms: float
     units: int
     family: str
+    model_name: str | None = None
     timeout_seconds: float
     modalities: tuple[str, ...]
     capabilities: list[str]

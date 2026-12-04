@@ -2,7 +2,7 @@
 
 The verifier first rejects blank responses, then validates requested JSON objects using a nonempty answer field. Deterministic output comes directly from bounded calculator or catalog code. Grounded outputs must cite observed source IDs and clear a retrieval-strength threshold. Lexical similarity helps assess retrieval coverage. Grounded model answers must give each verbatim excerpt on its own line prefixed with its source identifier. NeuroRoute checks each excerpt against the cited chunk in the executed graph. Attribution alone does not establish entailment or answer relevance.
 
-General model output receives a heuristic acceptance score and the answer_correctness_unverified indicator. Sensitive prompts abstain because the service lacks an independent correctness check. Provider self-reports never enter the score. With the optional MiniLM verifier enabled, grounded generation uses an independent claim-source check. General answers without supplied evidence retain the unverified indicator.
+General model output, transcription and visual answers can be released after structural checks. Their verification status is `unverified` and the confidence field is null when there is no independent correctness signal. Sensitive prompts abstain when independent verification is unavailable. Provider self-reports never enter the score. With the optional MiniLM verifier enabled, grounded generation uses an independent claim-source check.
 
 ## Opt-in lexical calibration
 

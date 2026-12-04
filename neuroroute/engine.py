@@ -176,6 +176,7 @@ def select(
     profile: str,
     cached: dict[Graph, Output],
     history: History,
+    extra_compute_weight: float = 0.0,
 ) -> tuple[Graph, float, dict[str, float | int | str]] | None:
     speed, cost, _ = PROFILES[profile]
     ranked = []
@@ -212,7 +213,9 @@ def select(
         risk = (1 - min(reliability)) * (0.5 if facts.sensitive else 0.25)
         latency_penalty = speed * estimate / max(1, ledger.remaining_ms())
         units = sum(item.units for item in components)
-        compute_penalty = cost * units / max(1, ledger.budget.units)
+        compute_penalty = (
+            (cost + extra_compute_weight) * units / max(1, ledger.budget.units)
+        )
         utility = quality - latency_penalty - risk - compute_penalty
         ranked.append(
             (
@@ -244,6 +247,9 @@ def select(
             "compute_penalty": round(compute, 4),
             "feasible_candidates": len(ranked),
             "budget_rejections": rejected,
+            "history_observations": sum(
+                (facts.task, node.id) in history for node in graph
+            ),
         },
     )
 
@@ -367,7 +373,7 @@ def quotes_match_sources(answer: str, evidence: tuple[Output, ...]) -> bool:
 
 def verify(
     output: Output, facts: Facts, grounding: tuple[Output, ...] | None = None
-) -> tuple[float, list[str]]:
+) -> tuple[float | None, list[str]]:
     answer = output.text
     if not answer.strip():
         return 0, ["empty_answer"]
@@ -389,6 +395,8 @@ def verify(
         cited = set(CITATION.findall(answer))
         if not cited or not cited <= set(output.sources):
             return 0, ["invalid_citations"]
+        if not set(CITATION.findall(facts.text)) <= cited:
+            return 0, ["requested_source_missing"]
         if output.verification_issue:
             return 0, [output.verification_issue]
         if output.score < 0.23:
@@ -397,12 +405,12 @@ def verify(
             return 0, ["citation_quote_mismatch"]
         return min(0.96, 0.69 + output.score / 2), []
     if facts.task == "vision":
-        return 0.82, ["visual_answer_correctness_unverified"]
+        return None, ["visual_answer_correctness_unverified"]
     if facts.task in ("image", "audio"):
-        return 0.82, ["recognition_correctness_unverified"]
+        return None, ["recognition_correctness_unverified"]
     if facts.required:
         return 1, []
-    return 0.82, ["answer_correctness_unverified"]
+    return None, ["answer_correctness_unverified"]
 
 
 class Engine:
@@ -499,6 +507,13 @@ class Engine:
             )
         if facts.sensitive:
             return finish("abstained", "independent_verification_unavailable")
+        prefer_light = profile == "auto" and facts.task == "general"
+        if profile == "auto":
+            profile = (
+                "speed"
+                if facts.task in ("general", "arithmetic", "lookup")
+                else "quality"
+            )
         options = candidates(facts, self.registry)
         if modality == "text" and policy in ("light", "strong"):
             options = [
@@ -527,7 +542,14 @@ class Engine:
             close_attempt()
             start = time.monotonic()
             selection = select(
-                options, self.registry, ledger, facts, profile, cache, history
+                options,
+                self.registry,
+                ledger,
+                facts,
+                profile,
+                cache,
+                history,
+                extra_compute_weight=0.30 if prefer_light else 0,
             )
             planner_ms += (time.monotonic() - start) * 1000
             if selection is None:
@@ -543,7 +565,17 @@ class Engine:
                 "revision": attempt,
                 "utility": round(utility, 4),
                 "rationale": rationale,
-                "nodes": [asdict(node) for node in graph],
+                "nodes": [
+                    {
+                        **asdict(node),
+                        **(
+                            {"model_name": name}
+                            if (name := self.registry[node.id].model_name)
+                            else {}
+                        ),
+                    }
+                    for node in graph
+                ],
             }
             revisions.append(revision)
             attempt_usage = attempt, start, ledger.models
@@ -592,11 +624,13 @@ class Engine:
                     }
                 )
                 continue
-            accepted = confidence >= PROFILES[profile][2]
+            accepted = confidence is None or confidence >= PROFILES[profile][2]
             verification = {
                 "event": "verification",
-                "status": "passed" if accepted else "failed",
-                "confidence": round(confidence, 4),
+                "status": ("unverified" if confidence is None else "passed")
+                if accepted
+                else "failed",
+                "confidence": round(confidence, 4) if confidence is not None else None,
                 "checks": checks,
                 "next_action": "accept"
                 if accepted
@@ -621,6 +655,7 @@ class Engine:
             lexical_calibration = self.calibrations.get(facts.task)
             if (
                 accepted
+                and confidence is not None
                 and lexical_calibration is not None
                 and graph[0].id in ("retrieve", "retrieve-wide")
                 and graph[-1].id == "extract-evidence"
@@ -630,7 +665,13 @@ class Engine:
                     verification["calibrated_probability"] = round(probability, 4)
             record(verification)
             if accepted:
-                return finish("accepted", "verification_threshold_met", output)
+                return finish(
+                    "accepted",
+                    "answer_released_unverified"
+                    if confidence is None
+                    else "verification_threshold_met",
+                    output,
+                )
         reason = (
             "revision_budget_exhausted"
             if policy == "dynamic" and options

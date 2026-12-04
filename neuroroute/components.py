@@ -120,19 +120,38 @@ class Component:
     timeout: float = 5
     modalities: tuple[str, ...] = ("text",)
     requirements: tuple[str, ...] | None = None
+    model_name: str | None = None
+
+
+EXPRESSION = re.compile(r"[0-9+*/%(). \-]+")
+MATH_QUESTION = re.compile(
+    r"(?:what is|how much is|calculate|compute|evaluate)\s+([0-9+*/%(). \-]{1,160})\s*\??",
+    re.IGNORECASE,
+)
 
 
 def analyze(text: str) -> Facts:
-    lower = text.lower()
+    lower = text.strip().lower()
     structured = bool(re.search(r"\bjson\b", lower))
     sensitive = bool(re.search(r"\b(medical|legal|diagnosis|investment)\b", lower))
-    if lower.startswith("calculate:") or re.fullmatch(r"[0-9+*/%(). \-]+", lower):
+    if (
+        lower.startswith("calculate:")
+        or EXPRESSION.fullmatch(lower)
+        or MATH_QUESTION.fullmatch(lower)
+    ):
         return Facts(text, "arithmetic", 0.22, ("arithmetic",))
     if lower.startswith("lookup:"):
         return Facts(text, "lookup", 0.15, ("record",))
     if lower.startswith("compare latency:"):
         return Facts(text, "catalog_comparison", 0.5, ("left_latency", "right_latency"))
-    if lower.startswith("docs:") or "according to the handbook" in lower:
+    if (
+        lower.startswith("docs:")
+        or "according to the handbook" in lower
+        or re.match(
+            r"^(?:summari[sz]e|review)\s+(?:the\s+)?(?:neuroroute\s+)?(?:handbook|indexed documents?)\b",
+            lower,
+        )
+    ):
         return Facts(text, "knowledge", 0.45, ("evidence",), structured, sensitive)
     complexity = min(
         1,
@@ -152,7 +171,9 @@ def analyze(text: str) -> Facts:
 
 def arithmetic(text: str) -> float:
     expression = text.partition(":")[2].strip() if ":" in text else text.strip()
-    if len(expression) > 160 or not re.fullmatch(r"[0-9+*/%(). \-]+", expression):
+    if match := MATH_QUESTION.fullmatch(expression):
+        expression = match[1].strip()
+    if len(expression) > 160 or not EXPRESSION.fullmatch(expression):
         raise ValueError("invalid_expression")
     try:
         root = ast.parse(expression, mode="eval")
@@ -213,6 +234,7 @@ class Corpus:
 
     def retrieve(self, query: str, limit: int) -> Output:
         search = vector(query.removeprefix("docs:").strip())
+        selected = set(CITATION.findall(query))
         ranks = []
         for key, chunks in self.chunks.items():
             for index, (part, terms) in enumerate(chunks):
@@ -221,14 +243,19 @@ class Corpus:
                     * sum(x * x for x in terms.values())
                 )
                 score = sum(count * terms[word] for word, count in search.items())
-                if score and denominator:
-                    ranks.append((score / denominator, f"{key}#{index + 1}", part))
+                source = f"{key}#{index + 1}"
+                relevance = score / denominator if denominator else 0
+                requested = source.lower() in selected
+                if requested:
+                    relevance = max(0.7, relevance)
+                if relevance:
+                    ranks.append((requested, relevance, source, part))
         top = sorted(ranks, reverse=True)[:limit]
         return Output(
             "evidence",
-            "\n".join(f"[{key}] {part}" for _, key, part in top),
-            tuple(key for _, key, _ in top),
-            top[0][0] if top else 0.0,
+            "\n".join(f"[{key}] {part}" for _, _, key, part in top),
+            tuple(key for _, _, key, _ in top),
+            top[0][1] if top else 0.0,
         )
 
 
@@ -321,7 +348,7 @@ def requested_tool(text: str, answer: str) -> str | None:
         return None
     if value == {"need_tool": "calculator"}:
         match = re.fullmatch(
-            r"\s*(?:what is|evaluate|compute)\s+([0-9+*/%(). \-]{1,160})\??\s*",
+            r"\s*(?:what is|evaluate|compute|could you calculate)\s+([0-9+*/%(). \-]{1,160})\??\s*",
             text,
             re.IGNORECASE,
         )
@@ -406,7 +433,11 @@ def installed_ollama_models() -> set[str]:
 
 
 def registry(
-    corpus: Corpus, models: tuple[str, ...] = (), providers: tuple[Runner, ...] = ()
+    corpus: Corpus,
+    models: tuple[str, ...] = (),
+    providers: tuple[Runner, ...] = (),
+    *,
+    provider_names: tuple[str, ...] = (),
 ) -> dict[str, Component]:
     components = [
         Component("calculator", (), "arithmetic", calculate, 1, family="tool"),
@@ -447,7 +478,9 @@ def registry(
                 0.83 if kind == "evidence" else 1,
             )
         )
+    names = models + provider_names
     for index, run in enumerate(tuple(ollama(model) for model in models) + providers):
+        name = names[index] if index < len(names) else None
         for inputs in ((), ("evidence",)):
             suffix = "-grounded" if inputs else ""
             components.append(
@@ -461,6 +494,7 @@ def registry(
                     4 if index == 0 else 9,
                     "model",
                     30,
+                    model_name=name,
                 )
             )
     return {component.id: component for component in components}

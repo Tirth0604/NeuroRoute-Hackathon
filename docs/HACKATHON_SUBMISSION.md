@@ -20,9 +20,13 @@ The opt-in cited-claim verifier uses a **0.85** support threshold selected on in
 
 ## Three-minute judge walkthrough
 
+Start in **Inference workspace** with both settings on automatic. Run **Math** to see a calculator-only graph, **Quick fact** to see the 135M local model, and a longer analysis question to see the 360M tier. Inspect the task, complexity, effective profile and model name above the answer. For retrieval, **Index document text** and run the prefilled cited question. For a PNG or WAV, leave modality detection on automatic or select an explicit media mode. Media providers require separate setup.
+
 For the live model centerpiece, open the dashboard's **Recovery comparison**, select **Load model rehearsal**, then select **Run with revisions off and on**. The same SmolLM2 draft fails the quote check in both arms. With revisions off NeuroRoute abstains. With revisions on it reuses the retrieved source and returns a cited handbook answer with zero extra model calls. The side-by-side cards show the first graph, verification check, revised graph, final answer, timing and model calls. [Start the two local models and reproduce the rehearsal](DEMO_GUIDE.md#live-model-recovery)
 
 In the separate paired real-model benchmark, enabling revisions recovered six answers across 36 matched trials, raising the score from **27/36 to 33/36** at the same **30 model calls**. One wrong-topic quotation persisted in both arms. [Paired benchmark](BENCHMARK_RESULTS.md#paired-real-model-recovery)
+
+After enforcing explicitly named sources, repeating the same benchmark scored **36/36 versus 27/36** with revisions enabled, at the same **30 model calls** per arm and a **188 ms** increase in observed p95. The previous wrong-topic case now recovers through a cited extract. [Named-source recheck](BENCHMARK_RESULTS.md#named-source-recheck)
 
 From the repository root, install and launch the application. The core demo works without model weights.
 
@@ -59,5 +63,7 @@ Show the contradictory-draft row and the replacement graph, then show the unreco
 | Cost and latency tracking | Per-node timing, elapsed time, model and tool calls, tokens, compute units, and local API spend |
 | Automatic escalation and stop | Model or retrieval changes, authorized tool proposals, deadline and budget limits, and abstention |
 | Measured improvement | Fixed-model and static routing baselines, repeated CPU runs, and verification and revision ablations |
+
+The standard configuration runs locally and records zero API fees. Hardware and electricity costs are outside these results. The supported document path retrieves indexed text and can fall back to a cited excerpt. The media and cited-claim workflows depend on installed providers. General model answers remain heuristic. Sensitive requests may abstain, and verified financial advice is outside the demonstrated scope.
 
 [API contract](API_SPECIFICATION.md) · [Final phase audit](FINAL_AUDIT.md) · [Known limitations](KNOWN_LIMITATIONS.md)

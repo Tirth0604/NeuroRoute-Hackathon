@@ -11,6 +11,70 @@ from neuroroute.components import Component, Corpus, Output, registry
 from neuroroute.engine import Engine
 
 
+def test_auto_profile_routes_simple_complex_and_named_sources(tmp_path, monkeypatch):
+    from neuroroute import api
+
+    monkeypatch.setenv("NEUROROUTE_LLAMA_PORTS", "11435,11436")
+    monkeypatch.setattr(
+        api,
+        "installed_llama_models",
+        lambda ports: tuple(
+            (port, "C:/test-weights/small.gguf" if port == 11435 else "large.gguf")
+            for port in ports
+        ),
+    )
+
+    def provider(port, model):
+        async def answer(facts, deps, tokens, timeout):
+            if deps:
+                return Output(
+                    "answer",
+                    "[routing#1] The NeuroRoute handbook states that Relay handles interactive requests.",
+                    deps[0].sources,
+                    deps[0].score,
+                )
+            return Output("answer", "A model response.", tokens=20)
+
+        return answer
+
+    monkeypatch.setattr(api, "llama", provider)
+    with TestClient(create_app(tmp_path / "auto.sqlite", "")) as client:
+
+        def ask(text, **fields):
+            response = client.post(
+                "/v1/inference",
+                json={"text": text, "profile": "auto", "use_history": False, **fields},
+            )
+            assert response.status_code == 200
+            return response.json()
+
+        math = ask("What is 2 + 2?")
+        assert math["answer"] == "4" and math["usage"]["models"] == 0
+        easy = ask("What is the capital of France?")
+        harder = ask("Explain how to structure a large software system.")
+        assert easy["graphs"][0]["rationale"]["profile"] == "speed"
+        assert easy["graphs"][0]["nodes"][-1]["model_name"] == "small.gguf"
+        assert harder["graphs"][0]["nodes"][-1]["model_name"] == "large.gguf"
+        assert easy["reason"] == "answer_released_unverified"
+        assert easy["verification"]["status"] == "unverified"
+        assert easy["verification"]["confidence"] is None
+        assert "test-weights" not in str(easy)
+        assert (
+            client.post(
+                "/v1/documents",
+                json={"id": "shift", "text": "The night shift starts at ten."},
+            ).status_code
+            == 201
+        )
+        grounded = ask("Docs: [shift#1] interactive requests", budget={"models": 1})
+        assert grounded["answer"] == "[shift#1] The night shift starts at ten."
+        assert any(
+            event.get("checks") == ["requested_source_missing"]
+            for event in grounded["trace"]
+        )
+        assert client.get("/v1/metrics").json()["verification_attempted"] == 2
+
+
 def test_recovery_comparison_keeps_first_graph_and_isolates_history(tmp_path):
     async def unsupported(facts, dependencies, tokens, timeout):
         evidence = dependencies[0]

@@ -13,6 +13,10 @@ All 36 pairs used identical starting graphs. Revisions recovered six failed answ
 
 The run used llama.cpp b12835 with the project's quantized SmolLM2 135M and 360M models on Windows, three CPU threads and one slot per server. The starting graph used the 360M model on the document cases. The [per-case report](../benchmarks/live-recovery-results.json) retains outcomes, graphs, per-attempt timings and model-call counts. The separately selected [live rehearsal trace](../benchmarks/live-recovery-demo.json) demonstrates a real `citation_quote_mismatch` followed by reuse and a verified source extract. The rehearsal is excluded from the benchmark totals.
 
+## Named-source recheck
+
+The same 12 cases and three rounds were rerun after giving explicitly named source chunks retrieval priority and requiring answers to cite them. All 36 pairs used the same initial graph. The revisions-off arm scored **27/36** at **531 ms p95**. The revisions-on arm scored **36/36** at **719 ms p95**. Each arm used **30 model calls**. Revisions cost **188 ms** at the measured p95 and recovered nine outcomes across three unique cases. The previous wrong-topic quotation was recovered in all three rounds. This is a regression rerun on the existing cases, not an independent estimate of general accuracy. [Measured per-case traces](../benchmarks/live-recovery-source-guard.json)
+
 ## Controlled replanning challenge
 
 Run `python -m benchmarks.replanning --repeats 3` for five synthetic scenarios separate from the 102-case reference suite. The registry is freshly constructed for each policy and the policy order reverses in alternating rounds. The suite covers weak retrieval, contradictory drafts, provider failure, an unrecoverable answer, and a clean control. A pass requires the exact cited answer or the expected abstention. The runner measures wall-clock timing, calls, graphs and revisions, and can save the per-case trace summary with `--output`.
