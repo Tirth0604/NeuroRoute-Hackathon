@@ -11,6 +11,7 @@
 
 ### Added
 
+- Draw each execution graph as connected nodes laid out by dependency depth, show a confidence gauge against the profile's acceptance threshold, and label how the request was routed.
 - Index a folder of Markdown documents at startup with `NEUROROUTE_CORPUS_DIR`, and measure retrieval over the project documentation.
 - Add a 235-case natural-language evaluation without command prefixes, a rules-versus-learned routing comparison, and an accuracy-against-cost chart.
 - Price model tokens per component and report estimated cost per execution. Add a `full` policy that always runs the most expensive eligible graph as a fixed-pipeline baseline. Stop retrying when a retrieval index has no matching evidence.

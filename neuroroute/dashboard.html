@@ -76,6 +76,23 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; margin: 10p
 .node[data-state=succeeded], .node[data-state=reused] { border-left-color: var(--accent); }
 .node[data-state=failed], .node[data-state=timed_out] { border-left-color: var(--danger); }
 .node[data-state=running] { border-left-color: var(--accent); background: var(--accent-soft); }
+.dag { overflow-x: auto; margin: 8px 0 13px; }
+.dag svg { display: block; font: 12px/1.4 var(--mono); }
+.dag rect { fill: var(--surface); stroke: var(--line); stroke-width: 1; }
+.dag rect.state { stroke: none; fill: var(--line); }
+.dag g[data-state=succeeded] rect.state, .dag g[data-state=reused] rect.state, .dag g[data-state=running] rect.state { fill: var(--accent); }
+.dag g[data-state=failed] rect.state, .dag g[data-state=timed_out] rect.state { fill: var(--danger); }
+.dag g[data-state=running] rect.box { fill: var(--accent-soft); }
+.dag text { fill: var(--muted); }
+.dag text.name { fill: var(--ink); font-weight: 700; }
+.dag .edge { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.dag marker path { fill: var(--muted); }
+.gauge { margin: 10px 0 4px; }
+.gauge-track { position: relative; height: 10px; background: var(--accent-soft); border-radius: 5px; }
+.gauge-fill { position: absolute; inset: 0 auto 0 0; border-radius: 5px; background: var(--accent); }
+.gauge-fill.below { background: var(--danger); }
+.gauge-mark { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--ink); }
+.gauge small { display: block; margin-top: 6px; color: var(--muted); font: 12px/1.4 var(--mono); }
 .metrics { display: grid; grid-template-columns: repeat(auto-fit,minmax(105px,1fr)); gap: 7px; }
 .metrics div { border-top: 1px solid var(--line); padding: 8px 4px; }
 .metrics b { display: block; font: 700 18px/1.4 var(--mono); overflow-wrap: anywhere; }
@@ -157,6 +174,7 @@ th { color: var(--muted); font-weight: 600; }
 <div class="panel-head"><h2>Response</h2><p id="status" class="state hint" role="status">Ready</p></div>
 <p id="route" class="hint route" hidden></p>
 <pre id="answer" class="answer">Submit a request to see its response.</pre>
+<div id="gauge" class="gauge" hidden></div>
 <div id="metrics" class="metrics"></div>
 </section>
 <section class="panel wide" id="recovery">
@@ -209,10 +227,90 @@ async function request(path, options = {}) {
   return body;
 }
 const describe = value => value?.replaceAll("_", " ") || "";
+const THRESHOLDS = {speed: 0.65, balanced: 0.72, quality: 0.80};
+const SVG = "http://www.w3.org/2000/svg";
+let dagCount = 0;
+function svgNode(tag, attributes = {}, text) {
+  const element = document.createElementNS(SVG, tag);
+  for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
+  if (text !== undefined) element.textContent = text;
+  return element;
+}
+// Draw one graph revision left to right: each column is a dependency depth.
+function drawGraph(revision, observations) {
+  const width = 168, height = 58, gapX = 46, gapY = 14, pad = 6;
+  const depth = new Map();
+  for (const component of revision.nodes) {
+    depth.set(component.id, Math.max(-1, ...component.parents.map(parent => depth.get(parent) ?? 0)) + 1);
+  }
+  const columns = [];
+  for (const component of revision.nodes) (columns[depth.get(component.id)] ||= []).push(component);
+  const place = new Map();
+  columns.forEach((column, x) => column.forEach((component, y) =>
+    place.set(component.id, {x: pad + x * (width + gapX), y: pad + y * (height + gapY)})));
+  const rows = Math.max(...columns.map(column => column.length));
+  const svg = svgNode("svg", {width: pad * 2 + columns.length * (width + gapX) - gapX, height: pad * 2 + rows * (height + gapY) - gapY, role: "img"});
+  svg.setAttribute("aria-label", revision.nodes.map(component =>
+    component.id + (component.parents.length ? " after " + component.parents.join(" and ") : "") + ", " + (observations?.get(component.id)?.status || "pending")).join("; "));
+  const marker = "arrow-" + (++dagCount);
+  const defs = svgNode("defs");
+  const head = svgNode("marker", {id: marker, viewBox: "0 0 8 8", refX: 7, refY: 4, markerWidth: 8, markerHeight: 8, orient: "auto"});
+  head.append(svgNode("path", {d: "M0 0 L8 4 L0 8 z"}));
+  defs.append(head);
+  svg.append(defs);
+  for (const component of revision.nodes) {
+    const to = place.get(component.id);
+    for (const parent of component.parents) {
+      const from = place.get(parent);
+      const x1 = from.x + width, y1 = from.y + height / 2, x2 = to.x - 2, y2 = to.y + height / 2, mid = (x1 + x2) / 2;
+      svg.append(svgNode("path", {class: "edge", d: `M${x1} ${y1} C${mid} ${y1} ${mid} ${y2} ${x2} ${y2}`, "marker-end": `url(#${marker})`}));
+    }
+  }
+  for (const component of revision.nodes) {
+    const {x, y} = place.get(component.id);
+    const observation = observations?.get(component.id);
+    const group = svgNode("g", {"data-state": observation?.status || "pending"});
+    group.append(svgNode("title", {}, component.model_name || component.id));
+    group.append(svgNode("rect", {class: "box", x, y, width, height, rx: 4}));
+    group.append(svgNode("rect", {class: "state", x, y, width: 4, height, rx: 2}));
+    group.append(svgNode("text", {class: "name", x: x + 12, y: y + 18}, component.id));
+    group.append(svgNode("text", {x: x + 12, y: y + 34}, (observation?.status || "pending") +
+      (observation?.elapsed_ms !== undefined ? " · " + observation.elapsed_ms + " ms" : "")));
+    if (component.model_name) {
+      const name = component.model_name.length > 21 ? component.model_name.slice(0, 20) + "…" : component.model_name;
+      group.append(svgNode("text", {x: x + 12, y: y + 50}, name));
+    }
+    svg.append(group);
+  }
+  const wrapper = node("div", undefined, "dag");
+  wrapper.append(svg);
+  return wrapper;
+}
+function renderGauge(run) {
+  const gauge = el("gauge");
+  const confidence = run.verification?.confidence;
+  const profile = run.graphs?.at(-1)?.rationale?.profile;
+  const threshold = THRESHOLDS[profile];
+  gauge.hidden = confidence == null || threshold == null;
+  if (gauge.hidden) return;
+  const track = node("div", undefined, "gauge-track");
+  track.setAttribute("role", "meter");
+  track.setAttribute("aria-valuemin", "0");
+  track.setAttribute("aria-valuemax", "1");
+  track.setAttribute("aria-valuenow", String(confidence));
+  track.setAttribute("aria-label", `Confidence ${confidence}, accepted at ${threshold}`);
+  const fill = node("div", undefined, "gauge-fill" + (confidence < threshold ? " below" : ""));
+  fill.style.width = Math.min(100, confidence * 100) + "%";
+  const mark = node("div", undefined, "gauge-mark");
+  mark.style.left = threshold * 100 + "%";
+  track.append(fill, mark);
+  gauge.replaceChildren(track, node("small", `Confidence ${confidence.toFixed(2)} · ${profile} profile accepts at ${threshold.toFixed(2)}`));
+}
 const modelCalls = count => count + (count === 1 ? " model call" : " model calls");
 const guidance = {
   no_eligible_graph: "No installed component can answer this request. General questions need a running local text model.",
   no_feasible_graph: "No route fits the remaining limits. Check the time, model calls, and compute budget.",
+  no_matching_evidence: "No indexed document matches this question, so NeuroRoute stopped instead of trying more routes.",
   attachment_required: "Attach a supported PNG or WAV and run the request again.",
   modality_unavailable: "This input needs a media provider that is not registered.",
   independent_verification_unavailable: "The engine abstained because independent verification is unavailable for this request.",
@@ -232,17 +330,19 @@ function render(run) {
   el("answer").textContent = run.answer || (terminal ? guidance[run.reason] || "No answer released. Check the execution trace." : "Executing…");
   if (run.sources?.length) el("answer").textContent += "\n\nSources · " + run.sources.join(", ");
   const latest = run.graphs?.at(-1);
-  const classification = [describe(run.task), run.modality, run.complexity == null ? "" : `complexity ${run.complexity.toFixed(2)}`];
+  const routing = run.routing?.method === "learned" ? `learned routing ${Math.round(run.routing.confidence * 100)}%` : run.routing?.method === "rule" ? "command rule" : "";
+  const classification = [describe(run.task), run.modality, run.complexity == null ? "" : `complexity ${run.complexity.toFixed(2)}`, routing];
   const chain = latest?.nodes.map(component => component.model_name || component.id).join(" → ");
   const route = el("route");
   const verification = run.verification?.checks?.filter(check => check.endsWith("_unverified")).map(describe) || [];
   route.textContent = [...classification, latest?.rationale?.profile, chain, ...verification].filter(Boolean).join(" · ");
   route.hidden = !route.textContent;
+  renderGauge(run);
   el("metrics").replaceChildren();
   if (run.usage) {
     const usage = run.usage;
     const entries = [["Latency", usage.elapsed_ms + " ms"], ["Tokens", usage.tokens], ["Compute", usage.units],
-                     ["Model calls", usage.models], ["Tool calls", usage.tools], ["Local API spend", "$" + usage.estimated_api_cost_usd]];
+                     ["Model calls", usage.models], ["Tool calls", usage.tools], ["Estimated cost", "$" + usage.estimated_api_cost_usd]];
     if (run.verification?.confidence != null) entries.push(["Heuristic score", run.verification.confidence]);
     if (run.verification?.calibrated_probability != null) entries.push(["Calibrated score", run.verification.calibrated_probability]);
     if (run.verification?.semantic_entailment != null) entries.push(["Entailment score", run.verification.semantic_entailment]);
@@ -265,18 +365,7 @@ function render(run) {
       graphs.append(node("p", `${score.profile} · quality prior ${score.quality_prior} · latency penalty ${score.latency_penalty} · compute penalty ${score.compute_penalty} · risk penalty ${score.risk_penalty} · ${score.feasible_candidates} feasible · ${score.budget_rejections} over budget` +
         (score.history_observations ? ` · history informed ${score.history_observations} components` : ""), "hint"));
     }
-    const list = node("div", undefined, "graph");
-    for (const component of revision.nodes) {
-      const entry = node("div", undefined, "node");
-      const observation = states.get(revision.revision)?.get(component.id);
-      entry.dataset.state = observation?.status || "pending";
-      entry.append(node("strong", component.id), node("span", entry.dataset.state +
-        (observation?.elapsed_ms !== undefined ? " · " + observation.elapsed_ms + " ms" : "")));
-      if (component.model_name) entry.append(node("span", component.model_name));
-      if (component.parents.length) entry.append(node("span", "After " + component.parents.join(", ")));
-      list.append(entry);
-    }
-    graphs.append(list);
+    graphs.append(drawGraph(revision, states.get(revision.revision)));
   }
   if (!run.graphs?.length) graphs.append(node("p", "No graph available."));
   el("trace").textContent = (run.trace || []).map(event => {
