@@ -11,3 +11,4 @@ dist/
 *.egg-info/
 models/
 *.gguf
+benchmarks/.public-cache/

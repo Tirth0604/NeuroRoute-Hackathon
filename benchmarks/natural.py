@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import cast
 from unittest import mock
 
+from benchmarks.charts import Point, scatter
 from neuroroute import engine as engine_module
 from neuroroute.components import Corpus, analyze, registry
 from neuroroute.engine import Budget, Engine, Outcome
@@ -123,101 +124,24 @@ async def run_policies(
 def chart(points: dict[str, dict[str, object]], cost_axis: bool) -> str:
     """Accuracy against mean cost (or compute units when no model ran)."""
     key = "mean_cost_usd" if cost_axis else "mean_units"
-    label = (
-        "Mean estimated cost per request (USD)"
+    return scatter(
+        [
+            Point(
+                str(point["policy"]),
+                "dynamic" if str(point["policy"]).startswith("dynamic") else "fixed",
+                float(cast(float, point[key])),
+                float(cast(float, point["accuracy"])),
+                f"{point['correct']}/{point['scored_cases']} correct, {point[key]} {key}",
+            )
+            for point in points.values()
+            if point["analyzer"] == "learned"
+        ],
+        title="Natural-language requests: accuracy against cost",
+        x_label="Mean estimated cost per request (USD)"
         if cost_axis
-        else ("Mean compute units per request")
+        else "Mean compute units per request",
+        cost_axis=cost_axis,
     )
-    width, height, left, right, top, bottom = 720, 420, 72, 170, 48, 64
-    xs = [float(cast(float, point[key])) for point in points.values()]
-    ys = [float(cast(float, point["accuracy"])) for point in points.values()]
-    x_low, x_high = 0.0, max(xs) * 1.15 or 1.0
-    y_low = max(0.0, math.floor(min(ys) * 10) / 10 - 0.1)
-
-    def x(value: float) -> float:
-        return left + (value - x_low) / (x_high - x_low) * (width - left - right)
-
-    def y(value: float) -> float:
-        return top + (1 - (value - y_low) / (1 - y_low)) * (height - top - bottom)
-
-    parts = [
-        (
-            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
-            'role="img" aria-labelledby="t d" font-family="system-ui, sans-serif">'
-        ),
-        '<title id="t">Accuracy against cost on natural-language requests</title>',
-        (
-            '<desc id="d">Each point is one analyzer and policy pair. Higher and '
-            "further left is better.</desc>"
-        ),
-        (
-            "<style>"
-            ".bg{fill:#ffffff}.ink{fill:#191919}.muted{fill:#666666}"
-            ".grid{stroke:#e5e5e5}.learned{fill:#257de0}.rules{fill:#8c8c8c}"
-            ".ring{stroke:#ffffff}"
-            "@media (prefers-color-scheme: dark){.bg{fill:#191919}.ink{fill:#efefef}"
-            ".muted{fill:#9c9c9c}.grid{stroke:#333333}.learned{fill:#338ced}"
-            ".rules{fill:#9c9c9c}.ring{stroke:#191919}}"
-            "</style>"
-        ),
-        f'<rect class="bg" width="{width}" height="{height}"/>',
-        (
-            f'<text class="ink" x="{left}" y="28" font-size="16" font-weight="600">'
-            "Accuracy against cost, natural-language requests</text>"
-        ),
-    ]
-    for step in range(6):
-        value = y_low + (1 - y_low) * step / 5
-        parts.append(
-            f'<line class="grid" x1="{left}" x2="{width - right}" '
-            f'y1="{y(value):.1f}" y2="{y(value):.1f}" stroke-width="1"/>'
-            f'<text class="muted" x="{left - 8}" y="{y(value) + 4:.1f}" '
-            f'font-size="12" text-anchor="end">{value:.0%}</text>'
-        )
-    for step in range(5):
-        value = x_low + (x_high - x_low) * step / 4
-        text = f"{value:.6f}".rstrip("0").rstrip(".") if cost_axis else f"{value:.1f}"
-        parts.append(
-            f'<text class="muted" x="{x(value):.1f}" y="{height - bottom + 20}" '
-            f'font-size="12" text-anchor="middle">{text}</text>'
-        )
-    parts.append(
-        f'<text class="muted" x="{(left + width - right) / 2}" y="{height - 18}" '
-        f'font-size="12" text-anchor="middle">{label}</text>'
-        f'<text class="muted" font-size="12" text-anchor="middle" '
-        f'transform="translate(18 {(top + height - bottom) / 2}) rotate(-90)">'
-        "Accuracy on scored cases</text>"
-    )
-    # Policies that land on the same point share one mark and one label.
-    groups: dict[tuple[str, object, object], list[dict[str, object]]] = {}
-    for point in points.values():
-        groups.setdefault(
-            (str(point["analyzer"]), point[key], point["accuracy"]), []
-        ).append(point)
-    for (analyzer, cost, accuracy), members in groups.items():
-        px, py = x(float(cast(float, cost))), y(float(cast(float, accuracy)))
-        names = ", ".join(str(member["policy"]) for member in members)
-        first = members[0]
-        parts.append(
-            f'<circle class="{analyzer} ring" cx="{px:.1f}" cy="{py:.1f}" '
-            f'r="6" stroke-width="2"><title>{analyzer}: {names}. '
-            f"{first['correct']}/{first['scored_cases']} correct, {cost} "
-            f"{key}</title></circle>"
-            f'<text class="ink" x="{px + 10:.1f}" y="{py - 10:.1f}" font-size="12" '
-            f'text-anchor="{"end" if px > width - right - 160 else "start"}">'
-            f"{names}</text>"
-        )
-    legend_x = width - right + 24
-    for row, (cls, text) in enumerate(
-        (("learned", "Learned analysis"), ("rules", "Keyword rules"))
-    ):
-        parts.append(
-            f'<circle class="{cls}" cx="{legend_x}" cy="{top + 12 + row * 22}" r="6"/>'
-            f'<text class="ink" x="{legend_x + 12}" y="{top + 16 + row * 22}" '
-            f'font-size="12">{text}</text>'
-        )
-    parts.append("</svg>")
-    return "\n".join(parts) + "\n"
 
 
 def main() -> None:
