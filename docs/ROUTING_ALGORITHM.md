@@ -16,4 +16,4 @@ while a permitted attempt remains:
 terminate with controlled abstention
 ```
 
-An absent capability produces no eligible graph. A valid graph can still exceed the remaining budget. Cycles, forward dependencies, missing components and incompatible contracts are invalid. The analyzer relies on explicit modality fields and a limited task and risk vocabulary.
+An absent capability produces no eligible graph. A valid graph can still exceed the remaining budget. Cycles, forward dependencies, missing components and incompatible contracts are invalid. The analyzer honours explicit command prefixes, then classifies other requests with a learned task, sensitivity and complexity model ([ADR 008](adr/ADR-008.md)). Modality still comes from explicit fields.

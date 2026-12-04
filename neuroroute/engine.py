@@ -488,6 +488,10 @@ class Engine:
                 "domain": "media" if modality != "text" else facts.domain,
                 "modality": modality,
                 "complexity": facts.complexity,
+                "routing": {
+                    "method": facts.router,
+                    "confidence": facts.route_confidence,
+                },
                 "status": status,
                 "reason": reason,
                 "answer": answer.text if answer else None,

@@ -69,12 +69,18 @@ class Verification(BaseModel):
     calibrated_entailment_probability: float | None = None
 
 
+class Routing(BaseModel):
+    method: Literal["rule", "learned"]
+    confidence: float | None = None
+
+
 class Execution(GraphResponse, TraceResponse):
     status: Literal["running", "accepted", "abstained", "unsupported", "failed"]
     task: str | None = None
     domain: str | None = None
     modality: str | None = None
     complexity: float | None = None
+    routing: Routing | None = None
     reason: str | None = None
     answer: str | None = None
     sources: tuple[str, ...] | None = None

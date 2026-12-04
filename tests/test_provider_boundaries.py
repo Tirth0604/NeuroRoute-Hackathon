@@ -162,7 +162,11 @@ def test_tool_exception_isolated_to_request():
         ("Write a poem.", '{"need_tool":"shell"}', Budget(), None),
     ],
 )
-def test_post_generation_tool_escalation(text, proposal, budget, answer):
+def test_post_generation_tool_escalation(text, proposal, budget, answer, monkeypatch):
+    # Keep the request on the model path so the model's tool proposal is tested;
+    # learned routing would otherwise call the tool before any model runs.
+    monkeypatch.setattr("neuroroute.components.TOOL_THRESHOLD", 1.1)
+
     async def generate(facts, deps, tokens, timeout):
         return Output("answer", proposal, tokens=8)
 

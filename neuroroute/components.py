@@ -11,6 +11,7 @@ from collections import Counter
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
 
+from . import intent
 from .local_http import discover_json, generation_stream
 from .relevance import relevant_extract, requirements
 
@@ -64,6 +65,8 @@ class Facts:
     semantic_grounding: bool = False
     remaining_tokens: int | None = None
     provider_usage: ProviderUsage | None = None
+    router: str = "rule"
+    route_confidence: float | None = None
 
     @property
     def domain(self) -> str:
@@ -131,10 +134,27 @@ MATH_QUESTION = re.compile(
 )
 
 
-def analyze(text: str) -> Facts:
+# Minimum classifier probability before a prediction may select a tool or the
+# document corpus; below it the request stays on the open-ended model path.
+TOOL_THRESHOLD = 0.6
+KNOWLEDGE_THRESHOLD = 0.7
+SENSITIVE_THRESHOLD = 0.5
+SENSITIVE_TERMS = re.compile(r"\b(medical|legal|diagnosis|investment)\b")
+
+
+def analyze(text: str, *, learned: bool = True) -> Facts:
+    """Classify a request. Explicit commands win; otherwise the learned model decides.
+
+    ``learned=False`` keeps the original keyword rules for ablation.
+    """
     lower = text.strip().lower()
     structured = bool(re.search(r"\bjson\b", lower))
-    sensitive = bool(re.search(r"\b(medical|legal|diagnosis|investment)\b", lower))
+    prediction = intent.model(frozenset(CATALOG)).predict(text) if learned else None
+    sensitive = (
+        prediction.sensitive_probability >= SENSITIVE_THRESHOLD
+        if prediction
+        else bool(SENSITIVE_TERMS.search(lower))
+    )
     if (
         lower.startswith("calculate:")
         or EXPRESSION.fullmatch(lower)
@@ -154,19 +174,80 @@ def analyze(text: str) -> Facts:
         )
     ):
         return Facts(text, "knowledge", 0.45, ("evidence",), structured, sensitive)
-    complexity = min(
-        1,
-        len(text.split()) / 100
-        + 0.30 * bool(re.search(r"\b(compare|analy[sz]e|design|explain)\b", lower))
-        + 0.35 * sensitive,
-    )
+    if prediction is None:
+        complexity = min(
+            1,
+            len(text.split()) / 100
+            + 0.30 * bool(re.search(r"\b(compare|analy[sz]e|design|explain)\b", lower))
+            + 0.35 * sensitive,
+        )
+        return Facts(
+            text,
+            "analysis" if complexity >= 0.3 else "general",
+            complexity,
+            (),
+            structured,
+            sensitive,
+        )
+    confidence = round(prediction.probability, 4)
+    if not sensitive and prediction.probability >= TOOL_THRESHOLD:
+        if prediction.task == "arithmetic" and (expr := intent.expression(text)):
+            try:
+                arithmetic(expr)
+            except ValueError:
+                pass
+            else:
+                return Facts(
+                    f"Calculate: {expr}",
+                    "arithmetic",
+                    0.22,
+                    ("arithmetic",),
+                    structured,
+                    router="learned",
+                    route_confidence=confidence,
+                )
+        if prediction.task in ("lookup", "catalog_comparison"):
+            names = intent.entities(text, frozenset(CATALOG))
+            if len(names) == 1:
+                return Facts(
+                    f"Lookup: {names[0]}",
+                    "lookup",
+                    0.15,
+                    ("record",),
+                    structured,
+                    router="learned",
+                    route_confidence=confidence,
+                )
+            if len(names) == 2:
+                return Facts(
+                    f"Compare latency: {names[0]}, {names[1]}",
+                    "catalog_comparison",
+                    0.5,
+                    ("left_latency", "right_latency"),
+                    structured,
+                    router="learned",
+                    route_confidence=confidence,
+                )
+    if prediction.task == "knowledge" and prediction.probability >= KNOWLEDGE_THRESHOLD:
+        return Facts(
+            text,
+            "knowledge",
+            0.45,
+            ("evidence",),
+            structured,
+            sensitive,
+            router="learned",
+            route_confidence=confidence,
+        )
     return Facts(
         text,
-        "analysis" if complexity >= 0.3 else "general",
-        complexity,
+        "analysis" if prediction.complexity >= 0.3 else "general",
+        prediction.complexity,
         (),
         structured,
         sensitive,
+        router="learned",
+        route_confidence=confidence,
     )
 
 
