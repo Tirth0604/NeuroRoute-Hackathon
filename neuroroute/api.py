@@ -140,7 +140,8 @@ def create_app(path: Path | None = None, token: str | None = None) -> FastAPI:
     key = os.getenv("NEUROROUTE_API_TOKEN", "") if token is None else token
     jobs: dict[str, Job] = {}
     active: dict[str, asyncio.Task[None]] = {}
-    corpus = Corpus()
+    corpus_dir = os.getenv("NEUROROUTE_CORPUS_DIR", "").strip()
+    corpus = Corpus.from_directory(Path(corpus_dir)) if corpus_dir else Corpus()
     log_format = os.getenv("NEUROROUTE_LOG_FORMAT", "text").lower()
     if log_format not in ("text", "json"):
         raise ValueError("NEUROROUTE_LOG_FORMAT must be text or json")

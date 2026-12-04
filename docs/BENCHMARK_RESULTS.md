@@ -15,6 +15,10 @@ The misses were one lookup sent to the open-ended path ("what does the catalog s
 
 ![Accuracy against compute units for each analyzer and policy](natural-frontier.svg)
 
+## Documentation corpus
+
+Setting `NEUROROUTE_CORPUS_DIR=docs` indexes the project's 35 Markdown documents next to the three handbook entries: 38 documents in 208 chunks. The [docs retrieval runner](../benchmarks/docs_retrieval.py) asks 20 questions that reuse wording from a specific document. The expected document was the top match for **18/20** and in the top three for **20/20**. The three handbook questions still returned the correct cited answer. The questions share keywords with their documents, so this shows the larger index works, not that lexical retrieval handles paraphrases. [Results](../benchmarks/docs-retrieval-results.json)
+
 ## Cold versus learned routing
 
 The [runner](../benchmarks/learned_routing.py) records observations from eight training prompts per condition using the same SQLite update path as the service. It then freezes those observations and alternates which arm runs first across seven disjoint reference cases and three rounds. Both arms use the same SmolLM2 135M and 360M CPU providers, calculator and lookup tools, quality profile, request budgets, and reference scorer. The two conditions are normal provider operation and a controlled 150 ms failure injected into the primary provider. Successful calls still use the actual local models.

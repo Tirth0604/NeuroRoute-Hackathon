@@ -1,0 +1,246 @@
+{
+  "documents": 38,
+  "chunks": 208,
+  "hit_at_1": "18/20",
+  "hit_at_3": "20/20",
+  "handbook_still_correct": "3/3",
+  "cases": [
+    {
+      "question": "how are model tokens priced and estimated cost reported",
+      "expected": "budget_optimization",
+      "top3": [
+        "budget_optimization",
+        "hackathon_submission",
+        "demo_guide"
+      ],
+      "hit1": true,
+      "hit3": true
+    },
+    {
+      "question": "docker compose volume for sqlite and api token",
+      "expected": "deployment",
+      "top3": [
+        "deployment",
+        "tech_stack",
+        "architecture"
+      ],
+      "hit1": true,
+      "hit3": true
+    },
+    {
+      "question": "executor schedules ready nodes and checks contract compatibility",
+      "expected": "graph_execution",
+      "top3": [
+        "graph_execution",
+        "architecture",
+        "testing_strategy"
+      ],
+      "hit1": true,
+      "hit3": true
+    },
+    {
+      "question": "RouteLLM and FrugalGPT related work",
+      "expected": "research",
+      "top3": [
+        "research",
+        "requirements_audit",
+        "graph_execution"
+      ],
+      "hit1": true,
+      "hit3": true
+    },
+    {
+      "question": "risk when a local model is unavailable",
+      "expected": "risk_register",
+      "top3": [
+        "risk_register",
+        "demo_guide",
+        "hackathon_submission"
+      ],
+      "hit1": true,
+      "hit3": true
+    },
+    {
+      "question": "relevance check for source specific time and count questions",
+      "expected": "confidence_model",
+      "top3": [
+        "adr-adr-007",
+        "confidence_model",
+        "adr-adr-003"
+      ],
+      "hit1": false,
+      "hit3": true
+    },
+    {
+      "question": "bind to loopback and require token authorization",
+      "expected": "security",
+      "top3": [
+        "security",
+        "api_specification",
+        "deployment"
+      ],
+      "hit1": true,
+      "hit3": true
+    },
+    {
+      "question": "FastAPI Pydantic and Uvicorn provide schema checking",
+      "expected": "tech_stack",
+      "top3": [
+        "tech_stack",
+        "testing_strategy",
+        "deployment"
+      ],
+      "hit1": true,
+      "hit3": true
+    },
+    {
+      "question": "execution records store opaque ids and sanitized graph revisions",
+      "expected": "data_model",
+      "top3": [
+        "data_model",
+        "system_design",
+        "data_model"
+      ],
+      "hit1": true,
+      "hit3": true
+    },
+    {
+      "question": "provider accounting and tool proposals decision",
+      "expected": "adr-adr-003",
+      "top3": [
+        "adr-adr-003",
+        "adr-adr-003",
+        "final_audit"
+      ],
+      "hit1": true,
+      "hit3": true
+    },
+    {
+      "question": "independent verifier support threshold",
+      "expected": "adr-adr-004",
+      "top3": [
+        "adr-adr-004",
+        "hackathon_submission",
+        "benchmark_results"
+      ],
+      "hit1": true,
+      "hit3": true
+    },
+    {
+      "question": "paired execution comparison changes only the revision budget",
+      "expected": "adr-adr-005",
+      "top3": [
+        "system_design",
+        "adr-adr-005",
+        "system_design"
+      ],
+      "hit1": false,
+      "hit3": true
+    },
+    {
+      "question": "png text recognition through tesseract limitation",
+      "expected": "known_limitations",
+      "top3": [
+        "known_limitations",
+        "security",
+        "api_specification"
+      ],
+      "hit1": true,
+      "hit3": true
+    },
+    {
+      "question": "engine tests cover cycles broken dependencies and parallel branches",
+      "expected": "testing_strategy",
+      "top3": [
+        "testing_strategy",
+        "requirements_audit",
+        "requirements_audit"
+      ],
+      "hit1": true,
+      "hit3": true
+    },
+    {
+      "question": "seeded benchmark generates 102 reference cases",
+      "expected": "evaluation_framework",
+      "top3": [
+        "evaluation_framework",
+        "benchmark_results",
+        "adr-adr-004"
+      ],
+      "hit1": true,
+      "hit3": true
+    },
+    {
+      "question": "request admission boundary validated payload and caller limits",
+      "expected": "system_design",
+      "top3": [
+        "system_design",
+        "final_audit",
+        "data_model"
+      ],
+      "hit1": true,
+      "hit3": true
+    },
+    {
+      "question": "learned request analysis naive bayes classifier",
+      "expected": "adr-adr-008",
+      "top3": [
+        "adr-adr-008",
+        "system_design",
+        "benchmark_results"
+      ],
+      "hit1": true,
+      "hit3": true
+    },
+    {
+      "question": "first-time walkthrough start-demo.cmd",
+      "expected": "demo_guide",
+      "top3": [
+        "demo_guide",
+        "demo_guide",
+        "routing_algorithm"
+      ],
+      "hit1": true,
+      "hit3": true
+    },
+    {
+      "question": "bearer token and content-length for post bodies",
+      "expected": "api_specification",
+      "top3": [
+        "api_specification",
+        "adr-adr-003",
+        "final_audit"
+      ],
+      "hit1": true,
+      "hit3": true
+    },
+    {
+      "question": "fixed inference pipeline spends the same resources",
+      "expected": "project_overview",
+      "top3": [
+        "project_overview",
+        "final_audit",
+        "budget_optimization"
+      ],
+      "hit1": true,
+      "hit3": true
+    }
+  ],
+  "handbook": [
+    {
+      "question": "Docs: which tier handles interactive requests?",
+      "status": "accepted",
+      "correct": true
+    },
+    {
+      "question": "Docs: execution metadata retention",
+      "status": "accepted",
+      "correct": true
+    },
+    {
+      "question": "Docs: batch compute tier",
+      "status": "accepted",
+      "correct": true
+    }
+  ]
+}

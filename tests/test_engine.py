@@ -205,3 +205,16 @@ def test_model_tokens_are_priced(monkeypatch):
     monkeypatch.setenv("NEUROROUTE_MODEL_PRICES", "0.001,-1")
     with pytest.raises(ValueError):
         registry(Corpus())
+
+
+def test_directory_corpus_indexes_markdown_with_the_handbook(tmp_path):
+    (tmp_path / "guides").mkdir()
+    (tmp_path / "guides" / "On Call.md").write_text(
+        "Pager rotations change every Monday at noon.", encoding="utf-8"
+    )
+    corpus = Corpus.from_directory(tmp_path)
+    assert "guides-on-call" in corpus.chunks and "routing" in corpus.chunks
+    result = asyncio.run(
+        Engine(registry(corpus)).infer("Docs: when do pager rotations change?")
+    )
+    assert result["sources"] == ("guides-on-call#1",)

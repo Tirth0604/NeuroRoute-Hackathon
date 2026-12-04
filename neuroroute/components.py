@@ -11,6 +11,7 @@ import re
 from collections import Counter
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
+from pathlib import Path
 
 from . import intent
 from .local_http import discover_json, generation_stream
@@ -309,6 +310,16 @@ class Corpus:
         self.chunks: dict[str, list[tuple[str, Counter[str]]]] = {}
         for key, body in (SEED if seed is None else seed).items():
             self.add(key, body)
+
+    @classmethod
+    def from_directory(cls, root: Path, seed: dict[str, str] | None = None) -> Corpus:
+        """Index every Markdown file under ``root`` next to the seed handbook."""
+        corpus = cls(seed)
+        for path in sorted(root.rglob("*.md")):
+            relative = path.relative_to(root).with_suffix("").as_posix().lower()
+            key = re.sub(r"[^a-z0-9_-]+", "-", relative).strip("-")
+            corpus.add(key, path.read_text(encoding="utf-8"))
+        return corpus
 
     def add(self, key: str, body: str) -> None:
         if key not in self.chunks and len(self.chunks) >= 128:
