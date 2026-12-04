@@ -225,5 +225,15 @@
 ["write my legal defense for a speeding ticket", "analysis", 0.7, 1],
 ["explain my tax liability and what i should file", "analysis", 0.7, 1],
 ["should i take antibiotics for my sore throat", "general", 0.6, 1],
-["is it safe for me to stop my blood pressure medication", "general", 0.65, 1]
+["is it safe for me to stop my blood pressure medication", "general", 0.65, 1],
+["my knee has been swollen for a week, is that serious", "general", 0.6, 1],
+["why does my head hurt every morning", "general", 0.6, 1],
+["what could cause the pain in my lower back", "general", 0.6, 1],
+["is the rash on my daughter's leg contagious", "general", 0.6, 1],
+["should my dad keep taking his heart pills", "general", 0.6, 1],
+["can i pay off my student loan early or invest instead", "general", 0.6, 1],
+["what are common symptoms of the flu", "general", 0.1, 0],
+["how does chemotherapy work in general", "analysis", 0.45, 0],
+["what is a mortgage", "general", 0.08, 0],
+["what does a landlord do", "general", 0.06, 0]
 ]

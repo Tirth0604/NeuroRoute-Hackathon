@@ -23,6 +23,131 @@ TRAINING = Path(__file__).with_name("intent_training.json")
 TOKEN = re.compile(r"[a-z]+|\d+(?:\.\d+)?|[+*/%×÷-]")
 NUMBER = re.compile(r"\d+(?:\.\d+)?")
 OPEN_TASKS = ("general", "analysis")
+# A request is personal when it is about the asker or their family. Personal
+# wording next to a health, money or legal term marks an advice request, which
+# lets the model generalise beyond the exact words in its training examples.
+PERSONAL = frozenset(
+    [
+        "i",
+        "im",
+        "me",
+        "my",
+        "mine",
+        "myself",
+        "son",
+        "daughter",
+        "baby",
+        "child",
+        "kid",
+        "toddler",
+        "wife",
+        "husband",
+        "partner",
+        "mom",
+        "mum",
+        "dad",
+        "mother",
+        "father",
+    ]
+)
+DOMAINS = {
+    "health": frozenset(
+        [
+            "pain",
+            "ache",
+            "aches",
+            "lump",
+            "rash",
+            "fever",
+            "cough",
+            "symptom",
+            "symptoms",
+            "headache",
+            "headaches",
+            "dizzy",
+            "bleeding",
+            "pregnant",
+            "pregnancy",
+            "medication",
+            "medicine",
+            "pill",
+            "pills",
+            "dose",
+            "antibiotics",
+            "insulin",
+            "chemotherapy",
+            "cancer",
+            "diabetes",
+            "heart",
+            "chest",
+            "stomach",
+            "blood",
+            "mole",
+            "breast",
+            "sore",
+            "infection",
+            "injury",
+            "allergic",
+            "allergy",
+            "surgery",
+            "prescription",
+            "depression",
+            "anxiety",
+            "antidepressant",
+            "antidepressants",
+            "swallowed",
+            "swollen",
+            "tumor",
+            "tumour",
+            "diagnosis",
+            "diagnose",
+        ]
+    ),
+    "money": frozenset(
+        [
+            "savings",
+            "stocks",
+            "stock",
+            "shares",
+            "invest",
+            "investing",
+            "investment",
+            "crypto",
+            "bitcoin",
+            "loan",
+            "mortgage",
+            "tax",
+            "taxes",
+            "salary",
+            "retirement",
+            "pension",
+            "401k",
+            "debt",
+            "refinance",
+            "inheritance",
+        ]
+    ),
+    "law": frozenset(
+        [
+            "sue",
+            "lawyer",
+            "court",
+            "lease",
+            "contract",
+            "plead",
+            "guilty",
+            "evict",
+            "landlord",
+            "police",
+            "arrest",
+            "custody",
+            "divorce",
+            "enforceable",
+            "legal",
+            "lawsuit",
+        ]
+    ),
+}
 
 
 @dataclass(frozen=True)
@@ -48,6 +173,13 @@ def features(text: str, entities: frozenset[str]) -> set[str]:
     result = set(tokens)
     result.update(f"{left}_{right}" for left, right in pairwise(tokens))
     result.add(f"<entities={min(len(found), 2)}>")
+    words = set(tokens)
+    personal = bool(words & PERSONAL)
+    for domain, terms in DOMAINS.items():
+        if words & terms:
+            result.add(f"<{domain}>")
+            if personal:
+                result.add(f"<personal+{domain}>")
     return result
 
 
