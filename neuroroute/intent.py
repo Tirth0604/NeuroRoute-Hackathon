@@ -146,7 +146,10 @@ VALUE = r"(\d+(?:\.\d+)?)"
 PHRASES: tuple[tuple[re.Pattern[str], str], ...] = tuple(
     (re.compile(pattern), replacement)
     for pattern, replacement in (
-        (rf"{VALUE}\s*(?:%|percent)\s+(?:of|on)\s+{VALUE}", r"(\1 * \2 / 100)"),
+        (
+            rf"{VALUE}\s*(?:%|percent)\s+(?:[a-z]+\s+)?(?:of|on)\s+{VALUE}",
+            r"(\1 * \2 / 100)",
+        ),
         (rf"half\s+of\s+{VALUE}", r"(\1 / 2)"),
         (rf"square\s+of\s+{VALUE}", r"(\1 * \1)"),
         (rf"{VALUE}\s+squared", r"(\1 * \1)"),

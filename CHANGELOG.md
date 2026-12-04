@@ -11,6 +11,7 @@
 
 ### Added
 
+- Add a 235-case natural-language evaluation without command prefixes, a rules-versus-learned routing comparison, and an accuracy-against-cost chart.
 - Price model tokens per component and report estimated cost per execution. Add a `full` policy that always runs the most expensive eligible graph as a fixed-pipeline baseline. Stop retrying when a retrieval index has no matching evidence.
 - Classify requests without command prefixes using a learned task, sensitivity and complexity model, with slot extraction for natural arithmetic and catalog questions. Results report the routing method and confidence.
 - Add the first-run guide, local provider readiness, offline trace replay, and a Windows launcher.

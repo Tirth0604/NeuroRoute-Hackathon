@@ -1,5 +1,6 @@
 # Known limitations
 
+- Learned request analysis is trained on a few hundred labelled examples. On the natural-language set it missed 2 of 25 personal medical questions, which would reach a model instead of abstaining.
 - PNG input supports English text recognition through Tesseract. Audio supports English transcription of short 16 kHz mono PCM WAV files through whisper.cpp. Visual question answering uses an optional local llama.cpp vision model with PNG input. Visual answer correctness is heuristic and CPU inference can exceed the service deadline.
 - The default local corpus uses lexical overlap. Configure a loopback embedding service for neural fallback. Ingestion and the vector cache are in memory.
 - Confidence drives routing as a heuristic. Optional calibration is evaluated on lexical fixtures and single-claim entailment. Production-domain calibration remains unvalidated. The system checks JSON structure, citation membership, retrieval strength and exact quote attribution for grounded model responses. The optional independent MiniLM classifier checks cited-source entailment. It cannot establish the truth of the source or independently verify arbitrary unsourced answers. Sensitive requests abstain.

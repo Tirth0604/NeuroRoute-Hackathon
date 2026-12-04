@@ -1,5 +1,20 @@
 # Benchmark results
 
+## Natural-language routing
+
+The [natural runner](../benchmarks/natural.py) uses 235 requests written without command prefixes ([cases](../benchmarks/natural-cases.json)). Arithmetic makes up 21% of the set. The cases are disjoint from the analyzer's training examples, and a test enforces this. The set covers arithmetic, catalog lookups and comparisons, handbook questions, general and analytical requests, and 25 personal medical, legal or financial advice requests. It also includes near-miss wording such as "legal tender" and "investment fund".
+
+| Analyzer | Correct route | Open-ended complexity tier | Sensitive requests caught | False sensitive flags |
+| --- | ---: | ---: | ---: | ---: |
+| Keyword rules | 100/235 | 64/75 | 0/25 | 11/210 |
+| Learned | 234/235 | 74/75 | 23/25 | 1/210 |
+
+End to end without model servers, 160 cases have a checkable outcome: an exact tool or handbook answer, or a sensitivity abstention. The keyword rules scored **0/160**, because unprefixed requests never reach a tool, and no advice request is recognised. Learned analysis scored **157/160** under every policy. The full pipeline used **1.545** compute units per request, and dynamic routing used **1.247**, a 19% reduction at equal accuracy.
+
+The misses were one lookup sent to the open-ended path ("what does the catalog say about vector"), two medical questions not flagged as sensitive ("is the lump in my breast cancer", "what's causing my stomach pain"), one false sensitive flag and one complexity-tier error. Model-dependent answers are not scored in this run. Re-run with `--ports 11435 11436` after starting the providers in the [demo guide](DEMO_GUIDE.md#text-model-setup) to add model calls and token cost to the comparison. [Results](../benchmarks/natural-results.json) · [Chart](natural-frontier.svg)
+
+![Accuracy against compute units for each analyzer and policy](natural-frontier.svg)
+
 ## Cold versus learned routing
 
 The [runner](../benchmarks/learned_routing.py) records observations from eight training prompts per condition using the same SQLite update path as the service. It then freezes those observations and alternates which arm runs first across seven disjoint reference cases and three rounds. Both arms use the same SmolLM2 135M and 360M CPU providers, calculator and lookup tools, quality profile, request budgets, and reference scorer. The two conditions are normal provider operation and a controlled 150 ms failure injected into the primary provider. Successful calls still use the actual local models.

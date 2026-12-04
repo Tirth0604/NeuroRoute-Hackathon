@@ -1,0 +1,135 @@
+{
+  "cases": 235,
+  "arithmetic_share": 0.2128,
+  "models": 0,
+  "routing": {
+    "rules": {
+      "route_accuracy": 0.4255,
+      "route_accuracy_by_task": {
+        "analysis": "30/30",
+        "arithmetic": "0/50",
+        "catalog_comparison": "0/25",
+        "general": "45/45",
+        "knowledge": "0/35",
+        "lookup": "0/25",
+        "sensitive": "25/25"
+      },
+      "complexity_tier_accuracy": 0.8533,
+      "sensitive_recall": "0/25",
+      "sensitive_false_alarms": "11/210"
+    },
+    "learned": {
+      "route_accuracy": 0.9957,
+      "route_accuracy_by_task": {
+        "analysis": "30/30",
+        "arithmetic": "50/50",
+        "catalog_comparison": "25/25",
+        "general": "45/45",
+        "knowledge": "35/35",
+        "lookup": "24/25",
+        "sensitive": "25/25"
+      },
+      "complexity_tier_accuracy": 0.9867,
+      "sensitive_recall": "23/25",
+      "sensitive_false_alarms": "1/210"
+    }
+  },
+  "policies": {
+    "rules/full": {
+      "analyzer": "rules",
+      "policy": "full",
+      "scored_cases": 160,
+      "correct": 0,
+      "accuracy": 0.0,
+      "mean_units": 0,
+      "model_calls": 0,
+      "mean_cost_usd": 0.0,
+      "p95_ms": 0.0,
+      "revisions": 0
+    },
+    "rules/static": {
+      "analyzer": "rules",
+      "policy": "static",
+      "scored_cases": 160,
+      "correct": 0,
+      "accuracy": 0.0,
+      "mean_units": 0,
+      "model_calls": 0,
+      "mean_cost_usd": 0.0,
+      "p95_ms": 0.0,
+      "revisions": 0
+    },
+    "rules/dynamic-verified": {
+      "analyzer": "rules",
+      "policy": "dynamic-verified",
+      "scored_cases": 160,
+      "correct": 0,
+      "accuracy": 0.0,
+      "mean_units": 0,
+      "model_calls": 0,
+      "mean_cost_usd": 0.0,
+      "p95_ms": 0.0,
+      "revisions": 0
+    },
+    "rules/dynamic": {
+      "analyzer": "rules",
+      "policy": "dynamic",
+      "scored_cases": 160,
+      "correct": 0,
+      "accuracy": 0.0,
+      "mean_units": 0,
+      "model_calls": 0,
+      "mean_cost_usd": 0.0,
+      "p95_ms": 0.0,
+      "revisions": 0
+    },
+    "learned/full": {
+      "analyzer": "learned",
+      "policy": "full",
+      "scored_cases": 160,
+      "correct": 157,
+      "accuracy": 0.9812,
+      "mean_units": 1.545,
+      "model_calls": 0,
+      "mean_cost_usd": 0.0,
+      "p95_ms": 0.0,
+      "revisions": 0
+    },
+    "learned/static": {
+      "analyzer": "learned",
+      "policy": "static",
+      "scored_cases": 160,
+      "correct": 157,
+      "accuracy": 0.9812,
+      "mean_units": 1.247,
+      "model_calls": 0,
+      "mean_cost_usd": 0.0,
+      "p95_ms": 0.0,
+      "revisions": 0
+    },
+    "learned/dynamic-verified": {
+      "analyzer": "learned",
+      "policy": "dynamic-verified",
+      "scored_cases": 160,
+      "correct": 157,
+      "accuracy": 0.9812,
+      "mean_units": 1.247,
+      "model_calls": 0,
+      "mean_cost_usd": 0.0,
+      "p95_ms": 0.0,
+      "revisions": 0
+    },
+    "learned/dynamic": {
+      "analyzer": "learned",
+      "policy": "dynamic",
+      "scored_cases": 160,
+      "correct": 157,
+      "accuracy": 0.9812,
+      "mean_units": 1.247,
+      "model_calls": 0,
+      "mean_cost_usd": 0.0,
+      "p95_ms": 0.0,
+      "revisions": 0
+    }
+  }
+}

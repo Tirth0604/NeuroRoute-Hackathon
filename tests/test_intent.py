@@ -1,10 +1,13 @@
 import asyncio
+import json
+import re
+from pathlib import Path
 
 import pytest
 
 from neuroroute.components import Corpus, analyze, registry
 from neuroroute.engine import Engine
-from neuroroute.intent import expression
+from neuroroute.intent import TRAINING, expression
 
 
 def infer(text):
@@ -67,3 +70,18 @@ def test_open_requests_get_learned_complexity():
 )
 def test_expression_extraction(text, result):
     assert expression(text) == result
+
+
+def test_training_and_natural_evaluation_sets_are_disjoint():
+    def normalize(text):
+        return " ".join(re.findall(r"[a-z0-9]+", text.lower()))
+
+    training = {normalize(row[0]) for row in json.loads(TRAINING.read_text("utf-8"))}
+    cases = json.loads(
+        (Path(__file__).parents[1] / "benchmarks" / "natural-cases.json").read_text(
+            "utf-8"
+        )
+    )
+    assert len(cases) >= 200
+    assert sum(case["task"] == "arithmetic" for case in cases) <= 0.25 * len(cases)
+    assert not training & {normalize(case["text"]) for case in cases}
