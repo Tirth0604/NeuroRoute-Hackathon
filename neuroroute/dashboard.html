@@ -144,7 +144,7 @@ th { color: var(--muted); font-weight: 600; }
 </section>
 <section class="panel">
 <div class="panel-head"><h2>Request</h2></div>
-<div class="row examples"><button type="button" data-prompt="What is 2 + 2?">Math</button><button type="button" data-prompt="What is the capital of France?">Quick fact</button><button type="button" data-prompt="According to the handbook, which tier handles interactive requests?">Handbook</button><button type="button" data-prompt="Compare latency: relay, atlas">Parallel tools</button></div>
+<div class="row examples"><button type="button" data-prompt="What is 2 + 2?">Math</button><button type="button" data-prompt="What is the capital of France?" title="The small model is confident, so one call answers it">Easy: small model</button><button type="button" data-prompt="Who wrote Romeo and Juliet?" title="The small model is unsure of its answer and escalates to the larger model">Unsure: escalates</button><button type="button" data-prompt="Explain why the sky looks blue during the day but red at sunset." title="A complex request goes straight to the larger model">Hard: large model</button><button type="button" data-prompt="According to the handbook, which tier handles interactive requests?">Handbook</button><button type="button" data-prompt="Compare latency: relay, atlas">Parallel tools</button></div>
 <form id="play">
 <label>Question or task<textarea id="prompt" required maxlength="4000" placeholder="Ask a question or choose an example"></textarea></label>
 <div class="fields">
