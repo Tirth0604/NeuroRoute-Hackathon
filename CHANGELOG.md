@@ -7,7 +7,8 @@
 - Lead the README, submission brief and benchmark results with dynamic routing against the full pipeline, measured on the current code with both local models. Keyword rules move to an ablation.
 - Show model calls and estimated cost per policy in the dashboard's benchmark table.
 - Shorten the README to the problem, architecture, headline results chart and how to run it.
-- Cap FastAPI below 0.116 so fresh installs do not pull Starlette 1.x, which broke the API lifespan and 13 tests.
+- Upgrade FastAPI to the Python 3.10-compatible 0.162 series and require Starlette 1.3.1–1.7.x to resolve the dependency audit findings. The previous FastAPI 0.115 pin caused fresh installs to pull a vulnerable Starlette 0.46 release; the original Starlette 1.x regression requires a fresh CI test run.
+- Align the container smoke check with the current dashboard heading.
 - Expose model and tool call budgets in the dashboard and use separate independent-verifier support and contradiction thresholds.
 
 - Reconciled all 22 master prompt sections and eight implementation phases against explicit acceptance criteria.
