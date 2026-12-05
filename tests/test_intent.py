@@ -99,3 +99,11 @@ def test_word_problems_go_to_a_stronger_model_not_the_calculator():
 def test_calculator_needs_every_number_in_the_request():
     assert uses_every_number("what is 25 percent of 80", "25 / 100 * 80")
     assert not uses_every_number("Sam ate 3/4 of 64 grapes and 9 more", "3/4")
+
+
+@pytest.mark.parametrize(
+    "question",
+    ["How many hours are in a day?", "How much does an elephant weigh?"],
+)
+def test_short_quantity_questions_stay_general(question):
+    assert analyze(question).task == "general"

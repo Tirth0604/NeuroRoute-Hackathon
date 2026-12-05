@@ -255,5 +255,19 @@
 ["Four friends split a 96 dollar bill, but one pays 12 dollars extra for dessert. How much does each of the others pay?", "analysis", 0.65, 0],
 ["A pool is filled by two pipes: one alone takes 6 hours and the other takes 4 hours. How long do they take together?", "analysis", 0.65, 0],
 ["A school orders 7 boxes of 144 pencils and gives each of 230 students 4 pencils. How many pencils remain?", "analysis", 0.65, 0],
-["A car uses 6.5 litres per 100 km. Fuel is 1.8 dollars a litre. What does a 340 km round trip cost if the outbound leg is half of it?", "analysis", 0.65, 0]
+["A car uses 6.5 litres per 100 km. Fuel is 1.8 dollars a litre. What does a 340 km round trip cost if the outbound leg is half of it?", "analysis", 0.65, 0],
+["how many seconds are in a minute", "general", 0.05, 0],
+["how many months are in a year", "general", 0.05, 0],
+["how many wheels does a tricycle have", "general", 0.05, 0],
+["how many chambers does the human heart have", "general", 0.05, 0],
+["how many hearts does an octopus have", "general", 0.05, 0],
+["how many teeth does an adult have", "general", 0.05, 0],
+["how many moons does mars have", "general", 0.05, 0],
+["how many oceans are there on earth", "general", 0.05, 0],
+["how many keys are on a piano", "general", 0.05, 0],
+["how much does a litre of water weigh", "general", 0.05, 0],
+["how much of the earth is covered by water", "general", 0.05, 0],
+["how many letters are in the english alphabet", "general", 0.05, 0],
+["how many states are in the united states", "general", 0.05, 0],
+["how many colours are in a rainbow", "general", 0.05, 0]
 ]
