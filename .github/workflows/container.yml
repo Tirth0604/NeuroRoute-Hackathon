@@ -12,7 +12,7 @@ jobs:
       - name: Verify the packaged application
         run: |
           curl --fail --silent --show-error --retry 8 --retry-all-errors --retry-delay 1 http://127.0.0.1:8000/ready
-          curl --fail --silent --show-error http://127.0.0.1:8000/ | grep -q 'Inference playground'
+          curl --fail --silent --show-error http://127.0.0.1:8000/ | grep -q 'Ask a question. See how it was answered.'
           curl --fail --silent --show-error -H 'Content-Type: application/json' -d '{"text":"Calculate: 6 * 7"}' http://127.0.0.1:8000/v1/inference | python -c 'import json, sys; result = json.load(sys.stdin); assert result["status"] == "accepted" and result["answer"] == "42", result'
           curl --fail --silent --show-error http://127.0.0.1:8000/v1/benchmark | python -c 'import json, sys; policies = json.load(sys.stdin)["policies"]; assert len(policies) == 7 and all(row["n"] == 102 for row in policies.values())'
       - if: always()
