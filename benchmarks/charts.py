@@ -93,16 +93,49 @@ def scatter(points: list[Point], *, title: str, x_label: str, cost_axis: bool) -
                 break
         else:
             merged.append([point])
+    # Boxes (left, top, right, bottom) that a label must not cover: every marker,
+    # then each label as it is placed.
+    taken = [
+        (x(m[0].x) - 8, y(m[0].y) - 8, x(m[0].x) + 8, y(m[0].y) + 8) for m in merged
+    ]
     for members in merged:
         group, px, py = members[0].group, x(members[0].x), y(members[0].y)
         names = ", ".join(member.label for member in members)
         details = "; ".join(f"{member.label}: {member.detail}" for member in members)
-        anchor = "end" if px > width - right - 160 else "start"
+        span = 6.5 * len(names)  # approximate width of 12px text
+        candidates = [
+            ("start", px + 10, py - 10),
+            ("end", px - 10, py - 10),
+            ("start", px + 10, py + 20),
+            ("end", px - 10, py + 20),
+        ]
+
+        def box(
+            anchor: str, lx: float, ly: float, span: float = span
+        ) -> tuple[float, ...]:
+            left_edge = lx - span if anchor == "end" else lx
+            return (left_edge, ly - 12, left_edge + span, ly + 3)
+
+        def fits(anchor: str, lx: float, ly: float) -> bool:
+            a = box(anchor, lx, ly)
+            return (
+                left <= a[0]
+                and a[2] <= width - right
+                and not any(
+                    a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
+                    for b in taken
+                )
+            )
+
+        anchor, label_x, label_y = next(
+            (c for c in candidates if fits(*c)), candidates[0]
+        )
+        taken.append(box(anchor, label_x, label_y))
         parts.append(
             f'<circle class="{group} ring" cx="{px:.1f}" cy="{py:.1f}" r="6" '
             f'stroke-width="2"><title>{details}</title></circle>'
-            f'<text class="ink" x="{px + (-10 if anchor == "end" else 10):.1f}" '
-            f'y="{py - 10:.1f}" font-size="12" text-anchor="{anchor}">{names}</text>'
+            f'<text class="ink" x="{label_x:.1f}" y="{label_y:.1f}" font-size="12" '
+            f'text-anchor="{anchor}">{names}</text>'
         )
     legend_x = width - right + 24
     for row, (group, text) in enumerate(LEGEND):

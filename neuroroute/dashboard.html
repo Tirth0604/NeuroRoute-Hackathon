@@ -204,7 +204,7 @@ th { color: var(--muted); font-weight: 600; }
 </details>
 <details><summary>102-case reference suite</summary>
 <p id="benchmark" class="hint">Loading benchmark results…</p>
-<div class="table"><table id="baselines" hidden><thead><tr><th>Policy</th><th>Success</th><th>Mean latency</th><th>P95 latency</th><th>Mean tokens</th><th>Replans</th></tr></thead><tbody></tbody></table></div>
+<div class="table"><table id="baselines" hidden><thead><tr><th>Policy</th><th>Success</th><th>Mean latency</th><th>P95 latency</th><th>Mean tokens</th><th>Model calls</th><th>Estimated cost</th><th>Replans</th></tr></thead><tbody></tbody></table></div>
 </details></section>
 <section class="panel wide"><div class="panel-head"><h2>Recent executions</h2></div><p class="hint" id="recent-metrics" aria-live="polite">Loading execution metrics…</p></section>
 </main>
@@ -488,7 +488,8 @@ async function benchmark() {
     for (const [policy, stats] of Object.entries(report.policies)) {
       const row = node("tr");
       for (const value of [policy, (100 * stats.success_rate).toFixed(1) + "%", stats.mean_ms + " ms",
-                           stats.p95_ms + " ms", stats.mean_tokens, stats.replans]) row.append(node("td", value));
+                           stats.p95_ms + " ms", stats.mean_tokens, stats.model_calls ?? "—",
+                           stats.total_cost_usd == null ? "—" : "$" + stats.total_cost_usd.toFixed(5), stats.replans]) row.append(node("td", value));
       body.append(row);
     }
     el("baselines").hidden = false;

@@ -121,17 +121,30 @@ async def run_policies(
     return report
 
 
+LABELS = {
+    "full": "full pipeline",
+    "static": "static",
+    "dynamic-verified": "dynamic, verify only",
+    "dynamic": "dynamic",
+}
+
+
 def chart(points: dict[str, dict[str, object]], cost_axis: bool) -> str:
     """Accuracy against mean cost (or compute units when no model ran)."""
     key = "mean_cost_usd" if cost_axis else "mean_units"
     return scatter(
         [
             Point(
-                str(point["policy"]),
+                LABELS.get(str(point["policy"]), str(point["policy"])),
                 "dynamic" if str(point["policy"]).startswith("dynamic") else "fixed",
                 float(cast(float, point[key])),
                 float(cast(float, point["accuracy"])),
-                f"{point['correct']}/{point['scored_cases']} correct, {point[key]} {key}",
+                f"{point['correct']}/{point['scored_cases']} correct, "
+                + (
+                    f"${float(cast(float, point[key])):.8f} per request"
+                    if cost_axis
+                    else f"{point[key]} compute units per request"
+                ),
             )
             for point in points.values()
             if point["analyzer"] == "learned"
