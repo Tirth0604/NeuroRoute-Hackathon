@@ -202,7 +202,10 @@ def analyze(text: str, *, learned: bool = True) -> Facts:
         )
     confidence = round(prediction.probability, 4)
     if not sensitive and prediction.probability >= TOOL_THRESHOLD:
-        if prediction.task == "arithmetic" and (expr := intent.expression(text)):
+        expr = intent.expression(text) if prediction.task == "arithmetic" else None
+        # A word problem with quantities the expression leaves out is not a
+        # calculator request: computing part of it gives a wrong exact answer.
+        if expr and intent.uses_every_number(text, expr):
             try:
                 arithmetic(expr)
             except ValueError:

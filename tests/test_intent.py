@@ -7,7 +7,7 @@ import pytest
 
 from neuroroute.components import Corpus, analyze, registry
 from neuroroute.engine import Engine
-from neuroroute.intent import TRAINING, expression
+from neuroroute.intent import TRAINING, expression, uses_every_number
 
 
 def infer(text):
@@ -85,3 +85,17 @@ def test_training_and_natural_evaluation_sets_are_disjoint():
     assert len(cases) >= 200
     assert sum(case["task"] == "arithmetic" for case in cases) <= 0.25 * len(cases)
     assert not training & {normalize(case["text"]) for case in cases}
+
+
+def test_word_problems_go_to_a_stronger_model_not_the_calculator():
+    problem = (
+        "A bakery sold 3/4 of its 64 rolls before noon and 9 more after lunch. "
+        "If each roll costs 2 dollars, how much money did it take in?"
+    )
+    facts = analyze(problem)
+    assert facts.task == "analysis" and facts.complexity >= 0.3
+
+
+def test_calculator_needs_every_number_in_the_request():
+    assert uses_every_number("what is 25 percent of 80", "25 / 100 * 80")
+    assert not uses_every_number("Sam ate 3/4 of 64 grapes and 9 more", "3/4")

@@ -173,6 +173,14 @@ def features(text: str, entities: frozenset[str]) -> set[str]:
     result = set(tokens)
     result.update(f"{left}_{right}" for left, right in pairwise(tokens))
     result.add(f"<entities={min(len(found), 2)}>")
+    # Several quantities in a long request mark a multi-step word problem
+    # rather than a single expression for the calculator.
+    numbers = tokens.count("<num>")
+    result.add(f"<numbers={min(numbers, 3)}>")
+    if len(tokens) > 25:
+        result.add("<long>")
+        if numbers >= 2:
+            result.add("<long+numbers>")
     words = set(tokens)
     personal = bool(words & PERSONAL)
     for domain, terms in DOMAINS.items():
@@ -335,6 +343,19 @@ def expression(text: str) -> str | None:
     if not spans:
         return None
     return " ".join(max(spans, key=len).strip(" .").split())
+
+
+QUANTITY = re.compile(r"\d+(?:\.\d+)?")
+
+
+def uses_every_number(text: str, expr: str) -> bool:
+    """True when the expression keeps every quantity written in the request."""
+    remaining = QUANTITY.findall(expr)
+    for number in QUANTITY.findall(text.replace(",", "")):
+        if number not in remaining:
+            return False
+        remaining.remove(number)
+    return True
 
 
 def entities(text: str, catalog: frozenset[str]) -> list[str]:
