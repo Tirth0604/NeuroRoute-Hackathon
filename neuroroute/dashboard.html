@@ -362,7 +362,7 @@ function render(run) {
     graphs.append(node("p", revision.revision === 0 ? "Initial plan" : "Revision " + revision.revision));
     if (revision.rationale) {
       const score = revision.rationale;
-      graphs.append(node("p", `${score.profile}${score.strategy === "cascade" ? " · cascade: cheapest model first, escalate on disagreement" : ""} · quality prior ${score.quality_prior} · latency penalty ${score.latency_penalty} · compute penalty ${score.compute_penalty} · risk penalty ${score.risk_penalty} · ${score.feasible_candidates} feasible · ${score.budget_rejections} over budget` +
+      graphs.append(node("p", `${score.profile}${score.strategy === "cascade" ? " · cascade: cheapest model first, escalate when unsure" : ""} · quality prior ${score.quality_prior} · latency penalty ${score.latency_penalty} · compute penalty ${score.compute_penalty} · risk penalty ${score.risk_penalty} · ${score.feasible_candidates} feasible · ${score.budget_rejections} over budget` +
         (score.history_observations ? ` · history informed ${score.history_observations} components` : ""), "hint"));
     }
     graphs.append(drawGraph(revision, states.get(revision.revision)));
@@ -372,6 +372,7 @@ function render(run) {
     if (event.event === "graph") return "graph " + event.revision + " · utility " + event.utility;
     if (event.event === "attempt_finished") return `attempt complete · ${event.attempt_elapsed_ms} ms · ${modelCalls(event.model_calls)}`;
     if (event.event === "self_check" && event.agreement != null) return `self check · ${event.component} second sample · agreement ${event.agreement}`;
+    if (event.event === "self_check" && event.token_confidence != null) return `self check · ${event.component} token confidence ${event.token_confidence}`;
     return [event.event, event.component, event.status, event.reason, event.checks?.join(", ")].filter(Boolean).join(" · ");
   }).join("\n");
 }

@@ -220,21 +220,24 @@ def test_directory_corpus_indexes_markdown_with_the_handbook(tmp_path):
     assert result["sources"] == ("guides-on-call#1",)
 
 
-def cascade_registry(small_answers, large_answer="Paris is the capital of France."):
+def cascade_registry(
+    small_answers, large_answer="Paris is the capital of France.", confidence=None
+):
     calls = []
     answers = iter(small_answers)
 
-    def provider(name, reply):
+    def provider(name, reply, token_confidence=None):
         async def generate(facts, deps, tokens, timeout):
             calls.append((name, facts.sample))
-            return Output("answer", reply() if callable(reply) else reply, tokens=10)
+            text = reply() if callable(reply) else reply
+            return Output("answer", text, tokens=10, token_confidence=token_confidence)
 
         return generate
 
     components = registry(
         Corpus(),
         providers=(
-            provider("small", lambda: next(answers)),
+            provider("small", lambda: next(answers), confidence),
             provider("large", large_answer),
         ),
     )
@@ -272,3 +275,23 @@ def test_cascade_needs_budget_for_the_check_and_escalation():
     )
     assert result["graphs"][0]["rationale"]["strategy"] == "utility"
     assert "self_check" not in {event["event"] for event in result["trace"]}
+
+
+def test_confident_small_answer_needs_no_second_sample():
+    components, calls = cascade_registry(["Paris."], confidence=0.93)
+    result = asyncio.run(Engine(components).infer("What is the capital of France?"))
+    assert calls == [("small", 0)]
+    assert result["verification"]["method"] == "token_confidence"
+    assert result["usage"]["models"] == 1
+    check = next(e for e in result["trace"] if e["event"] == "self_check")
+    assert check["token_confidence"] == 0.93
+
+
+def test_unsure_small_answer_escalates_without_a_second_sample():
+    components, calls = cascade_registry(["Lyon."], confidence=0.41)
+    result = asyncio.run(Engine(components).infer("What is the capital of France?"))
+    assert calls == [("small", 0), ("large", 0)]
+    assert result["answer"].startswith("Paris")
+    assert result["usage"]["models"] == 2
+    failed = next(e for e in result["trace"] if e["event"] == "verification")
+    assert failed["checks"] == ["token_confidence_low"]

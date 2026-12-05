@@ -790,26 +790,35 @@ class Engine:
                 and not terminal.inputs
                 and attempt + 1 < count
                 and stronger
-                and ledger.fits(
-                    [terminal]
-                    + [
-                        self.registry[node.id]
-                        for node in min(
-                            stronger,
-                            key=lambda g: sum(self.registry[n.id].units for n in g),
-                        )
-                    ]
-                )
             ):
-                score = await self_check(terminal, facts, output, ledger, record)
-                if score is not None:
-                    method = "self_consistency"
-                    confidence = score
-                    checks = (
-                        []
-                        if score >= PROFILES[profile][2]
-                        else ["self_consistency_low"]
+                cheapest = [
+                    self.registry[node.id]
+                    for node in min(
+                        stronger,
+                        key=lambda g: sum(self.registry[n.id].units for n in g),
                     )
+                ]
+                score = None
+                if output.token_confidence is not None and ledger.fits(cheapest):
+                    # The provider's token probabilities cost no extra model call.
+                    method, score = "token_confidence", output.token_confidence
+                    record(
+                        {
+                            "event": "self_check",
+                            "component": terminal.id,
+                            "status": "succeeded",
+                            "method": method,
+                            "token_confidence": round(score, 4),
+                        }
+                    )
+                elif output.token_confidence is None and ledger.fits(
+                    [terminal, *cheapest]
+                ):
+                    score = await self_check(terminal, facts, output, ledger, record)
+                    method = None if score is None else "self_consistency"
+                if score is not None:
+                    confidence = score
+                    checks = [] if score >= PROFILES[profile][2] else [f"{method}_low"]
                     if checks:
                         # Escalate only to a model with a higher quality prior.
                         options = stronger

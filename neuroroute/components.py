@@ -105,6 +105,8 @@ class Output:
     verification_issue: str | None = None
     semantic_entailment: float | None = None
     semantic_claims: int = 0
+    # Geometric-mean probability of the generated tokens, when the provider reports it.
+    token_confidence: float | None = None
 
 
 @dataclass

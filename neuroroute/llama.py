@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import base64
+import math
 
 from .components import TOOL_INSTRUCTION, Facts, Output, Runner, grounding_instruction
 from .local_http import discover_json, generation_stream, post_json
@@ -59,6 +60,9 @@ def llama(
             "max_tokens": output_limit,
             "temperature": 0.7 if facts.sample else 0,
         }
+        if not vision:
+            request["logprobs"] = True
+            request["top_logprobs"] = 1
         if facts.sample:
             request["seed"] = facts.sample
         count = await post_json(
@@ -79,6 +83,7 @@ def llama(
         if facts.provider_usage is not None:
             facts.provider_usage.reserved_tokens = reservation
         pieces: list[str] = []
+        logprobs: list[float] = []
         used = None
         async with generation_stream(
             port,
@@ -95,6 +100,10 @@ def llama(
                         if not isinstance(piece, str):
                             raise TypeError("invalid_provider_response")
                         pieces.append(piece)
+                    for item in (choices[0].get("logprobs") or {}).get("content") or ():
+                        value = item.get("logprob")
+                        if isinstance(value, (int, float)) and math.isfinite(value):
+                            logprobs.append(float(value))
                 if event.get("usage") is not None:
                     used = event["usage"]["total_tokens"]
         if type(used) is not int or used < prompt_tokens:
@@ -109,6 +118,9 @@ def llama(
             evidence.sources if evidence else (),
             evidence.score if evidence else 0,
             used,
+            token_confidence=math.exp(sum(logprobs) / len(logprobs))
+            if logprobs
+            else None,
         )
 
     return generate
