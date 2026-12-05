@@ -4,6 +4,8 @@
 
 ### Changed
 
+- Lead the README, submission brief and benchmark results with dynamic routing against the full pipeline, measured on the current code with both local models. Keyword rules move to an ablation.
+- Show model calls and estimated cost per policy in the dashboard's benchmark table.
 - Shorten the README to the problem, architecture, headline results chart and how to run it.
 - Cap FastAPI below 0.116 so fresh installs do not pull Starlette 1.x, which broke the API lifespan and 13 tests.
 - Expose model and tool call budgets in the dashboard and use separate independent-verifier support and contradiction thresholds.
@@ -12,6 +14,10 @@
 
 ### Added
 
+- Add Easy, Unsure and Hard demo prompts that show a one-call answer, a token-confidence escalation and a direct large-model answer.
+- Route multi-step word problems to the analysis path and a stronger model, using a quantity-count feature and 20 word problems written for the training set after the first GSM8K run. Trust the calculator only when its expression uses every number in the request.
+- Judge a small model's answer by the probability of its own generated tokens when the provider reports log-probabilities, so escalation needs no second sample. The second-sample agreement check remains for providers without log-probabilities.
+- Evaluate the routing policies on 50 GSM8K and 50 MMLU geography test questions, storing only row indices and scores.
 - Recognise personal medical, financial and legal advice requests from personal wording next to a domain term, and add 20 sensitivity cases to the natural-language set.
 - Escalate easy open-ended requests from the smallest model to a stronger one when two samples of the small model disagree. The default model-call budget rises from 2 to 3 to cover the check.
 - Draw each execution graph as connected nodes laid out by dependency depth, show a confidence gauge against the profile's acceptance threshold, and label how the request was routed.

@@ -12,11 +12,19 @@ flowchart LR
 
 ## Results
 
-On 235 natural-language requests with no command prefixes, learned analysis chose the correct route for 234. The original keyword rules chose correctly for 100. With learned analysis, 157 of 160 checkable outcomes were correct. Dynamic routing matched the always-run-everything pipeline with 19% fewer compute units. The chart has one point per analyzer and routing policy.
+Measured on a laptop CPU with two small local models (SmolLM2 135M and 360M), comparing dynamic routing with a fixed pipeline that always runs the most expensive eligible graph:
 
-![Accuracy against compute units for each analyzer and policy](docs/natural-frontier.svg)
+| Benchmark | Full pipeline | Dynamic routing | Cost |
+| --- | ---: | ---: | ---: |
+| 102-case reference suite | 94/102 | **98/102** | **−78%** |
+| 255 natural-language requests (170 scored) | 154/170 | **169/170** | **−40%** |
+| 50 GSM8K + 50 MMLU questions | 17/100 | **18/100** | **−11%** |
 
-On the 102-case CPU suite with two local models, dynamic routing scored 99/102 against 92/102 for static routing, using 27 model calls against 42. [All benchmark results and limitations](docs/BENCHMARK_RESULTS.md)
+A small model answers first when the request is easy. If its own token probabilities show it is unsure, the request escalates to the larger model; complex requests go to the larger model directly. Requests need no command prefixes: a learned analyzer picks the route for 254 of 255 natural-language requests, against 120 for the original keyword rules.
+
+![Accuracy against estimated cost for each routing policy](docs/natural-frontier.svg)
+
+[All benchmark results, methods and caveats](docs/BENCHMARK_RESULTS.md) · [Known limitations](docs/KNOWN_LIMITATIONS.md)
 
 ## Run it
 
@@ -27,7 +35,7 @@ python -m pip install -e .
 python -m neuroroute --discover --open
 ~~~
 
-Try **What's 15% of 240?**, **is relay faster than atlas?** and **Which tier handles interactive requests?**. These run on tools and retrieval without model weights. General questions need a local model server; see the [demo guide](docs/DEMO_GUIDE.md).
+Try **What's 15% of 240?**, **is relay faster than atlas?** and **Which tier handles interactive requests?**. These run on tools and retrieval without model weights. General questions need a local model server; see the [demo guide](docs/DEMO_GUIDE.md). With the two models running, the **Easy**, **Unsure** and **Hard** buttons show a one-call answer, an escalation and a direct large-model answer.
 
 ## More
 
