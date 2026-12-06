@@ -10,19 +10,19 @@ NeuroRoute builds an inference graph for each request under a time, token, and c
 
 ## Results
 
-Every comparison below uses the same two local CPU models, SmolLM2 135M and 360M. The baseline is the full pipeline, which always runs the most expensive eligible graph.
+Every comparison below uses the same three local CPU models in ascending tiers: SmolLM2 135M, 360M and 1.7B. The baseline is the full pipeline, which always runs the most expensive eligible graph.
 
 | Benchmark | Full pipeline | Dynamic routing | Cost change |
 | --- | ---: | ---: | ---: |
-| 102-case reference suite | 94/102, 42 model calls | **98/102, 21 model calls** | **−78%** |
-| 255 natural-language requests (170 scored) | 154/170 | **169/170** | **−40%** |
-| 50 GSM8K + 50 MMLU questions | 17/100 | **18/100** | **−11%** |
+| 102-case reference suite | 91/102, 42 model calls | **98/102, 21 model calls** | **−90%** |
+| 255 natural-language requests (170 scored) | 149/170 | **169/170** | **−49%** |
+| 50 GSM8K + 50 MMLU questions | **28/100** | 21/100 | −22% |
 
-**How the cascade works.** An easy open question goes first to the 135M model. Its own token probabilities, read from the same call, give a confidence score at no extra cost. Above the profile threshold the answer is accepted after one call; below it the request escalates to the 360M model. Multi-step and analytical requests go to the 360M model directly. The trace and dashboard show the confidence and the escalation. [ADR 010](adr/ADR-010.md)
+**How the cascade works.** An easy open question goes first to the 135M model. Its own token probabilities, read from the same call, give a confidence score at no extra cost. Above the profile threshold the answer is accepted after one call; below it the request escalates to the 360M model, and from there to the 1.7B model if it is still unsure. Multi-step and analytical requests go directly to the strongest model the deadline allows. [ADR 011](adr/ADR-011.md) The trace and dashboard show the confidence and the escalation. [ADR 010](adr/ADR-010.md)
 
 **Learned routing.** Requests need no command prefixes. A learned analyzer predicts the task, complexity and advice sensitivity. On 255 unprefixed requests it chose the correct route for **254**, against **120** for the original keyword rules, and recognised all **35** personal advice requests, against **1** for the rules. [Natural-language results](BENCHMARK_RESULTS.md#natural-language-routing)
 
-**Public questions, reported honestly.** On GSM8K and MMLU the small models score low under every policy. The first run there exposed two weaknesses: word problems were rated easy, and the old second-sample check cost more than it saved. Both were fixed and the questions rerun; no public question was used for training, and the change is disclosed with the results. [Public-dataset results](BENCHMARK_RESULTS.md#public-datasets-gsm8k-and-mmlu)
+**Public questions, reported honestly.** On GSM8K and MMLU every policy scores low in absolute terms, and here dynamic routing is 22% cheaper but 7 answers less accurate than the full pipeline: on MMLU the 135M and 360M models were confidently wrong on 8 questions that the 1.7B model answered correctly. The first run there exposed two weaknesses: word problems were rated easy, and the old second-sample check cost more than it saved. Both were fixed and the questions rerun; no public question was used for training, and the change is disclosed with the results. [Public-dataset results](BENCHMARK_RESULTS.md#public-datasets-gsm8k-and-mmlu)
 
 The repeated media and ambiguity evaluation scored **21/21** for each policy. This establishes that the tested workflows worked with the recorded providers. Sensitive requests abstain. The independent verifier covers claims against supplied evidence, with a separately measured false-acceptance and coverage tradeoff. [Benchmark methods and results](BENCHMARK_RESULTS.md) · [Failure-injection runner](../benchmarks/replanning.py)
 
@@ -34,7 +34,7 @@ The opt-in cited-claim verifier uses a **0.85** support threshold selected on in
 
 Start in **Inference workspace** with both settings on automatic. Run **Math** to see a calculator-only graph, **Easy: small model** to see the 135M model answer confidently in one call, **Unsure: escalates** to see a low token-confidence answer hand off to the 360M model, **Hard: large model** to see a complex request go straight to the 360M model. Inspect the task, complexity, effective profile and model name above the answer. For retrieval, **Index document text** and run the prefilled cited question. For a PNG or WAV, leave modality detection on automatic or select an explicit media mode. Media providers require separate setup.
 
-For the model centerpiece, select **Watch recorded retry**. For a live run, start the two local providers, then open **Run your own comparison**, select **Load a live example**, and select **Compare retries off and on**. The same SmolLM2 draft fails the quote check in both arms. With retries off NeuroRoute abstains. With retries on it reuses the retrieved source and returns a cited handbook answer with zero extra model calls. The side-by-side cards show the first graph, verification check, revised graph, final answer, timing and model calls. [Start the two local models and reproduce the rehearsal](DEMO_GUIDE.md#live-model-recovery)
+For the model centerpiece, select **Watch recorded retry**. For a live run, start the local providers, then open **Run your own comparison**, select **Load a live example**, and select **Compare retries off and on**. The same SmolLM2 draft fails the quote check in both arms. With retries off NeuroRoute abstains. With retries on it reuses the retrieved source and returns a cited handbook answer with zero extra model calls. The side-by-side cards show the first graph, verification check, revised graph, final answer, timing and model calls. [Start the two local models and reproduce the rehearsal](DEMO_GUIDE.md#live-model-recovery)
 
 In the separate paired real-model benchmark, enabling revisions recovered six answers across 36 matched trials, raising the score from **27/36 to 33/36** at the same **30 model calls**. One wrong-topic quotation persisted in both arms. [Paired benchmark](BENCHMARK_RESULTS.md#paired-real-model-recovery)
 

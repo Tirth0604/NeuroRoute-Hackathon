@@ -15,6 +15,7 @@
 
 ### Added
 
+- Add a third model tier, SmolLM2 1.7B on port 11440. Unsure answers climb from 135M to 360M to 1.7B, complex requests start on the strongest model the deadline allows, and the default compute budget rises from 20 to 32 units. All live benchmarks were rerun with three models; dynamic routing is 90% and 49% cheaper than the full pipeline on the reference and natural-language suites with higher accuracy, and 22% cheaper but 7 answers less accurate on GSM8K and MMLU. [ADR 011](docs/adr/ADR-011.md)
 - Measure median and p95 latency, model calls and cost for each route dynamic routing chooses, and show the tiers in the README.
 - Add Easy, Unsure and Hard demo prompts that show a one-call answer, a token-confidence escalation and a direct large-model answer.
 - Route multi-step word problems to the analysis path and a stronger model, using a quantity-count feature and 20 word problems written for the training set after the first GSM8K run. Trust the calculator only when its expression uses every number in the request.
