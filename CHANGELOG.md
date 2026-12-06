@@ -15,6 +15,7 @@
 
 ### Added
 
+- Measure median and p95 latency, model calls and cost for each route dynamic routing chooses, and show the tiers in the README.
 - Add Easy, Unsure and Hard demo prompts that show a one-call answer, a token-confidence escalation and a direct large-model answer.
 - Route multi-step word problems to the analysis path and a stronger model, using a quantity-count feature and 20 word problems written for the training set after the first GSM8K run. Trust the calculator only when its expression uses every number in the request.
 - Judge a small model's answer by the probability of its own generated tokens when the provider reports log-probabilities, so escalation needs no second sample. The second-sample agreement check remains for providers without log-probabilities.

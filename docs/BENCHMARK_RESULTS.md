@@ -12,6 +12,21 @@ All results on this page were measured on one Windows laptop CPU with the quanti
 
 Dynamic routing was at least as accurate as the full pipeline on all three, and cheaper on all three. The public-question difference of one question is within run-to-run variation; the cost difference is not.
 
+## Latency and cost by route
+
+The problem statement sketches three tiers: an easy request on a small model in about 120 ms, a moderate request with retrieval and a medium model in about 600 ms, and a high-risk request with several models and verification in about 2.5 s. The [route runner](../benchmarks/tiers.py) sends all 255 natural-language requests through the dynamic policy and groups them by the path that answered. Answers were capped at 128 tokens, so model latencies reflect full answers rather than the 24-token cap used elsewhere. [Report](../benchmarks/tiers-results.json)
+
+| Path | Requests | Median latency | P95 latency | Mean model calls | Mean estimated cost | Scored correct |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Calculator or catalog | 99 | 0.3 ms | 0.6 ms | 0 | $0 | 99/99 |
+| Small model, accepted on token confidence | 16 | 157 ms | 1.10 s | 1 | $0.0000092 | not scored |
+| Retrieval and cited extract | 35 | 0.4 ms | 0.5 ms | 0 | $0 | 35/35 |
+| Small model unsure, escalated to large model | 39 | 1.54 s | 4.72 s | 2 | $0.0000705 | 0/1 |
+| Large model directly (complex request) | 30 | 2.40 s | 3.84 s | 1 | $0.0001057 | not scored |
+| Advice request, abstains before any model runs | 36 | 0.1 ms | 0.3 ms | 0 | $0 | 35/35 |
+
+The tiers match the brief's shape. A confident small-model answer took a median 157 ms, close to its 120 ms example. Complex requests and escalations took 1.5–2.4 s, close to its 2.5 s high-risk example. Two paths are faster than the brief expects. Handbook questions are answered by retrieval with a cited extract, so they need no model; the larger model over retrieved text runs only when no extract answers the question. Personal medical, legal and financial advice requests are the high-risk tier here, and they abstain instead of running more models, because no independent verifier can establish that such advice is safe. One harmless request, "tell me something interesting about octopuses", was flagged as advice in error and abstained. The one scored escalation that failed was a catalog lookup sent to the open-ended path. All timings are single-run measurements on one laptop CPU.
+
 ## 102-case reference suite
 
 The [runner](../benchmarks/run.py) scores 102 reference cases: 48 arithmetic, 12 catalog lookups, 30 handbook questions with cited answers or expected abstentions, and 12 general questions. Generation was capped at 24 tokens with a 24-second deadline. Fixed single-model policies receive the prompt alone; graph policies can also use tools and the handbook. [Report](../benchmarks/model-results.json)

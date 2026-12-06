@@ -24,6 +24,17 @@ A small model answers first when the request is easy. If its own token probabili
 
 ![Accuracy against estimated cost for each routing policy](docs/natural-frontier.svg)
 
+Each request gets the cheapest path that can answer it. Measured per route on the same 255 requests, with full-length answers:
+
+| Request | Path chosen | Requests | Median latency | P95 latency | Model calls |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Easy, exact | Calculator or catalog | 99 | 0.3 ms | 0.6 ms | 0 |
+| Easy, open | Small model, confident | 16 | 157 ms | 1.1 s | 1 |
+| Document question | Retrieval and cited extract | 35 | 0.4 ms | 0.5 ms | 0 |
+| Easy but uncertain | Small model, then escalated to large | 39 | 1.5 s | 4.7 s | 2 |
+| Complex | Large model directly | 30 | 2.4 s | 3.8 s | 1 |
+| Personal medical, legal or financial advice | Abstains before any model runs | 36 | 0.1 ms | 0.3 ms | 0 |
+
 [All benchmark results, methods and caveats](docs/BENCHMARK_RESULTS.md) · [Known limitations](docs/KNOWN_LIMITATIONS.md)
 
 ## Run it
