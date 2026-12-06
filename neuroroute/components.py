@@ -458,6 +458,15 @@ TOOL_INSTRUCTION = (
 )
 
 
+def offers_tools(facts: Facts) -> bool:
+    """Offer the calculator or catalog only where one call could answer.
+
+    A multi-step word problem routed to analysis cannot be reduced to a single
+    expression, so a tool request for it would always be refused.
+    """
+    return not facts.structured and not facts.required and facts.task != "analysis"
+
+
 def requested_tool(text: str, answer: str) -> str | None:
     """Authorize only arguments independently recovered from the original request."""
     if len(answer) > 128 or not answer.lstrip().startswith("{"):
@@ -507,7 +516,7 @@ def ollama(model: str) -> Runner:
             )
         if evidence:
             instruction += grounding_instruction(facts)
-        elif not facts.structured and not facts.required:
+        elif offers_tools(facts):
             instruction += TOOL_INSTRUCTION
         prompt = json.dumps(
             {
@@ -556,10 +565,14 @@ def installed_ollama_models() -> set[str]:
         return set()
 
 
-# Illustrative per-1k-token prices for the small and larger model tiers, used to
-# compare policies by cost. Override with NEUROROUTE_MODEL_PRICES (comma
-# separated, ascending tiers); set 0,0 to report only direct local API fees.
-DEFAULT_MODEL_PRICES = (0.0001, 0.0006)
+# Illustrative per-1k-token prices for the small, medium and large model tiers,
+# used to compare policies by cost and roughly proportional to parameter count
+# (135M, 360M, 1.7B). Override with NEUROROUTE_MODEL_PRICES (comma separated,
+# ascending tiers); set 0,0 to report only direct local API fees.
+DEFAULT_MODEL_PRICES = (0.0001, 0.0006, 0.0025)
+# Planning priors for each model tier, in ascending order: quality, expected
+# latency in milliseconds and compute units. Tiers past the last reuse it.
+MODEL_TIERS = ((0.73, 400, 4), (0.92, 1400, 9), (0.96, 4000, 16))
 
 
 def model_prices() -> tuple[float, ...]:
@@ -646,9 +659,7 @@ def registry(
                     inputs,
                     "answer",
                     run,
-                    0.73 if index == 0 else 0.92,
-                    400 if index == 0 else 1400,
-                    4 if index == 0 else 9,
+                    *MODEL_TIERS[min(index, len(MODEL_TIERS) - 1)],
                     "model",
                     30,
                     model_name=name,

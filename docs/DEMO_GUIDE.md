@@ -13,7 +13,7 @@ The launcher uses loopback only and checks the documented demo ports. It never d
 
 With the single-slot llama.cpp server running SmolLM2 360M on port 11436, use `python -m benchmarks.provider_smoke --port 11436` to verify an in-budget answer, refusal above the prompt budget, and provider slot release after cancelling a live stream.
 
-With the Whisper service and short WAV fixture described below, run `python -m benchmarks.mixed --audio jfk-short.wav --repeats 3 --output mixed-local.json`. Add `--vision` with the configured SmolVLM server to include both PNG cases. The runner records per-case results and round summaries. To repeat the reference suite, use `python -m benchmarks.run --routing-only --repeats 3 --output repeated-local.json`. With two local model servers, replace `--routing-only` with `--ports 11435 11436` to include real-model baselines.
+With the Whisper service and short WAV fixture described below, run `python -m benchmarks.mixed --audio jfk-short.wav --repeats 3 --output mixed-local.json`. Add `--vision` with the configured SmolVLM server to include both PNG cases. The runner records per-case results and round summaries. To repeat the reference suite, use `python -m benchmarks.run --routing-only --repeats 3 --output repeated-local.json`. With the local model servers running, replace `--routing-only` with `--ports 11435 11436 11440` to include real-model baselines.
 
 ## Parallel catalog analysis
 
@@ -24,17 +24,18 @@ Submit `Compare latency: relay, atlas` through the dashboard or `POST /v1/infere
 1. Start the API and open the dashboard. Run Calculator, Catalog, and Handbook. Inspect each graph and the evidence or tool output.
 2. Run Docs: unicorns. The planner revises the graph after weak or missing evidence and eventually abstains. Run a calculation with a one-unit budget to observe pre-execution rejection.
 3. Select Image or Audio and submit text describing an input. The result reports modality availability explicitly.
-4. Start two [llama.cpp CPU servers](https://github.com/ggml-org/llama.cpp/releases) with quantized [SmolLM2 135M](https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF) and [SmolLM2 360M](https://huggingface.co/bartowski/SmolLM2-360M-Instruct-GGUF) models. Use one command per terminal.
+4. Start three [llama.cpp CPU servers](https://github.com/ggml-org/llama.cpp/releases) with quantized [SmolLM2 135M](https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF), [SmolLM2 360M](https://huggingface.co/bartowski/SmolLM2-360M-Instruct-GGUF) and [SmolLM2 1.7B](https://huggingface.co/bartowski/SmolLM2-1.7B-Instruct-GGUF) models, smallest first. Use one command per terminal. The 1.7B server is optional: with only the first two, NeuroRoute plans with two tiers.
 
 ~~~sh
 llama-server -m SmolLM2-135M-Instruct-Q4_K_M.gguf --host 127.0.0.1 --port 11435 -ngl 0 -c 2048 -t 4 -np 1
 llama-server -m SmolLM2-360M-Instruct-Q4_K_M.gguf --host 127.0.0.1 --port 11436 -ngl 0 -c 2048 -t 4 -np 1
+llama-server -m SmolLM2-1.7B-Instruct-Q4_K_M.gguf --host 127.0.0.1 --port 11440 -ngl 0 -c 2048 -t 4 -np 1
 ~~~
 
-Set NEUROROUTE_LLAMA_PORTS to 11435,11436 and restart the API. Run **What is the capital of France?** and inspect the model call, token usage, and heuristic verification. To use Ollama instead, start the runtime, install two local model tags, and set NEUROROUTE_OLLAMA_MODELS to the comma-separated tags with the smaller one first.
+NEUROROUTE_LLAMA_PORTS defaults to 11435,11436,11440; set it to 11435,11436 for two tiers and restart the API. Try **Who wrote Romeo and Juliet?** to watch an unsure answer climb from the 135M model to the 1.7B model, and **Explain why the sky looks blue…** to see a complex request start on the largest model. Run **What is the capital of France?** and inspect the model call, token usage, and heuristic verification. To use Ollama instead, start the runtime, install two local model tags, and set NEUROROUTE_OLLAMA_MODELS to the comma-separated tags with the smaller one first.
 
 ~~~sh
-python -m benchmarks.run --ports 11435 11436 --cases 8 --output benchmark-local.json
+python -m benchmarks.run --ports 11435 11436 11440 --cases 8 --output benchmark-local.json
 ~~~
 
 The dashboard reads the committed report bundled with the package. Choose --routing-only and omit --ports for an offline deterministic comparison. Treat general answers marked answer_correctness_unverified as heuristic results.

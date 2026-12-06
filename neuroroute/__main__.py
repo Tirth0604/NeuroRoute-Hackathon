@@ -18,7 +18,7 @@ from .local_http import discover_json
 def discover_demo_providers() -> None:
     """Use the documented loopback demo ports if the operator left them unset."""
     for key, ports in (
-        ("NEUROROUTE_LLAMA_PORTS", (11435, 11436)),
+        ("NEUROROUTE_LLAMA_PORTS", (11435, 11436, 11440)),
         ("NEUROROUTE_VISION_PORT", (11439,)),
     ):
         if key not in os.environ:

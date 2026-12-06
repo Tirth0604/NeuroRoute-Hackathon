@@ -153,7 +153,7 @@ th { color: var(--muted); font-weight: 600; }
 </div>
 <label id="attachment-field">Optional attachment (PNG or WAV)<input id="attachment" type="file" accept="image/png,audio/wav,.wav"></label>
 <details><summary>Advanced limits and API token</summary><div class="fields">
-<label>Compute units<input id="units" type="number" value="20" min="0" max="100" required></label>
+<label>Compute units<input id="units" type="number" value="32" min="0" max="100" required></label>
 <label>Model calls<input id="models" type="number" value="3" min="0" max="6" required></label>
 <label>Tool calls<input id="tools" type="number" value="2" min="0" max="4" required></label>
 <label>Time limit (ms)<input id="timeout" type="number" value="8000" min="10" max="30000" required></label>
@@ -557,7 +557,7 @@ el("rehearsal").onclick = () => {
   el("profile").value = "quality";
   el("modality").value = "text";
   el("modality").onchange();
-  for (const [id, value] of Object.entries({models:1, tools:2, units:20, tokens:256, timeout:8000, revisions:2})) {
+  for (const [id, value] of Object.entries({models:1, tools:2, units:32, tokens:256, timeout:8000, revisions:2})) {
     el(id).value = value;
   }
   el("compare-status").textContent = "Rehearsal loaded. Start both local models, then run the comparison.";

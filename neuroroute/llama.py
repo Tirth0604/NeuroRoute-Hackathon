@@ -5,7 +5,14 @@ from __future__ import annotations
 import base64
 import math
 
-from .components import TOOL_INSTRUCTION, Facts, Output, Runner, grounding_instruction
+from .components import (
+    TOOL_INSTRUCTION,
+    Facts,
+    Output,
+    Runner,
+    grounding_instruction,
+    offers_tools,
+)
 from .local_http import discover_json, generation_stream, post_json
 
 
@@ -34,7 +41,7 @@ def llama(
             system += ' Return a JSON object with a nonempty string field "answer".'
         if evidence:
             system += grounding_instruction(facts)
-        elif not vision and not facts.structured and not facts.required:
+        elif not vision and offers_tools(facts):
             system += TOOL_INSTRUCTION
         content: str | list[dict[str, object]] = facts.text
         if evidence:

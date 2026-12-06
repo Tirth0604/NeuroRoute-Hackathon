@@ -36,7 +36,7 @@ PROFILES = {
 @dataclass(frozen=True)
 class Budget:
     timeout_ms: int = 8000
-    units: int = 20
+    units: int = 32
     tokens: int = 2048
     models: int = 3
     tools: int = 2
@@ -240,6 +240,24 @@ def select(
         )
     if not ranked:
         return None
+    if facts.complexity >= 0.3 and not cascade:
+        # A complex request goes to the strongest model the budget can still
+        # afford. Latency and compute then only choose between that model and
+        # graphs that need no model at all.
+        strongest = max(
+            (
+                registry[item[0][-1].id].quality
+                for item in ranked
+                if registry[item[0][-1].id].family == "model"
+            ),
+            default=0.0,
+        )
+        ranked = [
+            item
+            for item in ranked
+            if registry[item[0][-1].id].family != "model"
+            or registry[item[0][-1].id].quality >= strongest
+        ]
     best = max(ranked, key=lambda item: item[1])
     strategy = "utility"
     if cascade:

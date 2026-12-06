@@ -154,9 +154,9 @@ async def evaluate(
         raise RuntimeError(
             f"Requested {len(ports)} model servers, found {len(available)}"
         )
-    if ("light" in policies or "strong" in policies) and len(available) != 2:
+    if ("light" in policies or "strong" in policies) and len(available) < 2:
         raise RuntimeError(
-            "Fixed baselines require two real local models in ascending tier order"
+            "Fixed baselines require at least two local models in ascending tiers"
         )
     engine = Engine(
         registry(

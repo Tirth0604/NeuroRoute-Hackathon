@@ -66,7 +66,7 @@ LOGGER = logging.getLogger(__name__)
 class Limits(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
     timeout_ms: Annotated[int, Field(ge=10, le=30000)] = 8000
-    units: Annotated[int, Field(ge=0, le=100)] = 20
+    units: Annotated[int, Field(ge=0, le=100)] = 32
     tokens: Annotated[int, Field(ge=0, le=16000)] = 2048
     models: Annotated[int, Field(ge=0, le=6)] = 3
     tools: Annotated[int, Field(ge=0, le=4)] = 2

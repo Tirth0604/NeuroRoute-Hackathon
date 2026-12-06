@@ -33,7 +33,7 @@ SOURCES = {
 POLICIES = ("light", "strong", "full", "dynamic")
 NAMES = {
     "light": "always small",
-    "strong": "always large",
+    "strong": "always largest",
     "full": "full pipeline",
     "dynamic": "dynamic",
 }
@@ -119,8 +119,8 @@ def correct(case: dict[str, object], result: Outcome) -> bool:
 
 async def evaluate(ports: tuple[int, ...]) -> dict[str, object]:
     available = installed_llama_models(ports)
-    if len(available) != 2:
-        raise RuntimeError("Start the two local model servers first")
+    if len(available) < 2:
+        raise RuntimeError("Start at least two local model servers first")
     engine = Engine(
         registry(
             Corpus(),
@@ -207,7 +207,7 @@ async def evaluate(ports: tuple[int, ...]) -> dict[str, object]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--ports", type=int, nargs=2, default=[11435, 11436])
+    parser.add_argument("--ports", type=int, nargs="+", default=[11435, 11436])
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--chart", type=Path)
     parser.add_argument(

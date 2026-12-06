@@ -25,8 +25,8 @@ TIERS = (
     ("tool", "Tool only: calculator or catalog"),
     ("small", "Small model, accepted on token confidence"),
     ("retrieval", "Retrieval and cited extract"),
-    ("large", "Large model directly (complex request)"),
-    ("escalated", "Small model unsure, escalated to large model"),
+    ("large", "Larger model directly (complex request)"),
+    ("escalated", "Small model unsure, escalated to a larger model"),
     ("abstain", "Advice request: abstains before any model runs"),
 )
 
@@ -54,8 +54,8 @@ def percentile(values: list[float], share: float) -> float:
 
 async def evaluate(ports: tuple[int, ...]) -> dict[str, object]:
     available = installed_llama_models(ports)
-    if len(available) != 2:
-        raise RuntimeError("Start the two local model servers first")
+    if len(available) < 2:
+        raise RuntimeError("Start at least two local model servers first")
     engine = Engine(
         registry(
             Corpus(), providers=tuple(llama(*m, output_cap=128) for m in available)
@@ -113,7 +113,7 @@ async def evaluate(ports: tuple[int, ...]) -> dict[str, object]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--ports", type=int, nargs=2, default=[11435, 11436])
+    parser.add_argument("--ports", type=int, nargs="+", default=[11435, 11436])
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     report = asyncio.run(evaluate(tuple(args.ports)))

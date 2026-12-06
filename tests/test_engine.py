@@ -1,6 +1,7 @@
 import asyncio
 import time
 from dataclasses import replace
+from itertools import pairwise
 
 import pytest
 
@@ -295,3 +296,63 @@ def test_unsure_small_answer_escalates_without_a_second_sample():
     assert result["usage"]["models"] == 2
     failed = next(e for e in result["trace"] if e["event"] == "verification")
     assert failed["checks"] == ["token_confidence_low"]
+
+
+def test_three_model_tiers_rise_in_quality_and_price():
+    async def generate(facts, deps, tokens, timeout):
+        return Output("answer", "ok", tokens=1)
+
+    components = registry(Corpus(), providers=(generate, generate, generate))
+    tiers = [components[f"model-{index}"] for index in range(3)]
+    for lower, higher in pairwise(tiers):
+        assert lower.quality < higher.quality
+        assert lower.usd_per_1k_tokens < higher.usd_per_1k_tokens
+        assert lower.units < higher.units
+
+
+def test_unsure_answers_climb_through_each_model_tier():
+    calls = []
+
+    def provider(name, text, confidence):
+        async def generate(facts, deps, tokens, timeout):
+            calls.append(name)
+            return Output("answer", text, tokens=10, token_confidence=confidence)
+
+        return generate
+
+    components = registry(
+        Corpus(),
+        providers=(
+            provider("small", "Lyon.", 0.4),
+            provider("medium", "Maybe Lyon.", 0.5),
+            provider("large", "Paris is the capital of France.", 0.9),
+        ),
+    )
+    result = asyncio.run(Engine(components).infer("What is the capital of France?"))
+    assert calls == ["small", "medium", "large"]
+    assert result["answer"].startswith("Paris")
+    assert result["usage"]["models"] == 3
+
+
+def test_complex_requests_start_on_the_strongest_affordable_model():
+    calls = []
+
+    def provider(name):
+        async def generate(facts, deps, tokens, timeout):
+            calls.append(name)
+            return Output(
+                "answer", "Rayleigh scattering.", tokens=10, token_confidence=0.9
+            )
+
+        return generate
+
+    components = registry(
+        Corpus(), providers=(provider("small"), provider("medium"), provider("large"))
+    )
+    text = "Explain why the sky looks blue during the day but red at sunset."
+    asyncio.run(Engine(components).infer(text))
+    assert calls == ["large"]
+    calls.clear()
+    # Without time for the largest model the middle one is the strongest choice.
+    asyncio.run(Engine(components).infer(text, budget=Budget(timeout_ms=3000)))
+    assert calls == ["medium"]

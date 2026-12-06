@@ -1,6 +1,8 @@
 # Architecture decision records
 [ADR 001](ADR-001.md) records the foundational design. Add a record when a change materially alters a cross-component contract or deployment constraint.
 
+[ADR 011](ADR-011.md) records the third model tier and strongest-model routing for complex requests.
+
 [ADR 010](ADR-010.md) records token-confidence escalation, which replaces the second sample.
 
 [ADR 009](ADR-009.md) records self-consistency escalation from small to large models.
