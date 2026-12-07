@@ -1,8 +1,137 @@
 # Benchmark results
 
-All results on this page were measured on one Windows laptop CPU with the quantized SmolLM2 135M, 360M and 1.7B Instruct models served by llama.cpp b12835, unless a section says otherwise. "Full pipeline" always runs the most expensive eligible graph, so it is the fixed-pipeline baseline. Costs are estimated from token counts at $0.0001, $0.0006 and $0.0025 per 1,000 tokens for the three models.
+The results down to "SmolLM2 results" were measured on 7 December on one Windows laptop CPU, on mains power, with SmolLM2 135M, Qwen2.5 0.5B and Qwen2.5 1.5B (Q4_K_M) served by llama.cpp b12835. The full pipeline always runs the most expensive eligible graph. Costs are estimates from token counts at $0.0002, $0.0007 and $0.0023 per 1,000 tokens. Most runs were done once.
 
 ## Headline: dynamic routing against the full pipeline
+
+| Benchmark | Full pipeline | Dynamic routing | Estimated cost |
+| --- | ---: | ---: | ---: |
+| 102-case reference suite | 82/102 | **96/102** | **−59%** |
+| 255 natural-language requests (170 scored) | 135/170 | **168/170** | −15% |
+| 50 GSM8K + 50 MMLU questions | 59/100 | 59/100 | 0% |
+
+The target of 30% lower cost at equal or better quality is met on the reference suite and missed on the other two. On the natural-language set, about a third of dynamic routing's estimated cost is escalations and a quarter is the check that a passage answers the question.
+
+## Held-out questions
+
+**Set A**, the same 200 questions as the earlier evaluation: 80 SciQ, 60 MMLU, 30 GSM8K, 30 tool and handbook requests. Balanced profile, 90-second limit, 128-token answers (384 for word problems).
+
+| Policy | Correct | Open questions (170) | Model calls | Estimated cost | Wrong answers marked as verified |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original code, SmolLM2 models | 94/200 | 65 | 298 | $0.0358 | 34 of 90 |
+| Previous version, SmolLM2 models | 96/200 | 68 | 213 | $0.0366 | 0 of 28 |
+| Always Qwen2.5 1.5B | 109/200 | **100** | 200 | $0.0423 | none marked |
+| **NeuroRoute now** | **129/200** | 99 | 195 | $0.0406 | **0 of 24** |
+
+- By type: GSM8K 16/30 (was 4), MMLU 47/60, SciQ 36/80, tools and handbook 30/30.
+- Against the previous version: 46 better, 13 worse, p < 0.001.
+- Against always 1.5B: 21 better, 1 worse, all gains from tools and documents.
+
+**Set B**, 260 open questions never used before: 80 SciQ, 80 MMLU, 60 GSM8K, 40 everyday questions.
+
+| Policy | Correct | Model calls | Estimated cost |
+| --- | ---: | ---: | ---: |
+| Always 0.5B | 115/260 | 260 | $0.0204 |
+| Always 1.5B | 166/260 | 260 | $0.0676 |
+| NeuroRoute without escalation | 156/260 | 260 | $0.0599 |
+| NeuroRoute, speed profile | 160/260 | 345 | $0.0626 |
+| **NeuroRoute, balanced** | **166/260** | 290 | $0.0666 |
+
+- Escalation: 16 better, 6 worse on B (p = 0.05). Both sets together: 22 better, 11 worse (p = 0.08). Suggestive, not significant.
+- When the 0.5B model was sure enough to stop, it was right 30 of 33 times. That does not carry over to harder facts: on 300 short development questions, mostly WebQuestions, it was right 33 of 50 times, and the cascade would cost more than always using the 1.5B model there.
+- A score based only on the new words of an answer was tested on those 300 questions and rejected: AUC 0.787 against 0.782.
+- Routing does not beat the 1.5B model on open questions. It matches it at 1.5 to 4% lower estimated cost.
+
+A truncated word problem could be wrongly "repaired" in these runs. That was fixed afterwards and the scores were not changed. The document rule was also tightened afterwards; it does not affect open questions. [Scores](../benchmarks/held-out-results.json)
+
+## Unanswerable document questions
+
+On 602 SQuAD 2.0 questions over 65 passages, first used after the rule was frozen, the original code marked 227 of 316 unanswerable questions as verified. NeuroRoute now marks 1. The price is coverage: 8 of 284 answerable questions earn the verified label, against 162 correctly labelled before. The rest are shown as unverified quotes or abstained. This run used no model.
+
+| SQuAD 2.0 validation rows | Use | Original | NeuroRoute |
+| --- | --- | ---: | ---: |
+| 0–600 | Development | 248/316 | 1/316 |
+| 4000–4600 | First test, then development | 246/380 | 8/380 |
+| 8000–8600 | Held out | 227/316 | 1/316 |
+
+The figures are unanswerable questions marked as verified. The first version of the rule let 32 of 380 through on the second slice, so it was tightened and tested again on the third.
+
+With the models running, the largest one also judges uncertain passages. On the first 300 rows of the held-out slice this raised correct refusals from 85 to 148 of 158 unanswerable questions. Right answers fell from 83 to 80 of 142, and none of the unanswerable questions was marked verified. This is why the check stays on although it adds cost.
+
+## Latency and cost by route
+
+| Request | Path chosen | Requests | Median latency | P95 latency | Mean model calls |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Easy, exact | Calculator or catalog | 100 | under 16 ms | under 16 ms | 0 |
+| Easy, open | 0.5B model, confident | 12 | 321 ms | 719 ms | 1 |
+| Document question | Retrieval, quote and passage check | 35 | 203 ms | 297 ms | 0.89 |
+| Easy but uncertain | 0.5B, then 1.5B | 41 | 1.2 s | 2.8 s | 2 |
+| Complex | 1.5B model directly | 32 | 3.4 s | 6.6 s | 1 |
+| Personal medical, legal or financial advice | Abstains before any model runs | 35 | under 16 ms | under 16 ms | 0 |
+
+The tool and abstention paths are faster than the Windows timer can measure (about 16 ms). No request hit the 24-second limit. [Report](../benchmarks/tiers-results.json)
+
+## 102-case reference suite
+
+48 arithmetic, 12 lookups, 30 handbook questions and 12 general questions, 24-token answers. [Report](../benchmarks/model-results.json)
+
+| Policy | Correct | Model calls | Estimated cost | Mean latency | P95 latency |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Always small (135M) | 6/102 | 102 | $0.00112 | 214 ms | 344 ms |
+| Always large (1.5B) | 56/102 | 102 | $0.00997 | 471 ms | 1,000 ms |
+| Full pipeline | 82/102 | 42 | $0.00752 | 410 ms | 1,344 ms |
+| Static rules | 78/102 | 42 | $0.00601 | 326 ms | 1,281 ms |
+| Dynamic, verification only | 93/102 | 12 | $0.00046 | 50 ms | 437 ms |
+| **Dynamic** | 96/102 | 29 | $0.00305 | 144 ms | 813 ms |
+
+The previous version scored 98/102. The stricter document rule costs one handbook question and the new models one general question.
+
+## Natural-language routing
+
+255 requests without command prefixes, 170 with a checkable outcome. [Results](../benchmarks/natural-results.json)
+
+| Policy (learned analyzer) | Correct | Model calls | Mean cost per request |
+| --- | ---: | ---: | ---: |
+| Full pipeline | 135/170 | 120 | $0.0000720 |
+| Static | 135/170 | 120 | $0.0000475 |
+| Dynamic, verification only | 170/170 | 85 | $0.0000247 |
+| **Dynamic** | **168/170** | 157 | $0.0000615 |
+
+![Accuracy against estimated cost on natural-language requests](natural-frontier.svg)
+
+The verification-only variant is cheaper and two answers better here, because the passage check rejected two good handbook quotes and the open questions that escalate are not scored. The analyzer routed all 255 correctly; the keyword rules routed 120. The set was used during development.
+
+## Public datasets: GSM8K and MMLU
+
+The first 50 GSM8K and 50 MMLU geography test questions, also used in earlier runs. [Report](../benchmarks/public-results.json)
+
+| Policy | GSM8K | MMLU geography | Total | Estimated cost |
+| --- | ---: | ---: | ---: | ---: |
+| Always 135M | 0/50 | 11/50 | 11/100 | $0.0044 |
+| Always 1.5B, full pipeline and dynamic | 25/50 | 34/50 | 59/100 | $0.0396 |
+
+Dynamic routing sends all 100 to the 1.5B model, so it saves nothing here. The earlier version scored 21/100.
+
+![Accuracy against estimated cost on GSM8K and MMLU questions](public-frontier.svg)
+
+~~~sh
+python -m benchmarks.run --ports 11435 11436 11440 --output benchmarks/model-results.json
+python -m benchmarks.natural --ports 11435 11436 11440 --output benchmarks/natural-results.json --chart docs/natural-frontier.svg
+python -m benchmarks.public --ports 11435 11436 11440 --output benchmarks/public-results.json --chart docs/public-frontier.svg
+python -m benchmarks.tiers --ports 11435 11436 11440 --output benchmarks/tiers-results.json
+~~~
+
+## Recovery and routing history
+
+With SmolLM2 135M and Qwen2.5 0.5B, allowing revisions raised the 12-case recovery benchmark from 15/36 to 36/36 with 30 model calls in both arms and no regressions. P95 rose from 828 to 953 ms. [Report](../benchmarks/live-recovery-qwen.json)
+
+Saved routing history made no difference: 18/21 in both arms when healthy and 15/21 in both with an injected failure. A failing model is now paused within the run, so history adds little. [Report](../benchmarks/learned-routing-qwen.json)
+
+## SmolLM2 results
+
+Everything below was measured with earlier versions and SmolLM2 models. The linked JSON reports for the first four sections now hold the new runs; the old ones are in git history.
+
+### Earlier: Headline: dynamic routing against the full pipeline
 
 | Benchmark | Full pipeline | Dynamic routing | Cost change |
 | --- | ---: | ---: | ---: |
@@ -12,7 +141,30 @@ All results on this page were measured on one Windows laptop CPU with the quanti
 
 Dynamic routing was cheaper on all three. It was more accurate on the two suites where exact tools and cited retrieval can answer, and less accurate on the public questions, where every answer comes from a model and the cascade accepted some confidently wrong small-model answers. The previous run with two models, before the 1.7B tier, scored 94/102, 154/170 and 17/100 for the full pipeline and 98/102, 169/170 and 18/100 for dynamic routing.
 
-## Latency and cost by route
+The 102-case suite was repeated on 7 December after the changes in [ADR 012](adr/ADR-012.md): dynamic 98/102 with 16 model calls and $0.00096, full pipeline 91/102 and $0.00911, verification only 99/102 and $0.00049. That run was on battery power, so its latency is not reported and the tables keep the earlier timings. The natural-language, public and per-route results on this page predate those changes.
+
+### Earlier: Held-out questions
+
+200 questions not used in development: 80 SciQ, 60 MMLU (high-school psychology and marketing), 30 GSM8K, and 30 new tool and handbook requests. Balanced profile, 128-token answers, 90-second limit, one run per policy on 7 December.
+
+| Policy | Correct | Open questions (170) | Model calls | Estimated cost | Wrong answers marked as verified |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Always 135M | 39/200 | 37 | 200 | $0.0027 | none marked |
+| Always 360M | 63/200 | 54 | 200 | $0.0114 | none marked |
+| Always 1.7B | 76/200 | **68** | 200 | $0.0424 | none marked |
+| NeuroRoute before these changes | 94/200 | 65 | 298 | $0.0358 | 34 of 90 |
+| **NeuroRoute now** | **96/200** | **68** | 213 | $0.0366 | **0 of 28** |
+
+- Against the earlier version: 13 better, 11 worse, p = 0.84. Accuracy did not change significantly. Model calls fell 29% and estimated cost rose 2%.
+- Against always using the 1.7B model: 22 better, 2 worse overall, all from tools and documents apart from a 2-2 split on open questions. Estimated cost was 14% lower overall and 8% lower on open questions.
+- Against the same router without escalation: 5 better, 2 worse, p = 0.45. A benefit from escalation is not shown.
+- At token confidence of 0.72 or higher, 15 of 29 answers from the 360M model and 29 of 63 from the 1.7B model were wrong.
+- Word problems remain weak: 4/30.
+- The run exposed two handbook questions that a new check had broken. They were fixed afterwards and the score above was not changed.
+
+Routing was also tested on 275 requests written after the analyzer was frozen: 267 correct against 228 before. Short hard questions went from 0/25 to 21/25. The same author wrote the code and the set.
+
+### Earlier: Latency and cost by route
 
 The problem statement sketches three tiers: an easy request on a small model in about 120 ms, a moderate request with retrieval and a medium model in about 600 ms, and a high-risk request with several models and verification in about 2.5 s. The [route runner](../benchmarks/tiers.py) sends all 255 natural-language requests through the dynamic policy and groups them by the path that answered. Answers were capped at 128 tokens, so model latencies reflect full answers rather than the 24-token cap used elsewhere. [Report](../benchmarks/tiers-results.json)
 
@@ -25,9 +177,9 @@ The problem statement sketches three tiers: an easy request on a small model in 
 | 1.7B model directly (complex request) | 30 | 11.8 s | 24.1 s | 1 | $0.0003091 | not scored |
 | Advice request, abstains before any model runs | 36 | 1.8 ms | 4.4 ms | 0 | $0 | 35/35 |
 
-Of the 38 escalations, 13 were accepted from the 360M model and 25 climbed to the 1.7B model. The tiers match the brief's shape but not all of its timings. A confident small-model answer took a median 215 ms, close to its 120 ms example. The 1.7B model generates roughly ten tokens a second on four CPU threads, so a full 128-token answer took a median 11.8 s, well above the brief's 2.5 s high-risk example, and 11 of the 68 requests that reached it (5 direct, 6 escalated) hit the 24-second deadline and abstained. With 24-token answers on the 102-case suite, dynamic routing's p95 latency was 0.70 s. Two paths are faster than the brief expects. Handbook questions are answered by retrieval with a cited extract, so they need no model; the larger model over retrieved text runs only when no extract answers the question. Personal medical, legal and financial advice requests are the high-risk tier here, and they abstain instead of running more models, because no independent verifier can establish that such advice is safe. One harmless request, "tell me something interesting about octopuses", was flagged as advice in error and abstained. The one scored escalation that failed was a catalog lookup sent to the open-ended path. All timings are single-run measurements on one laptop CPU.
+Of the 38 escalations, 10 were accepted from the 360M model and 25 climbed to the 1.7B model. The other 3 abstained after two models. The tiers match the brief's shape but not all of its timings. A confident small-model answer took a median 215 ms, close to its 120 ms example. The 1.7B model generates roughly ten tokens a second on four CPU threads, so a full 128-token answer took a median 11.8 s, well above the brief's 2.5 s high-risk example, and 11 of the 55 requests that reached it (5 direct, 6 escalated) hit the 24-second deadline and abstained. With 24-token answers on the 102-case suite, dynamic routing's p95 latency was 0.70 s. Two paths are faster than the brief expects. Handbook questions are answered by retrieval with a cited extract, so they need no model; the larger model over retrieved text runs only when no extract answers the question. Personal medical, legal and financial advice requests are the high-risk tier here, and they abstain instead of running more models, because no independent verifier can establish that such advice is safe. One harmless request, "tell me something interesting about octopuses", was flagged as advice in error and abstained. The one scored escalation that failed was a catalog lookup sent to the open-ended path. All timings are single-run measurements on one laptop CPU.
 
-## 102-case reference suite
+### Earlier: 102-case reference suite
 
 The [runner](../benchmarks/run.py) scores 102 reference cases: 48 arithmetic, 12 catalog lookups, 30 handbook questions with cited answers or expected abstentions, and 12 general questions. Generation was capped at 24 tokens with a 24-second deadline. "Always large" uses the 1.7B model. Fixed single-model policies receive the prompt alone; graph policies can also use tools and the handbook. [Report](../benchmarks/model-results.json)
 
@@ -42,7 +194,7 @@ The [runner](../benchmarks/run.py) scores 102 reference cases: 48 arithmetic, 12
 
 Dynamic routing scored seven more cases than the full pipeline with half the model calls and 90% lower cost. The full pipeline lost handbook questions (20/30 against 27/30) because it answers them with the 1.7B model over the retrieved text and those answers must pass verification; dynamic routing returned the cited extract. Of the 12 general questions, dynamic answered 11, the same as the full pipeline; the small model answered the ones it was confident about in one call and the rest escalated. The verification-only variant reached the same score with 9 fewer model calls, because it does not escalate. Three of the four misses are handbook questions and one is a general question.
 
-## Natural-language routing
+### Earlier: Natural-language routing
 
 The [natural runner](../benchmarks/natural.py) uses 255 requests written without command prefixes ([cases](../benchmarks/natural-cases.json)). Arithmetic makes up 20% of the set. The cases are disjoint from the analyzer's training examples, and a test enforces this. They cover arithmetic, catalog lookups and comparisons, handbook questions, general and analytical requests, and 35 personal medical, legal or financial advice requests, with near-miss wording such as "legal tender" and "investment fund".
 
@@ -55,8 +207,6 @@ The [natural runner](../benchmarks/natural.py) uses 255 requests written without
 | Dynamic, verification only | 169/170 | 85 | $0.0000279 |
 | **Dynamic** | **169/170** | 155 | **$0.0000506** |
 
-![Accuracy against estimated cost on natural-language requests](natural-frontier.svg)
-
 Dynamic routing scored 169/170 against 149/170 for the full pipeline at 49% lower cost. The verification-only variant was cheaper still, because it never escalates; the extra 70 model calls in full dynamic routing are escalations on unscored open questions. The full pipeline answers handbook questions with the largest model over the retrieved text. Answers that failed the citation check, and with no revisions allowed the pipeline abstained. Dynamic routing returned the cited extract directly.
 
 **Ablation: learned analysis against the original keyword rules.** The keyword rules only route correctly when a request starts with a command prefix such as `Calculate:`. On these unprefixed requests they scored 6/170 or fewer under every policy.
@@ -68,7 +218,7 @@ Dynamic routing scored 169/170 against 149/170 for the full pipeline at 49% lowe
 
 The remaining misroute is one lookup sent to the open-ended path ("what does the catalog say about vector"). The analyzer's advice features were added after two medical questions in this set were missed; 10 further advice requests and 10 near-misses were written afterwards and all were handled correctly.
 
-## Public datasets: GSM8K and MMLU
+### Earlier: Public datasets: GSM8K and MMLU
 
 The [public runner](../benchmarks/public.py) takes the first 50 test problems of GSM8K and the first 50 test questions of MMLU high-school geography from the Hugging Face datasets server. The project authors did not write or select these questions. A GSM8K answer counts when its last number equals the reference. An MMLU answer counts when its first standalone letter A–D matches. Generation was capped at 128 tokens. The [report](../benchmarks/public-results.json) stores row indices and scores only, not question text.
 
@@ -78,8 +228,6 @@ The [public runner](../benchmarks/public.py) takes the first 50 test problems of
 | Always large (1.7B) | 4/50 | 24/50 | 28/100 | 100 | $0.02674 |
 | Full pipeline | 4/50 | 24/50 | **28/100** | 100 | $0.02674 |
 | Dynamic | 4/50 | 17/50 | 21/100 | 123 | **$0.02075** |
-
-![Accuracy against estimated cost on GSM8K and MMLU questions](public-frontier.svg)
 
 The analyzer sent all 50 GSM8K word problems to the analysis path, which uses the 1.7B model directly, so dynamic routing matched always-large there at the same cost. It sent 34 MMLU questions to the cascade: the 135M model answered 19 in one call, 7 were accepted from the 360M model and 8 reached the 1.7B model. That is where dynamic routing lost: 8 of the accepted 135M and 360M answers were confidently wrong on questions the 1.7B model answered correctly, against 1 the other way. Token confidence measures how sure a model is of its wording, not whether a multiple-choice letter is right, and these small models are often sure of a wrong letter. Dynamic routing cost 22% less than always using the 1.7B model, with mean MMLU latency of 0.53 s against 1.07 s, but scored 21/100 against 28/100. With two models the policies were within one question of each other (dynamic 18/100, always-large 17/100). We have not tuned the threshold or routing on these questions to close the gap; doing so would turn them into training data. Every policy still scores low in absolute terms on GSM8K.
 

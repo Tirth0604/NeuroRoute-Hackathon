@@ -2,7 +2,7 @@
 
 The planner checks prospective model calls, tool calls, compute units and critical-path time against the remaining ledger. The executor reserves individual calls and units before dispatch. A revision inherits any costs incurred by earlier failed attempts.
 
-Each model component carries a per-1k-token price, and the ledger reports `estimated_api_cost_usd` from the tokens each component used. The defaults (0.0001 and 0.0006 USD per 1k tokens for the small and larger tier) are illustrative hosted-model prices, not fees paid by the local providers. Set `NEUROROUTE_MODEL_PRICES` to your own prices, or to `0,0` to report direct local fees only.
+Each model component carries a per-1k-token price, and the ledger reports `estimated_api_cost_usd` from the tokens each component used. The defaults (0.0002, 0.0007 and 0.0023 USD per 1k tokens for the three tiers) are illustrative hosted-model prices, not fees paid by the local providers. Set `NEUROROUTE_MODEL_PRICES` to your own prices, or to `0,0,0` to report direct local fees only.
 
 When a retriever returns no matching chunk, the planner drops every remaining graph that uses the same retrieval index, because those retrievers share the same ranking. It then abstains with `no_matching_evidence` instead of paying for further attempts.
 

@@ -93,6 +93,11 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; margin: 10p
 .gauge-fill.below { background: var(--danger); }
 .gauge-mark { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--ink); }
 .gauge small { display: block; margin-top: 6px; color: var(--muted); font: 12px/1.4 var(--mono); }
+.why { margin: 10px 0; padding-left: 20px; }
+.why li { margin: 3px 0; overflow-wrap: anywhere; }
+.budget { display: grid; gap: 7px; margin-top: 10px; }
+.budget div { display: grid; grid-template-columns: 92px minmax(0,1fr) minmax(120px,auto); gap: 10px; align-items: center; font: 12px/1.4 var(--mono); }
+.budget progress { width: 100%; height: 8px; accent-color: var(--accent); }
 .metrics { display: grid; grid-template-columns: repeat(auto-fit,minmax(105px,1fr)); gap: 7px; }
 .metrics div { border-top: 1px solid var(--line); padding: 8px 4px; }
 .metrics b { display: block; font: 700 18px/1.4 var(--mono); overflow-wrap: anywhere; }
@@ -129,7 +134,7 @@ th { color: var(--muted); font-weight: 600; }
 <body>
 <header><div class="masthead">
 <div class="brand"><span class="mark" aria-hidden="true">NR</span><strong>NeuroRoute</strong></div>
-<nav aria-label="Workspace"><a href="#execution">Execution</a><a href="#recovery">Recovery</a><a href="#benchmarks">Benchmarks</a><a href="/docs">API</a></nav>
+<nav aria-label="Workspace"><a href="#execution">Execution</a><a href="#versus">Compare</a><a href="#recovery">Recovery</a><a href="#benchmarks">Benchmarks</a><a href="/docs">API</a></nav>
 </div></header>
 <main>
 <section class="intro wide" aria-labelledby="workspace-title">
@@ -144,7 +149,7 @@ th { color: var(--muted); font-weight: 600; }
 </section>
 <section class="panel">
 <div class="panel-head"><h2>Request</h2></div>
-<div class="row examples"><button type="button" data-prompt="What is 2 + 2?">Math</button><button type="button" data-prompt="What is the capital of France?" title="The small model is confident, so one call answers it">Easy: small model</button><button type="button" data-prompt="Who wrote Romeo and Juliet?" title="The small model is unsure of its answer and escalates to the larger model">Unsure: escalates</button><button type="button" data-prompt="Explain why the sky looks blue during the day but red at sunset." title="A complex request goes straight to the larger model">Hard: large model</button><button type="button" data-prompt="According to the handbook, which tier handles interactive requests?">Handbook</button><button type="button" data-prompt="Compare latency: relay, atlas">Parallel tools</button></div>
+<div class="row examples"><button type="button" data-prompt="What is 2 + 2?">Math</button><button type="button" data-prompt="What is the capital of Japan?" title="The smaller model is sure of its answer, so one call is enough">Easy: small model</button><button type="button" data-prompt="How many continents are there?" data-profile="balanced" title="The smaller model is unsure, so the largest one is asked too">Unsure: escalates</button><button type="button" data-prompt="Explain why the sky looks blue during the day but red at sunset." title="A complex request goes straight to the larger model">Hard: large model</button><button type="button" data-prompt="A school buys 12 boxes of 24 pencils and gives 5 pencils to each of its 48 pupils. How many pencils are left?" data-profile="quality" title="Solved step by step, recalculated and cross-checked by a second model">Word problem</button><button type="button" data-prompt="According to the handbook, which tier handles interactive requests?">Handbook</button><button type="button" data-prompt="Compare latency: relay, atlas">Parallel tools</button></div>
 <form id="play">
 <label>Question or task<textarea id="prompt" required maxlength="4000" placeholder="Ask a question or choose an example"></textarea></label>
 <div class="fields">
@@ -156,7 +161,7 @@ th { color: var(--muted); font-weight: 600; }
 <label>Compute units<input id="units" type="number" value="32" min="0" max="100" required></label>
 <label>Model calls<input id="models" type="number" value="3" min="0" max="6" required></label>
 <label>Tool calls<input id="tools" type="number" value="2" min="0" max="4" required></label>
-<label>Time limit (ms)<input id="timeout" type="number" value="8000" min="10" max="30000" required></label>
+<label>Time limit (ms)<input id="timeout" type="number" min="10" max="30000" placeholder="Automatic"></label>
 <label>Tokens<input id="tokens" type="number" value="2048" min="0" max="16000" required></label>
 <label>Revisions<input id="revisions" type="number" value="2" min="0" max="4" required></label>
 </div><label>API token<input id="token" type="password" autocomplete="off"></label></details>
@@ -176,6 +181,16 @@ th { color: var(--muted); font-weight: 600; }
 <pre id="answer" class="answer">Submit a request to see its response.</pre>
 <div id="gauge" class="gauge" hidden></div>
 <div id="metrics" class="metrics"></div>
+<details id="why" open hidden><summary>Why this path?</summary><ul id="why-list" class="why"></ul></details>
+<details id="budget-panel" hidden><summary>Budget used</summary><div id="budget" class="budget"></div></details>
+</section>
+<section class="panel wide" id="versus">
+<div class="panel-head"><h2>Fixed pipeline or NeuroRoute?</h2></div>
+<p class="hint">Runs your question both ways, one after the other, with the same limits and no saved history. The largest model is warmed up first.</p>
+<div class="row"><label>Fixed pipeline<select id="baseline"><option value="strong">Always the largest model</option><option value="full">Full pipeline: every eligible step, largest model</option></select></label><button class="primary" id="versus-run" type="button">Run both</button></div>
+<p id="versus-status" class="hint" role="status"></p>
+<div id="versus-table" class="table" hidden><table><thead><tr><th>Measure</th><th>Fixed</th><th>NeuroRoute</th><th>Change</th></tr></thead><tbody></tbody></table></div>
+<div id="versus-arms" class="compare-grid"></div>
 </section>
 <section class="panel wide" id="recovery">
 <div class="panel-head"><h2>What happens when an answer fails?</h2></div>
@@ -199,13 +214,16 @@ th { color: var(--muted); font-weight: 600; }
 <div class="table"><table><thead><tr><th>Revisions</th><th>Correct</th><th>Model calls</th><th>P95 latency</th></tr></thead><tbody id="paired-rows"></tbody></table></div>
 </div>
 <details id="learning-benchmark" hidden><summary>Does NeuroRoute learn which model to use?</summary>
-<p class="hint">NeuroRoute remembers which tools worked and how long they took. In the failure test, the run without history tried the 360M model first, then the 135M model. With history, it went straight to the working model. That cut model attempts in half, but the slowest requests took longer.</p>
+<p class="hint">NeuroRoute remembers which tools worked and how long they took. In the latest test this made no difference: a failing model is now paused within the run, so both arms reached the working model equally fast.</p>
 <div class="table"><table><thead><tr><th>Provider condition</th><th>Routing history</th><th>Correct</th><th>Model attempts</th><th>P95 latency</th></tr></thead><tbody id="learning-rows"></tbody></table></div>
 </details>
 <details><summary>102-case reference suite</summary>
 <p id="benchmark" class="hint">Loading benchmark results…</p>
 <div class="table"><table id="baselines" hidden><thead><tr><th>Policy</th><th>Success</th><th>Mean latency</th><th>P95 latency</th><th>Mean tokens</th><th>Model calls</th><th>Estimated cost</th><th>Replans</th></tr></thead><tbody></tbody></table></div>
 </details></section>
+<section class="panel wide"><div class="panel-head"><h2>Model health</h2><button id="health-refresh" type="button">Refresh</button></div>
+<p class="hint">A model that fails three times in a row is paused, then tested with one request until it recovers.</p>
+<div class="table"><table id="health"><thead><tr><th>Model</th><th>State</th><th>Calls</th><th>Failures</th><th>Recent latency</th><th>Last failure</th></tr></thead><tbody></tbody></table></div></section>
 <section class="panel wide"><div class="panel-head"><h2>Recent executions</h2></div><p class="hint" id="recent-metrics" aria-live="polite">Loading execution metrics…</p></section>
 </main>
 <script>
@@ -227,7 +245,7 @@ async function request(path, options = {}) {
   return body;
 }
 const describe = value => value?.replaceAll("_", " ") || "";
-const THRESHOLDS = {speed: 0.65, balanced: 0.72, quality: 0.80};
+const THRESHOLDS = {speed: 0.70, balanced: 0.85, quality: 0.90};
 const SVG = "http://www.w3.org/2000/svg";
 let dagCount = 0;
 function svgNode(tag, attributes = {}, text) {
@@ -286,34 +304,69 @@ function drawGraph(revision, observations) {
   wrapper.append(svg);
   return wrapper;
 }
+const CHECKS = {
+  passed: "Checked: exact result or quoted source",
+  unverified: "Not verified: nothing independent confirmed this answer",
+  inconclusive: "The model was unsure",
+  failed: "A check failed",
+  skipped: "Checks were turned off"
+};
 function renderGauge(run) {
   const gauge = el("gauge");
-  const confidence = run.verification?.confidence;
-  const profile = run.graphs?.at(-1)?.rationale?.profile;
-  const threshold = THRESHOLDS[profile];
-  gauge.hidden = confidence == null || threshold == null;
+  const check = run.verification;
+  gauge.hidden = !check?.status;
   if (gauge.hidden) return;
-  const track = node("div", undefined, "gauge-track");
-  track.setAttribute("role", "meter");
-  track.setAttribute("aria-valuemin", "0");
-  track.setAttribute("aria-valuemax", "1");
-  track.setAttribute("aria-valuenow", String(confidence));
-  track.setAttribute("aria-label", `Confidence ${confidence}, accepted at ${threshold}`);
-  const fill = node("div", undefined, "gauge-fill" + (confidence < threshold ? " below" : ""));
-  fill.style.width = Math.min(100, confidence * 100) + "%";
-  const mark = node("div", undefined, "gauge-mark");
-  mark.style.left = threshold * 100 + "%";
-  track.append(fill, mark);
-  gauge.replaceChildren(track, node("small", `Confidence ${confidence.toFixed(2)} · ${profile} profile accepts at ${threshold.toFixed(2)}`));
+  const parts = [node("small", CHECKS[check.status] || check.status, check.status === "passed" ? "ok" : "")];
+  if (check.checks?.includes("related_passage_may_not_answer")) {
+    parts.push(node("small", check.method ? "Related passage. The largest model thinks it answers the question, but no exact match confirms it." : "Related passage. It shares words with the question but may not answer it."));
+  } else if (check.method === "solution_agreement") {
+    parts.push(node("small", check.confidence > 0.5 ? "Separate solutions reached the same number. In testing that was right about 9 times in 10." : "Separate solutions reached different numbers, so check this one yourself."));
+  } else if (check.method && check.confidence != null) {
+    const profile = run.graphs?.at(-1)?.rationale?.profile;
+    const threshold = THRESHOLDS[profile];
+    const track = node("div", undefined, "gauge-track");
+    track.setAttribute("role", "meter");
+    track.setAttribute("aria-valuemin", "0");
+    track.setAttribute("aria-valuemax", "1");
+    track.setAttribute("aria-valuenow", String(check.confidence));
+    track.setAttribute("aria-label", `Model certainty ${check.confidence}`);
+    const fill = node("div", undefined, "gauge-fill" + (check.confidence < threshold ? " below" : ""));
+    fill.style.width = Math.min(100, check.confidence * 100) + "%";
+    const mark = node("div", undefined, "gauge-mark");
+    mark.style.left = threshold * 100 + "%";
+    track.append(fill, mark);
+    parts.push(track, node("small", `Model certainty ${check.confidence.toFixed(2)}. Below ${threshold.toFixed(2)} it tries a stronger model if one fits. This is not the chance of being right.`));
+  }
+  gauge.replaceChildren(...parts);
+}
+function renderBudget(run) {
+  el("why").hidden = !run.explanation?.length;
+  el("why-list").replaceChildren(...(run.explanation || []).map(text => node("li", text)));
+  el("budget-panel").hidden = !(run.budget && run.usage);
+  if (el("budget-panel").hidden) return;
+  const {budget, usage} = run;
+  const rows = [["Time", usage.elapsed_ms, budget.timeout_ms, " ms"], ["Compute", usage.units, budget.units, " units"],
+    ["Tokens", usage.tokens, budget.tokens, ""], ["Model calls", usage.models, budget.models, ""],
+    ["Tool calls", usage.tools, budget.tools, ""], ["Retries", Math.max(0, (run.graphs?.length || 0) - 1), budget.revisions, ""]];
+  el("budget").replaceChildren(...rows.map(([label, used, total, unit]) => {
+    const row = node("div");
+    const bar = node("progress");
+    bar.max = total || 1; bar.value = Math.min(used, total || 1);
+    bar.setAttribute("aria-label", `${label}: ${used} of ${total}${unit}`);
+    row.append(node("span", label), bar, node("span", `${Math.round(used)} of ${total}${unit}`));
+    return row;
+  }));
 }
 const modelCalls = count => count + (count === 1 ? " model call" : " model calls");
 const guidance = {
   no_eligible_graph: "No installed component can answer this request. General questions need a running local text model.",
   no_feasible_graph: "No route fits the remaining limits. Check the time, model calls, and compute budget.",
   no_matching_evidence: "No indexed document matches this question, so NeuroRoute stopped instead of trying more routes.",
+  passage_does_not_answer: "The closest passage does not state the answer, so NeuroRoute stopped instead of guessing.",
   attachment_required: "Attach a supported PNG or WAV and run the request again.",
   modality_unavailable: "This input needs a media provider that is not registered.",
   independent_verification_unavailable: "The engine abstained because independent verification is unavailable for this request.",
+  providers_unavailable: "Every suitable model is cooling down after repeated failures. Try again in a few seconds.",
   revision_budget_exhausted: "A candidate was rejected and the revision budget was exhausted."
 };
 function render(run) {
@@ -338,12 +391,13 @@ function render(run) {
   route.textContent = [...classification, latest?.rationale?.profile, chain, ...verification].filter(Boolean).join(" · ");
   route.hidden = !route.textContent;
   renderGauge(run);
+  renderBudget(run);
   el("metrics").replaceChildren();
   if (run.usage) {
     const usage = run.usage;
     const entries = [["Latency", usage.elapsed_ms + " ms"], ["Tokens", usage.tokens], ["Compute", usage.units],
                      ["Model calls", usage.models], ["Tool calls", usage.tools], ["Estimated cost", "$" + usage.estimated_api_cost_usd]];
-    if (run.verification?.confidence != null) entries.push(["Heuristic score", run.verification.confidence]);
+    if (run.verification?.confidence != null) entries.push([run.verification.method === "solution_agreement" ? "Solutions agreeing" : run.verification.method ? "Model certainty" : "Evidence score", run.verification.confidence]);
     if (run.verification?.calibrated_probability != null) entries.push(["Calibrated score", run.verification.calibrated_probability]);
     if (run.verification?.semantic_entailment != null) entries.push(["Entailment score", run.verification.semantic_entailment]);
     if (run.verification?.calibrated_entailment_probability != null) entries.push(["Calibrated entailment", run.verification.calibrated_entailment_probability]);
@@ -371,9 +425,9 @@ function render(run) {
   el("trace").textContent = (run.trace || []).map(event => {
     if (event.event === "graph") return "graph " + event.revision + " · utility " + event.utility;
     if (event.event === "attempt_finished") return `attempt complete · ${event.attempt_elapsed_ms} ms · ${modelCalls(event.model_calls)}`;
-    if (event.event === "self_check" && event.agreement != null) return `self check · ${event.component} second sample · agreement ${event.agreement}`;
+    if (event.event === "self_check" && event.agreement != null) return `self check · ${event.component} second answer · agreement ${event.agreement}`;
     if (event.event === "self_check" && event.token_confidence != null) return `self check · ${event.component} token confidence ${event.token_confidence}`;
-    return [event.event, event.component, event.status, event.reason, event.checks?.join(", ")].filter(Boolean).join(" · ");
+    return [event.event.replaceAll("_", " "), event.component, event.status, event.failure, event.reason, event.checks?.join(", ")].filter(Boolean).join(" · ");
   }).join("\n");
 }
 function error(err) {
@@ -495,7 +549,7 @@ async function benchmark() {
     el("baselines").hidden = false;
   } catch (err) { el("benchmark").textContent = "Benchmark results unavailable."; }
 }
-document.querySelectorAll("[data-prompt]").forEach(button => button.onclick = () => { el("prompt").value = button.dataset.prompt; el("prompt").focus(); });
+document.querySelectorAll("[data-prompt]").forEach(button => button.onclick = () => { el("prompt").value = button.dataset.prompt; if (button.dataset.profile) el("profile").value = button.dataset.profile; el("prompt").focus(); });
 function showSection(id) {
   el(id).scrollIntoView({block:"start"});
 }
@@ -548,7 +602,7 @@ async function payload() {
     text:el("prompt").value, profile:el("profile").value,
     modality:el("modality").value === "auto" ? undefined : el("modality").value,
     attachment_base64:await readAttachment(),
-    budget:{units:numeric("units"), timeout_ms:numeric("timeout"), tokens:numeric("tokens"),
+    budget:{units:numeric("units"), timeout_ms:el("timeout").value ? numeric("timeout") : undefined, tokens:numeric("tokens"),
             revisions:numeric("revisions"), models:numeric("models"), tools:numeric("tools")}
   };
 }
@@ -592,6 +646,50 @@ el("compare").onclick = async () => {
     void recentMetrics();
   }
 };
+el("versus-run").onclick = async () => {
+  if (!el("play").reportValidity()) return;
+  const buttons = ["versus-run", "compare", "submit"];
+  for (const id of buttons) el(id).disabled = true;
+  el("versus-arms").replaceChildren();
+  el("versus-table").hidden = true;
+  try {
+    const body = {...await payload(), use_history:false};
+    const run = policy => request("/v1/inference", {method:"POST", body:JSON.stringify({...body, policy})});
+    // Wake the largest model first, then give NeuroRoute the earlier turn. Any
+    // remaining warm-up or prompt-cache advantage goes to the fixed pipeline.
+    el("versus-status").textContent = "Warming up the largest model…";
+    await request("/v1/inference", {method:"POST", body:JSON.stringify({text:"Say hello.", policy:"strong", use_history:false})}).catch(() => null);
+    el("versus-status").textContent = "Running NeuroRoute…";
+    const routed = await run("dynamic");
+    el("versus-status").textContent = "Running the fixed pipeline…";
+    const fixed = await run(el("baseline").value);
+    el("versus-arms").append(comparisonArm("Fixed pipeline", fixed), comparisonArm("NeuroRoute", routed));
+    const table = el("versus-table").querySelector("tbody");
+    table.replaceChildren();
+    const add = (label, first, second, change) => {
+      const row = node("tr");
+      for (const value of [label, first, second, change]) row.append(node("td", value));
+      table.append(row);
+    };
+    for (const [label, key, unit] of [["Latency", "elapsed_ms", " ms"], ["Estimated cost", "estimated_api_cost_usd", " USD"], ["Tokens", "tokens", ""], ["Model calls", "models", ""], ["Compute units", "units", ""]]) {
+      const [before, after] = [fixed.usage[key], routed.usage[key]];
+      const change = before ? Math.round(100 * (after - before) / before) : null;
+      add(label, before + unit, after + unit, change === null ? "—" : change === 0 ? "same" : `${Math.abs(change)}% ${change < 0 ? "lower" : "higher"}`);
+    }
+    const check = run => run.status !== "accepted" ? "no answer" : run.verification?.status || "not checked";
+    add("Verification", check(fixed), check(routed), "—");
+    el("versus-table").hidden = false;
+    el("versus-status").textContent = [fixed, routed].every(run => run.verification?.status !== "passed")
+      ? "Neither answer was independently checked, so judge correctness yourself. Costs are estimates, not bills."
+      : "Only a “passed” check confirms an answer. Costs are estimates, not bills.";
+  } catch (err) {
+    el("versus-status").textContent = describe(err.message);
+  } finally {
+    for (const id of buttons) el(id).disabled = false;
+    void recentMetrics();
+    void runtime();
+  }
+};
 el("play").onsubmit = async event => {
   event.preventDefault(); el("submit").disabled = true;
   el("compare").disabled = true;
@@ -607,8 +705,10 @@ el("play").onsubmit = async event => {
   finally {
     el("submit").disabled = false; el("compare").disabled = false; el("first-run").disabled = false;
     void recentMetrics();
+    void runtime();
   }
 };
+el("health-refresh").onclick = runtime;
 el("load").onclick = async () => { try { render(await request("/v1/executions/" + encodeURIComponent(el("inspect").value.trim()))); } catch (err) { error(err); } };
 async function runtime() {
   const display = el("runtime");
@@ -617,6 +717,15 @@ async function runtime() {
     const models = new Set(components.filter(component => component.model_name).map(component => component.model_name));
     display.textContent = `${components.length} components · ${models.size} named local models`;
     display.title = [...models].join(", ");
+    const rows = components.filter(component => component.health && !component.id.endsWith("-grounded"));
+    el("health").tBodies[0].replaceChildren(...rows.map(({id, model_name, health}) => {
+      const row = node("tr");
+      const state = health.state === "closed" ? (health.consecutive_failures ? "degraded" : "healthy")
+        : health.state === "open" ? `paused, retry in ${health.retry_in_seconds} s` : "ready for a test request";
+      for (const value of [model_name || id, health.calls ? state : "not used yet", health.calls, health.failures,
+        health.recent_latency_ms == null ? "—" : Math.round(health.recent_latency_ms) + " ms", describe(health.last_failure) || "—"]) row.append(node("td", value));
+      return row;
+    }));
   } catch {
     display.textContent = "Component status unavailable. Check service or API token.";
   }

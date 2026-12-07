@@ -9,6 +9,7 @@ import os
 import re
 import secrets
 import shutil
+import sqlite3
 import uuid
 from contextlib import asynccontextmanager
 from dataclasses import dataclass, field
@@ -19,6 +20,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse, Response
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from .api_contracts import (
     AcceptedJob,
@@ -45,6 +47,7 @@ from .components import (
 )
 from .embeddings import EmbeddingIndex
 from .engine import Budget, Engine, Outcome
+from .explain import explain
 from .llama import installed_llama_models, llama
 from .local_http import discover_json
 from .media import (
@@ -56,10 +59,11 @@ from .media import (
     validate_attachment,
 )
 from .semantic import attach_verifier, load_classifier
-from .storage import Store
+from .storage import RETENTION_DAYS, Store, learn
 
 MAX_BODY = 48_000
 MAX_ACTIVE = 8
+LOCAL_HOSTS = frozenset({"localhost", "127.0.0.1", "[::1]", "testserver"})
 LOGGER = logging.getLogger(__name__)
 
 
@@ -80,6 +84,8 @@ class InferenceRequest(BaseModel):
     modality: Literal["text", "image", "audio", "vision"] = "text"
     budget: Limits = Limits()
     use_history: bool = True
+    # Fixed baselines for side-by-side comparison with dynamic routing.
+    policy: Literal["dynamic", "full", "strong"] = "dynamic"
     attachment_base64: str | None = Field(
         default=None, max_length=MAX_ATTACHMENT_B64, repr=False
     )
@@ -138,6 +144,14 @@ def create_app(path: Path | None = None, token: str | None = None) -> FastAPI:
         else Path(os.getenv("NEUROROUTE_DB", "neuroroute.sqlite"))
     )
     key = os.getenv("NEUROROUTE_API_TOKEN", "") if token is None else token
+    allowed_hosts = LOCAL_HOSTS | {
+        host.strip().lower()
+        for host in os.getenv("NEUROROUTE_ALLOWED_HOSTS", "").split(",")
+        if host.strip()
+    }
+    retention_days = int(os.getenv("NEUROROUTE_RETENTION_DAYS", "") or RETENTION_DAYS)
+    if retention_days < 1:
+        raise ValueError("NEUROROUTE_RETENTION_DAYS must be a positive number of days")
     jobs: dict[str, Job] = {}
     active: dict[str, asyncio.Task[None]] = {}
     corpus_dir = os.getenv("NEUROROUTE_CORPUS_DIR", "").strip()
@@ -161,7 +175,7 @@ def create_app(path: Path | None = None, token: str | None = None) -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
-        app.state.store = Store(database)
+        app.state.store = Store(database, retention_days)
         corpus_ports = tuple(
             int(port)
             for port in os.getenv("NEUROROUTE_LLAMA_PORTS", "").split(",")
@@ -175,10 +189,10 @@ def create_app(path: Path | None = None, token: str | None = None) -> FastAPI:
                 for name in os.getenv("NEUROROUTE_OLLAMA_MODELS", "").split(",")
                 if name.strip()
             )
-        )[:2]
+        )[:3]
         available = installed_ollama_models() if requested else set()
         models = tuple(name for name in requested if name in available)
-        discovered = installed_llama_models(corpus_ports[:2])
+        discovered = installed_llama_models(corpus_ports)
         providers = tuple(llama(port, model) for port, model in discovered)
         available_components = registry(
             corpus,
@@ -264,6 +278,11 @@ def create_app(path: Path | None = None, token: str | None = None) -> FastAPI:
 
     @app.middleware("http")
     async def protect(request: Request, call_next):
+        # Without a token, only local names may reach the service. This stops a
+        # web page from reaching it through a rebound DNS name.
+        host = request.headers.get("host", "").lower()
+        if not key and re.sub(r":\d+$", "", host) not in allowed_hosts:
+            return JSONResponse({"error": "host_not_allowed"}, status_code=421)
         if request.url.path.startswith("/v1/"):
             presented = request.headers.get("authorization", "").encode()
             if key and not secrets.compare_digest(presented, f"Bearer {key}".encode()):
@@ -301,9 +320,11 @@ def create_app(path: Path | None = None, token: str | None = None) -> FastAPI:
             status_code=422,
         )
 
-    @app.exception_handler(HTTPException)
-    async def http_error(request: Request, exc: HTTPException):
-        return JSONResponse({"error": exc.detail}, status_code=exc.status_code)
+    @app.exception_handler(StarletteHTTPException)
+    async def http_error(request: Request, exc: StarletteHTTPException):
+        return JSONResponse(
+            {"error": exc.detail}, status_code=exc.status_code, headers=exc.headers
+        )
 
     def get(id: str) -> Outcome:
         if id in jobs:
@@ -322,19 +343,39 @@ def create_app(path: Path | None = None, token: str | None = None) -> FastAPI:
     ) -> None:
         try:
             engine = cast(Engine, app.state.engine)
+            limits = body.budget.model_dump()
+            if "timeout_ms" not in body.budget.model_fields_set:
+                limits["timeout_ms"] = engine.time_limit(body.text, modality)
             result = await engine.infer(
                 body.text,
                 body.profile,
-                Budget(**body.budget.model_dump()),
+                Budget(**limits),
                 modality,
                 job.events.append,
                 id,
-                attachment=attachment,
+                body.policy,
+                attachment,
                 use_history=body.use_history,
             )
-            cast(Store, app.state.store).save(
-                result, engine.history, learn=body.use_history
+            result["explanation"] = explain(result, engine.registry)
+            # Baseline runs must not teach the dynamic router.
+            learned = (
+                learn(result, engine.history)
+                if body.use_history and body.policy == "dynamic"
+                else {}
             )
+            try:
+                await asyncio.to_thread(
+                    cast(Store, app.state.store).save, result, learned
+                )
+            except sqlite3.Error as exc:
+                # Keep the answer; only its record is lost.
+                log_event(
+                    logging.WARNING,
+                    "execution_not_saved",
+                    id=id,
+                    error_type=type(exc).__name__,
+                )
             job.result = result
             log_event(
                 logging.INFO,
@@ -508,6 +549,9 @@ def create_app(path: Path | None = None, token: str | None = None) -> FastAPI:
                 "modalities": item.modalities,
                 "capabilities": [item.output],
                 "availability": "registered",
+                "health": engine.health.snapshot(item.provider)
+                if item.family == "model"
+                else None,
                 "availability_basis": "startup_configuration_and_discovery",
                 "estimated_api_cost_usd": 0.0,
                 "usd_per_1k_tokens": item.usd_per_1k_tokens,

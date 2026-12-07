@@ -58,7 +58,9 @@ class Usage(BaseModel):
 
 
 class Verification(BaseModel):
-    status: Literal["passed", "failed", "skipped", "unverified"] | None = None
+    status: (
+        Literal["passed", "failed", "skipped", "unverified", "inconclusive"] | None
+    ) = None
     event: Literal["verification"] | None = None
     confidence: float | None = None
     checks: list[str] | None = None
@@ -66,6 +68,7 @@ class Verification(BaseModel):
     method: str | None = None
     sources: tuple[str, ...] | None = None
     calibrated_probability: float | None = None
+    expected_correctness: float | None = None
     semantic_entailment: float | None = None
     calibrated_entailment_probability: float | None = None
 
@@ -88,6 +91,9 @@ class Execution(GraphResponse, TraceResponse):
     usage: Usage | None = None
     verification: Verification | None = None
     planning_ms: float | None = None
+    budget: dict[str, int] | None = None
+    policy: str | None = None
+    explanation: list[str] | None = None
 
 
 class Metrics(BaseModel):
@@ -135,6 +141,20 @@ class Observation(BaseModel):
     operational_success: float
 
 
+class ProviderState(BaseModel):
+    """Runtime state of a model provider, unlike startup discovery."""
+
+    state: Literal["closed", "open", "half_open"]
+    eligible: bool
+    calls: int
+    failures: int
+    consecutive_failures: int
+    recent_latency_ms: float | None
+    last_failure: str | None
+    retry_in_seconds: float | None
+    recovered_seconds_ago: float | None
+
+
 class ComponentResponse(BaseModel):
     model_config = ConfigDict(protected_namespaces=())
 
@@ -150,6 +170,7 @@ class ComponentResponse(BaseModel):
     capabilities: list[str]
     availability: str
     availability_basis: str
+    health: ProviderState | None = None
     estimated_api_cost_usd: float
     usd_per_1k_tokens: float = 0.0
     resource_requirements: Resources

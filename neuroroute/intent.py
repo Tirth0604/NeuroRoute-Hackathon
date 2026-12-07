@@ -293,7 +293,11 @@ PHRASES: tuple[tuple[re.Pattern[str], str], ...] = tuple(
         (rf"half\s+of\s+{VALUE}", r"(\1 / 2)"),
         (rf"square\s+of\s+{VALUE}", r"(\1 * \1)"),
         (rf"{VALUE}\s+squared", r"(\1 * \1)"),
-        (rf"subtract\s+{VALUE}\s+from\s+{VALUE}", r"(\2 - \1)"),
+        (
+            rf"(?:subtract|take)\s+{VALUE}\s+(?:away\s+)?from\s+{VALUE}",
+            r"(\2 - \1)",
+        ),
+        (rf"{VALUE}\s*/\s*{VALUE}\s+of\s+{VALUE}", r"(\1 / \2 * \3)"),
         (rf"divide\s+{VALUE}\s+by\s+{VALUE}", r"(\1 / \2)"),
         (
             rf"remainder\s+(?:of|when)\s+{VALUE}\s+(?:is\s+)?divided\s+by\s+{VALUE}",

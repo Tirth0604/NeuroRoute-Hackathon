@@ -31,3 +31,7 @@ The published CPU comparison predates this final change. Compare [benchmark resu
 - GitHub built and ran the packaged application and independently verified OCR with Tesseract. [Container smoke](https://github.com/Tirth0604/NeuroRoute-Self-Optimizing-AI-Inference-/actions/runs/46238014591) · [OCR smoke](https://github.com/Tirth0604/NeuroRoute-Self-Optimizing-AI-Inference-/actions/runs/46238014446)
 - The local SmolVLM download timed out. The hosted CPU smoke test ran the real model and correctly identified both PNG colors through the NeuroRoute API. [Vision smoke](https://github.com/Tirth0604/NeuroRoute-Self-Optimizing-AI-Inference-/actions/runs/46238014636)
 - A local SmolLM2 135M server answered the capital-of-France request through the closing text adapter and reported 43 tokens.
+
+## Audit of 6 December and fixes of 7 December
+
+An audit of commit d83af36 found 21 defects. Twenty are fixed. NR-007 (a passage that does not answer the question marked as verified) is down from 227 to 1 of 316 held-out questions, so it is mostly fixed rather than closed. 183 tests pass on Python 3.10 and 3.12 in Linux containers and on 3.12 on Windows, with 87% statement coverage, and the 192 audit tests pass. Ruff, mypy and the dependency audit pass. Compose, OCR, real vision and real audio were rerun on this code. Hosted CI has not run on it because it has not been pushed. [Design changes](adr/ADR-012.md) · [Newer changes](adr/ADR-013.md) · [Results](BENCHMARK_RESULTS.md)

@@ -12,8 +12,8 @@
   },
   "models": [
     "smollm2.gguf",
-    "smollm2-360m.gguf",
-    "SmolLM2-1.7B-Instruct-Q4_K_M.gguf"
+    "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "qwen2.5-1.5b-instruct-q4_k_m.gguf"
   ],
   "policies": {
     "light": {
@@ -21,9 +21,9 @@
         "n": 50,
         "correct": 0,
         "model_calls": 50,
-        "total_cost_usd": 0.0009519,
-        "mean_ms": 923.7,
-        "p95_ms": 1448.7,
+        "total_cost_usd": 0.0035136,
+        "mean_ms": 1836.9,
+        "p95_ms": 3266.0,
         "escalations": 0,
         "routed_tasks": {
           "analysis": 50
@@ -31,26 +31,25 @@
       },
       "mmlu-geography": {
         "n": 50,
-        "correct": 13,
+        "correct": 11,
         "model_calls": 50,
-        "total_cost_usd": 0.0005646,
-        "mean_ms": 296.4,
-        "p95_ms": 873.2,
+        "total_cost_usd": 0.0008902,
+        "mean_ms": 166.6,
+        "p95_ms": 281.0,
         "escalations": 0,
         "routed_tasks": {
-          "analysis": 16,
-          "general": 34
+          "analysis": 50
         }
       }
     },
     "strong": {
       "gsm8k": {
         "n": 50,
-        "correct": 4,
+        "correct": 25,
         "model_calls": 50,
-        "total_cost_usd": 0.0138175,
-        "mean_ms": 2680.2,
-        "p95_ms": 7973.7,
+        "total_cost_usd": 0.0302841,
+        "mean_ms": 7790.9,
+        "p95_ms": 19500.0,
         "escalations": 0,
         "routed_tasks": {
           "analysis": 50
@@ -58,26 +57,25 @@
       },
       "mmlu-geography": {
         "n": 50,
-        "correct": 24,
+        "correct": 34,
         "model_calls": 50,
-        "total_cost_usd": 0.01292,
-        "mean_ms": 1069.4,
-        "p95_ms": 1604.7,
+        "total_cost_usd": 0.0092667,
+        "mean_ms": 503.8,
+        "p95_ms": 657.0,
         "escalations": 0,
         "routed_tasks": {
-          "analysis": 16,
-          "general": 34
+          "analysis": 50
         }
       }
     },
     "full": {
       "gsm8k": {
         "n": 50,
-        "correct": 4,
+        "correct": 25,
         "model_calls": 50,
-        "total_cost_usd": 0.0138175,
-        "mean_ms": 2573.7,
-        "p95_ms": 9448.5,
+        "total_cost_usd": 0.0302841,
+        "mean_ms": 7661.9,
+        "p95_ms": 19422.0,
         "escalations": 0,
         "routed_tasks": {
           "analysis": 50
@@ -85,26 +83,25 @@
       },
       "mmlu-geography": {
         "n": 50,
-        "correct": 24,
+        "correct": 34,
         "model_calls": 50,
-        "total_cost_usd": 0.012925,
-        "mean_ms": 816.1,
-        "p95_ms": 1687.9,
+        "total_cost_usd": 0.0092667,
+        "mean_ms": 488.4,
+        "p95_ms": 672.0,
         "escalations": 0,
         "routed_tasks": {
-          "analysis": 16,
-          "general": 34
+          "analysis": 50
         }
       }
     },
     "dynamic": {
       "gsm8k": {
         "n": 50,
-        "correct": 4,
+        "correct": 25,
         "model_calls": 50,
-        "total_cost_usd": 0.0138175,
-        "mean_ms": 2579.9,
-        "p95_ms": 10665.9,
+        "total_cost_usd": 0.0302841,
+        "mean_ms": 7630.9,
+        "p95_ms": 19265.0,
         "escalations": 0,
         "routed_tasks": {
           "analysis": 50
@@ -112,15 +109,14 @@
       },
       "mmlu-geography": {
         "n": 50,
-        "correct": 17,
-        "model_calls": 73,
-        "total_cost_usd": 0.0069356,
-        "mean_ms": 525.7,
-        "p95_ms": 1137.3,
-        "escalations": 15,
+        "correct": 34,
+        "model_calls": 50,
+        "total_cost_usd": 0.0092667,
+        "mean_ms": 494.7,
+        "p95_ms": 672.0,
+        "escalations": 0,
         "routed_tasks": {
-          "analysis": 16,
-          "general": 34
+          "analysis": 50
         }
       }
     }
@@ -134,9 +130,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 222,
-        "cost_usd": 2.22e-05,
-        "elapsed_ms": 1182.587,
+        "tokens": 245,
+        "cost_usd": 4.9e-05,
+        "elapsed_ms": 1016.0,
         "graphs": [
           "model-0"
         ],
@@ -149,9 +145,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 72,
-        "cost_usd": 7.2e-06,
-        "elapsed_ms": 916.39,
+        "tokens": 272,
+        "cost_usd": 5.44e-05,
+        "elapsed_ms": 1312.0,
         "graphs": [
           "model-0"
         ],
@@ -164,9 +160,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 191,
-        "cost_usd": 1.91e-05,
-        "elapsed_ms": 1448.739,
+        "tokens": 298,
+        "cost_usd": 5.96e-05,
+        "elapsed_ms": 1516.0,
         "graphs": [
           "model-0"
         ],
@@ -179,9 +175,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 114,
-        "cost_usd": 1.14e-05,
-        "elapsed_ms": 1359.752,
+        "tokens": 177,
+        "cost_usd": 3.54e-05,
+        "elapsed_ms": 843.0,
         "graphs": [
           "model-0"
         ],
@@ -194,9 +190,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 266,
-        "cost_usd": 2.66e-05,
-        "elapsed_ms": 1428.972,
+        "tokens": 395,
+        "cost_usd": 7.9e-05,
+        "elapsed_ms": 2016.0,
         "graphs": [
           "model-0"
         ],
@@ -209,9 +205,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 134,
-        "cost_usd": 1.34e-05,
-        "elapsed_ms": 587.249,
+        "tokens": 202,
+        "cost_usd": 4.04e-05,
+        "elapsed_ms": 703.0,
         "graphs": [
           "model-0"
         ],
@@ -224,9 +220,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 200,
-        "cost_usd": 2e-05,
-        "elapsed_ms": 1707.004,
+        "tokens": 487,
+        "cost_usd": 9.74e-05,
+        "elapsed_ms": 3750.0,
         "graphs": [
           "model-0"
         ],
@@ -240,8 +236,8 @@
         "correct": false,
         "models": 1,
         "tokens": 227,
-        "cost_usd": 2.27e-05,
-        "elapsed_ms": 1086.47,
+        "cost_usd": 4.54e-05,
+        "elapsed_ms": 1063.0,
         "graphs": [
           "model-0"
         ],
@@ -254,9 +250,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 256,
-        "cost_usd": 2.56e-05,
-        "elapsed_ms": 1201.645,
+        "tokens": 349,
+        "cost_usd": 6.98e-05,
+        "elapsed_ms": 1734.0,
         "graphs": [
           "model-0"
         ],
@@ -269,9 +265,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 215,
-        "cost_usd": 2.15e-05,
-        "elapsed_ms": 944.715,
+        "tokens": 212,
+        "cost_usd": 4.24e-05,
+        "elapsed_ms": 906.0,
         "graphs": [
           "model-0"
         ],
@@ -284,9 +280,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 216,
-        "cost_usd": 2.16e-05,
-        "elapsed_ms": 951.91,
+        "tokens": 261,
+        "cost_usd": 5.22e-05,
+        "elapsed_ms": 1438.0,
         "graphs": [
           "model-0"
         ],
@@ -299,9 +295,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 222,
-        "cost_usd": 2.22e-05,
-        "elapsed_ms": 1043.159,
+        "tokens": 251,
+        "cost_usd": 5.02e-05,
+        "elapsed_ms": 1203.0,
         "graphs": [
           "model-0"
         ],
@@ -314,9 +310,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 223,
-        "cost_usd": 2.23e-05,
-        "elapsed_ms": 949.953,
+        "tokens": 510,
+        "cost_usd": 0.000102,
+        "elapsed_ms": 3406.0,
         "graphs": [
           "model-0"
         ],
@@ -329,9 +325,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 218,
-        "cost_usd": 2.18e-05,
-        "elapsed_ms": 1001.098,
+        "tokens": 505,
+        "cost_usd": 0.000101,
+        "elapsed_ms": 3000.0,
         "graphs": [
           "model-0"
         ],
@@ -344,9 +340,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 210,
-        "cost_usd": 2.1e-05,
-        "elapsed_ms": 951.376,
+        "tokens": 414,
+        "cost_usd": 8.28e-05,
+        "elapsed_ms": 2360.0,
         "graphs": [
           "model-0"
         ],
@@ -359,9 +355,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 250,
-        "cost_usd": 2.5e-05,
-        "elapsed_ms": 1095.481,
+        "tokens": 397,
+        "cost_usd": 7.94e-05,
+        "elapsed_ms": 1968.0,
         "graphs": [
           "model-0"
         ],
@@ -374,9 +370,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 209,
-        "cost_usd": 2.09e-05,
-        "elapsed_ms": 1156.49,
+        "tokens": 357,
+        "cost_usd": 7.14e-05,
+        "elapsed_ms": 1907.0,
         "graphs": [
           "model-0"
         ],
@@ -390,8 +386,8 @@
         "correct": false,
         "models": 1,
         "tokens": 176,
-        "cost_usd": 1.76e-05,
-        "elapsed_ms": 747.368,
+        "cost_usd": 3.52e-05,
+        "elapsed_ms": 734.0,
         "graphs": [
           "model-0"
         ],
@@ -404,9 +400,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 170,
-        "cost_usd": 1.7e-05,
-        "elapsed_ms": 1311.852,
+        "tokens": 346,
+        "cost_usd": 6.92e-05,
+        "elapsed_ms": 2078.0,
         "graphs": [
           "model-0"
         ],
@@ -419,9 +415,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 222,
-        "cost_usd": 2.22e-05,
-        "elapsed_ms": 921.582,
+        "tokens": 290,
+        "cost_usd": 5.8e-05,
+        "elapsed_ms": 1406.0,
         "graphs": [
           "model-0"
         ],
@@ -434,9 +430,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 220,
-        "cost_usd": 2.2e-05,
-        "elapsed_ms": 1105.163,
+        "tokens": 507,
+        "cost_usd": 0.0001014,
+        "elapsed_ms": 3266.0,
         "graphs": [
           "model-0"
         ],
@@ -449,9 +445,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 186,
-        "cost_usd": 1.86e-05,
-        "elapsed_ms": 913.758,
+        "tokens": 489,
+        "cost_usd": 9.78e-05,
+        "elapsed_ms": 2984.0,
         "graphs": [
           "model-0"
         ],
@@ -464,9 +460,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 151,
-        "cost_usd": 1.51e-05,
-        "elapsed_ms": 492.529,
+        "tokens": 198,
+        "cost_usd": 3.96e-05,
+        "elapsed_ms": 641.0,
         "graphs": [
           "model-0"
         ],
@@ -479,9 +475,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 194,
-        "cost_usd": 1.94e-05,
-        "elapsed_ms": 1090.226,
+        "tokens": 481,
+        "cost_usd": 9.62e-05,
+        "elapsed_ms": 2781.0,
         "graphs": [
           "model-0"
         ],
@@ -494,9 +490,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 84,
-        "cost_usd": 8.4e-06,
-        "elapsed_ms": 230.243,
+        "tokens": 211,
+        "cost_usd": 4.22e-05,
+        "elapsed_ms": 828.0,
         "graphs": [
           "model-0"
         ],
@@ -509,9 +505,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 183,
-        "cost_usd": 1.83e-05,
-        "elapsed_ms": 671.151,
+        "tokens": 510,
+        "cost_usd": 0.000102,
+        "elapsed_ms": 2844.0,
         "graphs": [
           "model-0"
         ],
@@ -524,9 +520,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 225,
-        "cost_usd": 2.25e-05,
-        "elapsed_ms": 1020.016,
+        "tokens": 255,
+        "cost_usd": 5.1e-05,
+        "elapsed_ms": 968.0,
         "graphs": [
           "model-0"
         ],
@@ -539,9 +535,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 216,
-        "cost_usd": 2.16e-05,
-        "elapsed_ms": 967.762,
+        "tokens": 503,
+        "cost_usd": 0.0001006,
+        "elapsed_ms": 2829.0,
         "graphs": [
           "model-0"
         ],
@@ -554,9 +550,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 121,
-        "cost_usd": 1.21e-05,
-        "elapsed_ms": 718.677,
+        "tokens": 259,
+        "cost_usd": 5.18e-05,
+        "elapsed_ms": 1109.0,
         "graphs": [
           "model-0"
         ],
@@ -569,9 +565,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 225,
-        "cost_usd": 2.25e-05,
-        "elapsed_ms": 953.895,
+        "tokens": 512,
+        "cost_usd": 0.0001024,
+        "elapsed_ms": 2812.0,
         "graphs": [
           "model-0"
         ],
@@ -584,9 +580,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 148,
-        "cost_usd": 1.48e-05,
-        "elapsed_ms": 665.16,
+        "tokens": 465,
+        "cost_usd": 9.3e-05,
+        "elapsed_ms": 2641.0,
         "graphs": [
           "model-0"
         ],
@@ -599,9 +595,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 220,
-        "cost_usd": 2.2e-05,
-        "elapsed_ms": 949.152,
+        "tokens": 507,
+        "cost_usd": 0.0001014,
+        "elapsed_ms": 2906.0,
         "graphs": [
           "model-0"
         ],
@@ -614,9 +610,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 146,
-        "cost_usd": 1.46e-05,
-        "elapsed_ms": 581.917,
+        "tokens": 178,
+        "cost_usd": 3.56e-05,
+        "elapsed_ms": 625.0,
         "graphs": [
           "model-0"
         ],
@@ -629,9 +625,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 105,
-        "cost_usd": 1.05e-05,
-        "elapsed_ms": 483.787,
+        "tokens": 175,
+        "cost_usd": 3.5e-05,
+        "elapsed_ms": 641.0,
         "graphs": [
           "model-0"
         ],
@@ -644,9 +640,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 197,
-        "cost_usd": 1.97e-05,
-        "elapsed_ms": 1151.545,
+        "tokens": 166,
+        "cost_usd": 3.32e-05,
+        "elapsed_ms": 516.0,
         "graphs": [
           "model-0"
         ],
@@ -659,9 +655,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 153,
-        "cost_usd": 1.53e-05,
-        "elapsed_ms": 545.97,
+        "tokens": 230,
+        "cost_usd": 4.6e-05,
+        "elapsed_ms": 875.0,
         "graphs": [
           "model-0"
         ],
@@ -674,9 +670,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 160,
-        "cost_usd": 1.6e-05,
-        "elapsed_ms": 652.659,
+        "tokens": 220,
+        "cost_usd": 4.4e-05,
+        "elapsed_ms": 890.0,
         "graphs": [
           "model-0"
         ],
@@ -689,9 +685,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 155,
-        "cost_usd": 1.55e-05,
-        "elapsed_ms": 504.002,
+        "tokens": 185,
+        "cost_usd": 3.7e-05,
+        "elapsed_ms": 531.0,
         "graphs": [
           "model-0"
         ],
@@ -704,9 +700,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 200,
-        "cost_usd": 2e-05,
-        "elapsed_ms": 1013.183,
+        "tokens": 487,
+        "cost_usd": 9.74e-05,
+        "elapsed_ms": 2750.0,
         "graphs": [
           "model-0"
         ],
@@ -719,9 +715,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 221,
-        "cost_usd": 2.21e-05,
-        "elapsed_ms": 939.646,
+        "tokens": 518,
+        "cost_usd": 0.0001036,
+        "elapsed_ms": 2875.0,
         "graphs": [
           "model-0"
         ],
@@ -734,9 +730,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 204,
-        "cost_usd": 2.04e-05,
-        "elapsed_ms": 1050.481,
+        "tokens": 491,
+        "cost_usd": 9.82e-05,
+        "elapsed_ms": 2766.0,
         "graphs": [
           "model-0"
         ],
@@ -749,9 +745,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 284,
-        "cost_usd": 2.84e-05,
-        "elapsed_ms": 971.135,
+        "tokens": 571,
+        "cost_usd": 0.0001142,
+        "elapsed_ms": 2953.0,
         "graphs": [
           "model-0"
         ],
@@ -764,9 +760,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 174,
-        "cost_usd": 1.74e-05,
-        "elapsed_ms": 623.815,
+        "tokens": 250,
+        "cost_usd": 5e-05,
+        "elapsed_ms": 844.0,
         "graphs": [
           "model-0"
         ],
@@ -779,9 +775,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 217,
-        "cost_usd": 2.17e-05,
-        "elapsed_ms": 967.701,
+        "tokens": 504,
+        "cost_usd": 0.0001008,
+        "elapsed_ms": 2828.0,
         "graphs": [
           "model-0"
         ],
@@ -794,9 +790,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 207,
-        "cost_usd": 2.07e-05,
-        "elapsed_ms": 796.219,
+        "tokens": 389,
+        "cost_usd": 7.78e-05,
+        "elapsed_ms": 2031.0,
         "graphs": [
           "model-0"
         ],
@@ -809,9 +805,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 206,
-        "cost_usd": 2.06e-05,
-        "elapsed_ms": 768.157,
+        "tokens": 297,
+        "cost_usd": 5.94e-05,
+        "elapsed_ms": 1141.0,
         "graphs": [
           "model-0"
         ],
@@ -824,9 +820,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 254,
-        "cost_usd": 2.54e-05,
-        "elapsed_ms": 943.971,
+        "tokens": 541,
+        "cost_usd": 0.0001082,
+        "elapsed_ms": 2891.0,
         "graphs": [
           "model-0"
         ],
@@ -839,9 +835,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 158,
-        "cost_usd": 1.58e-05,
-        "elapsed_ms": 619.689,
+        "tokens": 225,
+        "cost_usd": 4.5e-05,
+        "elapsed_ms": 875.0,
         "graphs": [
           "model-0"
         ],
@@ -854,9 +850,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 93,
-        "cost_usd": 9.3e-06,
-        "elapsed_ms": 287.052,
+        "tokens": 480,
+        "cost_usd": 9.6e-05,
+        "elapsed_ms": 2750.0,
         "graphs": [
           "model-0"
         ],
@@ -869,9 +865,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 199,
-        "cost_usd": 1.99e-05,
-        "elapsed_ms": 1513.389,
+        "tokens": 393,
+        "cost_usd": 7.86e-05,
+        "elapsed_ms": 2093.0,
         "graphs": [
           "model-0"
         ],
@@ -880,13 +876,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 0,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 136,
-        "cost_usd": 1.36e-05,
-        "elapsed_ms": 404.136,
+        "tokens": 87,
+        "cost_usd": 1.74e-05,
+        "elapsed_ms": 188.0,
         "graphs": [
           "model-0"
         ],
@@ -900,8 +896,8 @@
         "correct": false,
         "models": 1,
         "tokens": 107,
-        "cost_usd": 1.07e-05,
-        "elapsed_ms": 296.66,
+        "cost_usd": 2.14e-05,
+        "elapsed_ms": 281.0,
         "graphs": [
           "model-0"
         ],
@@ -910,13 +906,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 2,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 106,
-        "cost_usd": 1.06e-05,
-        "elapsed_ms": 215.341,
+        "tokens": 75,
+        "cost_usd": 1.5e-05,
+        "elapsed_ms": 141.0,
         "graphs": [
           "model-0"
         ],
@@ -925,13 +921,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 3,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
-        "correct": true,
+        "correct": false,
         "models": 1,
-        "tokens": 114,
-        "cost_usd": 1.14e-05,
-        "elapsed_ms": 211.532,
+        "tokens": 83,
+        "cost_usd": 1.66e-05,
+        "elapsed_ms": 125.0,
         "graphs": [
           "model-0"
         ],
@@ -945,8 +941,8 @@
         "correct": false,
         "models": 1,
         "tokens": 120,
-        "cost_usd": 1.2e-05,
-        "elapsed_ms": 220.887,
+        "cost_usd": 2.4e-05,
+        "elapsed_ms": 218.0,
         "graphs": [
           "model-0"
         ],
@@ -960,8 +956,8 @@
         "correct": false,
         "models": 1,
         "tokens": 77,
-        "cost_usd": 7.7e-06,
-        "elapsed_ms": 205.603,
+        "cost_usd": 1.54e-05,
+        "elapsed_ms": 125.0,
         "graphs": [
           "model-0"
         ],
@@ -970,13 +966,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 6,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 107,
-        "cost_usd": 1.07e-05,
-        "elapsed_ms": 217.57,
+        "tokens": 76,
+        "cost_usd": 1.52e-05,
+        "elapsed_ms": 141.0,
         "graphs": [
           "model-0"
         ],
@@ -985,13 +981,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 7,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 111,
-        "cost_usd": 1.11e-05,
-        "elapsed_ms": 201.653,
+        "tokens": 80,
+        "cost_usd": 1.6e-05,
+        "elapsed_ms": 125.0,
         "graphs": [
           "model-0"
         ],
@@ -1000,13 +996,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 8,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 110,
-        "cost_usd": 1.1e-05,
-        "elapsed_ms": 218.92,
+        "tokens": 79,
+        "cost_usd": 1.58e-05,
+        "elapsed_ms": 141.0,
         "graphs": [
           "model-0"
         ],
@@ -1015,13 +1011,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 9,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 127,
-        "cost_usd": 1.27e-05,
-        "elapsed_ms": 339.618,
+        "tokens": 96,
+        "cost_usd": 1.92e-05,
+        "elapsed_ms": 218.0,
         "graphs": [
           "model-0"
         ],
@@ -1030,13 +1026,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 10,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 134,
-        "cost_usd": 1.34e-05,
-        "elapsed_ms": 455.512,
+        "tokens": 102,
+        "cost_usd": 2.04e-05,
+        "elapsed_ms": 188.0,
         "graphs": [
           "model-0"
         ],
@@ -1045,13 +1041,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 11,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 184,
-        "cost_usd": 1.84e-05,
-        "elapsed_ms": 1181.407,
+        "tokens": 93,
+        "cost_usd": 1.86e-05,
+        "elapsed_ms": 141.0,
         "graphs": [
           "model-0"
         ],
@@ -1060,13 +1056,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 12,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 99,
-        "cost_usd": 9.9e-06,
-        "elapsed_ms": 220.479,
+        "tokens": 68,
+        "cost_usd": 1.36e-05,
+        "elapsed_ms": 109.0,
         "graphs": [
           "model-0"
         ],
@@ -1080,8 +1076,8 @@
         "correct": false,
         "models": 1,
         "tokens": 99,
-        "cost_usd": 9.9e-06,
-        "elapsed_ms": 430.178,
+        "cost_usd": 1.98e-05,
+        "elapsed_ms": 250.0,
         "graphs": [
           "model-0"
         ],
@@ -1095,8 +1091,8 @@
         "correct": true,
         "models": 1,
         "tokens": 99,
-        "cost_usd": 9.9e-06,
-        "elapsed_ms": 222.845,
+        "cost_usd": 1.98e-05,
+        "elapsed_ms": 187.0,
         "graphs": [
           "model-0"
         ],
@@ -1105,13 +1101,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 15,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 94,
-        "cost_usd": 9.4e-06,
-        "elapsed_ms": 223.69,
+        "tokens": 63,
+        "cost_usd": 1.26e-05,
+        "elapsed_ms": 110.0,
         "graphs": [
           "model-0"
         ],
@@ -1120,13 +1116,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 16,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 147,
-        "cost_usd": 1.47e-05,
-        "elapsed_ms": 471.782,
+        "tokens": 116,
+        "cost_usd": 2.32e-05,
+        "elapsed_ms": 219.0,
         "graphs": [
           "model-0"
         ],
@@ -1140,8 +1136,8 @@
         "correct": false,
         "models": 1,
         "tokens": 94,
-        "cost_usd": 9.4e-06,
-        "elapsed_ms": 176.028,
+        "cost_usd": 1.88e-05,
+        "elapsed_ms": 187.0,
         "graphs": [
           "model-0"
         ],
@@ -1150,13 +1146,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 18,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 107,
-        "cost_usd": 1.07e-05,
-        "elapsed_ms": 287.684,
+        "tokens": 76,
+        "cost_usd": 1.52e-05,
+        "elapsed_ms": 125.0,
         "graphs": [
           "model-0"
         ],
@@ -1170,8 +1166,8 @@
         "correct": false,
         "models": 1,
         "tokens": 93,
-        "cost_usd": 9.3e-06,
-        "elapsed_ms": 474.079,
+        "cost_usd": 1.86e-05,
+        "elapsed_ms": 219.0,
         "graphs": [
           "model-0"
         ],
@@ -1180,13 +1176,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 20,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 116,
-        "cost_usd": 1.16e-05,
-        "elapsed_ms": 300.522,
+        "tokens": 84,
+        "cost_usd": 1.68e-05,
+        "elapsed_ms": 125.0,
         "graphs": [
           "model-0"
         ],
@@ -1195,13 +1191,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 21,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 181,
-        "cost_usd": 1.81e-05,
-        "elapsed_ms": 873.164,
+        "tokens": 147,
+        "cost_usd": 2.94e-05,
+        "elapsed_ms": 390.0,
         "graphs": [
           "model-0"
         ],
@@ -1210,13 +1206,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 22,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 106,
-        "cost_usd": 1.06e-05,
-        "elapsed_ms": 268.719,
+        "tokens": 75,
+        "cost_usd": 1.5e-05,
+        "elapsed_ms": 141.0,
         "graphs": [
           "model-0"
         ],
@@ -1225,13 +1221,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 23,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 128,
-        "cost_usd": 1.28e-05,
-        "elapsed_ms": 342.159,
+        "tokens": 97,
+        "cost_usd": 1.94e-05,
+        "elapsed_ms": 156.0,
         "graphs": [
           "model-0"
         ],
@@ -1245,8 +1241,8 @@
         "correct": true,
         "models": 1,
         "tokens": 77,
-        "cost_usd": 7.7e-06,
-        "elapsed_ms": 183.293,
+        "cost_usd": 1.54e-05,
+        "elapsed_ms": 125.0,
         "graphs": [
           "model-0"
         ],
@@ -1255,13 +1251,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 25,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
-        "correct": true,
+        "correct": false,
         "models": 1,
-        "tokens": 96,
-        "cost_usd": 9.6e-06,
-        "elapsed_ms": 233.079,
+        "tokens": 65,
+        "cost_usd": 1.3e-05,
+        "elapsed_ms": 110.0,
         "graphs": [
           "model-0"
         ],
@@ -1270,13 +1266,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 26,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
-        "correct": true,
+        "correct": false,
         "models": 1,
-        "tokens": 123,
-        "cost_usd": 1.23e-05,
-        "elapsed_ms": 305.452,
+        "tokens": 80,
+        "cost_usd": 1.6e-05,
+        "elapsed_ms": 125.0,
         "graphs": [
           "model-0"
         ],
@@ -1290,8 +1286,8 @@
         "correct": false,
         "models": 1,
         "tokens": 134,
-        "cost_usd": 1.34e-05,
-        "elapsed_ms": 293.223,
+        "cost_usd": 2.68e-05,
+        "elapsed_ms": 312.0,
         "graphs": [
           "model-0"
         ],
@@ -1300,13 +1296,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 28,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 100,
-        "cost_usd": 1e-05,
-        "elapsed_ms": 231.71,
+        "tokens": 69,
+        "cost_usd": 1.38e-05,
+        "elapsed_ms": 110.0,
         "graphs": [
           "model-0"
         ],
@@ -1315,13 +1311,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 29,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 102,
-        "cost_usd": 1.02e-05,
-        "elapsed_ms": 180.014,
+        "tokens": 71,
+        "cost_usd": 1.42e-05,
+        "elapsed_ms": 109.0,
         "graphs": [
           "model-0"
         ],
@@ -1330,13 +1326,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 30,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 104,
-        "cost_usd": 1.04e-05,
-        "elapsed_ms": 187.347,
+        "tokens": 73,
+        "cost_usd": 1.46e-05,
+        "elapsed_ms": 125.0,
         "graphs": [
           "model-0"
         ],
@@ -1345,13 +1341,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 31,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 112,
-        "cost_usd": 1.12e-05,
-        "elapsed_ms": 104.939,
+        "tokens": 81,
+        "cost_usd": 1.62e-05,
+        "elapsed_ms": 141.0,
         "graphs": [
           "model-0"
         ],
@@ -1360,13 +1356,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 32,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 125,
-        "cost_usd": 1.25e-05,
-        "elapsed_ms": 143.624,
+        "tokens": 94,
+        "cost_usd": 1.88e-05,
+        "elapsed_ms": 171.0,
         "graphs": [
           "model-0"
         ],
@@ -1375,13 +1371,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 33,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 120,
-        "cost_usd": 1.2e-05,
-        "elapsed_ms": 332.598,
+        "tokens": 89,
+        "cost_usd": 1.78e-05,
+        "elapsed_ms": 172.0,
         "graphs": [
           "model-0"
         ],
@@ -1390,13 +1386,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 34,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 107,
-        "cost_usd": 1.07e-05,
-        "elapsed_ms": 251.675,
+        "tokens": 76,
+        "cost_usd": 1.52e-05,
+        "elapsed_ms": 125.0,
         "graphs": [
           "model-0"
         ],
@@ -1410,8 +1406,8 @@
         "correct": false,
         "models": 1,
         "tokens": 129,
-        "cost_usd": 1.29e-05,
-        "elapsed_ms": 168.013,
+        "cost_usd": 2.58e-05,
+        "elapsed_ms": 219.0,
         "graphs": [
           "model-0"
         ],
@@ -1420,13 +1416,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 36,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 101,
-        "cost_usd": 1.01e-05,
-        "elapsed_ms": 262.625,
+        "tokens": 70,
+        "cost_usd": 1.4e-05,
+        "elapsed_ms": 125.0,
         "graphs": [
           "model-0"
         ],
@@ -1435,13 +1431,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 37,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 110,
-        "cost_usd": 1.1e-05,
-        "elapsed_ms": 270.331,
+        "tokens": 79,
+        "cost_usd": 1.58e-05,
+        "elapsed_ms": 156.0,
         "graphs": [
           "model-0"
         ],
@@ -1450,13 +1446,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 38,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 151,
-        "cost_usd": 1.51e-05,
-        "elapsed_ms": 204.174,
+        "tokens": 120,
+        "cost_usd": 2.4e-05,
+        "elapsed_ms": 219.0,
         "graphs": [
           "model-0"
         ],
@@ -1465,13 +1461,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 39,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 105,
-        "cost_usd": 1.05e-05,
-        "elapsed_ms": 266.365,
+        "tokens": 74,
+        "cost_usd": 1.48e-05,
+        "elapsed_ms": 109.0,
         "graphs": [
           "model-0"
         ],
@@ -1485,8 +1481,8 @@
         "correct": true,
         "models": 1,
         "tokens": 79,
-        "cost_usd": 7.9e-06,
-        "elapsed_ms": 163.393,
+        "cost_usd": 1.58e-05,
+        "elapsed_ms": 141.0,
         "graphs": [
           "model-0"
         ],
@@ -1500,8 +1496,8 @@
         "correct": true,
         "models": 1,
         "tokens": 81,
-        "cost_usd": 8.1e-06,
-        "elapsed_ms": 170.684,
+        "cost_usd": 1.62e-05,
+        "elapsed_ms": 141.0,
         "graphs": [
           "model-0"
         ],
@@ -1510,13 +1506,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 42,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 185,
-        "cost_usd": 1.85e-05,
-        "elapsed_ms": 1046.786,
+        "tokens": 106,
+        "cost_usd": 2.12e-05,
+        "elapsed_ms": 234.0,
         "graphs": [
           "model-0"
         ],
@@ -1525,13 +1521,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 43,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 122,
-        "cost_usd": 1.22e-05,
-        "elapsed_ms": 284.408,
+        "tokens": 91,
+        "cost_usd": 1.82e-05,
+        "elapsed_ms": 172.0,
         "graphs": [
           "model-0"
         ],
@@ -1545,8 +1541,8 @@
         "correct": false,
         "models": 1,
         "tokens": 92,
-        "cost_usd": 9.2e-06,
-        "elapsed_ms": 110.625,
+        "cost_usd": 1.84e-05,
+        "elapsed_ms": 141.0,
         "graphs": [
           "model-0"
         ],
@@ -1560,8 +1556,8 @@
         "correct": false,
         "models": 1,
         "tokens": 86,
-        "cost_usd": 8.6e-06,
-        "elapsed_ms": 119.082,
+        "cost_usd": 1.72e-05,
+        "elapsed_ms": 140.0,
         "graphs": [
           "model-0"
         ],
@@ -1575,8 +1571,8 @@
         "correct": false,
         "models": 1,
         "tokens": 86,
-        "cost_usd": 8.6e-06,
-        "elapsed_ms": 138.24,
+        "cost_usd": 1.72e-05,
+        "elapsed_ms": 156.0,
         "graphs": [
           "model-0"
         ],
@@ -1590,8 +1586,8 @@
         "correct": true,
         "models": 1,
         "tokens": 88,
-        "cost_usd": 8.8e-06,
-        "elapsed_ms": 119.437,
+        "cost_usd": 1.76e-05,
+        "elapsed_ms": 141.0,
         "graphs": [
           "model-0"
         ],
@@ -1600,13 +1596,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 48,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 124,
-        "cost_usd": 1.24e-05,
-        "elapsed_ms": 320.258,
+        "tokens": 93,
+        "cost_usd": 1.86e-05,
+        "elapsed_ms": 219.0,
         "graphs": [
           "model-0"
         ],
@@ -1615,13 +1611,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 49,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 111,
-        "cost_usd": 1.11e-05,
-        "elapsed_ms": 267.212,
+        "tokens": 82,
+        "cost_usd": 1.64e-05,
+        "elapsed_ms": 140.0,
         "graphs": [
           "model-0"
         ],
@@ -1636,9 +1632,9 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 184,
-        "cost_usd": 0.00046,
-        "elapsed_ms": 5322.524,
+        "tokens": 149,
+        "cost_usd": 0.0003427,
+        "elapsed_ms": 2360.0,
         "graphs": [
           "model-2"
         ],
@@ -1649,11 +1645,11 @@
         "index": 1,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 77,
-        "cost_usd": 0.0001925,
-        "elapsed_ms": 1911.35,
+        "tokens": 106,
+        "cost_usd": 0.0002438,
+        "elapsed_ms": 1328.0,
         "graphs": [
           "model-2"
         ],
@@ -1666,9 +1662,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 94,
-        "cost_usd": 0.000235,
-        "elapsed_ms": 3571.581,
+        "tokens": 300,
+        "cost_usd": 0.00069,
+        "elapsed_ms": 9734.0,
         "graphs": [
           "model-2"
         ],
@@ -1681,9 +1677,9 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 87,
-        "cost_usd": 0.0002175,
-        "elapsed_ms": 2025.787,
+        "tokens": 123,
+        "cost_usd": 0.0002829,
+        "elapsed_ms": 1797.0,
         "graphs": [
           "model-2"
         ],
@@ -1696,9 +1692,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 231,
-        "cost_usd": 0.0005775,
-        "elapsed_ms": 10307.739,
+        "tokens": 454,
+        "cost_usd": 0.0010442,
+        "elapsed_ms": 15281.0,
         "graphs": [
           "model-2"
         ],
@@ -1711,9 +1707,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 89,
-        "cost_usd": 0.0002225,
-        "elapsed_ms": 1050.258,
+        "tokens": 160,
+        "cost_usd": 0.000368,
+        "elapsed_ms": 2672.0,
         "graphs": [
           "model-2"
         ],
@@ -1724,11 +1720,11 @@
         "index": 6,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 125,
-        "cost_usd": 0.0003125,
-        "elapsed_ms": 3429.257,
+        "tokens": 312,
+        "cost_usd": 0.0007176,
+        "elapsed_ms": 11000.0,
         "graphs": [
           "model-2"
         ],
@@ -1741,9 +1737,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 103,
-        "cost_usd": 0.0002575,
-        "elapsed_ms": 1012.278,
+        "tokens": 104,
+        "cost_usd": 0.0002392,
+        "elapsed_ms": 860.0,
         "graphs": [
           "model-2"
         ],
@@ -1756,9 +1752,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 200,
-        "cost_usd": 0.0005,
-        "elapsed_ms": 4801.209,
+        "tokens": 237,
+        "cost_usd": 0.0005451,
+        "elapsed_ms": 4656.0,
         "graphs": [
           "model-2"
         ],
@@ -1771,9 +1767,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 92,
-        "cost_usd": 0.00023,
-        "elapsed_ms": 811.998,
+        "tokens": 182,
+        "cost_usd": 0.0004186,
+        "elapsed_ms": 3562.0,
         "graphs": [
           "model-2"
         ],
@@ -1784,11 +1780,11 @@
         "index": 10,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 92,
-        "cost_usd": 0.00023,
-        "elapsed_ms": 799.005,
+        "tokens": 166,
+        "cost_usd": 0.0003818,
+        "elapsed_ms": 2782.0,
         "graphs": [
           "model-2"
         ],
@@ -1799,11 +1795,11 @@
         "index": 11,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 99,
-        "cost_usd": 0.0002475,
-        "elapsed_ms": 1300.92,
+        "tokens": 225,
+        "cost_usd": 0.0005175,
+        "elapsed_ms": 5562.0,
         "graphs": [
           "model-2"
         ],
@@ -1816,9 +1812,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 104,
-        "cost_usd": 0.00026,
-        "elapsed_ms": 1114.217,
+        "tokens": 442,
+        "cost_usd": 0.0010166,
+        "elapsed_ms": 16625.0,
         "graphs": [
           "model-2"
         ],
@@ -1831,9 +1827,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 92,
-        "cost_usd": 0.00023,
-        "elapsed_ms": 918.763,
+        "tokens": 498,
+        "cost_usd": 0.0011454,
+        "elapsed_ms": 19500.0,
         "graphs": [
           "model-2"
         ],
@@ -1844,11 +1840,11 @@
         "index": 14,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 86,
-        "cost_usd": 0.000215,
-        "elapsed_ms": 671.297,
+        "tokens": 304,
+        "cost_usd": 0.0006992,
+        "elapsed_ms": 10125.0,
         "graphs": [
           "model-2"
         ],
@@ -1861,9 +1857,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 129,
-        "cost_usd": 0.0003225,
-        "elapsed_ms": 1166.629,
+        "tokens": 535,
+        "cost_usd": 0.0012305,
+        "elapsed_ms": 19844.0,
         "graphs": [
           "model-2"
         ],
@@ -1876,9 +1872,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 86,
-        "cost_usd": 0.000215,
-        "elapsed_ms": 7973.696,
+        "tokens": 153,
+        "cost_usd": 0.0003519,
+        "elapsed_ms": 2422.0,
         "graphs": [
           "model-2"
         ],
@@ -1891,9 +1887,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 94,
-        "cost_usd": 0.000235,
-        "elapsed_ms": 910.149,
+        "tokens": 119,
+        "cost_usd": 0.0002737,
+        "elapsed_ms": 2109.0,
         "graphs": [
           "model-2"
         ],
@@ -1904,11 +1900,11 @@
         "index": 18,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 60,
-        "cost_usd": 0.00015,
-        "elapsed_ms": 1136.871,
+        "tokens": 379,
+        "cost_usd": 0.0008717,
+        "elapsed_ms": 15094.0,
         "graphs": [
           "model-2"
         ],
@@ -1921,9 +1917,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 97,
-        "cost_usd": 0.0002425,
-        "elapsed_ms": 641.033,
+        "tokens": 233,
+        "cost_usd": 0.0005359,
+        "elapsed_ms": 6062.0,
         "graphs": [
           "model-2"
         ],
@@ -1936,9 +1932,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 96,
-        "cost_usd": 0.00024,
-        "elapsed_ms": 901.304,
+        "tokens": 281,
+        "cost_usd": 0.0006463,
+        "elapsed_ms": 8360.0,
         "graphs": [
           "model-2"
         ],
@@ -1951,9 +1947,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 77,
-        "cost_usd": 0.0001925,
-        "elapsed_ms": 4171.502,
+        "tokens": 269,
+        "cost_usd": 0.0006187,
+        "elapsed_ms": 8609.0,
         "graphs": [
           "model-2"
         ],
@@ -1964,11 +1960,11 @@
         "index": 22,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 105,
-        "cost_usd": 0.0002625,
-        "elapsed_ms": 1635.531,
+        "tokens": 194,
+        "cost_usd": 0.0004462,
+        "elapsed_ms": 4547.0,
         "graphs": [
           "model-2"
         ],
@@ -1979,11 +1975,11 @@
         "index": 23,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 70,
-        "cost_usd": 0.000175,
-        "elapsed_ms": 915.07,
+        "tokens": 131,
+        "cost_usd": 0.0003013,
+        "elapsed_ms": 2016.0,
         "graphs": [
           "model-2"
         ],
@@ -1994,11 +1990,11 @@
         "index": 24,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 76,
-        "cost_usd": 0.00019,
-        "elapsed_ms": 933.034,
+        "tokens": 185,
+        "cost_usd": 0.0004255,
+        "elapsed_ms": 4703.0,
         "graphs": [
           "model-2"
         ],
@@ -2011,9 +2007,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 144,
-        "cost_usd": 0.00036,
-        "elapsed_ms": 3816.893,
+        "tokens": 268,
+        "cost_usd": 0.0006164,
+        "elapsed_ms": 7640.0,
         "graphs": [
           "model-2"
         ],
@@ -2024,11 +2020,11 @@
         "index": 26,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 102,
-        "cost_usd": 0.000255,
-        "elapsed_ms": 1855.086,
+        "tokens": 199,
+        "cost_usd": 0.0004577,
+        "elapsed_ms": 4016.0,
         "graphs": [
           "model-2"
         ],
@@ -2039,11 +2035,11 @@
         "index": 27,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 93,
-        "cost_usd": 0.0002325,
-        "elapsed_ms": 7324.972,
+        "tokens": 427,
+        "cost_usd": 0.0009821,
+        "elapsed_ms": 15859.0,
         "graphs": [
           "model-2"
         ],
@@ -2056,9 +2052,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 83,
-        "cost_usd": 0.0002075,
-        "elapsed_ms": 2256.97,
+        "tokens": 126,
+        "cost_usd": 0.0002898,
+        "elapsed_ms": 1344.0,
         "graphs": [
           "model-2"
         ],
@@ -2069,11 +2065,11 @@
         "index": 29,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 113,
-        "cost_usd": 0.0002825,
-        "elapsed_ms": 1844.794,
+        "tokens": 278,
+        "cost_usd": 0.0006394,
+        "elapsed_ms": 7953.0,
         "graphs": [
           "model-2"
         ],
@@ -2086,9 +2082,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 91,
-        "cost_usd": 0.0002275,
-        "elapsed_ms": 1781.535,
+        "tokens": 305,
+        "cost_usd": 0.0007015,
+        "elapsed_ms": 10657.0,
         "graphs": [
           "model-2"
         ],
@@ -2099,11 +2095,11 @@
         "index": 31,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 220,
-        "cost_usd": 0.00055,
-        "elapsed_ms": 9469.561,
+        "tokens": 344,
+        "cost_usd": 0.0007912,
+        "elapsed_ms": 11703.0,
         "graphs": [
           "model-2"
         ],
@@ -2116,9 +2112,9 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 103,
-        "cost_usd": 0.0002575,
-        "elapsed_ms": 2418.836,
+        "tokens": 128,
+        "cost_usd": 0.0002944,
+        "elapsed_ms": 1750.0,
         "graphs": [
           "model-2"
         ],
@@ -2129,11 +2125,11 @@
         "index": 33,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 74,
-        "cost_usd": 0.000185,
-        "elapsed_ms": 1857.917,
+        "tokens": 291,
+        "cost_usd": 0.0006693,
+        "elapsed_ms": 10265.0,
         "graphs": [
           "model-2"
         ],
@@ -2144,11 +2140,11 @@
         "index": 34,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 110,
-        "cost_usd": 0.000275,
-        "elapsed_ms": 2780.247,
+        "tokens": 350,
+        "cost_usd": 0.000805,
+        "elapsed_ms": 12594.0,
         "graphs": [
           "model-2"
         ],
@@ -2159,11 +2155,11 @@
         "index": 35,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 129,
-        "cost_usd": 0.0003225,
-        "elapsed_ms": 3220.22,
+        "tokens": 199,
+        "cost_usd": 0.0004577,
+        "elapsed_ms": 4813.0,
         "graphs": [
           "model-2"
         ],
@@ -2176,9 +2172,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 79,
-        "cost_usd": 0.0001975,
-        "elapsed_ms": 1333.835,
+        "tokens": 237,
+        "cost_usd": 0.0005451,
+        "elapsed_ms": 7062.0,
         "graphs": [
           "model-2"
         ],
@@ -2191,9 +2187,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 102,
-        "cost_usd": 0.000255,
-        "elapsed_ms": 1833.845,
+        "tokens": 320,
+        "cost_usd": 0.000736,
+        "elapsed_ms": 10219.0,
         "graphs": [
           "model-2"
         ],
@@ -2206,9 +2202,9 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 165,
-        "cost_usd": 0.0004125,
-        "elapsed_ms": 6360.457,
+        "tokens": 277,
+        "cost_usd": 0.0006371,
+        "elapsed_ms": 9000.0,
         "graphs": [
           "model-2"
         ],
@@ -2221,9 +2217,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 107,
-        "cost_usd": 0.0002675,
-        "elapsed_ms": 1455.879,
+        "tokens": 514,
+        "cost_usd": 0.0011822,
+        "elapsed_ms": 20140.0,
         "graphs": [
           "model-2"
         ],
@@ -2234,11 +2230,11 @@
         "index": 40,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 87,
-        "cost_usd": 0.0002175,
-        "elapsed_ms": 1678.177,
+        "tokens": 242,
+        "cost_usd": 0.0005566,
+        "elapsed_ms": 7125.0,
         "graphs": [
           "model-2"
         ],
@@ -2251,9 +2247,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 162,
-        "cost_usd": 0.000405,
-        "elapsed_ms": 6140.848,
+        "tokens": 206,
+        "cost_usd": 0.0004738,
+        "elapsed_ms": 1813.0,
         "graphs": [
           "model-2"
         ],
@@ -2264,11 +2260,11 @@
         "index": 42,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 115,
-        "cost_usd": 0.0002875,
-        "elapsed_ms": 1044.526,
+        "tokens": 334,
+        "cost_usd": 0.0007682,
+        "elapsed_ms": 10203.0,
         "graphs": [
           "model-2"
         ],
@@ -2281,9 +2277,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 94,
-        "cost_usd": 0.000235,
-        "elapsed_ms": 972.754,
+        "tokens": 221,
+        "cost_usd": 0.0005083,
+        "elapsed_ms": 5500.0,
         "graphs": [
           "model-2"
         ],
@@ -2296,9 +2292,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 112,
-        "cost_usd": 0.00028,
-        "elapsed_ms": 2709.292,
+        "tokens": 347,
+        "cost_usd": 0.0007981,
+        "elapsed_ms": 11094.0,
         "graphs": [
           "model-2"
         ],
@@ -2311,9 +2307,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 210,
-        "cost_usd": 0.000525,
-        "elapsed_ms": 7337.493,
+        "tokens": 205,
+        "cost_usd": 0.0004715,
+        "elapsed_ms": 3344.0,
         "graphs": [
           "model-2"
         ],
@@ -2326,9 +2322,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 129,
-        "cost_usd": 0.0003225,
-        "elapsed_ms": 714.573,
+        "tokens": 366,
+        "cost_usd": 0.0008418,
+        "elapsed_ms": 11250.0,
         "graphs": [
           "model-2"
         ],
@@ -2339,11 +2335,11 @@
         "index": 47,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 83,
-        "cost_usd": 0.0002075,
-        "elapsed_ms": 922.511,
+        "tokens": 355,
+        "cost_usd": 0.0008165,
+        "elapsed_ms": 12640.0,
         "graphs": [
           "model-2"
         ],
@@ -2354,11 +2350,11 @@
         "index": 48,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 68,
-        "cost_usd": 0.00017,
-        "elapsed_ms": 804.911,
+        "tokens": 232,
+        "cost_usd": 0.0005336,
+        "elapsed_ms": 6969.0,
         "graphs": [
           "model-2"
         ],
@@ -2369,11 +2365,11 @@
         "index": 49,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 107,
-        "cost_usd": 0.0002675,
-        "elapsed_ms": 2641.725,
+        "tokens": 155,
+        "cost_usd": 0.0003565,
+        "elapsed_ms": 2984.0,
         "graphs": [
           "model-2"
         ],
@@ -2382,13 +2378,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 0,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 110,
-        "cost_usd": 0.000275,
-        "elapsed_ms": 1437.071,
+        "tokens": 76,
+        "cost_usd": 0.0001748,
+        "elapsed_ms": 594.0,
         "graphs": [
           "model-2"
         ],
@@ -2401,9 +2397,9 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 82,
-        "cost_usd": 0.000205,
-        "elapsed_ms": 563.284,
+        "tokens": 80,
+        "cost_usd": 0.000184,
+        "elapsed_ms": 453.0,
         "graphs": [
           "model-2"
         ],
@@ -2412,13 +2408,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 2,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 102,
-        "cost_usd": 0.000255,
-        "elapsed_ms": 1069.106,
+        "tokens": 69,
+        "cost_usd": 0.0001587,
+        "elapsed_ms": 422.0,
         "graphs": [
           "model-2"
         ],
@@ -2427,13 +2423,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 3,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 112,
-        "cost_usd": 0.00028,
-        "elapsed_ms": 903.199,
+        "tokens": 80,
+        "cost_usd": 0.000184,
+        "elapsed_ms": 484.0,
         "graphs": [
           "model-2"
         ],
@@ -2446,9 +2442,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 108,
-        "cost_usd": 0.00027,
-        "elapsed_ms": 837.921,
+        "tokens": 106,
+        "cost_usd": 0.0002438,
+        "elapsed_ms": 594.0,
         "graphs": [
           "model-2"
         ],
@@ -2462,8 +2458,8 @@
         "correct": true,
         "models": 1,
         "tokens": 73,
-        "cost_usd": 0.0001825,
-        "elapsed_ms": 859.852,
+        "cost_usd": 0.0001679,
+        "elapsed_ms": 594.0,
         "graphs": [
           "model-2"
         ],
@@ -2472,13 +2468,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 6,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 104,
-        "cost_usd": 0.00026,
-        "elapsed_ms": 1141.354,
+        "tokens": 73,
+        "cost_usd": 0.0001679,
+        "elapsed_ms": 500.0,
         "graphs": [
           "model-2"
         ],
@@ -2487,13 +2483,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 7,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 108,
-        "cost_usd": 0.00027,
-        "elapsed_ms": 979.539,
+        "tokens": 77,
+        "cost_usd": 0.0001771,
+        "elapsed_ms": 484.0,
         "graphs": [
           "model-2"
         ],
@@ -2502,13 +2498,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 8,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 106,
-        "cost_usd": 0.000265,
-        "elapsed_ms": 1125.435,
+        "tokens": 76,
+        "cost_usd": 0.0001748,
+        "elapsed_ms": 453.0,
         "graphs": [
           "model-2"
         ],
@@ -2517,13 +2513,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 9,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 111,
-        "cost_usd": 0.0002775,
-        "elapsed_ms": 1059.006,
+        "tokens": 81,
+        "cost_usd": 0.0001863,
+        "elapsed_ms": 516.0,
         "graphs": [
           "model-2"
         ],
@@ -2532,13 +2528,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 10,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 124,
-        "cost_usd": 0.00031,
-        "elapsed_ms": 967.066,
+        "tokens": 91,
+        "cost_usd": 0.0002093,
+        "elapsed_ms": 563.0,
         "graphs": [
           "model-2"
         ],
@@ -2547,13 +2543,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 11,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 121,
-        "cost_usd": 0.0003025,
-        "elapsed_ms": 578.914,
+        "tokens": 90,
+        "cost_usd": 0.000207,
+        "elapsed_ms": 484.0,
         "graphs": [
           "model-2"
         ],
@@ -2562,13 +2558,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 12,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 97,
-        "cost_usd": 0.0002425,
-        "elapsed_ms": 1171.231,
+        "tokens": 66,
+        "cost_usd": 0.0001518,
+        "elapsed_ms": 328.0,
         "graphs": [
           "model-2"
         ],
@@ -2581,9 +2577,9 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 81,
-        "cost_usd": 0.0002025,
-        "elapsed_ms": 925.507,
+        "tokens": 71,
+        "cost_usd": 0.0001633,
+        "elapsed_ms": 453.0,
         "graphs": [
           "model-2"
         ],
@@ -2596,9 +2592,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 90,
-        "cost_usd": 0.000225,
-        "elapsed_ms": 629.849,
+        "tokens": 86,
+        "cost_usd": 0.0001978,
+        "elapsed_ms": 594.0,
         "graphs": [
           "model-2"
         ],
@@ -2607,13 +2603,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 15,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 92,
-        "cost_usd": 0.00023,
-        "elapsed_ms": 826.462,
+        "tokens": 62,
+        "cost_usd": 0.0001426,
+        "elapsed_ms": 375.0,
         "graphs": [
           "model-2"
         ],
@@ -2622,13 +2618,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 16,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 136,
-        "cost_usd": 0.00034,
-        "elapsed_ms": 937.047,
+        "tokens": 102,
+        "cost_usd": 0.0002346,
+        "elapsed_ms": 578.0,
         "graphs": [
           "model-2"
         ],
@@ -2641,9 +2637,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 93,
-        "cost_usd": 0.0002325,
-        "elapsed_ms": 1532.534,
+        "tokens": 87,
+        "cost_usd": 0.0002001,
+        "elapsed_ms": 484.0,
         "graphs": [
           "model-2"
         ],
@@ -2652,13 +2648,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 18,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 104,
-        "cost_usd": 0.00026,
-        "elapsed_ms": 649.524,
+        "tokens": 76,
+        "cost_usd": 0.0001748,
+        "elapsed_ms": 610.0,
         "graphs": [
           "model-2"
         ],
@@ -2671,9 +2667,9 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 82,
-        "cost_usd": 0.000205,
-        "elapsed_ms": 1170.807,
+        "tokens": 74,
+        "cost_usd": 0.0001702,
+        "elapsed_ms": 437.0,
         "graphs": [
           "model-2"
         ],
@@ -2682,13 +2678,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 20,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 112,
-        "cost_usd": 0.00028,
-        "elapsed_ms": 855.499,
+        "tokens": 82,
+        "cost_usd": 0.0001886,
+        "elapsed_ms": 719.0,
         "graphs": [
           "model-2"
         ],
@@ -2697,13 +2693,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 21,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 139,
-        "cost_usd": 0.0003475,
-        "elapsed_ms": 662.847,
+        "tokens": 105,
+        "cost_usd": 0.0002415,
+        "elapsed_ms": 563.0,
         "graphs": [
           "model-2"
         ],
@@ -2712,13 +2708,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 22,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 102,
-        "cost_usd": 0.000255,
-        "elapsed_ms": 2238.434,
+        "tokens": 72,
+        "cost_usd": 0.0001656,
+        "elapsed_ms": 468.0,
         "graphs": [
           "model-2"
         ],
@@ -2727,13 +2723,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 23,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 123,
-        "cost_usd": 0.0003075,
-        "elapsed_ms": 893.513,
+        "tokens": 91,
+        "cost_usd": 0.0002093,
+        "elapsed_ms": 485.0,
         "graphs": [
           "model-2"
         ],
@@ -2746,9 +2742,9 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 77,
-        "cost_usd": 0.0001925,
-        "elapsed_ms": 1003.127,
+        "tokens": 70,
+        "cost_usd": 0.000161,
+        "elapsed_ms": 437.0,
         "graphs": [
           "model-2"
         ],
@@ -2757,13 +2753,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 25,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 94,
-        "cost_usd": 0.000235,
-        "elapsed_ms": 875.538,
+        "tokens": 64,
+        "cost_usd": 0.0001472,
+        "elapsed_ms": 438.0,
         "graphs": [
           "model-2"
         ],
@@ -2772,13 +2768,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 26,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 109,
-        "cost_usd": 0.0002725,
-        "elapsed_ms": 665.148,
+        "tokens": 76,
+        "cost_usd": 0.0001748,
+        "elapsed_ms": 468.0,
         "graphs": [
           "model-2"
         ],
@@ -2791,9 +2787,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 109,
-        "cost_usd": 0.0002725,
-        "elapsed_ms": 731.585,
+        "tokens": 105,
+        "cost_usd": 0.0002415,
+        "elapsed_ms": 657.0,
         "graphs": [
           "model-2"
         ],
@@ -2802,13 +2798,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 28,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 98,
-        "cost_usd": 0.000245,
-        "elapsed_ms": 1143.317,
+        "tokens": 68,
+        "cost_usd": 0.0001564,
+        "elapsed_ms": 437.0,
         "graphs": [
           "model-2"
         ],
@@ -2817,13 +2813,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 29,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 100,
-        "cost_usd": 0.00025,
-        "elapsed_ms": 717.005,
+        "tokens": 70,
+        "cost_usd": 0.000161,
+        "elapsed_ms": 438.0,
         "graphs": [
           "model-2"
         ],
@@ -2832,13 +2828,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 30,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 102,
-        "cost_usd": 0.000255,
-        "elapsed_ms": 768.268,
+        "tokens": 73,
+        "cost_usd": 0.0001679,
+        "elapsed_ms": 531.0,
         "graphs": [
           "model-2"
         ],
@@ -2847,13 +2843,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 31,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 108,
-        "cost_usd": 0.00027,
-        "elapsed_ms": 1190.564,
+        "tokens": 72,
+        "cost_usd": 0.0001656,
+        "elapsed_ms": 422.0,
         "graphs": [
           "model-2"
         ],
@@ -2862,13 +2858,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 32,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 116,
-        "cost_usd": 0.00029,
-        "elapsed_ms": 651.859,
+        "tokens": 82,
+        "cost_usd": 0.0001886,
+        "elapsed_ms": 484.0,
         "graphs": [
           "model-2"
         ],
@@ -2877,13 +2873,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 33,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
-        "correct": true,
+        "correct": false,
         "models": 1,
-        "tokens": 113,
-        "cost_usd": 0.0002825,
-        "elapsed_ms": 644.018,
+        "tokens": 85,
+        "cost_usd": 0.0001955,
+        "elapsed_ms": 469.0,
         "graphs": [
           "model-2"
         ],
@@ -2892,13 +2888,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 34,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
-        "correct": true,
+        "correct": false,
         "models": 1,
-        "tokens": 105,
-        "cost_usd": 0.0002625,
-        "elapsed_ms": 992.133,
+        "tokens": 76,
+        "cost_usd": 0.0001748,
+        "elapsed_ms": 484.0,
         "graphs": [
           "model-2"
         ],
@@ -2909,11 +2905,11 @@
         "index": 35,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 118,
-        "cost_usd": 0.000295,
-        "elapsed_ms": 583.72,
+        "tokens": 119,
+        "cost_usd": 0.0002737,
+        "elapsed_ms": 688.0,
         "graphs": [
           "model-2"
         ],
@@ -2922,13 +2918,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 36,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 98,
-        "cost_usd": 0.000245,
-        "elapsed_ms": 799.794,
+        "tokens": 68,
+        "cost_usd": 0.0001564,
+        "elapsed_ms": 500.0,
         "graphs": [
           "model-2"
         ],
@@ -2937,13 +2933,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 37,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 105,
-        "cost_usd": 0.0002625,
-        "elapsed_ms": 1058.471,
+        "tokens": 72,
+        "cost_usd": 0.0001656,
+        "elapsed_ms": 469.0,
         "graphs": [
           "model-2"
         ],
@@ -2952,13 +2948,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 38,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 144,
-        "cost_usd": 0.00036,
-        "elapsed_ms": 998.324,
+        "tokens": 112,
+        "cost_usd": 0.0002576,
+        "elapsed_ms": 640.0,
         "graphs": [
           "model-2"
         ],
@@ -2967,13 +2963,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 39,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 103,
-        "cost_usd": 0.0002575,
-        "elapsed_ms": 1112.28,
+        "tokens": 71,
+        "cost_usd": 0.0001633,
+        "elapsed_ms": 360.0,
         "graphs": [
           "model-2"
         ],
@@ -2986,9 +2982,9 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 77,
-        "cost_usd": 0.0001925,
-        "elapsed_ms": 1086.658,
+        "tokens": 72,
+        "cost_usd": 0.0001656,
+        "elapsed_ms": 421.0,
         "graphs": [
           "model-2"
         ],
@@ -2999,11 +2995,11 @@
         "index": 41,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 80,
-        "cost_usd": 0.0002,
-        "elapsed_ms": 1153.031,
+        "tokens": 76,
+        "cost_usd": 0.0001748,
+        "elapsed_ms": 469.0,
         "graphs": [
           "model-2"
         ],
@@ -3012,13 +3008,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 42,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 122,
-        "cost_usd": 0.000305,
-        "elapsed_ms": 953.748,
+        "tokens": 90,
+        "cost_usd": 0.000207,
+        "elapsed_ms": 625.0,
         "graphs": [
           "model-2"
         ],
@@ -3027,13 +3023,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 43,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 114,
-        "cost_usd": 0.000285,
-        "elapsed_ms": 1318.715,
+        "tokens": 75,
+        "cost_usd": 0.0001725,
+        "elapsed_ms": 438.0,
         "graphs": [
           "model-2"
         ],
@@ -3044,11 +3040,11 @@
         "index": 44,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 89,
-        "cost_usd": 0.0002225,
-        "elapsed_ms": 686.896,
+        "tokens": 91,
+        "cost_usd": 0.0002093,
+        "elapsed_ms": 562.0,
         "graphs": [
           "model-2"
         ],
@@ -3061,9 +3057,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 83,
-        "cost_usd": 0.0002075,
-        "elapsed_ms": 1005.605,
+        "tokens": 77,
+        "cost_usd": 0.0001771,
+        "elapsed_ms": 438.0,
         "graphs": [
           "model-2"
         ],
@@ -3074,11 +3070,11 @@
         "index": 46,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 82,
-        "cost_usd": 0.000205,
-        "elapsed_ms": 5591.733,
+        "tokens": 78,
+        "cost_usd": 0.0001794,
+        "elapsed_ms": 500.0,
         "graphs": [
           "model-2"
         ],
@@ -3091,9 +3087,9 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 88,
-        "cost_usd": 0.00022,
-        "elapsed_ms": 1161.736,
+        "tokens": 80,
+        "cost_usd": 0.000184,
+        "elapsed_ms": 500.0,
         "graphs": [
           "model-2"
         ],
@@ -3102,13 +3098,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 48,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 113,
-        "cost_usd": 0.0002825,
-        "elapsed_ms": 954.885,
+        "tokens": 78,
+        "cost_usd": 0.0001794,
+        "elapsed_ms": 437.0,
         "graphs": [
           "model-2"
         ],
@@ -3117,13 +3113,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 49,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 109,
-        "cost_usd": 0.0002725,
-        "elapsed_ms": 1604.74,
+        "tokens": 83,
+        "cost_usd": 0.0001909,
+        "elapsed_ms": 641.0,
         "graphs": [
           "model-2"
         ],
@@ -3138,9 +3134,9 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 184,
-        "cost_usd": 0.00046,
-        "elapsed_ms": 10844.299,
+        "tokens": 149,
+        "cost_usd": 0.0003427,
+        "elapsed_ms": 1984.0,
         "graphs": [
           "model-2"
         ],
@@ -3151,11 +3147,11 @@
         "index": 1,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 77,
-        "cost_usd": 0.0001925,
-        "elapsed_ms": 2347.323,
+        "tokens": 106,
+        "cost_usd": 0.0002438,
+        "elapsed_ms": 1438.0,
         "graphs": [
           "model-2"
         ],
@@ -3168,9 +3164,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 94,
-        "cost_usd": 0.000235,
-        "elapsed_ms": 3322.773,
+        "tokens": 300,
+        "cost_usd": 0.00069,
+        "elapsed_ms": 9437.0,
         "graphs": [
           "model-2"
         ],
@@ -3183,9 +3179,9 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 87,
-        "cost_usd": 0.0002175,
-        "elapsed_ms": 1677.663,
+        "tokens": 123,
+        "cost_usd": 0.0002829,
+        "elapsed_ms": 1781.0,
         "graphs": [
           "model-2"
         ],
@@ -3198,9 +3194,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 231,
-        "cost_usd": 0.0005775,
-        "elapsed_ms": 9448.511,
+        "tokens": 454,
+        "cost_usd": 0.0010442,
+        "elapsed_ms": 14954.0,
         "graphs": [
           "model-2"
         ],
@@ -3213,9 +3209,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 89,
-        "cost_usd": 0.0002225,
-        "elapsed_ms": 796.02,
+        "tokens": 160,
+        "cost_usd": 0.000368,
+        "elapsed_ms": 2593.0,
         "graphs": [
           "model-2"
         ],
@@ -3226,11 +3222,11 @@
         "index": 6,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 125,
-        "cost_usd": 0.0003125,
-        "elapsed_ms": 3149.66,
+        "tokens": 312,
+        "cost_usd": 0.0007176,
+        "elapsed_ms": 10672.0,
         "graphs": [
           "model-2"
         ],
@@ -3243,9 +3239,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 103,
-        "cost_usd": 0.0002575,
-        "elapsed_ms": 515.44,
+        "tokens": 104,
+        "cost_usd": 0.0002392,
+        "elapsed_ms": 828.0,
         "graphs": [
           "model-2"
         ],
@@ -3258,9 +3254,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 200,
-        "cost_usd": 0.0005,
-        "elapsed_ms": 4757.422,
+        "tokens": 237,
+        "cost_usd": 0.0005451,
+        "elapsed_ms": 4672.0,
         "graphs": [
           "model-2"
         ],
@@ -3273,9 +3269,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 92,
-        "cost_usd": 0.00023,
-        "elapsed_ms": 613.038,
+        "tokens": 182,
+        "cost_usd": 0.0004186,
+        "elapsed_ms": 3531.0,
         "graphs": [
           "model-2"
         ],
@@ -3286,11 +3282,11 @@
         "index": 10,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 92,
-        "cost_usd": 0.00023,
-        "elapsed_ms": 496.678,
+        "tokens": 166,
+        "cost_usd": 0.0003818,
+        "elapsed_ms": 2813.0,
         "graphs": [
           "model-2"
         ],
@@ -3301,11 +3297,11 @@
         "index": 11,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 99,
-        "cost_usd": 0.0002475,
-        "elapsed_ms": 858.825,
+        "tokens": 225,
+        "cost_usd": 0.0005175,
+        "elapsed_ms": 5422.0,
         "graphs": [
           "model-2"
         ],
@@ -3318,9 +3314,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 104,
-        "cost_usd": 0.00026,
-        "elapsed_ms": 824.741,
+        "tokens": 442,
+        "cost_usd": 0.0010166,
+        "elapsed_ms": 16265.0,
         "graphs": [
           "model-2"
         ],
@@ -3333,9 +3329,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 92,
-        "cost_usd": 0.00023,
-        "elapsed_ms": 573.736,
+        "tokens": 498,
+        "cost_usd": 0.0011454,
+        "elapsed_ms": 19422.0,
         "graphs": [
           "model-2"
         ],
@@ -3346,11 +3342,11 @@
         "index": 14,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 86,
-        "cost_usd": 0.000215,
-        "elapsed_ms": 399.861,
+        "tokens": 304,
+        "cost_usd": 0.0006992,
+        "elapsed_ms": 9891.0,
         "graphs": [
           "model-2"
         ],
@@ -3363,9 +3359,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 129,
-        "cost_usd": 0.0003225,
-        "elapsed_ms": 574.387,
+        "tokens": 535,
+        "cost_usd": 0.0012305,
+        "elapsed_ms": 19875.0,
         "graphs": [
           "model-2"
         ],
@@ -3378,9 +3374,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 86,
-        "cost_usd": 0.000215,
-        "elapsed_ms": 504.538,
+        "tokens": 153,
+        "cost_usd": 0.0003519,
+        "elapsed_ms": 2484.0,
         "graphs": [
           "model-2"
         ],
@@ -3393,9 +3389,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 94,
-        "cost_usd": 0.000235,
-        "elapsed_ms": 771.459,
+        "tokens": 119,
+        "cost_usd": 0.0002737,
+        "elapsed_ms": 2078.0,
         "graphs": [
           "model-2"
         ],
@@ -3406,11 +3402,11 @@
         "index": 18,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 60,
-        "cost_usd": 0.00015,
-        "elapsed_ms": 1141.641,
+        "tokens": 379,
+        "cost_usd": 0.0008717,
+        "elapsed_ms": 14860.0,
         "graphs": [
           "model-2"
         ],
@@ -3423,9 +3419,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 97,
-        "cost_usd": 0.0002425,
-        "elapsed_ms": 803.523,
+        "tokens": 233,
+        "cost_usd": 0.0005359,
+        "elapsed_ms": 5890.0,
         "graphs": [
           "model-2"
         ],
@@ -3438,9 +3434,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 96,
-        "cost_usd": 0.00024,
-        "elapsed_ms": 1004.23,
+        "tokens": 281,
+        "cost_usd": 0.0006463,
+        "elapsed_ms": 8235.0,
         "graphs": [
           "model-2"
         ],
@@ -3453,9 +3449,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 77,
-        "cost_usd": 0.0001925,
-        "elapsed_ms": 3017.912,
+        "tokens": 269,
+        "cost_usd": 0.0006187,
+        "elapsed_ms": 8359.0,
         "graphs": [
           "model-2"
         ],
@@ -3466,11 +3462,11 @@
         "index": 22,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 105,
-        "cost_usd": 0.0002625,
-        "elapsed_ms": 1405.867,
+        "tokens": 194,
+        "cost_usd": 0.0004462,
+        "elapsed_ms": 4391.0,
         "graphs": [
           "model-2"
         ],
@@ -3481,11 +3477,11 @@
         "index": 23,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 70,
-        "cost_usd": 0.000175,
-        "elapsed_ms": 769.644,
+        "tokens": 131,
+        "cost_usd": 0.0003013,
+        "elapsed_ms": 1890.0,
         "graphs": [
           "model-2"
         ],
@@ -3496,11 +3492,11 @@
         "index": 24,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 76,
-        "cost_usd": 0.00019,
-        "elapsed_ms": 630.251,
+        "tokens": 185,
+        "cost_usd": 0.0004255,
+        "elapsed_ms": 4547.0,
         "graphs": [
           "model-2"
         ],
@@ -3513,9 +3509,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 144,
-        "cost_usd": 0.00036,
-        "elapsed_ms": 3788.9,
+        "tokens": 268,
+        "cost_usd": 0.0006164,
+        "elapsed_ms": 7344.0,
         "graphs": [
           "model-2"
         ],
@@ -3526,11 +3522,11 @@
         "index": 26,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 102,
-        "cost_usd": 0.000255,
-        "elapsed_ms": 1740.816,
+        "tokens": 199,
+        "cost_usd": 0.0004577,
+        "elapsed_ms": 4125.0,
         "graphs": [
           "model-2"
         ],
@@ -3541,11 +3537,11 @@
         "index": 27,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 93,
-        "cost_usd": 0.0002325,
-        "elapsed_ms": 9107.644,
+        "tokens": 427,
+        "cost_usd": 0.0009821,
+        "elapsed_ms": 15656.0,
         "graphs": [
           "model-2"
         ],
@@ -3558,9 +3554,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 83,
-        "cost_usd": 0.0002075,
-        "elapsed_ms": 2425.103,
+        "tokens": 126,
+        "cost_usd": 0.0002898,
+        "elapsed_ms": 1235.0,
         "graphs": [
           "model-2"
         ],
@@ -3571,11 +3567,11 @@
         "index": 29,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 113,
-        "cost_usd": 0.0002825,
-        "elapsed_ms": 1792.301,
+        "tokens": 278,
+        "cost_usd": 0.0006394,
+        "elapsed_ms": 7937.0,
         "graphs": [
           "model-2"
         ],
@@ -3588,9 +3584,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 91,
-        "cost_usd": 0.0002275,
-        "elapsed_ms": 3948.472,
+        "tokens": 305,
+        "cost_usd": 0.0007015,
+        "elapsed_ms": 10360.0,
         "graphs": [
           "model-2"
         ],
@@ -3601,11 +3597,11 @@
         "index": 31,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 220,
-        "cost_usd": 0.00055,
-        "elapsed_ms": 10385.809,
+        "tokens": 344,
+        "cost_usd": 0.0007912,
+        "elapsed_ms": 11484.0,
         "graphs": [
           "model-2"
         ],
@@ -3618,9 +3614,9 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 103,
-        "cost_usd": 0.0002575,
-        "elapsed_ms": 2741.105,
+        "tokens": 128,
+        "cost_usd": 0.0002944,
+        "elapsed_ms": 1719.0,
         "graphs": [
           "model-2"
         ],
@@ -3631,11 +3627,11 @@
         "index": 33,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 74,
-        "cost_usd": 0.000185,
-        "elapsed_ms": 1395.26,
+        "tokens": 291,
+        "cost_usd": 0.0006693,
+        "elapsed_ms": 10125.0,
         "graphs": [
           "model-2"
         ],
@@ -3646,11 +3642,11 @@
         "index": 34,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 110,
-        "cost_usd": 0.000275,
-        "elapsed_ms": 7870.373,
+        "tokens": 350,
+        "cost_usd": 0.000805,
+        "elapsed_ms": 12562.0,
         "graphs": [
           "model-2"
         ],
@@ -3661,11 +3657,11 @@
         "index": 35,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 129,
-        "cost_usd": 0.0003225,
-        "elapsed_ms": 3309.98,
+        "tokens": 199,
+        "cost_usd": 0.0004577,
+        "elapsed_ms": 4641.0,
         "graphs": [
           "model-2"
         ],
@@ -3678,9 +3674,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 79,
-        "cost_usd": 0.0001975,
-        "elapsed_ms": 1145.41,
+        "tokens": 237,
+        "cost_usd": 0.0005451,
+        "elapsed_ms": 6859.0,
         "graphs": [
           "model-2"
         ],
@@ -3693,9 +3689,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 102,
-        "cost_usd": 0.000255,
-        "elapsed_ms": 1016.816,
+        "tokens": 320,
+        "cost_usd": 0.000736,
+        "elapsed_ms": 10203.0,
         "graphs": [
           "model-2"
         ],
@@ -3708,9 +3704,9 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 165,
-        "cost_usd": 0.0004125,
-        "elapsed_ms": 5878.206,
+        "tokens": 277,
+        "cost_usd": 0.0006371,
+        "elapsed_ms": 8828.0,
         "graphs": [
           "model-2"
         ],
@@ -3723,9 +3719,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 107,
-        "cost_usd": 0.0002675,
-        "elapsed_ms": 548.084,
+        "tokens": 514,
+        "cost_usd": 0.0011822,
+        "elapsed_ms": 19625.0,
         "graphs": [
           "model-2"
         ],
@@ -3736,11 +3732,11 @@
         "index": 40,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 87,
-        "cost_usd": 0.0002175,
-        "elapsed_ms": 1462.388,
+        "tokens": 242,
+        "cost_usd": 0.0005566,
+        "elapsed_ms": 7188.0,
         "graphs": [
           "model-2"
         ],
@@ -3753,9 +3749,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 162,
-        "cost_usd": 0.000405,
-        "elapsed_ms": 5738.454,
+        "tokens": 206,
+        "cost_usd": 0.0004738,
+        "elapsed_ms": 1812.0,
         "graphs": [
           "model-2"
         ],
@@ -3766,11 +3762,11 @@
         "index": 42,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 115,
-        "cost_usd": 0.0002875,
-        "elapsed_ms": 437.139,
+        "tokens": 334,
+        "cost_usd": 0.0007682,
+        "elapsed_ms": 10125.0,
         "graphs": [
           "model-2"
         ],
@@ -3783,9 +3779,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 94,
-        "cost_usd": 0.000235,
-        "elapsed_ms": 571.002,
+        "tokens": 221,
+        "cost_usd": 0.0005083,
+        "elapsed_ms": 5469.0,
         "graphs": [
           "model-2"
         ],
@@ -3798,9 +3794,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 112,
-        "cost_usd": 0.00028,
-        "elapsed_ms": 656.329,
+        "tokens": 347,
+        "cost_usd": 0.0007981,
+        "elapsed_ms": 10875.0,
         "graphs": [
           "model-2"
         ],
@@ -3813,9 +3809,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 210,
-        "cost_usd": 0.000525,
-        "elapsed_ms": 6878.391,
+        "tokens": 205,
+        "cost_usd": 0.0004715,
+        "elapsed_ms": 3188.0,
         "graphs": [
           "model-2"
         ],
@@ -3828,9 +3824,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 129,
-        "cost_usd": 0.0003225,
-        "elapsed_ms": 696.899,
+        "tokens": 366,
+        "cost_usd": 0.0008418,
+        "elapsed_ms": 11078.0,
         "graphs": [
           "model-2"
         ],
@@ -3841,11 +3837,11 @@
         "index": 47,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 83,
-        "cost_usd": 0.0002075,
-        "elapsed_ms": 574.823,
+        "tokens": 355,
+        "cost_usd": 0.0008165,
+        "elapsed_ms": 12406.0,
         "graphs": [
           "model-2"
         ],
@@ -3856,11 +3852,11 @@
         "index": 48,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 68,
-        "cost_usd": 0.00017,
-        "elapsed_ms": 612.238,
+        "tokens": 232,
+        "cost_usd": 0.0005336,
+        "elapsed_ms": 7016.0,
         "graphs": [
           "model-2"
         ],
@@ -3871,11 +3867,11 @@
         "index": 49,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 107,
-        "cost_usd": 0.0002675,
-        "elapsed_ms": 2712.031,
+        "tokens": 155,
+        "cost_usd": 0.0003565,
+        "elapsed_ms": 2922.0,
         "graphs": [
           "model-2"
         ],
@@ -3884,13 +3880,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 0,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 110,
-        "cost_usd": 0.000275,
-        "elapsed_ms": 622.696,
+        "tokens": 76,
+        "cost_usd": 0.0001748,
+        "elapsed_ms": 578.0,
         "graphs": [
           "model-2"
         ],
@@ -3903,9 +3899,9 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 82,
-        "cost_usd": 0.000205,
-        "elapsed_ms": 250.146,
+        "tokens": 80,
+        "cost_usd": 0.000184,
+        "elapsed_ms": 484.0,
         "graphs": [
           "model-2"
         ],
@@ -3914,13 +3910,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 2,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 102,
-        "cost_usd": 0.000255,
-        "elapsed_ms": 1030.391,
+        "tokens": 69,
+        "cost_usd": 0.0001587,
+        "elapsed_ms": 375.0,
         "graphs": [
           "model-2"
         ],
@@ -3929,13 +3925,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 3,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 112,
-        "cost_usd": 0.00028,
-        "elapsed_ms": 581.588,
+        "tokens": 80,
+        "cost_usd": 0.000184,
+        "elapsed_ms": 453.0,
         "graphs": [
           "model-2"
         ],
@@ -3948,9 +3944,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 108,
-        "cost_usd": 0.00027,
-        "elapsed_ms": 567.189,
+        "tokens": 106,
+        "cost_usd": 0.0002438,
+        "elapsed_ms": 578.0,
         "graphs": [
           "model-2"
         ],
@@ -3964,8 +3960,8 @@
         "correct": true,
         "models": 1,
         "tokens": 73,
-        "cost_usd": 0.0001825,
-        "elapsed_ms": 910.156,
+        "cost_usd": 0.0001679,
+        "elapsed_ms": 532.0,
         "graphs": [
           "model-2"
         ],
@@ -3974,13 +3970,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 6,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 104,
-        "cost_usd": 0.00026,
-        "elapsed_ms": 1028.947,
+        "tokens": 73,
+        "cost_usd": 0.0001679,
+        "elapsed_ms": 468.0,
         "graphs": [
           "model-2"
         ],
@@ -3989,13 +3985,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 7,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 108,
-        "cost_usd": 0.00027,
-        "elapsed_ms": 890.877,
+        "tokens": 77,
+        "cost_usd": 0.0001771,
+        "elapsed_ms": 422.0,
         "graphs": [
           "model-2"
         ],
@@ -4004,13 +4000,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 8,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 106,
-        "cost_usd": 0.000265,
-        "elapsed_ms": 818.143,
+        "tokens": 76,
+        "cost_usd": 0.0001748,
+        "elapsed_ms": 438.0,
         "graphs": [
           "model-2"
         ],
@@ -4019,13 +4015,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 9,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 111,
-        "cost_usd": 0.0002775,
-        "elapsed_ms": 513.609,
+        "tokens": 81,
+        "cost_usd": 0.0001863,
+        "elapsed_ms": 453.0,
         "graphs": [
           "model-2"
         ],
@@ -4034,13 +4030,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 10,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 124,
-        "cost_usd": 0.00031,
-        "elapsed_ms": 489.115,
+        "tokens": 91,
+        "cost_usd": 0.0002093,
+        "elapsed_ms": 515.0,
         "graphs": [
           "model-2"
         ],
@@ -4049,13 +4045,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 11,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 121,
-        "cost_usd": 0.0003025,
-        "elapsed_ms": 406.473,
+        "tokens": 90,
+        "cost_usd": 0.000207,
+        "elapsed_ms": 469.0,
         "graphs": [
           "model-2"
         ],
@@ -4064,13 +4060,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 12,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 97,
-        "cost_usd": 0.0002425,
-        "elapsed_ms": 1090.784,
+        "tokens": 66,
+        "cost_usd": 0.0001518,
+        "elapsed_ms": 328.0,
         "graphs": [
           "model-2"
         ],
@@ -4083,9 +4079,9 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 81,
-        "cost_usd": 0.0002025,
-        "elapsed_ms": 997.814,
+        "tokens": 71,
+        "cost_usd": 0.0001633,
+        "elapsed_ms": 407.0,
         "graphs": [
           "model-2"
         ],
@@ -4098,9 +4094,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 90,
-        "cost_usd": 0.000225,
-        "elapsed_ms": 552.949,
+        "tokens": 86,
+        "cost_usd": 0.0001978,
+        "elapsed_ms": 500.0,
         "graphs": [
           "model-2"
         ],
@@ -4109,13 +4105,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 15,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 92,
-        "cost_usd": 0.00023,
-        "elapsed_ms": 498.064,
+        "tokens": 62,
+        "cost_usd": 0.0001426,
+        "elapsed_ms": 375.0,
         "graphs": [
           "model-2"
         ],
@@ -4124,13 +4120,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 16,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 136,
-        "cost_usd": 0.00034,
-        "elapsed_ms": 767.909,
+        "tokens": 102,
+        "cost_usd": 0.0002346,
+        "elapsed_ms": 531.0,
         "graphs": [
           "model-2"
         ],
@@ -4143,9 +4139,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 93,
-        "cost_usd": 0.0002325,
-        "elapsed_ms": 1090.651,
+        "tokens": 87,
+        "cost_usd": 0.0002001,
+        "elapsed_ms": 484.0,
         "graphs": [
           "model-2"
         ],
@@ -4154,13 +4150,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 18,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 104,
-        "cost_usd": 0.00026,
-        "elapsed_ms": 737.244,
+        "tokens": 76,
+        "cost_usd": 0.0001748,
+        "elapsed_ms": 563.0,
         "graphs": [
           "model-2"
         ],
@@ -4173,9 +4169,9 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 82,
-        "cost_usd": 0.000205,
-        "elapsed_ms": 929.03,
+        "tokens": 74,
+        "cost_usd": 0.0001702,
+        "elapsed_ms": 406.0,
         "graphs": [
           "model-2"
         ],
@@ -4184,13 +4180,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 20,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 112,
-        "cost_usd": 0.00028,
-        "elapsed_ms": 469.336,
+        "tokens": 82,
+        "cost_usd": 0.0001886,
+        "elapsed_ms": 672.0,
         "graphs": [
           "model-2"
         ],
@@ -4199,13 +4195,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 21,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 139,
-        "cost_usd": 0.0003475,
-        "elapsed_ms": 685.906,
+        "tokens": 105,
+        "cost_usd": 0.0002415,
+        "elapsed_ms": 562.0,
         "graphs": [
           "model-2"
         ],
@@ -4214,13 +4210,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 22,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 102,
-        "cost_usd": 0.000255,
-        "elapsed_ms": 1643.101,
+        "tokens": 72,
+        "cost_usd": 0.0001656,
+        "elapsed_ms": 407.0,
         "graphs": [
           "model-2"
         ],
@@ -4229,13 +4225,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 23,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 123,
-        "cost_usd": 0.0003075,
-        "elapsed_ms": 264.379,
+        "tokens": 91,
+        "cost_usd": 0.0002093,
+        "elapsed_ms": 468.0,
         "graphs": [
           "model-2"
         ],
@@ -4248,9 +4244,9 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 77,
-        "cost_usd": 0.0001925,
-        "elapsed_ms": 981.488,
+        "tokens": 70,
+        "cost_usd": 0.000161,
+        "elapsed_ms": 407.0,
         "graphs": [
           "model-2"
         ],
@@ -4259,13 +4255,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 25,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 96,
-        "cost_usd": 0.00024,
-        "elapsed_ms": 612.753,
+        "tokens": 64,
+        "cost_usd": 0.0001472,
+        "elapsed_ms": 375.0,
         "graphs": [
           "model-2"
         ],
@@ -4274,13 +4270,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 26,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 109,
-        "cost_usd": 0.0002725,
-        "elapsed_ms": 540.808,
+        "tokens": 76,
+        "cost_usd": 0.0001748,
+        "elapsed_ms": 468.0,
         "graphs": [
           "model-2"
         ],
@@ -4293,9 +4289,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 109,
-        "cost_usd": 0.0002725,
-        "elapsed_ms": 610.781,
+        "tokens": 105,
+        "cost_usd": 0.0002415,
+        "elapsed_ms": 594.0,
         "graphs": [
           "model-2"
         ],
@@ -4304,13 +4300,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 28,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 98,
-        "cost_usd": 0.000245,
-        "elapsed_ms": 307.074,
+        "tokens": 68,
+        "cost_usd": 0.0001564,
+        "elapsed_ms": 406.0,
         "graphs": [
           "model-2"
         ],
@@ -4319,13 +4315,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 29,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 100,
-        "cost_usd": 0.00025,
-        "elapsed_ms": 968.74,
+        "tokens": 70,
+        "cost_usd": 0.000161,
+        "elapsed_ms": 391.0,
         "graphs": [
           "model-2"
         ],
@@ -4334,13 +4330,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 30,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 102,
-        "cost_usd": 0.000255,
-        "elapsed_ms": 815.352,
+        "tokens": 73,
+        "cost_usd": 0.0001679,
+        "elapsed_ms": 422.0,
         "graphs": [
           "model-2"
         ],
@@ -4349,13 +4345,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 31,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 108,
-        "cost_usd": 0.00027,
-        "elapsed_ms": 513.153,
+        "tokens": 72,
+        "cost_usd": 0.0001656,
+        "elapsed_ms": 453.0,
         "graphs": [
           "model-2"
         ],
@@ -4364,13 +4360,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 32,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 116,
-        "cost_usd": 0.00029,
-        "elapsed_ms": 584.658,
+        "tokens": 82,
+        "cost_usd": 0.0001886,
+        "elapsed_ms": 500.0,
         "graphs": [
           "model-2"
         ],
@@ -4379,13 +4375,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 33,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
-        "correct": true,
+        "correct": false,
         "models": 1,
-        "tokens": 113,
-        "cost_usd": 0.0002825,
-        "elapsed_ms": 617.973,
+        "tokens": 85,
+        "cost_usd": 0.0001955,
+        "elapsed_ms": 422.0,
         "graphs": [
           "model-2"
         ],
@@ -4394,13 +4390,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 34,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
-        "correct": true,
+        "correct": false,
         "models": 1,
-        "tokens": 105,
-        "cost_usd": 0.0002625,
-        "elapsed_ms": 534.865,
+        "tokens": 76,
+        "cost_usd": 0.0001748,
+        "elapsed_ms": 515.0,
         "graphs": [
           "model-2"
         ],
@@ -4411,11 +4407,11 @@
         "index": 35,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 118,
-        "cost_usd": 0.000295,
-        "elapsed_ms": 515.844,
+        "tokens": 119,
+        "cost_usd": 0.0002737,
+        "elapsed_ms": 719.0,
         "graphs": [
           "model-2"
         ],
@@ -4424,13 +4420,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 36,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 98,
-        "cost_usd": 0.000245,
-        "elapsed_ms": 314.744,
+        "tokens": 68,
+        "cost_usd": 0.0001564,
+        "elapsed_ms": 531.0,
         "graphs": [
           "model-2"
         ],
@@ -4439,13 +4435,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 37,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 105,
-        "cost_usd": 0.0002625,
-        "elapsed_ms": 813.548,
+        "tokens": 72,
+        "cost_usd": 0.0001656,
+        "elapsed_ms": 454.0,
         "graphs": [
           "model-2"
         ],
@@ -4454,13 +4450,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 38,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 144,
-        "cost_usd": 0.00036,
-        "elapsed_ms": 744.685,
+        "tokens": 112,
+        "cost_usd": 0.0002576,
+        "elapsed_ms": 687.0,
         "graphs": [
           "model-2"
         ],
@@ -4469,13 +4465,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 39,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 103,
-        "cost_usd": 0.0002575,
-        "elapsed_ms": 612.071,
+        "tokens": 71,
+        "cost_usd": 0.0001633,
+        "elapsed_ms": 406.0,
         "graphs": [
           "model-2"
         ],
@@ -4488,9 +4484,9 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 77,
-        "cost_usd": 0.0001925,
-        "elapsed_ms": 313.001,
+        "tokens": 72,
+        "cost_usd": 0.0001656,
+        "elapsed_ms": 469.0,
         "graphs": [
           "model-2"
         ],
@@ -4501,11 +4497,11 @@
         "index": 41,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 80,
-        "cost_usd": 0.0002,
-        "elapsed_ms": 676.734,
+        "tokens": 76,
+        "cost_usd": 0.0001748,
+        "elapsed_ms": 484.0,
         "graphs": [
           "model-2"
         ],
@@ -4514,13 +4510,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 42,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 122,
-        "cost_usd": 0.000305,
-        "elapsed_ms": 472.934,
+        "tokens": 90,
+        "cost_usd": 0.000207,
+        "elapsed_ms": 641.0,
         "graphs": [
           "model-2"
         ],
@@ -4529,13 +4525,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 43,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 114,
-        "cost_usd": 0.000285,
-        "elapsed_ms": 590.172,
+        "tokens": 75,
+        "cost_usd": 0.0001725,
+        "elapsed_ms": 438.0,
         "graphs": [
           "model-2"
         ],
@@ -4546,11 +4542,11 @@
         "index": 44,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 89,
-        "cost_usd": 0.0002225,
-        "elapsed_ms": 763.578,
+        "tokens": 91,
+        "cost_usd": 0.0002093,
+        "elapsed_ms": 625.0,
         "graphs": [
           "model-2"
         ],
@@ -4563,9 +4559,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 83,
-        "cost_usd": 0.0002075,
-        "elapsed_ms": 659.26,
+        "tokens": 77,
+        "cost_usd": 0.0001771,
+        "elapsed_ms": 437.0,
         "graphs": [
           "model-2"
         ],
@@ -4576,11 +4572,11 @@
         "index": 46,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 82,
-        "cost_usd": 0.000205,
-        "elapsed_ms": 5146.228,
+        "tokens": 78,
+        "cost_usd": 0.0001794,
+        "elapsed_ms": 500.0,
         "graphs": [
           "model-2"
         ],
@@ -4593,9 +4589,9 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 88,
-        "cost_usd": 0.00022,
-        "elapsed_ms": 1687.896,
+        "tokens": 80,
+        "cost_usd": 0.000184,
+        "elapsed_ms": 516.0,
         "graphs": [
           "model-2"
         ],
@@ -4604,13 +4600,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 48,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 113,
-        "cost_usd": 0.0002825,
-        "elapsed_ms": 846.667,
+        "tokens": 78,
+        "cost_usd": 0.0001794,
+        "elapsed_ms": 453.0,
         "graphs": [
           "model-2"
         ],
@@ -4619,13 +4615,13 @@
       {
         "dataset": "mmlu-geography",
         "index": 49,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 109,
-        "cost_usd": 0.0002725,
-        "elapsed_ms": 1725.535,
+        "tokens": 83,
+        "cost_usd": 0.0001909,
+        "elapsed_ms": 640.0,
         "graphs": [
           "model-2"
         ],
@@ -4640,9 +4636,9 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 184,
-        "cost_usd": 0.00046,
-        "elapsed_ms": 11442.709,
+        "tokens": 149,
+        "cost_usd": 0.0003427,
+        "elapsed_ms": 2047.0,
         "graphs": [
           "model-2"
         ],
@@ -4653,11 +4649,11 @@
         "index": 1,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 77,
-        "cost_usd": 0.0001925,
-        "elapsed_ms": 2393.33,
+        "tokens": 106,
+        "cost_usd": 0.0002438,
+        "elapsed_ms": 1360.0,
         "graphs": [
           "model-2"
         ],
@@ -4670,9 +4666,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 94,
-        "cost_usd": 0.000235,
-        "elapsed_ms": 3961.001,
+        "tokens": 300,
+        "cost_usd": 0.00069,
+        "elapsed_ms": 9547.0,
         "graphs": [
           "model-2"
         ],
@@ -4685,9 +4681,9 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 87,
-        "cost_usd": 0.0002175,
-        "elapsed_ms": 1946.066,
+        "tokens": 123,
+        "cost_usd": 0.0002829,
+        "elapsed_ms": 1796.0,
         "graphs": [
           "model-2"
         ],
@@ -4700,9 +4696,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 231,
-        "cost_usd": 0.0005775,
-        "elapsed_ms": 11044.802,
+        "tokens": 454,
+        "cost_usd": 0.0010442,
+        "elapsed_ms": 14797.0,
         "graphs": [
           "model-2"
         ],
@@ -4715,9 +4711,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 89,
-        "cost_usd": 0.0002225,
-        "elapsed_ms": 916.389,
+        "tokens": 160,
+        "cost_usd": 0.000368,
+        "elapsed_ms": 2641.0,
         "graphs": [
           "model-2"
         ],
@@ -4728,11 +4724,11 @@
         "index": 6,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 125,
-        "cost_usd": 0.0003125,
-        "elapsed_ms": 3045.65,
+        "tokens": 312,
+        "cost_usd": 0.0007176,
+        "elapsed_ms": 10641.0,
         "graphs": [
           "model-2"
         ],
@@ -4745,9 +4741,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 103,
-        "cost_usd": 0.0002575,
-        "elapsed_ms": 530.151,
+        "tokens": 104,
+        "cost_usd": 0.0002392,
+        "elapsed_ms": 828.0,
         "graphs": [
           "model-2"
         ],
@@ -4760,9 +4756,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 200,
-        "cost_usd": 0.0005,
-        "elapsed_ms": 4269.109,
+        "tokens": 237,
+        "cost_usd": 0.0005451,
+        "elapsed_ms": 4531.0,
         "graphs": [
           "model-2"
         ],
@@ -4775,9 +4771,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 92,
-        "cost_usd": 0.00023,
-        "elapsed_ms": 438.833,
+        "tokens": 182,
+        "cost_usd": 0.0004186,
+        "elapsed_ms": 3500.0,
         "graphs": [
           "model-2"
         ],
@@ -4788,11 +4784,11 @@
         "index": 10,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 92,
-        "cost_usd": 0.00023,
-        "elapsed_ms": 672.481,
+        "tokens": 166,
+        "cost_usd": 0.0003818,
+        "elapsed_ms": 2844.0,
         "graphs": [
           "model-2"
         ],
@@ -4803,11 +4799,11 @@
         "index": 11,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 99,
-        "cost_usd": 0.0002475,
-        "elapsed_ms": 692.756,
+        "tokens": 225,
+        "cost_usd": 0.0005175,
+        "elapsed_ms": 5375.0,
         "graphs": [
           "model-2"
         ],
@@ -4820,9 +4816,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 104,
-        "cost_usd": 0.00026,
-        "elapsed_ms": 827.535,
+        "tokens": 442,
+        "cost_usd": 0.0010166,
+        "elapsed_ms": 16000.0,
         "graphs": [
           "model-2"
         ],
@@ -4835,9 +4831,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 92,
-        "cost_usd": 0.00023,
-        "elapsed_ms": 636.53,
+        "tokens": 498,
+        "cost_usd": 0.0011454,
+        "elapsed_ms": 19265.0,
         "graphs": [
           "model-2"
         ],
@@ -4848,11 +4844,11 @@
         "index": 14,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 86,
-        "cost_usd": 0.000215,
-        "elapsed_ms": 459.163,
+        "tokens": 304,
+        "cost_usd": 0.0006992,
+        "elapsed_ms": 9813.0,
         "graphs": [
           "model-2"
         ],
@@ -4865,9 +4861,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 129,
-        "cost_usd": 0.0003225,
-        "elapsed_ms": 589.491,
+        "tokens": 535,
+        "cost_usd": 0.0012305,
+        "elapsed_ms": 19906.0,
         "graphs": [
           "model-2"
         ],
@@ -4880,9 +4876,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 86,
-        "cost_usd": 0.000215,
-        "elapsed_ms": 624.841,
+        "tokens": 153,
+        "cost_usd": 0.0003519,
+        "elapsed_ms": 2438.0,
         "graphs": [
           "model-2"
         ],
@@ -4895,9 +4891,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 94,
-        "cost_usd": 0.000235,
-        "elapsed_ms": 618.154,
+        "tokens": 119,
+        "cost_usd": 0.0002737,
+        "elapsed_ms": 2046.0,
         "graphs": [
           "model-2"
         ],
@@ -4908,11 +4904,11 @@
         "index": 18,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 60,
-        "cost_usd": 0.00015,
-        "elapsed_ms": 1201.228,
+        "tokens": 379,
+        "cost_usd": 0.0008717,
+        "elapsed_ms": 14766.0,
         "graphs": [
           "model-2"
         ],
@@ -4925,9 +4921,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 97,
-        "cost_usd": 0.0002425,
-        "elapsed_ms": 446.851,
+        "tokens": 233,
+        "cost_usd": 0.0005359,
+        "elapsed_ms": 5766.0,
         "graphs": [
           "model-2"
         ],
@@ -4940,9 +4936,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 96,
-        "cost_usd": 0.00024,
-        "elapsed_ms": 975.297,
+        "tokens": 281,
+        "cost_usd": 0.0006463,
+        "elapsed_ms": 8328.0,
         "graphs": [
           "model-2"
         ],
@@ -4955,9 +4951,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 77,
-        "cost_usd": 0.0001925,
-        "elapsed_ms": 3077.57,
+        "tokens": 269,
+        "cost_usd": 0.0006187,
+        "elapsed_ms": 8297.0,
         "graphs": [
           "model-2"
         ],
@@ -4968,11 +4964,11 @@
         "index": 22,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 105,
-        "cost_usd": 0.0002625,
-        "elapsed_ms": 1360.103,
+        "tokens": 194,
+        "cost_usd": 0.0004462,
+        "elapsed_ms": 4265.0,
         "graphs": [
           "model-2"
         ],
@@ -4983,11 +4979,11 @@
         "index": 23,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 70,
-        "cost_usd": 0.000175,
-        "elapsed_ms": 532.117,
+        "tokens": 131,
+        "cost_usd": 0.0003013,
+        "elapsed_ms": 1891.0,
         "graphs": [
           "model-2"
         ],
@@ -4998,11 +4994,11 @@
         "index": 24,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 76,
-        "cost_usd": 0.00019,
-        "elapsed_ms": 823.715,
+        "tokens": 185,
+        "cost_usd": 0.0004255,
+        "elapsed_ms": 4516.0,
         "graphs": [
           "model-2"
         ],
@@ -5015,9 +5011,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 144,
-        "cost_usd": 0.00036,
-        "elapsed_ms": 3662.129,
+        "tokens": 268,
+        "cost_usd": 0.0006164,
+        "elapsed_ms": 7468.0,
         "graphs": [
           "model-2"
         ],
@@ -5028,11 +5024,11 @@
         "index": 26,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 102,
-        "cost_usd": 0.000255,
-        "elapsed_ms": 1802.863,
+        "tokens": 199,
+        "cost_usd": 0.0004577,
+        "elapsed_ms": 3922.0,
         "graphs": [
           "model-2"
         ],
@@ -5043,11 +5039,11 @@
         "index": 27,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 93,
-        "cost_usd": 0.0002325,
-        "elapsed_ms": 8491.303,
+        "tokens": 427,
+        "cost_usd": 0.0009821,
+        "elapsed_ms": 15610.0,
         "graphs": [
           "model-2"
         ],
@@ -5060,9 +5056,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 83,
-        "cost_usd": 0.0002075,
-        "elapsed_ms": 2080.248,
+        "tokens": 126,
+        "cost_usd": 0.0002898,
+        "elapsed_ms": 1218.0,
         "graphs": [
           "model-2"
         ],
@@ -5073,11 +5069,11 @@
         "index": 29,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 113,
-        "cost_usd": 0.0002825,
-        "elapsed_ms": 1693.125,
+        "tokens": 278,
+        "cost_usd": 0.0006394,
+        "elapsed_ms": 7828.0,
         "graphs": [
           "model-2"
         ],
@@ -5090,9 +5086,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 91,
-        "cost_usd": 0.0002275,
-        "elapsed_ms": 4065.347,
+        "tokens": 305,
+        "cost_usd": 0.0007015,
+        "elapsed_ms": 10438.0,
         "graphs": [
           "model-2"
         ],
@@ -5103,11 +5099,11 @@
         "index": 31,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 220,
-        "cost_usd": 0.00055,
-        "elapsed_ms": 10665.899,
+        "tokens": 344,
+        "cost_usd": 0.0007912,
+        "elapsed_ms": 11328.0,
         "graphs": [
           "model-2"
         ],
@@ -5120,9 +5116,9 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 103,
-        "cost_usd": 0.0002575,
-        "elapsed_ms": 2351.248,
+        "tokens": 128,
+        "cost_usd": 0.0002944,
+        "elapsed_ms": 1703.0,
         "graphs": [
           "model-2"
         ],
@@ -5133,11 +5129,11 @@
         "index": 33,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 74,
-        "cost_usd": 0.000185,
-        "elapsed_ms": 1481.166,
+        "tokens": 291,
+        "cost_usd": 0.0006693,
+        "elapsed_ms": 10156.0,
         "graphs": [
           "model-2"
         ],
@@ -5148,11 +5144,11 @@
         "index": 34,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 110,
-        "cost_usd": 0.000275,
-        "elapsed_ms": 7385.358,
+        "tokens": 350,
+        "cost_usd": 0.000805,
+        "elapsed_ms": 12563.0,
         "graphs": [
           "model-2"
         ],
@@ -5163,11 +5159,11 @@
         "index": 35,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 129,
-        "cost_usd": 0.0003225,
-        "elapsed_ms": 3137.541,
+        "tokens": 199,
+        "cost_usd": 0.0004577,
+        "elapsed_ms": 4812.0,
         "graphs": [
           "model-2"
         ],
@@ -5180,9 +5176,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 79,
-        "cost_usd": 0.0001975,
-        "elapsed_ms": 981.009,
+        "tokens": 237,
+        "cost_usd": 0.0005451,
+        "elapsed_ms": 6891.0,
         "graphs": [
           "model-2"
         ],
@@ -5195,9 +5191,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 102,
-        "cost_usd": 0.000255,
-        "elapsed_ms": 1336.726,
+        "tokens": 320,
+        "cost_usd": 0.000736,
+        "elapsed_ms": 10219.0,
         "graphs": [
           "model-2"
         ],
@@ -5210,9 +5206,9 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 165,
-        "cost_usd": 0.0004125,
-        "elapsed_ms": 5774.449,
+        "tokens": 277,
+        "cost_usd": 0.0006371,
+        "elapsed_ms": 8922.0,
         "graphs": [
           "model-2"
         ],
@@ -5225,9 +5221,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 107,
-        "cost_usd": 0.0002675,
-        "elapsed_ms": 778.46,
+        "tokens": 514,
+        "cost_usd": 0.0011822,
+        "elapsed_ms": 19468.0,
         "graphs": [
           "model-2"
         ],
@@ -5238,11 +5234,11 @@
         "index": 40,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 87,
-        "cost_usd": 0.0002175,
-        "elapsed_ms": 1097.418,
+        "tokens": 242,
+        "cost_usd": 0.0005566,
+        "elapsed_ms": 7235.0,
         "graphs": [
           "model-2"
         ],
@@ -5255,9 +5251,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 162,
-        "cost_usd": 0.000405,
-        "elapsed_ms": 5741.268,
+        "tokens": 206,
+        "cost_usd": 0.0004738,
+        "elapsed_ms": 1750.0,
         "graphs": [
           "model-2"
         ],
@@ -5268,11 +5264,11 @@
         "index": 42,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 115,
-        "cost_usd": 0.0002875,
-        "elapsed_ms": 412.838,
+        "tokens": 334,
+        "cost_usd": 0.0007682,
+        "elapsed_ms": 10094.0,
         "graphs": [
           "model-2"
         ],
@@ -5285,9 +5281,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 94,
-        "cost_usd": 0.000235,
-        "elapsed_ms": 580.793,
+        "tokens": 221,
+        "cost_usd": 0.0005083,
+        "elapsed_ms": 5359.0,
         "graphs": [
           "model-2"
         ],
@@ -5300,9 +5296,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 112,
-        "cost_usd": 0.00028,
-        "elapsed_ms": 816.133,
+        "tokens": 347,
+        "cost_usd": 0.0007981,
+        "elapsed_ms": 10844.0,
         "graphs": [
           "model-2"
         ],
@@ -5315,9 +5311,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 210,
-        "cost_usd": 0.000525,
-        "elapsed_ms": 7272.142,
+        "tokens": 205,
+        "cost_usd": 0.0004715,
+        "elapsed_ms": 3250.0,
         "graphs": [
           "model-2"
         ],
@@ -5330,9 +5326,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 129,
-        "cost_usd": 0.0003225,
-        "elapsed_ms": 359.16,
+        "tokens": 366,
+        "cost_usd": 0.0008418,
+        "elapsed_ms": 11015.0,
         "graphs": [
           "model-2"
         ],
@@ -5343,11 +5339,11 @@
         "index": 47,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 83,
-        "cost_usd": 0.0002075,
-        "elapsed_ms": 617.564,
+        "tokens": 355,
+        "cost_usd": 0.0008165,
+        "elapsed_ms": 12453.0,
         "graphs": [
           "model-2"
         ],
@@ -5358,11 +5354,11 @@
         "index": 48,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 68,
-        "cost_usd": 0.00017,
-        "elapsed_ms": 231.808,
+        "tokens": 232,
+        "cost_usd": 0.0005336,
+        "elapsed_ms": 6891.0,
         "graphs": [
           "model-2"
         ],
@@ -5373,11 +5369,11 @@
         "index": 49,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 107,
-        "cost_usd": 0.0002675,
-        "elapsed_ms": 2654.663,
+        "tokens": 155,
+        "cost_usd": 0.0003565,
+        "elapsed_ms": 2906.0,
         "graphs": [
           "model-2"
         ],
@@ -5386,15 +5382,15 @@
       {
         "dataset": "mmlu-geography",
         "index": 0,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 136,
-        "cost_usd": 1.36e-05,
-        "elapsed_ms": 380.226,
+        "tokens": 76,
+        "cost_usd": 0.0001748,
+        "elapsed_ms": 563.0,
         "graphs": [
-          "model-0"
+          "model-2"
         ],
         "self_check": []
       },
@@ -5405,9 +5401,9 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 82,
-        "cost_usd": 0.000205,
-        "elapsed_ms": 538.148,
+        "tokens": 80,
+        "cost_usd": 0.000184,
+        "elapsed_ms": 437.0,
         "graphs": [
           "model-2"
         ],
@@ -5416,31 +5412,29 @@
       {
         "dataset": "mmlu-geography",
         "index": 2,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 106,
-        "cost_usd": 1.06e-05,
-        "elapsed_ms": 182.143,
+        "tokens": 69,
+        "cost_usd": 0.0001587,
+        "elapsed_ms": 375.0,
         "graphs": [
-          "model-0"
+          "model-2"
         ],
         "self_check": []
       },
       {
         "dataset": "mmlu-geography",
         "index": 3,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
-        "models": 3,
-        "tokens": 340,
-        "cost_usd": 0.0003598,
-        "elapsed_ms": 1005.625,
+        "models": 1,
+        "tokens": 80,
+        "cost_usd": 0.000184,
+        "elapsed_ms": 469.0,
         "graphs": [
-          "model-0",
-          "model-1",
           "model-2"
         ],
         "self_check": []
@@ -5452,9 +5446,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 108,
-        "cost_usd": 0.00027,
-        "elapsed_ms": 710.438,
+        "tokens": 106,
+        "cost_usd": 0.0002438,
+        "elapsed_ms": 547.0,
         "graphs": [
           "model-2"
         ],
@@ -5468,8 +5462,8 @@
         "correct": true,
         "models": 1,
         "tokens": 73,
-        "cost_usd": 0.0001825,
-        "elapsed_ms": 282.195,
+        "cost_usd": 0.0001679,
+        "elapsed_ms": 531.0,
         "graphs": [
           "model-2"
         ],
@@ -5478,108 +5472,105 @@
       {
         "dataset": "mmlu-geography",
         "index": 6,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 107,
-        "cost_usd": 1.07e-05,
-        "elapsed_ms": 234.334,
+        "tokens": 73,
+        "cost_usd": 0.0001679,
+        "elapsed_ms": 453.0,
         "graphs": [
-          "model-0"
+          "model-2"
         ],
         "self_check": []
       },
       {
         "dataset": "mmlu-geography",
         "index": 7,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
-        "models": 2,
-        "tokens": 222,
-        "cost_usd": 7.77e-05,
-        "elapsed_ms": 293.126,
+        "models": 1,
+        "tokens": 77,
+        "cost_usd": 0.0001771,
+        "elapsed_ms": 422.0,
         "graphs": [
-          "model-0",
-          "model-1"
+          "model-2"
         ],
         "self_check": []
       },
       {
         "dataset": "mmlu-geography",
         "index": 8,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
-        "correct": true,
-        "models": 2,
-        "tokens": 219,
-        "cost_usd": 7.64e-05,
-        "elapsed_ms": 937.089,
+        "correct": false,
+        "models": 1,
+        "tokens": 76,
+        "cost_usd": 0.0001748,
+        "elapsed_ms": 453.0,
         "graphs": [
-          "model-0",
-          "model-1"
+          "model-2"
         ],
         "self_check": []
       },
       {
         "dataset": "mmlu-geography",
         "index": 9,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 127,
-        "cost_usd": 1.27e-05,
-        "elapsed_ms": 257.441,
+        "tokens": 81,
+        "cost_usd": 0.0001863,
+        "elapsed_ms": 453.0,
         "graphs": [
-          "model-0"
+          "model-2"
         ],
         "self_check": []
       },
       {
         "dataset": "mmlu-geography",
         "index": 10,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 134,
-        "cost_usd": 1.34e-05,
-        "elapsed_ms": 216.757,
+        "tokens": 91,
+        "cost_usd": 0.0002093,
+        "elapsed_ms": 516.0,
         "graphs": [
-          "model-0"
+          "model-2"
         ],
         "self_check": []
       },
       {
         "dataset": "mmlu-geography",
         "index": 11,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 184,
-        "cost_usd": 1.84e-05,
-        "elapsed_ms": 762.744,
+        "tokens": 90,
+        "cost_usd": 0.000207,
+        "elapsed_ms": 469.0,
         "graphs": [
-          "model-0"
+          "model-2"
         ],
         "self_check": []
       },
       {
         "dataset": "mmlu-geography",
         "index": 12,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
-        "models": 2,
-        "tokens": 198,
-        "cost_usd": 6.93e-05,
-        "elapsed_ms": 416.216,
+        "models": 1,
+        "tokens": 66,
+        "cost_usd": 0.0001518,
+        "elapsed_ms": 328.0,
         "graphs": [
-          "model-0",
-          "model-1"
+          "model-2"
         ],
         "self_check": []
       },
@@ -5590,9 +5581,9 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 81,
-        "cost_usd": 0.0002025,
-        "elapsed_ms": 542.516,
+        "tokens": 71,
+        "cost_usd": 0.0001633,
+        "elapsed_ms": 469.0,
         "graphs": [
           "model-2"
         ],
@@ -5605,9 +5596,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 90,
-        "cost_usd": 0.000225,
-        "elapsed_ms": 241.021,
+        "tokens": 86,
+        "cost_usd": 0.0001978,
+        "elapsed_ms": 515.0,
         "graphs": [
           "model-2"
         ],
@@ -5616,16 +5607,14 @@
       {
         "dataset": "mmlu-geography",
         "index": 15,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
-        "models": 3,
-        "tokens": 280,
-        "cost_usd": 0.0002958,
-        "elapsed_ms": 1212.265,
+        "models": 1,
+        "tokens": 62,
+        "cost_usd": 0.0001426,
+        "elapsed_ms": 360.0,
         "graphs": [
-          "model-0",
-          "model-1",
           "model-2"
         ],
         "self_check": []
@@ -5633,15 +5622,15 @@
       {
         "dataset": "mmlu-geography",
         "index": 16,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 147,
-        "cost_usd": 1.47e-05,
-        "elapsed_ms": 199.545,
+        "tokens": 102,
+        "cost_usd": 0.0002346,
+        "elapsed_ms": 547.0,
         "graphs": [
-          "model-0"
+          "model-2"
         ],
         "self_check": []
       },
@@ -5652,9 +5641,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 93,
-        "cost_usd": 0.0002325,
-        "elapsed_ms": 987.091,
+        "tokens": 87,
+        "cost_usd": 0.0002001,
+        "elapsed_ms": 484.0,
         "graphs": [
           "model-2"
         ],
@@ -5663,15 +5652,15 @@
       {
         "dataset": "mmlu-geography",
         "index": 18,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 107,
-        "cost_usd": 1.07e-05,
-        "elapsed_ms": 151.812,
+        "tokens": 76,
+        "cost_usd": 0.0001748,
+        "elapsed_ms": 562.0,
         "graphs": [
-          "model-0"
+          "model-2"
         ],
         "self_check": []
       },
@@ -5682,9 +5671,9 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 82,
-        "cost_usd": 0.000205,
-        "elapsed_ms": 698.534,
+        "tokens": 74,
+        "cost_usd": 0.0001702,
+        "elapsed_ms": 422.0,
         "graphs": [
           "model-2"
         ],
@@ -5693,16 +5682,14 @@
       {
         "dataset": "mmlu-geography",
         "index": 20,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": true,
-        "models": 3,
-        "tokens": 343,
-        "cost_usd": 0.0003606,
-        "elapsed_ms": 1069.237,
+        "models": 1,
+        "tokens": 82,
+        "cost_usd": 0.0001886,
+        "elapsed_ms": 688.0,
         "graphs": [
-          "model-0",
-          "model-1",
           "model-2"
         ],
         "self_check": []
@@ -5710,45 +5697,45 @@
       {
         "dataset": "mmlu-geography",
         "index": 21,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 181,
-        "cost_usd": 1.81e-05,
-        "elapsed_ms": 669.318,
+        "tokens": 105,
+        "cost_usd": 0.0002415,
+        "elapsed_ms": 609.0,
         "graphs": [
-          "model-0"
+          "model-2"
         ],
         "self_check": []
       },
       {
         "dataset": "mmlu-geography",
         "index": 22,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 106,
-        "cost_usd": 1.06e-05,
-        "elapsed_ms": 139.025,
+        "tokens": 72,
+        "cost_usd": 0.0001656,
+        "elapsed_ms": 406.0,
         "graphs": [
-          "model-0"
+          "model-2"
         ],
         "self_check": []
       },
       {
         "dataset": "mmlu-geography",
         "index": 23,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 128,
-        "cost_usd": 1.28e-05,
-        "elapsed_ms": 194.937,
+        "tokens": 91,
+        "cost_usd": 0.0002093,
+        "elapsed_ms": 485.0,
         "graphs": [
-          "model-0"
+          "model-2"
         ],
         "self_check": []
       },
@@ -5759,9 +5746,9 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 77,
-        "cost_usd": 0.0001925,
-        "elapsed_ms": 779.237,
+        "tokens": 70,
+        "cost_usd": 0.000161,
+        "elapsed_ms": 390.0,
         "graphs": [
           "model-2"
         ],
@@ -5770,16 +5757,14 @@
       {
         "dataset": "mmlu-geography",
         "index": 25,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": true,
-        "models": 3,
-        "tokens": 285,
-        "cost_usd": 0.0003016,
-        "elapsed_ms": 1123.248,
+        "models": 1,
+        "tokens": 64,
+        "cost_usd": 0.0001472,
+        "elapsed_ms": 375.0,
         "graphs": [
-          "model-0",
-          "model-1",
           "model-2"
         ],
         "self_check": []
@@ -5787,15 +5772,15 @@
       {
         "dataset": "mmlu-geography",
         "index": 26,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 123,
-        "cost_usd": 1.23e-05,
-        "elapsed_ms": 211.171,
+        "tokens": 76,
+        "cost_usd": 0.0001748,
+        "elapsed_ms": 422.0,
         "graphs": [
-          "model-0"
+          "model-2"
         ],
         "self_check": []
       },
@@ -5806,9 +5791,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 109,
-        "cost_usd": 0.0002725,
-        "elapsed_ms": 227.475,
+        "tokens": 105,
+        "cost_usd": 0.0002415,
+        "elapsed_ms": 625.0,
         "graphs": [
           "model-2"
         ],
@@ -5817,32 +5802,29 @@
       {
         "dataset": "mmlu-geography",
         "index": 28,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
-        "correct": false,
-        "models": 2,
-        "tokens": 201,
-        "cost_usd": 7.06e-05,
-        "elapsed_ms": 534.97,
+        "correct": true,
+        "models": 1,
+        "tokens": 68,
+        "cost_usd": 0.0001564,
+        "elapsed_ms": 407.0,
         "graphs": [
-          "model-0",
-          "model-1"
+          "model-2"
         ],
         "self_check": []
       },
       {
         "dataset": "mmlu-geography",
         "index": 29,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": true,
-        "models": 3,
-        "tokens": 304,
-        "cost_usd": 0.0003214,
-        "elapsed_ms": 1049.411,
+        "models": 1,
+        "tokens": 70,
+        "cost_usd": 0.000161,
+        "elapsed_ms": 406.0,
         "graphs": [
-          "model-0",
-          "model-1",
           "model-2"
         ],
         "self_check": []
@@ -5850,16 +5832,14 @@
       {
         "dataset": "mmlu-geography",
         "index": 30,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": true,
-        "models": 3,
-        "tokens": 310,
-        "cost_usd": 0.0003278,
-        "elapsed_ms": 1126.451,
+        "models": 1,
+        "tokens": 73,
+        "cost_usd": 0.0001679,
+        "elapsed_ms": 469.0,
         "graphs": [
-          "model-0",
-          "model-1",
           "model-2"
         ],
         "self_check": []
@@ -5867,61 +5847,59 @@
       {
         "dataset": "mmlu-geography",
         "index": 31,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 112,
-        "cost_usd": 1.12e-05,
-        "elapsed_ms": 107.803,
+        "tokens": 72,
+        "cost_usd": 0.0001656,
+        "elapsed_ms": 500.0,
         "graphs": [
-          "model-0"
+          "model-2"
         ],
         "self_check": []
       },
       {
         "dataset": "mmlu-geography",
         "index": 32,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 125,
-        "cost_usd": 1.25e-05,
-        "elapsed_ms": 153.324,
+        "tokens": 82,
+        "cost_usd": 0.0001886,
+        "elapsed_ms": 515.0,
         "graphs": [
-          "model-0"
+          "model-2"
         ],
         "self_check": []
       },
       {
         "dataset": "mmlu-geography",
         "index": 33,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 120,
-        "cost_usd": 1.2e-05,
-        "elapsed_ms": 182.497,
+        "tokens": 85,
+        "cost_usd": 0.0001955,
+        "elapsed_ms": 500.0,
         "graphs": [
-          "model-0"
+          "model-2"
         ],
         "self_check": []
       },
       {
         "dataset": "mmlu-geography",
         "index": 34,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
-        "correct": true,
-        "models": 3,
-        "tokens": 320,
-        "cost_usd": 0.000338,
-        "elapsed_ms": 1234.27,
+        "correct": false,
+        "models": 1,
+        "tokens": 76,
+        "cost_usd": 0.0001748,
+        "elapsed_ms": 547.0,
         "graphs": [
-          "model-0",
-          "model-1",
           "model-2"
         ],
         "self_check": []
@@ -5931,11 +5909,11 @@
         "index": 35,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 118,
-        "cost_usd": 0.000295,
-        "elapsed_ms": 281.849,
+        "tokens": 119,
+        "cost_usd": 0.0002737,
+        "elapsed_ms": 703.0,
         "graphs": [
           "model-2"
         ],
@@ -5944,16 +5922,14 @@
       {
         "dataset": "mmlu-geography",
         "index": 36,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": true,
-        "models": 3,
-        "tokens": 299,
-        "cost_usd": 0.0003151,
-        "elapsed_ms": 1072.418,
+        "models": 1,
+        "tokens": 68,
+        "cost_usd": 0.0001564,
+        "elapsed_ms": 516.0,
         "graphs": [
-          "model-0",
-          "model-1",
           "model-2"
         ],
         "self_check": []
@@ -5961,46 +5937,45 @@
       {
         "dataset": "mmlu-geography",
         "index": 37,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 110,
-        "cost_usd": 1.1e-05,
-        "elapsed_ms": 98.274,
+        "tokens": 72,
+        "cost_usd": 0.0001656,
+        "elapsed_ms": 453.0,
         "graphs": [
-          "model-0"
+          "model-2"
         ],
         "self_check": []
       },
       {
         "dataset": "mmlu-geography",
         "index": 38,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 151,
-        "cost_usd": 1.51e-05,
-        "elapsed_ms": 144.096,
+        "tokens": 112,
+        "cost_usd": 0.0002576,
+        "elapsed_ms": 656.0,
         "graphs": [
-          "model-0"
+          "model-2"
         ],
         "self_check": []
       },
       {
         "dataset": "mmlu-geography",
         "index": 39,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
-        "correct": false,
-        "models": 2,
-        "tokens": 212,
-        "cost_usd": 7.47e-05,
-        "elapsed_ms": 531.985,
+        "correct": true,
+        "models": 1,
+        "tokens": 71,
+        "cost_usd": 0.0001633,
+        "elapsed_ms": 406.0,
         "graphs": [
-          "model-0",
-          "model-1"
+          "model-2"
         ],
         "self_check": []
       },
@@ -6011,9 +5986,9 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 77,
-        "cost_usd": 0.0001925,
-        "elapsed_ms": 318.673,
+        "tokens": 72,
+        "cost_usd": 0.0001656,
+        "elapsed_ms": 485.0,
         "graphs": [
           "model-2"
         ],
@@ -6024,11 +5999,11 @@
         "index": 41,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 80,
-        "cost_usd": 0.0002,
-        "elapsed_ms": 877.368,
+        "tokens": 76,
+        "cost_usd": 0.0001748,
+        "elapsed_ms": 484.0,
         "graphs": [
           "model-2"
         ],
@@ -6037,31 +6012,30 @@
       {
         "dataset": "mmlu-geography",
         "index": 42,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
-        "correct": false,
-        "models": 2,
-        "tokens": 309,
-        "cost_usd": 9.29e-05,
-        "elapsed_ms": 1137.292,
+        "correct": true,
+        "models": 1,
+        "tokens": 90,
+        "cost_usd": 0.000207,
+        "elapsed_ms": 656.0,
         "graphs": [
-          "model-0",
-          "model-1"
+          "model-2"
         ],
         "self_check": []
       },
       {
         "dataset": "mmlu-geography",
         "index": 43,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 122,
-        "cost_usd": 1.22e-05,
-        "elapsed_ms": 179.234,
+        "tokens": 75,
+        "cost_usd": 0.0001725,
+        "elapsed_ms": 422.0,
         "graphs": [
-          "model-0"
+          "model-2"
         ],
         "self_check": []
       },
@@ -6070,11 +6044,11 @@
         "index": 44,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 89,
-        "cost_usd": 0.0002225,
-        "elapsed_ms": 264.534,
+        "tokens": 91,
+        "cost_usd": 0.0002093,
+        "elapsed_ms": 610.0,
         "graphs": [
           "model-2"
         ],
@@ -6087,9 +6061,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 83,
-        "cost_usd": 0.0002075,
-        "elapsed_ms": 350.476,
+        "tokens": 77,
+        "cost_usd": 0.0001771,
+        "elapsed_ms": 453.0,
         "graphs": [
           "model-2"
         ],
@@ -6100,11 +6074,11 @@
         "index": 46,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 82,
-        "cost_usd": 0.000205,
-        "elapsed_ms": 337.888,
+        "tokens": 78,
+        "cost_usd": 0.0001794,
+        "elapsed_ms": 484.0,
         "graphs": [
           "model-2"
         ],
@@ -6117,9 +6091,9 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 88,
-        "cost_usd": 0.00022,
-        "elapsed_ms": 976.799,
+        "tokens": 80,
+        "cost_usd": 0.000184,
+        "elapsed_ms": 500.0,
         "graphs": [
           "model-2"
         ],
@@ -6128,31 +6102,30 @@
       {
         "dataset": "mmlu-geography",
         "index": 48,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 124,
-        "cost_usd": 1.24e-05,
-        "elapsed_ms": 199.251,
+        "tokens": 78,
+        "cost_usd": 0.0001794,
+        "elapsed_ms": 516.0,
         "graphs": [
-          "model-0"
+          "model-2"
         ],
         "self_check": []
       },
       {
         "dataset": "mmlu-geography",
         "index": 49,
-        "task": "general",
+        "task": "analysis",
         "status": "accepted",
-        "correct": false,
-        "models": 2,
-        "tokens": 224,
-        "cost_usd": 7.89e-05,
-        "elapsed_ms": 460.9,
+        "correct": true,
+        "models": 1,
+        "tokens": 83,
+        "cost_usd": 0.0001909,
+        "elapsed_ms": 672.0,
         "graphs": [
-          "model-0",
-          "model-1"
+          "model-2"
         ],
         "self_check": []
       }
@@ -6163,8 +6136,7 @@
       "analysis"
     ],
     "mmlu-geography": [
-      "analysis",
-      "general"
+      "analysis"
     ]
   }
 }

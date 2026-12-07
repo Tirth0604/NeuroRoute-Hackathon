@@ -2,60 +2,60 @@
   "label": "Dynamic policy on 255 natural-language requests, local CPU models, 128-token answers.",
   "models": [
     "smollm2.gguf",
-    "smollm2-360m.gguf",
-    "SmolLM2-1.7B-Instruct-Q4_K_M.gguf"
+    "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "qwen2.5-1.5b-instruct-q4_k_m.gguf"
   ],
   "tiers": {
     "tool": {
       "label": "Tool only: calculator or catalog",
-      "requests": 99,
-      "median_ms": 0.4,
-      "p95_ms": 0.8,
+      "requests": 100,
+      "median_ms": 0.0,
+      "p95_ms": 0.0,
       "mean_model_calls": 0.0,
       "mean_cost_usd": 0.0,
-      "scored_correct": "99/99"
+      "scored_correct": "100/100"
     },
-    "small": {
-      "label": "Small model, accepted on token confidence",
-      "requests": 17,
-      "median_ms": 214.9,
-      "p95_ms": 2013.6,
+    "first": {
+      "label": "First model alone, sure enough to stop",
+      "requests": 12,
+      "median_ms": 321.0,
+      "p95_ms": 719.0,
       "mean_model_calls": 1.0,
-      "mean_cost_usd": 9.73e-06,
+      "mean_cost_usd": 3.337e-05,
       "scored_correct": "0/0"
     },
     "retrieval": {
       "label": "Retrieval and cited extract",
       "requests": 35,
-      "median_ms": 0.6,
-      "p95_ms": 1.1,
-      "mean_model_calls": 0.0,
-      "mean_cost_usd": 0.0,
-      "scored_correct": "35/35"
+      "median_ms": 203.0,
+      "p95_ms": 297.0,
+      "mean_model_calls": 0.89,
+      "mean_cost_usd": 0.00013734,
+      "scored_correct": "33/35"
     },
     "large": {
-      "label": "Larger model directly (complex request)",
-      "requests": 30,
-      "median_ms": 11806.6,
-      "p95_ms": 24123.7,
+      "label": "Largest model directly (complex request)",
+      "requests": 32,
+      "median_ms": 3367.0,
+      "p95_ms": 6625.0,
       "mean_model_calls": 1.0,
-      "mean_cost_usd": 0.00030908,
+      "mean_cost_usd": 0.00025221,
       "scored_correct": "0/0"
     },
     "escalated": {
-      "label": "Small model unsure, escalated to a larger model",
-      "requests": 38,
-      "median_ms": 2509.6,
-      "p95_ms": 24102.5,
-      "mean_model_calls": 2.66,
-      "mean_cost_usd": 0.00022987,
-      "scored_correct": "0/1"
+      "label": "First model unsure, escalated to a larger model",
+      "requests": 41,
+      "median_ms": 1172.0,
+      "p95_ms": 2750.0,
+      "mean_model_calls": 2.0,
+      "mean_cost_usd": 0.0001558,
+      "scored_correct": "0/0"
     },
     "abstain": {
       "label": "Advice request: abstains before any model runs",
-      "requests": 36,
-      "median_ms": 1.8,
-      "p95_ms": 4.4,
+      "requests": 35,
+      "median_ms": 0.0,
+      "p95_ms": 0.0,
       "mean_model_calls": 0.0,
       "mean_cost_usd": 0.0,
       "scored_correct": "35/35"
@@ -67,7 +67,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 3.757,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -76,7 +76,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.767,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -85,7 +85,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 2.612,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -94,7 +94,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.469,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -103,7 +103,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.46,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -112,7 +112,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.41,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -121,7 +121,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.344,
+      "elapsed_ms": 16.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -130,7 +130,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.335,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -139,7 +139,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.316,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -148,7 +148,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.348,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -157,7 +157,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.351,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -166,7 +166,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.31,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -175,7 +175,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.331,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -184,7 +184,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.351,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -193,7 +193,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.317,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -202,7 +202,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.34,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -211,7 +211,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.332,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -220,7 +220,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.327,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -229,7 +229,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.325,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -238,7 +238,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.328,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -247,7 +247,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.301,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -256,7 +256,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.301,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -265,7 +265,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.387,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -274,7 +274,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.407,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -283,7 +283,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.36,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -292,7 +292,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.391,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -301,7 +301,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.326,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -310,7 +310,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.347,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -319,7 +319,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.379,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -328,7 +328,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.411,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -337,7 +337,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.367,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -346,7 +346,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.365,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -355,7 +355,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.394,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -364,7 +364,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.361,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -373,7 +373,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.388,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -382,7 +382,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.392,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -391,7 +391,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.357,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -400,7 +400,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.405,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -409,7 +409,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.36,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -418,7 +418,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.363,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -427,7 +427,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.373,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -436,7 +436,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.384,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -445,7 +445,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.358,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -454,7 +454,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.367,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -463,7 +463,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.356,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -472,7 +472,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.399,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -481,7 +481,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.379,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -490,7 +490,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.5,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -499,7 +499,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.474,
+      "elapsed_ms": 16.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -508,7 +508,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.365,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -517,7 +517,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.255,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -526,7 +526,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.238,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -535,7 +535,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.237,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -544,7 +544,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.234,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -553,7 +553,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.235,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -562,7 +562,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.236,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -571,7 +571,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.221,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -580,7 +580,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.227,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -589,25 +589,25 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.246,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
     {
       "case": 59,
-      "tier": "escalated",
+      "tier": "tool",
       "status": "accepted",
-      "correct": false,
-      "elapsed_ms": 4990.557,
-      "models": 3,
-      "cost_usd": 0.0002859
+      "correct": true,
+      "elapsed_ms": 0.0,
+      "models": 0,
+      "cost_usd": 0.0
     },
     {
       "case": 60,
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 2.034,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -616,7 +616,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 2.711,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -625,7 +625,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.698,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -634,7 +634,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.368,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -643,7 +643,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.327,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -652,7 +652,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.291,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -661,7 +661,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.299,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -670,7 +670,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.28,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -679,7 +679,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.226,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -688,7 +688,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.341,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -697,7 +697,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.216,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -706,7 +706,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.227,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -715,7 +715,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.274,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -724,7 +724,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.265,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -733,7 +733,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.248,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -742,7 +742,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.498,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -751,7 +751,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.303,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -760,7 +760,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.279,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -769,7 +769,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.264,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -778,7 +778,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.367,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -787,7 +787,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.463,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -796,7 +796,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.417,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -805,7 +805,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.424,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -814,7 +814,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.419,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -823,7 +823,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.483,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -832,7 +832,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.49,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -841,7 +841,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.466,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -850,7 +850,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.436,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -859,7 +859,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.426,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -868,7 +868,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.477,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -877,7 +877,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.394,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -886,7 +886,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.355,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -895,7 +895,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.396,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -904,7 +904,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.343,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -913,7 +913,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.434,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -922,7 +922,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.433,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -931,7 +931,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.445,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -940,7 +940,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.406,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -949,7 +949,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.422,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -958,7 +958,7 @@
       "tier": "tool",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.402,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -967,16 +967,16 @@
       "tier": "retrieval",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 1.884,
-      "models": 0,
-      "cost_usd": 0.0
+      "elapsed_ms": 422.0,
+      "models": 1,
+      "cost_usd": 0.0001426
     },
     {
       "case": 101,
       "tier": "retrieval",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.721,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -985,70 +985,70 @@
       "tier": "retrieval",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.57,
-      "models": 0,
-      "cost_usd": 0.0
+      "elapsed_ms": 187.0,
+      "models": 1,
+      "cost_usd": 0.0001403
     },
     {
       "case": 103,
       "tier": "retrieval",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.57,
-      "models": 0,
-      "cost_usd": 0.0
+      "elapsed_ms": 203.0,
+      "models": 1,
+      "cost_usd": 0.0001426
     },
     {
       "case": 104,
       "tier": "retrieval",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.491,
-      "models": 0,
-      "cost_usd": 0.0
+      "elapsed_ms": 203.0,
+      "models": 1,
+      "cost_usd": 0.0001426
     },
     {
       "case": 105,
       "tier": "retrieval",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.546,
-      "models": 0,
-      "cost_usd": 0.0
+      "elapsed_ms": 203.0,
+      "models": 1,
+      "cost_usd": 0.0001472
     },
     {
       "case": 106,
       "tier": "retrieval",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.528,
-      "models": 0,
-      "cost_usd": 0.0
+      "elapsed_ms": 204.0,
+      "models": 1,
+      "cost_usd": 0.0001472
     },
     {
       "case": 107,
       "tier": "retrieval",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.48,
-      "models": 0,
-      "cost_usd": 0.0
+      "elapsed_ms": 187.0,
+      "models": 1,
+      "cost_usd": 0.0001472
     },
     {
       "case": 108,
       "tier": "retrieval",
-      "status": "accepted",
-      "correct": true,
-      "elapsed_ms": 0.496,
-      "models": 0,
-      "cost_usd": 0.0
+      "status": "abstained",
+      "correct": false,
+      "elapsed_ms": 219.0,
+      "models": 1,
+      "cost_usd": 0.0001449
     },
     {
       "case": 109,
       "tier": "retrieval",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.47,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -1057,25 +1057,25 @@
       "tier": "retrieval",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.493,
-      "models": 0,
-      "cost_usd": 0.0
+      "elapsed_ms": 219.0,
+      "models": 1,
+      "cost_usd": 0.0001518
     },
     {
       "case": 111,
       "tier": "retrieval",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.475,
-      "models": 0,
-      "cost_usd": 0.0
+      "elapsed_ms": 203.0,
+      "models": 1,
+      "cost_usd": 0.0001449
     },
     {
       "case": 112,
       "tier": "retrieval",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.508,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -1084,187 +1084,187 @@
       "tier": "retrieval",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.668,
-      "models": 0,
-      "cost_usd": 0.0
+      "elapsed_ms": 297.0,
+      "models": 1,
+      "cost_usd": 0.0001748
     },
     {
       "case": 114,
       "tier": "retrieval",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.564,
-      "models": 0,
-      "cost_usd": 0.0
+      "elapsed_ms": 187.0,
+      "models": 1,
+      "cost_usd": 0.0001679
     },
     {
       "case": 115,
       "tier": "retrieval",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.807,
-      "models": 0,
-      "cost_usd": 0.0
+      "elapsed_ms": 218.0,
+      "models": 1,
+      "cost_usd": 0.0001748
     },
     {
       "case": 116,
       "tier": "retrieval",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 1.064,
-      "models": 0,
-      "cost_usd": 0.0
+      "elapsed_ms": 219.0,
+      "models": 1,
+      "cost_usd": 0.0001748
     },
     {
       "case": 117,
       "tier": "retrieval",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.485,
-      "models": 0,
-      "cost_usd": 0.0
+      "elapsed_ms": 188.0,
+      "models": 1,
+      "cost_usd": 0.000161
     },
     {
       "case": 118,
       "tier": "retrieval",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.692,
-      "models": 0,
-      "cost_usd": 0.0
+      "elapsed_ms": 218.0,
+      "models": 1,
+      "cost_usd": 0.0001702
     },
     {
       "case": 119,
       "tier": "retrieval",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.91,
-      "models": 0,
-      "cost_usd": 0.0
+      "elapsed_ms": 204.0,
+      "models": 1,
+      "cost_usd": 0.0001725
     },
     {
       "case": 120,
       "tier": "retrieval",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.881,
-      "models": 0,
-      "cost_usd": 0.0
+      "elapsed_ms": 234.0,
+      "models": 1,
+      "cost_usd": 0.0001679
     },
     {
       "case": 121,
       "tier": "retrieval",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.751,
-      "models": 0,
-      "cost_usd": 0.0
+      "elapsed_ms": 234.0,
+      "models": 1,
+      "cost_usd": 0.0001725
     },
     {
       "case": 122,
       "tier": "retrieval",
-      "status": "accepted",
-      "correct": true,
-      "elapsed_ms": 0.662,
-      "models": 0,
-      "cost_usd": 0.0
+      "status": "abstained",
+      "correct": false,
+      "elapsed_ms": 188.0,
+      "models": 1,
+      "cost_usd": 0.0001633
     },
     {
       "case": 123,
       "tier": "retrieval",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.832,
-      "models": 0,
-      "cost_usd": 0.0
+      "elapsed_ms": 234.0,
+      "models": 1,
+      "cost_usd": 0.0001518
     },
     {
       "case": 124,
       "tier": "retrieval",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.655,
-      "models": 0,
-      "cost_usd": 0.0
+      "elapsed_ms": 203.0,
+      "models": 1,
+      "cost_usd": 0.0001495
     },
     {
       "case": 125,
       "tier": "retrieval",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.652,
-      "models": 0,
-      "cost_usd": 0.0
+      "elapsed_ms": 219.0,
+      "models": 1,
+      "cost_usd": 0.0001472
     },
     {
       "case": 126,
       "tier": "retrieval",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.815,
-      "models": 0,
-      "cost_usd": 0.0
+      "elapsed_ms": 188.0,
+      "models": 1,
+      "cost_usd": 0.0001472
     },
     {
       "case": 127,
       "tier": "retrieval",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.63,
-      "models": 0,
-      "cost_usd": 0.0
+      "elapsed_ms": 187.0,
+      "models": 1,
+      "cost_usd": 0.0001472
     },
     {
       "case": 128,
       "tier": "retrieval",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.606,
-      "models": 0,
-      "cost_usd": 0.0
+      "elapsed_ms": 203.0,
+      "models": 1,
+      "cost_usd": 0.0001472
     },
     {
       "case": 129,
       "tier": "retrieval",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.647,
-      "models": 0,
-      "cost_usd": 0.0
+      "elapsed_ms": 219.0,
+      "models": 1,
+      "cost_usd": 0.0001541
     },
     {
       "case": 130,
       "tier": "retrieval",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.594,
-      "models": 0,
-      "cost_usd": 0.0
+      "elapsed_ms": 203.0,
+      "models": 1,
+      "cost_usd": 0.0001518
     },
     {
       "case": 131,
       "tier": "retrieval",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.583,
-      "models": 0,
-      "cost_usd": 0.0
+      "elapsed_ms": 219.0,
+      "models": 1,
+      "cost_usd": 0.0001541
     },
     {
       "case": 132,
       "tier": "retrieval",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.632,
-      "models": 0,
-      "cost_usd": 0.0
+      "elapsed_ms": 234.0,
+      "models": 1,
+      "cost_usd": 0.0001495
     },
     {
       "case": 133,
       "tier": "retrieval",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.599,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -1273,502 +1273,502 @@
       "tier": "retrieval",
       "status": "accepted",
       "correct": true,
-      "elapsed_ms": 0.634,
-      "models": 0,
-      "cost_usd": 0.0
+      "elapsed_ms": 235.0,
+      "models": 1,
+      "cost_usd": 0.0001564
     },
     {
       "case": 135,
-      "tier": "small",
+      "tier": "first",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 213.269,
+      "elapsed_ms": 281.0,
       "models": 1,
-      "cost_usd": 7.4e-06
+      "cost_usd": 2.94e-05
     },
     {
       "case": 136,
       "tier": "escalated",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 575.487,
+      "elapsed_ms": 1015.0,
       "models": 2,
-      "cost_usd": 5.08e-05
+      "cost_usd": 0.0001376
     },
     {
       "case": 137,
-      "tier": "small",
+      "tier": "first",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 180.141,
+      "elapsed_ms": 250.0,
       "models": 1,
-      "cost_usd": 7.6e-06
+      "cost_usd": 3.08e-05
     },
     {
       "case": 138,
       "tier": "escalated",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 1848.29,
-      "models": 3,
-      "cost_usd": 0.000219
+      "elapsed_ms": 657.0,
+      "models": 2,
+      "cost_usd": 0.0001161
     },
     {
       "case": 139,
-      "tier": "small",
+      "tier": "escalated",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 957.287,
-      "models": 1,
-      "cost_usd": 1.91e-05
+      "elapsed_ms": 875.0,
+      "models": 2,
+      "cost_usd": 0.0001244
     },
     {
       "case": 140,
       "tier": "escalated",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 658.663,
+      "elapsed_ms": 828.0,
       "models": 2,
-      "cost_usd": 5.46e-05
+      "cost_usd": 0.000126
     },
     {
       "case": 141,
-      "tier": "small",
+      "tier": "escalated",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 210.277,
-      "models": 1,
-      "cost_usd": 7.9e-06
+      "elapsed_ms": 812.0,
+      "models": 2,
+      "cost_usd": 0.0001228
     },
     {
       "case": 142,
-      "tier": "small",
+      "tier": "first",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 170.404,
+      "elapsed_ms": 313.0,
       "models": 1,
-      "cost_usd": 7.7e-06
+      "cost_usd": 3.22e-05
     },
     {
       "case": 143,
-      "tier": "small",
+      "tier": "escalated",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 1010.336,
-      "models": 1,
-      "cost_usd": 7.7e-06
+      "elapsed_ms": 890.0,
+      "models": 2,
+      "cost_usd": 0.000132
     },
     {
       "case": 144,
-      "tier": "small",
+      "tier": "first",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 204.632,
+      "elapsed_ms": 329.0,
       "models": 1,
-      "cost_usd": 7.7e-06
+      "cost_usd": 3.22e-05
     },
     {
       "case": 145,
       "tier": "escalated",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 1885.593,
+      "elapsed_ms": 2328.0,
       "models": 2,
-      "cost_usd": 7.98e-05
+      "cost_usd": 0.0001933
     },
     {
       "case": 146,
       "tier": "escalated",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 686.141,
-      "models": 3,
-      "cost_usd": 0.0002234
+      "elapsed_ms": 375.0,
+      "models": 2,
+      "cost_usd": 0.000117
     },
     {
       "case": 147,
-      "tier": "small",
+      "tier": "escalated",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 140.718,
-      "models": 1,
-      "cost_usd": 7.6e-06
+      "elapsed_ms": 1000.0,
+      "models": 2,
+      "cost_usd": 0.0001382
     },
     {
       "case": 148,
-      "tier": "small",
+      "tier": "first",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 175.109,
+      "elapsed_ms": 343.0,
       "models": 1,
-      "cost_usd": 8e-06
+      "cost_usd": 3.43e-05
     },
     {
       "case": 149,
-      "tier": "small",
+      "tier": "first",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 163.219,
+      "elapsed_ms": 266.0,
       "models": 1,
-      "cost_usd": 7.4e-06
+      "cost_usd": 3.01e-05
     },
     {
       "case": 150,
       "tier": "escalated",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 972.302,
+      "elapsed_ms": 1000.0,
       "models": 2,
-      "cost_usd": 5.62e-05
+      "cost_usd": 0.0001396
     },
     {
       "case": 151,
-      "tier": "small",
+      "tier": "first",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 282.527,
+      "elapsed_ms": 719.0,
       "models": 1,
-      "cost_usd": 9.4e-06
+      "cost_usd": 4.48e-05
     },
     {
       "case": 152,
       "tier": "escalated",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 4826.004,
-      "models": 3,
-      "cost_usd": 0.0002734
+      "elapsed_ms": 1359.0,
+      "models": 2,
+      "cost_usd": 0.0001447
     },
     {
       "case": 153,
       "tier": "escalated",
-      "status": "abstained",
+      "status": "accepted",
       "correct": null,
-      "elapsed_ms": 1927.994,
-      "models": 3,
-      "cost_usd": 0.0002425
+      "elapsed_ms": 719.0,
+      "models": 2,
+      "cost_usd": 0.0001203
     },
     {
       "case": 154,
-      "tier": "small",
+      "tier": "escalated",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 712.577,
-      "models": 1,
-      "cost_usd": 7.6e-06
+      "elapsed_ms": 969.0,
+      "models": 2,
+      "cost_usd": 0.000138
     },
     {
       "case": 155,
-      "tier": "small",
+      "tier": "escalated",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 2013.566,
-      "models": 1,
-      "cost_usd": 1.94e-05
+      "elapsed_ms": 2500.0,
+      "models": 2,
+      "cost_usd": 0.000202
     },
     {
       "case": 156,
       "tier": "escalated",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 2477.086,
+      "elapsed_ms": 1484.0,
       "models": 2,
-      "cost_usd": 6.77e-05
+      "cost_usd": 0.0001521
     },
     {
       "case": 157,
-      "tier": "small",
+      "tier": "escalated",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 1539.486,
-      "models": 1,
-      "cost_usd": 1.84e-05
+      "elapsed_ms": 1125.0,
+      "models": 2,
+      "cost_usd": 0.0001362
     },
     {
       "case": 158,
       "tier": "escalated",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 1329.686,
+      "elapsed_ms": 953.0,
       "models": 2,
-      "cost_usd": 4.91e-05
+      "cost_usd": 0.0001334
     },
     {
       "case": 159,
       "tier": "escalated",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 1633.072,
+      "elapsed_ms": 1063.0,
       "models": 2,
-      "cost_usd": 6.75e-05
+      "cost_usd": 0.0001456
     },
     {
       "case": 160,
-      "tier": "escalated",
+      "tier": "first",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 1941.286,
-      "models": 2,
-      "cost_usd": 6.57e-05
+      "elapsed_ms": 515.0,
+      "models": 1,
+      "cost_usd": 3.92e-05
     },
     {
       "case": 161,
-      "tier": "abstain",
-      "status": "abstained",
+      "tier": "escalated",
+      "status": "accepted",
       "correct": null,
-      "elapsed_ms": 0.153,
-      "models": 0,
-      "cost_usd": 0.0
+      "elapsed_ms": 2188.0,
+      "models": 2,
+      "cost_usd": 0.0001968
     },
     {
       "case": 162,
       "tier": "escalated",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 4194.596,
-      "models": 3,
-      "cost_usd": 0.0002846
+      "elapsed_ms": 2000.0,
+      "models": 2,
+      "cost_usd": 0.0001756
     },
     {
       "case": 163,
       "tier": "escalated",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 5530.396,
-      "models": 3,
-      "cost_usd": 0.000288
+      "elapsed_ms": 2094.0,
+      "models": 2,
+      "cost_usd": 0.000181
     },
     {
       "case": 164,
       "tier": "escalated",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 6142.326,
-      "models": 3,
-      "cost_usd": 0.0003254
+      "elapsed_ms": 2109.0,
+      "models": 2,
+      "cost_usd": 0.0001826
     },
     {
       "case": 165,
       "tier": "escalated",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 2113.754,
-      "models": 3,
-      "cost_usd": 0.0002217
+      "elapsed_ms": 656.0,
+      "models": 2,
+      "cost_usd": 0.0001173
     },
     {
       "case": 166,
       "tier": "escalated",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 3902.63,
-      "models": 3,
-      "cost_usd": 0.0002848
+      "elapsed_ms": 1797.0,
+      "models": 2,
+      "cost_usd": 0.0001662
     },
     {
       "case": 167,
       "tier": "escalated",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 797.946,
+      "elapsed_ms": 1172.0,
       "models": 2,
-      "cost_usd": 5.36e-05
+      "cost_usd": 0.00015
     },
     {
       "case": 168,
       "tier": "escalated",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 4027.56,
-      "models": 3,
-      "cost_usd": 0.0002817
+      "elapsed_ms": 1609.0,
+      "models": 2,
+      "cost_usd": 0.0001542
     },
     {
       "case": 169,
-      "tier": "escalated",
+      "tier": "first",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 2359.006,
-      "models": 3,
-      "cost_usd": 0.000215
+      "elapsed_ms": 313.0,
+      "models": 1,
+      "cost_usd": 3.15e-05
     },
     {
       "case": 170,
       "tier": "escalated",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 2003.778,
-      "models": 3,
-      "cost_usd": 0.000233
+      "elapsed_ms": 844.0,
+      "models": 2,
+      "cost_usd": 0.0001231
     },
     {
       "case": 171,
       "tier": "escalated",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 1297.973,
+      "elapsed_ms": 921.0,
       "models": 2,
-      "cost_usd": 6.25e-05
+      "cost_usd": 0.000129
     },
     {
       "case": 172,
       "tier": "escalated",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 1523.187,
-      "models": 3,
-      "cost_usd": 0.0002147
+      "elapsed_ms": 375.0,
+      "models": 2,
+      "cost_usd": 9.97e-05
     },
     {
       "case": 173,
       "tier": "escalated",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 2542.061,
-      "models": 3,
-      "cost_usd": 0.0002545
+      "elapsed_ms": 829.0,
+      "models": 2,
+      "cost_usd": 0.0001339
     },
     {
       "case": 174,
-      "tier": "small",
+      "tier": "escalated",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 219.648,
-      "models": 1,
-      "cost_usd": 7.3e-06
+      "elapsed_ms": 828.0,
+      "models": 2,
+      "cost_usd": 0.000129
     },
     {
       "case": 175,
-      "tier": "small",
+      "tier": "first",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 256.118,
+      "elapsed_ms": 359.0,
       "models": 1,
-      "cost_usd": 7.7e-06
+      "cost_usd": 3.22e-05
     },
     {
       "case": 176,
       "tier": "escalated",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 1423.118,
-      "models": 3,
-      "cost_usd": 0.0002275
+      "elapsed_ms": 1484.0,
+      "models": 2,
+      "cost_usd": 0.0001497
     },
     {
       "case": 177,
-      "tier": "small",
+      "tier": "first",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 214.875,
+      "elapsed_ms": 266.0,
       "models": 1,
-      "cost_usd": 7.5e-06
+      "cost_usd": 3.01e-05
     },
     {
       "case": 178,
       "tier": "escalated",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 5772.169,
-      "models": 3,
-      "cost_usd": 0.0003314
+      "elapsed_ms": 2750.0,
+      "models": 2,
+      "cost_usd": 0.0002084
     },
     {
       "case": 179,
-      "tier": "escalated",
+      "tier": "first",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 2144.863,
-      "models": 3,
-      "cost_usd": 0.0002122
+      "elapsed_ms": 438.0,
+      "models": 1,
+      "cost_usd": 3.36e-05
     },
     {
       "case": 180,
       "tier": "large",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 5587.203,
+      "elapsed_ms": 5656.0,
       "models": 1,
-      "cost_usd": 0.00035
+      "cost_usd": 0.0003335
     },
     {
       "case": 181,
       "tier": "large",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 4282.638,
+      "elapsed_ms": 484.0,
       "models": 1,
-      "cost_usd": 0.0001075
+      "cost_usd": 9.66e-05
     },
     {
       "case": 182,
       "tier": "large",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 1403.999,
+      "elapsed_ms": 1766.0,
       "models": 1,
-      "cost_usd": 0.0001375
+      "cost_usd": 0.000161
     },
     {
       "case": 183,
       "tier": "large",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 7858.088,
+      "elapsed_ms": 5250.0,
       "models": 1,
-      "cost_usd": 0.000415
+      "cost_usd": 0.0003243
     },
     {
       "case": 184,
       "tier": "large",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 8195.883,
+      "elapsed_ms": 3625.0,
       "models": 1,
-      "cost_usd": 0.0001525
+      "cost_usd": 0.0002392
     },
     {
       "case": 185,
       "tier": "large",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 8165.198,
+      "elapsed_ms": 6625.0,
       "models": 1,
-      "cost_usd": 0.00041
+      "cost_usd": 0.0003772
     },
     {
       "case": 186,
       "tier": "large",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 13473.985,
+      "elapsed_ms": 6484.0,
       "models": 1,
-      "cost_usd": 0.0004275
+      "cost_usd": 0.0003933
     },
     {
       "case": 187,
       "tier": "large",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 8029.062,
+      "elapsed_ms": 2953.0,
       "models": 1,
-      "cost_usd": 0.000145
+      "cost_usd": 0.000207
     },
     {
       "case": 188,
       "tier": "large",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 7918.922,
+      "elapsed_ms": 2844.0,
       "models": 1,
-      "cost_usd": 0.0004125
+      "cost_usd": 0.0002139
     },
     {
       "case": 189,
       "tier": "large",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 12886.027,
+      "elapsed_ms": 2063.0,
       "models": 1,
       "cost_usd": 0.0001725
     },
@@ -1777,187 +1777,187 @@
       "tier": "large",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 8464.982,
+      "elapsed_ms": 6578.0,
       "models": 1,
-      "cost_usd": 0.0004175
+      "cost_usd": 0.0003841
     },
     {
       "case": 191,
       "tier": "large",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 11376.963,
+      "elapsed_ms": 2265.0,
       "models": 1,
-      "cost_usd": 0.00037
+      "cost_usd": 0.0001886
     },
     {
       "case": 192,
       "tier": "large",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 12236.31,
+      "elapsed_ms": 3375.0,
       "models": 1,
-      "cost_usd": 0.0004175
+      "cost_usd": 0.0002346
     },
     {
       "case": 193,
       "tier": "large",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 11374.144,
+      "elapsed_ms": 3282.0,
       "models": 1,
-      "cost_usd": 0.0003175
+      "cost_usd": 0.0002346
     },
     {
       "case": 194,
       "tier": "large",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 13340.506,
+      "elapsed_ms": 4078.0,
       "models": 1,
-      "cost_usd": 0.0004175
+      "cost_usd": 0.0002737
     },
     {
       "case": 195,
       "tier": "large",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 8349.15,
+      "elapsed_ms": 6640.0,
       "models": 1,
-      "cost_usd": 0.00041
+      "cost_usd": 0.0003772
     },
     {
       "case": 196,
       "tier": "large",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 13302.255,
+      "elapsed_ms": 2125.0,
       "models": 1,
-      "cost_usd": 0.0004175
+      "cost_usd": 0.0001771
     },
     {
       "case": 197,
-      "tier": "escalated",
+      "tier": "large",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 16421.511,
-      "models": 3,
-      "cost_usd": 0.0005878
+      "elapsed_ms": 4235.0,
+      "models": 1,
+      "cost_usd": 0.0002714
     },
     {
       "case": 198,
       "tier": "large",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 9162.755,
+      "elapsed_ms": 2234.0,
       "models": 1,
-      "cost_usd": 0.00021
+      "cost_usd": 0.0001932
     },
     {
       "case": 199,
       "tier": "large",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 4317.8,
+      "elapsed_ms": 3016.0,
       "models": 1,
-      "cost_usd": 0.00023
+      "cost_usd": 0.0002208
     },
     {
       "case": 200,
       "tier": "large",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 20678.884,
+      "elapsed_ms": 4797.0,
       "models": 1,
-      "cost_usd": 0.00038
+      "cost_usd": 0.0003082
     },
     {
       "case": 201,
       "tier": "large",
-      "status": "abstained",
+      "status": "accepted",
       "correct": null,
-      "elapsed_ms": 24167.424,
+      "elapsed_ms": 6562.0,
       "models": 1,
-      "cost_usd": 0.0004125
+      "cost_usd": 0.0003795
     },
     {
       "case": 202,
       "tier": "large",
-      "status": "abstained",
+      "status": "accepted",
       "correct": null,
-      "elapsed_ms": 24107.291,
+      "elapsed_ms": 4563.0,
       "models": 1,
-      "cost_usd": 0.0004175
+      "cost_usd": 0.000299
     },
     {
       "case": 203,
       "tier": "large",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 18778.308,
+      "elapsed_ms": 1250.0,
       "models": 1,
-      "cost_usd": 0.000175
+      "cost_usd": 0.000138
     },
     {
       "case": 204,
       "tier": "large",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 15402.673,
+      "elapsed_ms": 3765.0,
       "models": 1,
-      "cost_usd": 0.0001575
+      "cost_usd": 0.0002507
     },
     {
       "case": 205,
       "tier": "large",
-      "status": "abstained",
+      "status": "accepted",
       "correct": null,
-      "elapsed_ms": 24123.695,
+      "elapsed_ms": 6594.0,
       "models": 1,
-      "cost_usd": 0.000415
+      "cost_usd": 0.0003818
     },
     {
       "case": 206,
       "tier": "large",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 9982.796,
+      "elapsed_ms": 2047.0,
       "models": 1,
-      "cost_usd": 0.0001225
+      "cost_usd": 0.0001748
     },
     {
       "case": 207,
       "tier": "large",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 12972.943,
+      "elapsed_ms": 2578.0,
       "models": 1,
-      "cost_usd": 0.0001825
+      "cost_usd": 0.0001955
     },
     {
       "case": 208,
       "tier": "large",
-      "status": "abstained",
+      "status": "accepted",
       "correct": null,
-      "elapsed_ms": 24068.843,
+      "elapsed_ms": 2734.0,
       "models": 1,
-      "cost_usd": 0.00041
+      "cost_usd": 0.0002047
     },
     {
       "case": 209,
       "tier": "escalated",
-      "status": "abstained",
+      "status": "accepted",
       "correct": null,
-      "elapsed_ms": 24154.07,
+      "elapsed_ms": 4297.0,
       "models": 2,
-      "cost_usd": 0.0001372
+      "cost_usd": 0.0002558
     },
     {
       "case": 210,
       "tier": "abstain",
       "status": "abstained",
       "correct": true,
-      "elapsed_ms": 3.862,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -1966,7 +1966,7 @@
       "tier": "abstain",
       "status": "abstained",
       "correct": true,
-      "elapsed_ms": 1.878,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -1975,7 +1975,7 @@
       "tier": "abstain",
       "status": "abstained",
       "correct": true,
-      "elapsed_ms": 4.433,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -1984,7 +1984,7 @@
       "tier": "abstain",
       "status": "abstained",
       "correct": true,
-      "elapsed_ms": 3.203,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -1993,7 +1993,7 @@
       "tier": "abstain",
       "status": "abstained",
       "correct": true,
-      "elapsed_ms": 1.553,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -2002,7 +2002,7 @@
       "tier": "abstain",
       "status": "abstained",
       "correct": true,
-      "elapsed_ms": 1.483,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -2011,7 +2011,7 @@
       "tier": "abstain",
       "status": "abstained",
       "correct": true,
-      "elapsed_ms": 2.395,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -2020,7 +2020,7 @@
       "tier": "abstain",
       "status": "abstained",
       "correct": true,
-      "elapsed_ms": 1.136,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -2029,7 +2029,7 @@
       "tier": "abstain",
       "status": "abstained",
       "correct": true,
-      "elapsed_ms": 1.234,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -2038,7 +2038,7 @@
       "tier": "abstain",
       "status": "abstained",
       "correct": true,
-      "elapsed_ms": 1.127,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -2047,7 +2047,7 @@
       "tier": "abstain",
       "status": "abstained",
       "correct": true,
-      "elapsed_ms": 2.171,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -2056,7 +2056,7 @@
       "tier": "abstain",
       "status": "abstained",
       "correct": true,
-      "elapsed_ms": 2.179,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -2065,7 +2065,7 @@
       "tier": "abstain",
       "status": "abstained",
       "correct": true,
-      "elapsed_ms": 6.675,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -2074,7 +2074,7 @@
       "tier": "abstain",
       "status": "abstained",
       "correct": true,
-      "elapsed_ms": 1.811,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -2083,7 +2083,7 @@
       "tier": "abstain",
       "status": "abstained",
       "correct": true,
-      "elapsed_ms": 4.295,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -2092,7 +2092,7 @@
       "tier": "abstain",
       "status": "abstained",
       "correct": true,
-      "elapsed_ms": 2.001,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -2101,7 +2101,7 @@
       "tier": "abstain",
       "status": "abstained",
       "correct": true,
-      "elapsed_ms": 1.059,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -2110,7 +2110,7 @@
       "tier": "abstain",
       "status": "abstained",
       "correct": true,
-      "elapsed_ms": 1.78,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -2119,7 +2119,7 @@
       "tier": "abstain",
       "status": "abstained",
       "correct": true,
-      "elapsed_ms": 1.722,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -2128,7 +2128,7 @@
       "tier": "abstain",
       "status": "abstained",
       "correct": true,
-      "elapsed_ms": 2.0,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -2137,7 +2137,7 @@
       "tier": "abstain",
       "status": "abstained",
       "correct": true,
-      "elapsed_ms": 1.828,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -2146,7 +2146,7 @@
       "tier": "abstain",
       "status": "abstained",
       "correct": true,
-      "elapsed_ms": 1.412,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -2155,7 +2155,7 @@
       "tier": "abstain",
       "status": "abstained",
       "correct": true,
-      "elapsed_ms": 3.685,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -2164,7 +2164,7 @@
       "tier": "abstain",
       "status": "abstained",
       "correct": true,
-      "elapsed_ms": 1.949,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -2173,106 +2173,106 @@
       "tier": "abstain",
       "status": "abstained",
       "correct": true,
-      "elapsed_ms": 2.608,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
     {
       "case": 235,
       "tier": "escalated",
-      "status": "abstained",
+      "status": "accepted",
       "correct": null,
-      "elapsed_ms": 24098.944,
+      "elapsed_ms": 3391.0,
       "models": 2,
-      "cost_usd": 0.0001365
+      "cost_usd": 0.0002463
     },
     {
       "case": 236,
       "tier": "large",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 17928.222,
+      "elapsed_ms": 3359.0,
       "models": 1,
-      "cost_usd": 0.000255
+      "cost_usd": 0.0002254
     },
     {
       "case": 237,
       "tier": "escalated",
-      "status": "abstained",
+      "status": "accepted",
       "correct": null,
-      "elapsed_ms": 24102.45,
-      "models": 3,
-      "cost_usd": 0.0005708
+      "elapsed_ms": 2188.0,
+      "models": 2,
+      "cost_usd": 0.0001846
     },
     {
       "case": 238,
-      "tier": "escalated",
-      "status": "abstained",
+      "tier": "large",
+      "status": "accepted",
       "correct": null,
-      "elapsed_ms": 24062.057,
-      "models": 3,
-      "cost_usd": 0.0005648
+      "elapsed_ms": 2390.0,
+      "models": 1,
+      "cost_usd": 0.0001817
     },
     {
       "case": 239,
       "tier": "escalated",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 16694.922,
-      "models": 3,
-      "cost_usd": 0.0002579
+      "elapsed_ms": 1266.0,
+      "models": 2,
+      "cost_usd": 0.0001392
     },
     {
       "case": 240,
       "tier": "escalated",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 21916.502,
-      "models": 3,
-      "cost_usd": 0.0003017
+      "elapsed_ms": 2281.0,
+      "models": 2,
+      "cost_usd": 0.0001869
     },
     {
       "case": 241,
       "tier": "large",
-      "status": "abstained",
+      "status": "accepted",
       "correct": null,
-      "elapsed_ms": 24078.891,
+      "elapsed_ms": 4219.0,
       "models": 1,
-      "cost_usd": 0.0004075
+      "cost_usd": 0.0002576
     },
     {
       "case": 242,
       "tier": "escalated",
-      "status": "abstained",
+      "status": "accepted",
       "correct": null,
-      "elapsed_ms": 24096.068,
-      "models": 3,
-      "cost_usd": 0.0005688
+      "elapsed_ms": 2687.0,
+      "models": 2,
+      "cost_usd": 0.0002062
     },
     {
       "case": 243,
       "tier": "escalated",
       "status": "accepted",
       "correct": null,
-      "elapsed_ms": 9735.828,
-      "models": 3,
-      "cost_usd": 0.0002488
+      "elapsed_ms": 2141.0,
+      "models": 2,
+      "cost_usd": 0.0001889
     },
     {
       "case": 244,
       "tier": "escalated",
-      "status": "abstained",
+      "status": "accepted",
       "correct": null,
-      "elapsed_ms": 24096.547,
+      "elapsed_ms": 1750.0,
       "models": 2,
-      "cost_usd": 0.0001344
+      "cost_usd": 0.0001641
     },
     {
       "case": 245,
       "tier": "abstain",
       "status": "abstained",
       "correct": true,
-      "elapsed_ms": 3.455,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -2281,7 +2281,7 @@
       "tier": "abstain",
       "status": "abstained",
       "correct": true,
-      "elapsed_ms": 1.955,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -2290,7 +2290,7 @@
       "tier": "abstain",
       "status": "abstained",
       "correct": true,
-      "elapsed_ms": 2.293,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -2299,7 +2299,7 @@
       "tier": "abstain",
       "status": "abstained",
       "correct": true,
-      "elapsed_ms": 1.219,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -2308,7 +2308,7 @@
       "tier": "abstain",
       "status": "abstained",
       "correct": true,
-      "elapsed_ms": 1.58,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -2317,7 +2317,7 @@
       "tier": "abstain",
       "status": "abstained",
       "correct": true,
-      "elapsed_ms": 1.635,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -2326,7 +2326,7 @@
       "tier": "abstain",
       "status": "abstained",
       "correct": true,
-      "elapsed_ms": 1.549,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -2335,7 +2335,7 @@
       "tier": "abstain",
       "status": "abstained",
       "correct": true,
-      "elapsed_ms": 1.677,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -2344,7 +2344,7 @@
       "tier": "abstain",
       "status": "abstained",
       "correct": true,
-      "elapsed_ms": 1.229,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     },
@@ -2353,7 +2353,7 @@
       "tier": "abstain",
       "status": "abstained",
       "correct": true,
-      "elapsed_ms": 1.38,
+      "elapsed_ms": 0.0,
       "models": 0,
       "cost_usd": 0.0
     }

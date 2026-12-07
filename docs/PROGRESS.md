@@ -1,5 +1,7 @@
 # Progress
 
+**7 December:** fixed 20 of 21 audit defects and most of the last one, moved to the Qwen2.5 models, added checked word problems and stricter document answers, and reran the live benchmarks. 183 tests pass. [Results](BENCHMARK_RESULTS.md) · [ADR 012](adr/ADR-012.md) · [ADR 013](adr/ADR-013.md)
+
 ## Current Status
 
 - Current phase — acceptance and release validation

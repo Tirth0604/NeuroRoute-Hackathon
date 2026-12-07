@@ -20,7 +20,10 @@ def test_grounded_model_replans_when_it_invents_a_quote():
     components["hallucinate"] = Component(
         "hallucinate", ("evidence",), "answer", hallucinate, 1.0, family="model"
     )
-    result = asyncio.run(Engine(components).infer("Docs: interactive requests"))
+    # Only the quality profile lets a model write the answer before quoting.
+    result = asyncio.run(
+        Engine(components).infer("Docs: interactive requests", profile="quality")
+    )
     assert result["status"] == "accepted"
     assert (
         result["answer"]

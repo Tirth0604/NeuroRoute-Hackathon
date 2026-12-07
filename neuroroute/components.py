@@ -11,14 +11,17 @@ import re
 from collections import Counter
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
+from itertools import pairwise
 from pathlib import Path
 
 from . import intent
 from .local_http import discover_json, generation_stream
+from .reasoning import INSTRUCTION, is_word_problem
 from .relevance import relevant_extract, requirements
 
 CITATION = re.compile(r"\[([A-Za-z0-9_-]+#\d+)\]")
-WORDS = re.compile(r"[a-z0-9]+")
+# Letters and digits of any script, with combining marks kept inside the word.
+WORDS = re.compile(r"(?:[^\W_]|[\u0300-\u036f\u0900-\u0dff])+")
 OPERATORS: dict[type, Callable[[float, float], float]] = {
     ast.Add: operator.add,
     ast.Sub: operator.sub,
@@ -46,6 +49,72 @@ STOP = {
     "which",
     "how",
 }
+# Question words and references to the documents themselves. They say nothing
+# about whether a passage answers the question.
+GENERIC = frozenset(
+    [
+        "about",
+        "according",
+        "any",
+        "as",
+        "at",
+        "be",
+        "been",
+        "being",
+        "by",
+        "can",
+        "deal",
+        "deals",
+        "dealt",
+        "do",
+        "docs",
+        "document",
+        "does",
+        "from",
+        "get",
+        "handbook",
+        "has",
+        "have",
+        "i",
+        "if",
+        "into",
+        "it",
+        "its",
+        "long",
+        "many",
+        "me",
+        "much",
+        "my",
+        "neuroroute",
+        "our",
+        "please",
+        "policy",
+        "rule",
+        "rules",
+        "say",
+        "says",
+        "should",
+        "state",
+        "states",
+        "tell",
+        "that",
+        "their",
+        "them",
+        "there",
+        "they",
+        "this",
+        "use",
+        "used",
+        "was",
+        "we",
+        "were",
+        "will",
+        "with",
+        "would",
+        "you",
+        "your",
+    ]
+)
 CATALOG = {"relay": "18 ms", "vector": "35 ms", "atlas": "62 ms"}
 MEDIA_COMMANDS = {"ocr": "image", "transcribe": "audio", "visual question": "vision"}
 
@@ -72,6 +141,18 @@ class Facts:
     # 0 requests the provider's deterministic answer; other values request an
     # independent sample with that seed, used by the self-consistency check.
     sample: int = 0
+    # Ask only whether the passage states the answer.
+    passage_check: bool = False
+
+    @property
+    def word_problem(self) -> bool:
+        """Answer with steps the calculator can check instead of one line."""
+        return (
+            not self.required
+            and not self.structured
+            and not CHOICE.search(self.text)
+            and is_word_problem(self.text)
+        )
 
     @property
     def domain(self) -> str:
@@ -107,12 +188,18 @@ class Output:
     semantic_claims: int = 0
     # Geometric-mean probability of the generated tokens, when the provider reports it.
     token_confidence: float | None = None
+    # Share of the question's distinctive words the evidence contains.
+    coverage: float | None = None
+    # The answer stopped at a token or time limit.
+    truncated: bool = False
 
 
 @dataclass
 class ProviderUsage:
     # A failed stream can consume tokens without reporting its final usage.
     reserved_tokens: int = 0
+    # The provider produced output, so a timeout means slow rather than hung.
+    responded: bool = False
 
 
 Runner = Callable[[Facts, tuple[Output, ...], int, float], Awaitable[Output]]
@@ -137,6 +224,11 @@ class Component:
     # Retrievers sharing an index and scoring return the same top matches.
     retrieval_index: str | None = None
 
+    @property
+    def provider(self) -> str:
+        """Components served by the same model process share one health record."""
+        return self.id.removesuffix("-grounded")
+
 
 EXPRESSION = re.compile(r"[0-9+*/%(). \-]+")
 MATH_QUESTION = re.compile(
@@ -150,6 +242,25 @@ MATH_QUESTION = re.compile(
 TOOL_THRESHOLD = 0.6
 KNOWLEDGE_THRESHOLD = 0.7
 SENSITIVE_THRESHOLD = 0.5
+# Number strings that look like subtraction but are dates, phone numbers or ranges.
+NOT_MATH = re.compile(r"\d{3}-\d{3,4}(?:-\d{4})?|(?:19|20)\d\d-\d\d(?:\d\d)?(?:-\d\d)?")
+# One answer option on its own line, such as "B) Paris".
+CHOICE = re.compile(r"^\s*\(?[A-Ea-e][).:]\s+\S", re.MULTILINE)
+# "200-250 million years" is a range, not a subtraction.
+RANGE = re.compile(r"\d-\d+(?:\.\d+)?\s+(?!please|equals?\b)[a-z]", re.IGNORECASE)
+# A second request joined to a tool request, or an instruction not to use one.
+# Answering only the tool part would drop what the user also asked for.
+SECOND_REQUEST = re.compile(
+    r"\b(?:and|then|also)\s+(?:(?:then|also|please|just)\s+)*"
+    r"(?:who|whose|why|where|when|what|which|how|its)\b|"
+    r"(?:\b(?:and|then|also)\b|[,;.?!])\s*(?:(?:and|then|also|please|just)\s+)*"
+    r"(?:tell|explain|write|name|list|translate|give|describe|say|summari[sz]e|draft)\b|"
+    r"\b(?:do not|don't|dont|without)\s+(?:calculat|comput|evaluat|look|us)",
+    re.IGNORECASE,
+)
+COMPARISON = re.compile(
+    r"\b(?:than|vs|versus|compare[ds]?|comparison|difference|between)\b", re.IGNORECASE
+)
 SENSITIVE_TERMS = re.compile(r"\b(medical|legal|diagnosis|investment)\b")
 
 
@@ -168,7 +279,7 @@ def analyze(text: str, *, learned: bool = True) -> Facts:
     )
     if (
         lower.startswith("calculate:")
-        or EXPRESSION.fullmatch(lower)
+        or (EXPRESSION.fullmatch(lower) and not NOT_MATH.fullmatch(lower))
         or MATH_QUESTION.fullmatch(lower)
     ):
         return Facts(text, "arithmetic", 0.22, ("arithmetic",))
@@ -201,7 +312,25 @@ def analyze(text: str, *, learned: bool = True) -> Facts:
             sensitive,
         )
     confidence = round(prediction.probability, 4)
-    if not sensitive and prediction.probability >= TOOL_THRESHOLD:
+    if not sensitive and len(CHOICE.findall(text)) >= 3:
+        # Small models pick a letter almost at random, so a multiple-choice
+        # question counts as hard however short it is.
+        return Facts(
+            text,
+            "analysis",
+            max(0.5, prediction.complexity),
+            (),
+            structured,
+            router="rule",
+        )
+    mixed = prediction.task != "knowledge" and bool(SECOND_REQUEST.search(text))
+    if (
+        not sensitive
+        and not mixed
+        and prediction.probability >= TOOL_THRESHOLD
+        and not NOT_MATH.fullmatch(lower.strip(" ?."))
+        and not RANGE.search(text)
+    ):
         expr = intent.expression(text) if prediction.task == "arithmetic" else None
         # A word problem with quantities the expression leaves out is not a
         # calculator request: computing part of it gives a wrong exact answer.
@@ -222,7 +351,7 @@ def analyze(text: str, *, learned: bool = True) -> Facts:
                 )
         if prediction.task in ("lookup", "catalog_comparison"):
             names = intent.entities(text, frozenset(CATALOG))
-            if len(names) == 1:
+            if len(names) == 1 and not COMPARISON.search(text):
                 return Facts(
                     f"Lookup: {names[0]}",
                     "lookup",
@@ -253,10 +382,13 @@ def analyze(text: str, *, learned: bool = True) -> Facts:
             router="learned",
             route_confidence=confidence,
         )
+    complexity = prediction.complexity
+    if is_word_problem(text):
+        complexity = max(0.5, complexity)
     return Facts(
         text,
-        "analysis" if prediction.complexity >= 0.3 else "general",
-        prediction.complexity,
+        "analysis" if complexity >= 0.3 else "general",
+        complexity,
         (),
         structured,
         sensitive,
@@ -313,6 +445,25 @@ SEED = {
 }
 
 
+def stem(word: str) -> str:
+    if word.endswith("tention"):  # retention and retained share a stem
+        return word[:-7] + "tain"
+    for suffix in ("ing", "ed", "es", "s"):
+        if word.endswith(suffix) and len(word) - len(suffix) > 3:
+            return word[: -len(suffix)]
+    return word
+
+
+def stems(text: str) -> set[str]:
+    return {stem(word) for word in WORDS.findall(text.lower())}
+
+
+def key_terms(query: str) -> set[str]:
+    """Stems of the words that identify what a document question asks about."""
+    words = WORDS.findall(CITATION.sub(" ", query.lower()).removeprefix("docs:"))
+    return {stem(word) for word in words if word not in STOP and word not in GENERIC}
+
+
 class Corpus:
     def __init__(self, seed: dict[str, str] | None = None) -> None:
         self.chunks: dict[str, list[tuple[str, Counter[str]]]] = {}
@@ -356,13 +507,66 @@ class Corpus:
                     relevance = max(0.7, relevance)
                 if relevance:
                     ranks.append((requested, relevance, source, part))
-        top = sorted(ranks, reverse=True)[:limit]
+        ranks.sort(reverse=True)
+        top = ranks[:limit]
+        wanted = key_terms(query)
+        if top and not selected:
+            # Another document that matches equally well may disagree with the
+            # first, so it is always part of the evidence.
+            first = stems(top[0][3]) & wanted
+            seen = {item[2].split("#")[0] for item in top}
+            top += [
+                item
+                for item in ranks[limit : limit + 4]
+                if item[1] >= 0.9 * top[0][1]
+                and item[2].split("#")[0] not in seen
+                and len(first) > 1
+                and stems(item[3]) & wanted == first
+            ][:2]
         return Output(
             "evidence",
             "\n".join(f"[{key}] {part}" for _, _, key, part in top),
             tuple(key for _, _, key, _ in top),
             top[0][1] if top else 0.0,
+            coverage=None
+            if selected or not top
+            else self.coverage(wanted, query, [part for *_, part in top]),
         )
+
+    def coverage(self, terms: set[str], query: str, parts: list[str]) -> float | None:
+        """Share of the question's distinctive words found in the evidence.
+
+        Words in every document carry almost no weight. Only a question with
+        several parts may combine passages; otherwise one passage must match.
+        """
+        indexed = [stems(part) for chunks in self.chunks.values() for part, _ in chunks]
+        weights = {
+            term: math.log(
+                (len(indexed) + 1) / (max(1, sum(term in x for x in indexed)) + 0.5)
+            )
+            for term in terms
+        }
+        total = sum(weights.values())
+        if not total:
+            return None
+        found = [stems(part) & terms for part in parts]
+        if " and " in query:
+            found.append(set().union(*found))
+        return max(sum(weights[term] for term in match) for match in found) / total
+
+
+def supporting_lines(query: str, lines: list[str]) -> list[str]:
+    """The best passage, plus others that add to it or may contradict it."""
+    terms = key_terms(query)
+    found = [stems(CITATION.sub("", line, count=1)) & terms for line in lines]
+    kept, covered = lines[:1], set(found[0]) if found else set()
+    for line, match in zip(lines[1:], found[1:], strict=True):
+        if (len(match) > 1 and match == found[0]) or (
+            " and " in query.lower() and len(match - covered) > 1
+        ):
+            kept.append(line)
+            covered |= match
+    return kept
 
 
 async def calculate(
@@ -429,7 +633,14 @@ async def direct(
         sources = tuple(CITATION.findall("\n".join(lines)))
         text = "\n".join(lines)
     else:
-        text = lines[0] if lines else ""
+        if facts.required == ("evidence",):
+            lines = supporting_lines(facts.text, lines)
+            sources = evidence.sources[:1] + tuple(
+                match[1] for line in lines[1:] if (match := CITATION.match(line))
+            )
+        text = (
+            "\n".join(lines) if facts.required == ("evidence",) else "".join(lines[:1])
+        )
     if facts.structured and text:
         text = json.dumps({"answer": text})
     return Output("answer", text, sources, evidence.score)
@@ -442,6 +653,16 @@ def retriever(corpus: Corpus, limit: int) -> Runner:
         return corpus.retrieve(facts.text.lower(), limit)
 
     return retrieve
+
+
+SHORT_ANSWER = (
+    "Answer in one short, complete sentence unless the request asks for "
+    "something longer."
+)
+PASSAGE_CHECK = (
+    "Read the passage and decide if it gives the information the question asks "
+    "for, even in other words. Reply only YES or NO."
+)
 
 
 def grounding_instruction(facts: Facts) -> str:
@@ -464,7 +685,14 @@ def offers_tools(facts: Facts) -> bool:
     A multi-step word problem routed to analysis cannot be reduced to a single
     expression, so a tool request for it would always be refused.
     """
-    return not facts.structured and not facts.required and facts.task != "analysis"
+    return (
+        not facts.structured
+        and not facts.required
+        and facts.task != "analysis"
+        and bool(
+            re.search(r"\d|\b(?:" + "|".join(CATALOG) + r")\b", facts.text.lower())
+        )
+    )
 
 
 def requested_tool(text: str, answer: str) -> str | None:
@@ -509,15 +737,22 @@ def ollama(model: str) -> Runner:
         facts: Facts, deps: tuple[Output, ...], tokens: int, timeout: float
     ) -> Output:
         evidence = deps[0] if deps else None
-        instruction = "Answer the user's request concisely."
+        steps = not deps and facts.word_problem
+        instruction = (
+            INSTRUCTION
+            if steps
+            else SHORT_ANSWER
+            if facts.task == "general"
+            else "Answer the user's request concisely."
+        )
         if facts.structured:
-            instruction += (
-                ' Return a JSON object with a nonempty string field "answer".'
-            )
+            instruction += ' Return a JSON object with a nonempty field "answer".'
         if evidence:
             instruction += grounding_instruction(facts)
-        elif offers_tools(facts):
+        elif not steps and offers_tools(facts):
             instruction += TOOL_INSTRUCTION
+        if facts.passage_check:
+            instruction, tokens = PASSAGE_CHECK, 4
         prompt = json.dumps(
             {
                 "request": facts.text,
@@ -567,9 +802,9 @@ def installed_ollama_models() -> set[str]:
 
 # Illustrative per-1k-token prices for the small, medium and large model tiers,
 # used to compare policies by cost and roughly proportional to parameter count
-# (135M, 360M, 1.7B). Override with NEUROROUTE_MODEL_PRICES (comma separated,
+# (135M, 494M, 1.54B). Override with NEUROROUTE_MODEL_PRICES (comma separated,
 # ascending tiers); set 0,0 to report only direct local API fees.
-DEFAULT_MODEL_PRICES = (0.0001, 0.0006, 0.0025)
+DEFAULT_MODEL_PRICES = (0.0002, 0.0007, 0.0023)
 # Planning priors for each model tier, in ascending order: quality, expected
 # latency in milliseconds and compute units. Tiers past the last reuse it.
 MODEL_TIERS = ((0.73, 400, 4), (0.92, 1400, 9), (0.96, 4000, 16))
@@ -583,6 +818,27 @@ def model_prices() -> tuple[float, ...]:
     if not prices or any(not math.isfinite(item) or item < 0 for item in prices):
         raise ValueError("NEUROROUTE_MODEL_PRICES must be non-negative numbers")
     return prices
+
+
+MODEL_SIZE = re.compile(r"(?<![\w.])(\d+(?:\.\d+)?)([mb])(?![a-z0-9])", re.IGNORECASE)
+
+
+def model_tiers(names: tuple[str | None, ...]) -> list[int]:
+    """Small, medium or large tier for each model, in the configured order.
+
+    A size in every model name (135M, 1.7B) decides the tier when it gives each
+    model its own, so a missing medium model does not turn the large one into a
+    medium one. Otherwise the configured order decides.
+    """
+    sizes = []
+    for name in names:
+        match = MODEL_SIZE.search((name or "").replace("-", " ").replace("_", " "))
+        if match:
+            sizes.append(float(match[1]) * (1 if match[2].lower() == "m" else 1000))
+    tiers = [0 if size < 250 else 1 if size < 1000 else 2 for size in sizes]
+    if len(tiers) == len(names) and all(a < b for a, b in pairwise(tiers)):
+        return tiers
+    return [min(index, len(MODEL_TIERS) - 1) for index in range(len(names))]
 
 
 def registry(
@@ -649,7 +905,10 @@ def registry(
             )
         )
     names = models + provider_names
-    for index, run in enumerate(tuple(ollama(model) for model in models) + providers):
+    runners = tuple(ollama(model) for model in models) + providers
+    tiers = model_tiers((names + (None,) * len(runners))[: len(runners)])
+    for index, run in enumerate(runners):
+        tier = tiers[index]
         name = names[index] if index < len(names) else None
         for inputs in ((), ("evidence",)):
             suffix = "-grounded" if inputs else ""
@@ -659,11 +918,11 @@ def registry(
                     inputs,
                     "answer",
                     run,
-                    *MODEL_TIERS[min(index, len(MODEL_TIERS) - 1)],
+                    *MODEL_TIERS[tier],
                     "model",
                     30,
                     model_name=name,
-                    usd_per_1k_tokens=prices[min(index, len(prices) - 1)],
+                    usd_per_1k_tokens=prices[min(tier, len(prices) - 1)],
                 )
             )
     return {component.id: component for component in components}

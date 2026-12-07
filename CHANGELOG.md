@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Fixed
+
+- Fix 20 of the 21 defects found by the 6 December audit and part of the last one. The app now uses all configured models, a timeout no longer disables a model, complex requests fit their deadline, usable answers survive a failed escalation, and token confidence is no longer reported as verification. [ADR 012](docs/adr/ADR-012.md)
+- Use Qwen2.5 0.5B and 1.5B, solve word problems in steps the calculator rechecks, and mark a document quote as verified only when it states the requested fact. Rerun all live benchmarks. [ADR 013](docs/adr/ADR-013.md)
+- Start easy questions on the 360M model, send multiple-choice questions to the strongest model, and retrain the analyzer on short hard questions.
+- Add a live comparison with a fixed pipeline, model health, budget use and a plain explanation of each route to the dashboard.
+
 ### Changed
 
 - Lead the README, submission brief and benchmark results with dynamic routing against the full pipeline, measured on the current code with both local models. Keyword rules move to an ablation.

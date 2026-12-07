@@ -247,7 +247,9 @@ def cascade_registry(
 
 def test_disagreeing_small_samples_escalate_to_the_larger_model():
     components, calls = cascade_registry(["Paris.", "It is Lyon."])
-    result = asyncio.run(Engine(components).infer("What is the capital of France?"))
+    result = asyncio.run(
+        Engine(components).infer("What is the capital of France?", profile="speed")
+    )
     assert calls == [("small", 0), ("small", 1), ("large", 0)]
     assert result["status"] == "accepted" and result["answer"].startswith("Paris")
     assert result["graphs"][0]["rationale"]["strategy"] == "cascade"
@@ -261,7 +263,9 @@ def test_disagreeing_small_samples_escalate_to_the_larger_model():
 
 def test_agreeing_small_samples_stop_without_the_larger_model():
     components, calls = cascade_registry(["Paris.", "The capital is Paris."])
-    result = asyncio.run(Engine(components).infer("What is the capital of France?"))
+    result = asyncio.run(
+        Engine(components).infer("What is the capital of France?", profile="speed")
+    )
     assert [name for name, _ in calls] == ["small", "small"]
     assert result["verification"]["method"] == "self_consistency"
     assert result["answer"] == "Paris."
@@ -271,7 +275,7 @@ def test_cascade_needs_budget_for_the_check_and_escalation():
     components, _ = cascade_registry(["Paris.", "Lyon."])
     result = asyncio.run(
         Engine(components).infer(
-            "What is the capital of France?", budget=Budget(models=2)
+            "What is the capital of France?", profile="speed", budget=Budget(models=2)
         )
     )
     assert result["graphs"][0]["rationale"]["strategy"] == "utility"
@@ -280,7 +284,9 @@ def test_cascade_needs_budget_for_the_check_and_escalation():
 
 def test_confident_small_answer_needs_no_second_sample():
     components, calls = cascade_registry(["Paris."], confidence=0.93)
-    result = asyncio.run(Engine(components).infer("What is the capital of France?"))
+    result = asyncio.run(
+        Engine(components).infer("What is the capital of France?", profile="speed")
+    )
     assert calls == [("small", 0)]
     assert result["verification"]["method"] == "token_confidence"
     assert result["usage"]["models"] == 1
@@ -290,7 +296,9 @@ def test_confident_small_answer_needs_no_second_sample():
 
 def test_unsure_small_answer_escalates_without_a_second_sample():
     components, calls = cascade_registry(["Lyon."], confidence=0.41)
-    result = asyncio.run(Engine(components).infer("What is the capital of France?"))
+    result = asyncio.run(
+        Engine(components).infer("What is the capital of France?", profile="speed")
+    )
     assert calls == [("small", 0), ("large", 0)]
     assert result["answer"].startswith("Paris")
     assert result["usage"]["models"] == 2
@@ -328,7 +336,9 @@ def test_unsure_answers_climb_through_each_model_tier():
             provider("large", "Paris is the capital of France.", 0.9),
         ),
     )
-    result = asyncio.run(Engine(components).infer("What is the capital of France?"))
+    result = asyncio.run(
+        Engine(components).infer("What is the capital of France?", profile="speed")
+    )
     assert calls == ["small", "medium", "large"]
     assert result["answer"].startswith("Paris")
     assert result["usage"]["models"] == 3

@@ -12,30 +12,43 @@ flowchart LR
 
 ## Results
 
-Measured on a laptop CPU with three local models in ascending tiers (SmolLM2 135M, 360M and 1.7B), comparing dynamic routing with a fixed pipeline that always runs the most expensive eligible graph:
+Measured on 7 December on a laptop CPU on mains power, with three local models (SmolLM2 135M, Qwen2.5 0.5B and Qwen2.5 1.5B). The full pipeline always runs the most expensive eligible graph.
 
-| Benchmark | Full pipeline | Dynamic routing | Cost |
+| Benchmark | Full pipeline | Dynamic routing | Estimated cost |
 | --- | ---: | ---: | ---: |
-| 102-case reference suite | 91/102 | **98/102** | **−90%** |
-| 255 natural-language requests (170 scored) | 149/170 | **169/170** | **−49%** |
-| 50 GSM8K + 50 MMLU questions | **28/100** | 21/100 | −22% |
+| 102-case reference suite | 82/102 | **96/102** | **−59%** |
+| 255 natural-language requests (170 scored) | 135/170 | **168/170** | −15% |
+| 50 GSM8K + 50 MMLU questions | 59/100 | 59/100 | 0% |
 
-A small model answers first when the request is easy. If its own token probabilities show it is unsure, the request climbs to the 360M model and then the 1.7B model; complex requests go to the 1.7B model directly. On the public questions dynamic routing is cheaper but less accurate: on MMLU the small model was confidently wrong often enough to cost 7 answers. [Why](docs/BENCHMARK_RESULTS.md#public-datasets-gsm8k-and-mmlu) Requests need no command prefixes: a learned analyzer picks the route for 254 of 255 natural-language requests, against 120 for the original keyword rules.
+Dynamic routing wins where tools and quoted documents can answer. Where every answer needs a model, as on GSM8K and MMLU, it sends the question to the 1.5B model and costs the same as always using it.
+
+200 questions kept out of development (SciQ, MMLU, GSM8K, tools and handbook):
+
+| Policy | Correct | Open questions (170) | Model calls | Estimated cost | Wrong answers marked as verified |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original code, SmolLM2 models | 94/200 | 65 | 298 | $0.0358 | 34 of 90 |
+| Previous version, SmolLM2 models | 96/200 | 68 | 213 | $0.0366 | 0 of 28 |
+| Always Qwen2.5 1.5B | 109/200 | **100** | 200 | $0.0423 | none marked |
+| **NeuroRoute now** | **129/200** | 99 | 195 | $0.0406 | **0 of 24** |
+
+Most of the gain on open questions comes from the stronger models, not from routing. On a second set of 260 new open questions NeuroRoute and always using the 1.5B model both scored 166, with NeuroRoute 1.5% cheaper. On the 40 everyday questions in that set both were right every time and NeuroRoute was 24% cheaper. [Method](docs/BENCHMARK_RESULTS.md#held-out-questions)
+
+**Document answers.** On 602 SQuAD 2.0 questions over 65 passages, first used after the rule was frozen, the original code marked 227 of 316 unanswerable questions as verified. NeuroRoute now marks 1. The price is coverage: 8 of 284 answerable questions earn the verified label, against 162 correctly labelled before. The rest are shown as unverified quotes or abstained. This run used no model. With the models on, NeuroRoute refused 148 of 158 unanswerable questions in the first half of that set.
 
 ![Accuracy against estimated cost for each routing policy](docs/natural-frontier.svg)
 
-Each request gets the cheapest path that can answer it. Measured per route on the same 255 requests, with answers of up to 128 tokens and a 24 s deadline:
+Latency per route on the 255 natural-language requests, with answers of up to 128 tokens:
 
 | Request | Path chosen | Requests | Median latency | P95 latency | Mean model calls |
 | --- | --- | ---: | ---: | ---: | ---: |
-| Easy, exact | Calculator or catalog | 99 | 0.4 ms | 0.8 ms | 0 |
-| Easy, open | 135M model, confident | 17 | 215 ms | 2.0 s | 1 |
-| Document question | Retrieval and cited extract | 35 | 0.6 ms | 1.1 ms | 0 |
-| Easy but uncertain | 135M, then 360M, then 1.7B while unsure | 38 | 2.5 s | 24 s | 2.66 |
-| Complex | 1.7B model directly | 30 | 11.8 s | 24 s | 1 |
-| Personal medical, legal or financial advice | Abstains before any model runs | 36 | 1.8 ms | 4.4 ms | 0 |
+| Easy, exact | Calculator or catalog | 100 | under 16 ms | under 16 ms | 0 |
+| Easy, open | 0.5B model, confident | 12 | 321 ms | 719 ms | 1 |
+| Document question | Retrieval, quote and passage check | 35 | 203 ms | 297 ms | 0.89 |
+| Easy but uncertain | 0.5B, then 1.5B | 41 | 1.2 s | 2.8 s | 2 |
+| Complex | 1.5B model directly | 32 | 3.4 s | 6.6 s | 1 |
+| Personal medical, legal or financial advice | Abstains before any model runs | 35 | under 16 ms | under 16 ms | 0 |
 
-The 1.7B model generates about ten tokens a second on four CPU threads, so a full 128-token answer takes around 12 s, well above the brief's 2.5 s example; 11 of the 68 requests that reached it hit the 24 s deadline and abstained. With 24-token answers on the 102-case suite, dynamic routing's p95 latency was 0.7 s.
+Word problems get up to 384 tokens and took 7.6 s on average.
 
 [All benchmark results, methods and caveats](docs/BENCHMARK_RESULTS.md) · [Known limitations](docs/KNOWN_LIMITATIONS.md)
 
@@ -55,7 +68,7 @@ Try **What's 15% of 240?**, **is relay faster than atlas?** and **Which tier han
 Work on NeuroRoute started on 29 November 2026, before the hackathon opened on 1 December. The first 19 commits in this repository show 3 December dates, but they were written on 29 November.
 
 - **29 November, before the hackathon:** budget-aware inference graphs, the API and dashboard, neural retrieval, image and audio input, confidence calibration, cited-claim verification and the first 102-case benchmark.
-- **3–6 December, during the hackathon:** provider budget enforcement, live model recovery, the inference workspace, learned routing without command prefixes, the full-pipeline baseline and cost tracking, token-confidence escalation, word-problem routing, the third model tier, the natural-language, GSM8K/MMLU and per-route benchmarks, and every result reported above.
+- **3–6 December, during the hackathon:** provider budget enforcement, live model recovery, the inference workspace, learned routing without command prefixes, the full-pipeline baseline and cost tracking, token-confidence escalation, word-problem routing, the third model tier, the natural-language, GSM8K/MMLU and per-route benchmarks, and every result reported above. On 7 December, fixes for the 21 defects found by an audit, model health tracking, the live comparison panel, the Qwen2.5 models, checked word problems, stricter document answers and the held-out evaluations.
 
 ## More
 

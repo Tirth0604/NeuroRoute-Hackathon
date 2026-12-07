@@ -23,10 +23,10 @@ from neuroroute.llama import installed_llama_models, llama
 
 TIERS = (
     ("tool", "Tool only: calculator or catalog"),
-    ("small", "Small model, accepted on token confidence"),
+    ("first", "First model alone, sure enough to stop"),
     ("retrieval", "Retrieval and cited extract"),
-    ("large", "Larger model directly (complex request)"),
-    ("escalated", "Small model unsure, escalated to a larger model"),
+    ("large", "Largest model directly (complex request)"),
+    ("escalated", "First model unsure, escalated to a larger model"),
     ("abstain", "Advice request: abstains before any model runs"),
 )
 
@@ -41,10 +41,9 @@ def tier(result: Outcome) -> str:
         return "retrieval"
     if not models:
         return "tool"
-    first = graphs[0]["nodes"][-1]["id"]
-    if len(graphs) > 1 and first == "model-0":
+    if len(graphs) > 1:
         return "escalated"
-    return "small" if first == "model-0" else "large"
+    return "large" if float(str(result["complexity"])) >= 0.3 else "first"
 
 
 def percentile(values: list[float], share: float) -> float:

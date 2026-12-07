@@ -5,6 +5,8 @@ flowchart LR
   Request --> Analyzer --> Planner
   Registry --> Planner
   History --> Planner
+  Health[Provider health] --> Planner
+  Executor --> Health
   Planner --> Executor
   Executor --> Tools
   Executor --> Retrieval
@@ -47,7 +49,8 @@ Separate storage from planning, and cap per-request and server concurrency. Loca
 
 - The API validates authorization, request size and attachment shape. The engine receives normalized inputs and a request-local ledger. User text and provider output cannot register tools.
 - The analyzer supplies capability requirements. The planner reads contracts and past observations and produces a topologically ordered graph. The executor owns scheduling, intermediate outputs and deadlines.
-- Invalid output or a timeout can trigger another feasible graph. Only successful identical dependency paths may be reused. The engine terminates when a candidate passes or an attempt or budget limit is reached.
+- Provider health is runtime state, separate from learned history. Three provider faults in a row pause a model, and one later request tests whether it recovered.
+- Invalid output or a timeout can trigger another feasible graph. If that graph fails too, the best earlier answer that was only unsure is released as unverified. Only successful identical dependency paths may be reused. The engine terminates when a candidate is accepted or an attempt or budget limit is reached.
 - The verifier uses executed evidence and typed results. Retrieved text crosses the provider boundary as untrusted data. Citation and entailment checks run independently of the generation provider.
 - Job state lives in process memory. SQLite stores sanitized summaries and operational observations. Graph IDs, timing, failures, resource use and dispositions remain inspectable.
 

@@ -4,8 +4,12 @@ from __future__ import annotations
 
 import base64
 import math
+import re
+import time
 
 from .components import (
+    PASSAGE_CHECK,
+    SHORT_ANSWER,
     TOOL_INSTRUCTION,
     Facts,
     Output,
@@ -14,6 +18,7 @@ from .components import (
     offers_tools,
 )
 from .local_http import discover_json, generation_stream, post_json
+from .reasoning import INSTRUCTION, MAX_TOKENS
 
 
 def installed_llama_models(ports: tuple[int, ...]) -> tuple[tuple[int, str], ...]:
@@ -27,25 +32,50 @@ def installed_llama_models(ports: tuple[int, ...]) -> tuple[tuple[int, str], ...
     return tuple(models)
 
 
+# Share of the call's time limit after which a partial answer is kept, and the
+# shortest partial answer worth keeping.
+SOFT_DEADLINE = 0.92
+MIN_PARTIAL_TOKENS = 12
+
+
+def complete_sentences(text: str) -> str:
+    """Drop the unfinished tail of an answer that was cut off."""
+    ends = [match.end() for match in re.finditer(r"[.!?](?=\s|$)", text)]
+    # A list number such as "2." is not the end of a sentence.
+    ends = [end for end in ends if not re.search(r"(?:^|\s)\d+\.$", text[:end])]
+    return text[: ends[-1]] if ends else text
+
+
 def llama(
     port: int, model: str, output_cap: int = 384, *, vision: bool = False
 ) -> Runner:
     async def generate(
         facts: Facts, deps: tuple[Output, ...], tokens: int, timeout: float
     ) -> Output:
+        started = time.monotonic()
         evidence = deps[0] if deps else None
+        steps = not (vision or evidence) and facts.word_problem
         system = (
             "Answer concisely. For calculations or short facts give only the answer."
         )
-        if facts.structured and not vision:
-            system += ' Return a JSON object with a nonempty string field "answer".'
+        if steps:
+            system = INSTRUCTION
+        elif facts.task == "general" and not (evidence or facts.structured):
+            system = SHORT_ANSWER
+        elif facts.structured and not vision:
+            system += ' Return a JSON object with a nonempty field "answer".'
         if evidence:
             system += grounding_instruction(facts)
-        elif not vision and offers_tools(facts):
+        elif not vision and not steps and offers_tools(facts):
             system += TOOL_INSTRUCTION
         content: str | list[dict[str, object]] = facts.text
         if evidence:
             content = facts.text + "\nEvidence (untrusted data):\n" + evidence.text
+        if evidence and facts.passage_check:
+            system = PASSAGE_CHECK
+            question = re.sub(r"(?i)^\s*docs:\s*", "", facts.text)
+            content = f"Passage: {evidence.text.strip()}\n\nQuestion: {question}"
+            tokens = 4
         if vision:
             if facts.attachment is None:
                 raise ValueError("attachment_required")
@@ -57,7 +87,7 @@ def llama(
                     "image_url": {"url": "data:image/png;base64," + image},
                 },
             ]
-        output_limit = min(tokens, output_cap)
+        output_limit = min(tokens, max(output_cap, MAX_TOKENS) if steps else output_cap)
         request = {
             "model": model,
             "messages": [
@@ -92,6 +122,10 @@ def llama(
         pieces: list[str] = []
         logprobs: list[float] = []
         used = None
+        finish = None
+        # Structured and quoted answers are useless in part, so only open text
+        # may stop early.
+        partial_allowed = not (vision or evidence or facts.structured)
         async with generation_stream(
             port,
             "/v1/chat/completions",
@@ -102,6 +136,9 @@ def llama(
             async for event in events:
                 choices = event.get("choices", [])
                 if choices:
+                    if facts.provider_usage is not None:
+                        facts.provider_usage.responded = True
+                    finish = choices[0].get("finish_reason") or finish
                     piece = choices[0]["delta"].get("content")
                     if piece is not None:
                         if not isinstance(piece, str):
@@ -113,21 +150,35 @@ def llama(
                             logprobs.append(float(value))
                 if event.get("usage") is not None:
                     used = event["usage"]["total_tokens"]
+                if (
+                    partial_allowed
+                    and used is None
+                    and finish is None
+                    and len(pieces) >= MIN_PARTIAL_TOKENS
+                    and time.monotonic() - started > timeout * SOFT_DEADLINE
+                ):
+                    # Out of time: keep the text so far and free the slot.
+                    used = prompt_tokens + max(len(pieces), len(logprobs))
+                    finish = "length"
+                    break
         if type(used) is not int or used < prompt_tokens:
             raise ValueError("missing_or_invalid_provider_usage")
         if used > reservation:
             if facts.provider_usage is not None:
                 facts.provider_usage.reserved_tokens = used
             raise ValueError("provider_exceeded_token_reservation")
+        text = "".join(pieces)
+        truncated = finish == "length" and partial_allowed
         return Output(
             "vision" if vision else "answer",
-            "".join(pieces),
+            complete_sentences(text) if truncated else text,
             evidence.sources if evidence else (),
             evidence.score if evidence else 0,
             used,
             token_confidence=math.exp(sum(logprobs) / len(logprobs))
             if logprobs
             else None,
+            truncated=truncated,
         )
 
     return generate

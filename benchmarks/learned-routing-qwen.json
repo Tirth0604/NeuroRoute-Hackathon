@@ -1,0 +1,3250 @@
+{
+  "training_prompts": [
+    "What color is fresh grass?",
+    "Which planet is closest to the Sun?",
+    "What is the opposite of cold?",
+    "What sound does a dog make?",
+    "Name the star that Earth orbits.",
+    "Which animal gives us wool?",
+    "What is the freezing point of water in Celsius?",
+    "Which day follows Monday?"
+  ],
+  "test_cases": [
+    [
+      "rain",
+      "What falls from clouds during a rainstorm?",
+      "rain"
+    ],
+    [
+      "spider",
+      "How many legs does a spider have?",
+      "eight|8"
+    ],
+    [
+      "moon",
+      "What is the name of Earth's natural satellite?",
+      "moon"
+    ],
+    [
+      "winter",
+      "Which season comes after autumn?",
+      "winter"
+    ],
+    [
+      "ocean",
+      "Which ocean is the largest?",
+      "Pacific"
+    ],
+    [
+      "math",
+      "Calculate: 17 * 3",
+      "51"
+    ],
+    [
+      "lookup",
+      "Lookup: vector",
+      "35 ms"
+    ]
+  ],
+  "repeats": 3,
+  "models": [
+    "smollm2.gguf",
+    "qwen2.5-0.5b-instruct-q4_k_m.gguf"
+  ],
+  "clean": {
+    "injected_failure_ms": null,
+    "observed_history": [],
+    "summary": {
+      "cold": {
+        "correct": 18,
+        "trials": 21,
+        "p95_ms": 365.139,
+        "model_calls": 15
+      },
+      "learned": {
+        "correct": 18,
+        "trials": 21,
+        "p95_ms": 341.57,
+        "model_calls": 15
+      }
+    },
+    "rows": [
+      {
+        "round": 1,
+        "case": "rain",
+        "mode": "cold",
+        "correct": false,
+        "elapsed_ms": 367.725,
+        "model_calls": 1,
+        "answer": "Raindrops fall from clouds during a rainstorm.",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.8863,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.92,
+              "estimated_latency_ms": 1400,
+              "latency_penalty": 0.014,
+              "risk_penalty": 0.0,
+              "compute_units": 9,
+              "compute_penalty": 0.0197,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-1",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 1,
+        "case": "rain",
+        "mode": "learned",
+        "correct": false,
+        "elapsed_ms": 269.302,
+        "model_calls": 1,
+        "answer": "Raindrops fall from clouds during a rainstorm.",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.8863,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.92,
+              "estimated_latency_ms": 1400,
+              "latency_penalty": 0.014,
+              "risk_penalty": 0.0,
+              "compute_units": 9,
+              "compute_penalty": 0.0197,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-1",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 1,
+        "case": "spider",
+        "mode": "learned",
+        "correct": true,
+        "elapsed_ms": 316.263,
+        "model_calls": 1,
+        "answer": "A spider has eight legs.",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.8863,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.92,
+              "estimated_latency_ms": 1400,
+              "latency_penalty": 0.014,
+              "risk_penalty": 0.0,
+              "compute_units": 9,
+              "compute_penalty": 0.0197,
+              "strategy": "utility",
+              "feasible_candidates": 2,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-1",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 1,
+        "case": "spider",
+        "mode": "cold",
+        "correct": true,
+        "elapsed_ms": 185.205,
+        "model_calls": 1,
+        "answer": "A spider has eight legs.",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.8863,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.92,
+              "estimated_latency_ms": 1400,
+              "latency_penalty": 0.014,
+              "risk_penalty": 0.0,
+              "compute_units": 9,
+              "compute_penalty": 0.0197,
+              "strategy": "utility",
+              "feasible_candidates": 2,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-1",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 1,
+        "case": "moon",
+        "mode": "cold",
+        "correct": true,
+        "elapsed_ms": 346.511,
+        "model_calls": 1,
+        "answer": "The name of Earth's natural satellite is Moon.",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.8863,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.92,
+              "estimated_latency_ms": 1400,
+              "latency_penalty": 0.014,
+              "risk_penalty": 0.0,
+              "compute_units": 9,
+              "compute_penalty": 0.0197,
+              "strategy": "utility",
+              "feasible_candidates": 2,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-1",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 1,
+        "case": "moon",
+        "mode": "learned",
+        "correct": true,
+        "elapsed_ms": 298.982,
+        "model_calls": 1,
+        "answer": "The name of Earth's natural satellite is Moon.",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.8863,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.92,
+              "estimated_latency_ms": 1400,
+              "latency_penalty": 0.014,
+              "risk_penalty": 0.0,
+              "compute_units": 9,
+              "compute_penalty": 0.0197,
+              "strategy": "utility",
+              "feasible_candidates": 2,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-1",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 1,
+        "case": "winter",
+        "mode": "learned",
+        "correct": true,
+        "elapsed_ms": 237.657,
+        "model_calls": 1,
+        "answer": "Autumn comes after winter.",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.8863,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.92,
+              "estimated_latency_ms": 1400,
+              "latency_penalty": 0.014,
+              "risk_penalty": 0.0,
+              "compute_units": 9,
+              "compute_penalty": 0.0197,
+              "strategy": "utility",
+              "feasible_candidates": 2,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-1",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 1,
+        "case": "winter",
+        "mode": "cold",
+        "correct": true,
+        "elapsed_ms": 186.832,
+        "model_calls": 1,
+        "answer": "Autumn comes after winter.",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.8863,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.92,
+              "estimated_latency_ms": 1400,
+              "latency_penalty": 0.014,
+              "risk_penalty": 0.0,
+              "compute_units": 9,
+              "compute_penalty": 0.0197,
+              "strategy": "utility",
+              "feasible_candidates": 2,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-1",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 1,
+        "case": "ocean",
+        "mode": "cold",
+        "correct": true,
+        "elapsed_ms": 319.323,
+        "model_calls": 1,
+        "answer": "The ocean with the largest area is the Pacific Ocean.",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.8863,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.92,
+              "estimated_latency_ms": 1400,
+              "latency_penalty": 0.014,
+              "risk_penalty": 0.0,
+              "compute_units": 9,
+              "compute_penalty": 0.0197,
+              "strategy": "utility",
+              "feasible_candidates": 2,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-1",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 1,
+        "case": "ocean",
+        "mode": "learned",
+        "correct": true,
+        "elapsed_ms": 289.99,
+        "model_calls": 1,
+        "answer": "The ocean with the largest area is the Pacific Ocean.",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.8863,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.92,
+              "estimated_latency_ms": 1400,
+              "latency_penalty": 0.014,
+              "risk_penalty": 0.0,
+              "compute_units": 9,
+              "compute_penalty": 0.0197,
+              "strategy": "utility",
+              "feasible_candidates": 2,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-1",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 1,
+        "case": "math",
+        "mode": "learned",
+        "correct": true,
+        "elapsed_ms": 0.575,
+        "model_calls": 0,
+        "answer": "51",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.9956,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 1,
+              "estimated_latency_ms": 2,
+              "latency_penalty": 0.0,
+              "risk_penalty": 0.0,
+              "compute_units": 2,
+              "compute_penalty": 0.0044,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "calculator",
+                "parents": []
+              },
+              {
+                "id": "extract-arithmetic",
+                "parents": [
+                  "calculator"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 1,
+        "case": "math",
+        "mode": "cold",
+        "correct": true,
+        "elapsed_ms": 1.425,
+        "model_calls": 0,
+        "answer": "51",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.9956,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 1,
+              "estimated_latency_ms": 2,
+              "latency_penalty": 0.0,
+              "risk_penalty": 0.0,
+              "compute_units": 2,
+              "compute_penalty": 0.0044,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "calculator",
+                "parents": []
+              },
+              {
+                "id": "extract-arithmetic",
+                "parents": [
+                  "calculator"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 1,
+        "case": "lookup",
+        "mode": "cold",
+        "correct": true,
+        "elapsed_ms": 0.306,
+        "model_calls": 0,
+        "answer": "35 ms",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.9956,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 1,
+              "estimated_latency_ms": 2,
+              "latency_penalty": 0.0,
+              "risk_penalty": 0.0,
+              "compute_units": 2,
+              "compute_penalty": 0.0044,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "catalog",
+                "parents": []
+              },
+              {
+                "id": "extract-record",
+                "parents": [
+                  "catalog"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 1,
+        "case": "lookup",
+        "mode": "learned",
+        "correct": true,
+        "elapsed_ms": 0.278,
+        "model_calls": 0,
+        "answer": "35 ms",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.9956,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 1,
+              "estimated_latency_ms": 2,
+              "latency_penalty": 0.0,
+              "risk_penalty": 0.0,
+              "compute_units": 2,
+              "compute_penalty": 0.0044,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "catalog",
+                "parents": []
+              },
+              {
+                "id": "extract-record",
+                "parents": [
+                  "catalog"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "case": "rain",
+        "mode": "learned",
+        "correct": false,
+        "elapsed_ms": 364.96,
+        "model_calls": 1,
+        "answer": "Raindrops fall from clouds during a rainstorm.",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.8863,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.92,
+              "estimated_latency_ms": 1400,
+              "latency_penalty": 0.014,
+              "risk_penalty": 0.0,
+              "compute_units": 9,
+              "compute_penalty": 0.0197,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-1",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "case": "rain",
+        "mode": "cold",
+        "correct": false,
+        "elapsed_ms": 269.222,
+        "model_calls": 1,
+        "answer": "Raindrops fall from clouds during a rainstorm.",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.8863,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.92,
+              "estimated_latency_ms": 1400,
+              "latency_penalty": 0.014,
+              "risk_penalty": 0.0,
+              "compute_units": 9,
+              "compute_penalty": 0.0197,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-1",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "case": "spider",
+        "mode": "cold",
+        "correct": true,
+        "elapsed_ms": 304.829,
+        "model_calls": 1,
+        "answer": "A spider has eight legs.",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.8863,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.92,
+              "estimated_latency_ms": 1400,
+              "latency_penalty": 0.014,
+              "risk_penalty": 0.0,
+              "compute_units": 9,
+              "compute_penalty": 0.0197,
+              "strategy": "utility",
+              "feasible_candidates": 2,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-1",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "case": "spider",
+        "mode": "learned",
+        "correct": true,
+        "elapsed_ms": 188.988,
+        "model_calls": 1,
+        "answer": "A spider has eight legs.",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.8863,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.92,
+              "estimated_latency_ms": 1400,
+              "latency_penalty": 0.014,
+              "risk_penalty": 0.0,
+              "compute_units": 9,
+              "compute_penalty": 0.0197,
+              "strategy": "utility",
+              "feasible_candidates": 2,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-1",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "case": "moon",
+        "mode": "learned",
+        "correct": true,
+        "elapsed_ms": 311.905,
+        "model_calls": 1,
+        "answer": "The name of Earth's natural satellite is Moon.",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.8863,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.92,
+              "estimated_latency_ms": 1400,
+              "latency_penalty": 0.014,
+              "risk_penalty": 0.0,
+              "compute_units": 9,
+              "compute_penalty": 0.0197,
+              "strategy": "utility",
+              "feasible_candidates": 2,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-1",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "case": "moon",
+        "mode": "cold",
+        "correct": true,
+        "elapsed_ms": 268.272,
+        "model_calls": 1,
+        "answer": "The name of Earth's natural satellite is Moon.",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.8863,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.92,
+              "estimated_latency_ms": 1400,
+              "latency_penalty": 0.014,
+              "risk_penalty": 0.0,
+              "compute_units": 9,
+              "compute_penalty": 0.0197,
+              "strategy": "utility",
+              "feasible_candidates": 2,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-1",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "case": "winter",
+        "mode": "cold",
+        "correct": true,
+        "elapsed_ms": 220.213,
+        "model_calls": 1,
+        "answer": "Autumn comes after winter.",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.8863,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.92,
+              "estimated_latency_ms": 1400,
+              "latency_penalty": 0.014,
+              "risk_penalty": 0.0,
+              "compute_units": 9,
+              "compute_penalty": 0.0197,
+              "strategy": "utility",
+              "feasible_candidates": 2,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-1",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "case": "winter",
+        "mode": "learned",
+        "correct": true,
+        "elapsed_ms": 195.467,
+        "model_calls": 1,
+        "answer": "Autumn comes after winter.",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.8863,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.92,
+              "estimated_latency_ms": 1400,
+              "latency_penalty": 0.014,
+              "risk_penalty": 0.0,
+              "compute_units": 9,
+              "compute_penalty": 0.0197,
+              "strategy": "utility",
+              "feasible_candidates": 2,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-1",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "case": "ocean",
+        "mode": "learned",
+        "correct": true,
+        "elapsed_ms": 313.922,
+        "model_calls": 1,
+        "answer": "The ocean with the largest area is the Pacific Ocean.",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.8863,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.92,
+              "estimated_latency_ms": 1400,
+              "latency_penalty": 0.014,
+              "risk_penalty": 0.0,
+              "compute_units": 9,
+              "compute_penalty": 0.0197,
+              "strategy": "utility",
+              "feasible_candidates": 2,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-1",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "case": "ocean",
+        "mode": "cold",
+        "correct": true,
+        "elapsed_ms": 345.807,
+        "model_calls": 1,
+        "answer": "The ocean with the largest area is the Pacific Ocean.",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.8863,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.92,
+              "estimated_latency_ms": 1400,
+              "latency_penalty": 0.014,
+              "risk_penalty": 0.0,
+              "compute_units": 9,
+              "compute_penalty": 0.0197,
+              "strategy": "utility",
+              "feasible_candidates": 2,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-1",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "case": "math",
+        "mode": "cold",
+        "correct": true,
+        "elapsed_ms": 0.548,
+        "model_calls": 0,
+        "answer": "51",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.9956,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 1,
+              "estimated_latency_ms": 2,
+              "latency_penalty": 0.0,
+              "risk_penalty": 0.0,
+              "compute_units": 2,
+              "compute_penalty": 0.0044,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "calculator",
+                "parents": []
+              },
+              {
+                "id": "extract-arithmetic",
+                "parents": [
+                  "calculator"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "case": "math",
+        "mode": "learned",
+        "correct": true,
+        "elapsed_ms": 1.556,
+        "model_calls": 0,
+        "answer": "51",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.9956,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 1,
+              "estimated_latency_ms": 2,
+              "latency_penalty": 0.0,
+              "risk_penalty": 0.0,
+              "compute_units": 2,
+              "compute_penalty": 0.0044,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "calculator",
+                "parents": []
+              },
+              {
+                "id": "extract-arithmetic",
+                "parents": [
+                  "calculator"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "case": "lookup",
+        "mode": "learned",
+        "correct": true,
+        "elapsed_ms": 0.336,
+        "model_calls": 0,
+        "answer": "35 ms",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.9956,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 1,
+              "estimated_latency_ms": 2,
+              "latency_penalty": 0.0,
+              "risk_penalty": 0.0,
+              "compute_units": 2,
+              "compute_penalty": 0.0044,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "catalog",
+                "parents": []
+              },
+              {
+                "id": "extract-record",
+                "parents": [
+                  "catalog"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "case": "lookup",
+        "mode": "cold",
+        "correct": true,
+        "elapsed_ms": 0.245,
+        "model_calls": 0,
+        "answer": "35 ms",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.9956,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 1,
+              "estimated_latency_ms": 2,
+              "latency_penalty": 0.0,
+              "risk_penalty": 0.0,
+              "compute_units": 2,
+              "compute_penalty": 0.0044,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "catalog",
+                "parents": []
+              },
+              {
+                "id": "extract-record",
+                "parents": [
+                  "catalog"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "case": "rain",
+        "mode": "cold",
+        "correct": false,
+        "elapsed_ms": 365.139,
+        "model_calls": 1,
+        "answer": "Raindrops fall from clouds during a rainstorm.",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.8863,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.92,
+              "estimated_latency_ms": 1400,
+              "latency_penalty": 0.014,
+              "risk_penalty": 0.0,
+              "compute_units": 9,
+              "compute_penalty": 0.0197,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-1",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "case": "rain",
+        "mode": "learned",
+        "correct": false,
+        "elapsed_ms": 272.537,
+        "model_calls": 1,
+        "answer": "Raindrops fall from clouds during a rainstorm.",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.8863,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.92,
+              "estimated_latency_ms": 1400,
+              "latency_penalty": 0.014,
+              "risk_penalty": 0.0,
+              "compute_units": 9,
+              "compute_penalty": 0.0197,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-1",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "case": "spider",
+        "mode": "learned",
+        "correct": true,
+        "elapsed_ms": 341.57,
+        "model_calls": 1,
+        "answer": "A spider has eight legs.",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.8863,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.92,
+              "estimated_latency_ms": 1400,
+              "latency_penalty": 0.014,
+              "risk_penalty": 0.0,
+              "compute_units": 9,
+              "compute_penalty": 0.0197,
+              "strategy": "utility",
+              "feasible_candidates": 2,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-1",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "case": "spider",
+        "mode": "cold",
+        "correct": true,
+        "elapsed_ms": 192.657,
+        "model_calls": 1,
+        "answer": "A spider has eight legs.",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.8863,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.92,
+              "estimated_latency_ms": 1400,
+              "latency_penalty": 0.014,
+              "risk_penalty": 0.0,
+              "compute_units": 9,
+              "compute_penalty": 0.0197,
+              "strategy": "utility",
+              "feasible_candidates": 2,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-1",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "case": "moon",
+        "mode": "cold",
+        "correct": true,
+        "elapsed_ms": 307.118,
+        "model_calls": 1,
+        "answer": "The name of Earth's natural satellite is Moon.",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.8863,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.92,
+              "estimated_latency_ms": 1400,
+              "latency_penalty": 0.014,
+              "risk_penalty": 0.0,
+              "compute_units": 9,
+              "compute_penalty": 0.0197,
+              "strategy": "utility",
+              "feasible_candidates": 2,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-1",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "case": "moon",
+        "mode": "learned",
+        "correct": true,
+        "elapsed_ms": 268.787,
+        "model_calls": 1,
+        "answer": "The name of Earth's natural satellite is Moon.",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.8863,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.92,
+              "estimated_latency_ms": 1400,
+              "latency_penalty": 0.014,
+              "risk_penalty": 0.0,
+              "compute_units": 9,
+              "compute_penalty": 0.0197,
+              "strategy": "utility",
+              "feasible_candidates": 2,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-1",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "case": "winter",
+        "mode": "learned",
+        "correct": true,
+        "elapsed_ms": 217.221,
+        "model_calls": 1,
+        "answer": "Autumn comes after winter.",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.8863,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.92,
+              "estimated_latency_ms": 1400,
+              "latency_penalty": 0.014,
+              "risk_penalty": 0.0,
+              "compute_units": 9,
+              "compute_penalty": 0.0197,
+              "strategy": "utility",
+              "feasible_candidates": 2,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-1",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "case": "winter",
+        "mode": "cold",
+        "correct": true,
+        "elapsed_ms": 188.558,
+        "model_calls": 1,
+        "answer": "Autumn comes after winter.",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.8863,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.92,
+              "estimated_latency_ms": 1400,
+              "latency_penalty": 0.014,
+              "risk_penalty": 0.0,
+              "compute_units": 9,
+              "compute_penalty": 0.0197,
+              "strategy": "utility",
+              "feasible_candidates": 2,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-1",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "case": "ocean",
+        "mode": "cold",
+        "correct": true,
+        "elapsed_ms": 312.811,
+        "model_calls": 1,
+        "answer": "The ocean with the largest area is the Pacific Ocean.",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.8863,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.92,
+              "estimated_latency_ms": 1400,
+              "latency_penalty": 0.014,
+              "risk_penalty": 0.0,
+              "compute_units": 9,
+              "compute_penalty": 0.0197,
+              "strategy": "utility",
+              "feasible_candidates": 2,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-1",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "case": "ocean",
+        "mode": "learned",
+        "correct": true,
+        "elapsed_ms": 286.452,
+        "model_calls": 1,
+        "answer": "The ocean with the largest area is the Pacific Ocean.",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.8863,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.92,
+              "estimated_latency_ms": 1400,
+              "latency_penalty": 0.014,
+              "risk_penalty": 0.0,
+              "compute_units": 9,
+              "compute_penalty": 0.0197,
+              "strategy": "utility",
+              "feasible_candidates": 2,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-1",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "case": "math",
+        "mode": "learned",
+        "correct": true,
+        "elapsed_ms": 0.549,
+        "model_calls": 0,
+        "answer": "51",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.9956,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 1,
+              "estimated_latency_ms": 2,
+              "latency_penalty": 0.0,
+              "risk_penalty": 0.0,
+              "compute_units": 2,
+              "compute_penalty": 0.0044,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "calculator",
+                "parents": []
+              },
+              {
+                "id": "extract-arithmetic",
+                "parents": [
+                  "calculator"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "case": "math",
+        "mode": "cold",
+        "correct": true,
+        "elapsed_ms": 1.422,
+        "model_calls": 0,
+        "answer": "51",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.9956,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 1,
+              "estimated_latency_ms": 2,
+              "latency_penalty": 0.0,
+              "risk_penalty": 0.0,
+              "compute_units": 2,
+              "compute_penalty": 0.0044,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "calculator",
+                "parents": []
+              },
+              {
+                "id": "extract-arithmetic",
+                "parents": [
+                  "calculator"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "case": "lookup",
+        "mode": "cold",
+        "correct": true,
+        "elapsed_ms": 0.305,
+        "model_calls": 0,
+        "answer": "35 ms",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.9956,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 1,
+              "estimated_latency_ms": 2,
+              "latency_penalty": 0.0,
+              "risk_penalty": 0.0,
+              "compute_units": 2,
+              "compute_penalty": 0.0044,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "catalog",
+                "parents": []
+              },
+              {
+                "id": "extract-record",
+                "parents": [
+                  "catalog"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "case": "lookup",
+        "mode": "learned",
+        "correct": true,
+        "elapsed_ms": 0.246,
+        "model_calls": 0,
+        "answer": "35 ms",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.9956,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 1,
+              "estimated_latency_ms": 2,
+              "latency_penalty": 0.0,
+              "risk_penalty": 0.0,
+              "compute_units": 2,
+              "compute_penalty": 0.0044,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "catalog",
+                "parents": []
+              },
+              {
+                "id": "extract-record",
+                "parents": [
+                  "catalog"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "degraded": {
+    "injected_failure_ms": 150,
+    "observed_history": [],
+    "summary": {
+      "cold": {
+        "correct": 15,
+        "trials": 21,
+        "p95_ms": 189.916,
+        "model_calls": 16
+      },
+      "learned": {
+        "correct": 15,
+        "trials": 21,
+        "p95_ms": 270.635,
+        "model_calls": 17
+      }
+    },
+    "rows": [
+      {
+        "round": 1,
+        "case": "rain",
+        "mode": "cold",
+        "correct": false,
+        "elapsed_ms": 325.267,
+        "model_calls": 2,
+        "answer": "During a rainstorm, the heaviest precipitation falls from clouds.",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.8863,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.92,
+              "estimated_latency_ms": 1400,
+              "latency_penalty": 0.014,
+              "risk_penalty": 0.0,
+              "compute_units": 9,
+              "compute_penalty": 0.0197,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-1",
+                "parents": []
+              }
+            ]
+          },
+          {
+            "event": "graph",
+            "revision": 1,
+            "utility": 0.6681,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.6809,
+              "estimated_latency_ms": 400,
+              "latency_penalty": 0.0041,
+              "risk_penalty": 0.0,
+              "compute_units": 4,
+              "compute_penalty": 0.0088,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-0",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 1,
+        "case": "rain",
+        "mode": "learned",
+        "correct": false,
+        "elapsed_ms": 327.816,
+        "model_calls": 2,
+        "answer": "During a rainstorm, the clouds typically fall from the clouds, which are typically composed of water droplets that are suspended",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.8863,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.92,
+              "estimated_latency_ms": 1400,
+              "latency_penalty": 0.014,
+              "risk_penalty": 0.0,
+              "compute_units": 9,
+              "compute_penalty": 0.0197,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-1",
+                "parents": []
+              }
+            ]
+          },
+          {
+            "event": "graph",
+            "revision": 1,
+            "utility": 0.6681,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.6809,
+              "estimated_latency_ms": 400,
+              "latency_penalty": 0.0041,
+              "risk_penalty": 0.0,
+              "compute_units": 4,
+              "compute_penalty": 0.0088,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-0",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 1,
+        "case": "spider",
+        "mode": "learned",
+        "correct": true,
+        "elapsed_ms": 270.635,
+        "model_calls": 2,
+        "answer": "A spider has 8 legs.",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.8863,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.92,
+              "estimated_latency_ms": 1400,
+              "latency_penalty": 0.014,
+              "risk_penalty": 0.0,
+              "compute_units": 9,
+              "compute_penalty": 0.0197,
+              "strategy": "utility",
+              "feasible_candidates": 2,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-1",
+                "parents": []
+              }
+            ]
+          },
+          {
+            "event": "graph",
+            "revision": 1,
+            "utility": 0.708,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.7208,
+              "estimated_latency_ms": 400,
+              "latency_penalty": 0.0041,
+              "risk_penalty": 0.0,
+              "compute_units": 4,
+              "compute_penalty": 0.0088,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-0",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 1,
+        "case": "spider",
+        "mode": "cold",
+        "correct": true,
+        "elapsed_ms": 92.87,
+        "model_calls": 1,
+        "answer": "A spider has 8 legs.",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.7081,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.7208,
+              "estimated_latency_ms": 400,
+              "latency_penalty": 0.004,
+              "risk_penalty": 0.0,
+              "compute_units": 4,
+              "compute_penalty": 0.0088,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-0",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 1,
+        "case": "moon",
+        "mode": "cold",
+        "correct": false,
+        "elapsed_ms": 139.224,
+        "model_calls": 1,
+        "answer": "The name of Earth's natural satellite is \"Saturn.\"",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.7078,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.7206,
+              "estimated_latency_ms": 400,
+              "latency_penalty": 0.004,
+              "risk_penalty": 0.0,
+              "compute_units": 4,
+              "compute_penalty": 0.0088,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-0",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 1,
+        "case": "moon",
+        "mode": "learned",
+        "correct": false,
+        "elapsed_ms": 123.202,
+        "model_calls": 1,
+        "answer": "The name of Earth's natural satellite is \"Saturn.\"",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.7078,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.7206,
+              "estimated_latency_ms": 400,
+              "latency_penalty": 0.004,
+              "risk_penalty": 0.0,
+              "compute_units": 4,
+              "compute_penalty": 0.0088,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-0",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 1,
+        "case": "winter",
+        "mode": "learned",
+        "correct": true,
+        "elapsed_ms": 147.141,
+        "model_calls": 1,
+        "answer": "The season that comes after autumn is known as the \"Winter Season.\"",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.7084,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.7211,
+              "estimated_latency_ms": 400,
+              "latency_penalty": 0.004,
+              "risk_penalty": 0.0,
+              "compute_units": 4,
+              "compute_penalty": 0.0088,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-0",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 1,
+        "case": "winter",
+        "mode": "cold",
+        "correct": true,
+        "elapsed_ms": 134.377,
+        "model_calls": 1,
+        "answer": "The season that comes after autumn is known as the \"Winter Season.\"",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.7084,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.7211,
+              "estimated_latency_ms": 400,
+              "latency_penalty": 0.004,
+              "risk_penalty": 0.0,
+              "compute_units": 4,
+              "compute_penalty": 0.0088,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-0",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 1,
+        "case": "ocean",
+        "mode": "cold",
+        "correct": true,
+        "elapsed_ms": 109.215,
+        "model_calls": 1,
+        "answer": "The largest ocean is the Pacific Ocean.",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.7083,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.7211,
+              "estimated_latency_ms": 400,
+              "latency_penalty": 0.004,
+              "risk_penalty": 0.0,
+              "compute_units": 4,
+              "compute_penalty": 0.0088,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-0",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 1,
+        "case": "ocean",
+        "mode": "learned",
+        "correct": true,
+        "elapsed_ms": 101.184,
+        "model_calls": 1,
+        "answer": "The largest ocean is the Pacific Ocean.",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.7083,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.7211,
+              "estimated_latency_ms": 400,
+              "latency_penalty": 0.004,
+              "risk_penalty": 0.0,
+              "compute_units": 4,
+              "compute_penalty": 0.0088,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-0",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 1,
+        "case": "math",
+        "mode": "learned",
+        "correct": true,
+        "elapsed_ms": 0.551,
+        "model_calls": 0,
+        "answer": "51",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.9956,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 1,
+              "estimated_latency_ms": 2,
+              "latency_penalty": 0.0,
+              "risk_penalty": 0.0,
+              "compute_units": 2,
+              "compute_penalty": 0.0044,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "calculator",
+                "parents": []
+              },
+              {
+                "id": "extract-arithmetic",
+                "parents": [
+                  "calculator"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 1,
+        "case": "math",
+        "mode": "cold",
+        "correct": true,
+        "elapsed_ms": 1.484,
+        "model_calls": 0,
+        "answer": "51",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.9956,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 1,
+              "estimated_latency_ms": 2,
+              "latency_penalty": 0.0,
+              "risk_penalty": 0.0,
+              "compute_units": 2,
+              "compute_penalty": 0.0044,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "calculator",
+                "parents": []
+              },
+              {
+                "id": "extract-arithmetic",
+                "parents": [
+                  "calculator"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 1,
+        "case": "lookup",
+        "mode": "cold",
+        "correct": true,
+        "elapsed_ms": 0.316,
+        "model_calls": 0,
+        "answer": "35 ms",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.9956,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 1,
+              "estimated_latency_ms": 2,
+              "latency_penalty": 0.0,
+              "risk_penalty": 0.0,
+              "compute_units": 2,
+              "compute_penalty": 0.0044,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "catalog",
+                "parents": []
+              },
+              {
+                "id": "extract-record",
+                "parents": [
+                  "catalog"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 1,
+        "case": "lookup",
+        "mode": "learned",
+        "correct": true,
+        "elapsed_ms": 0.254,
+        "model_calls": 0,
+        "answer": "35 ms",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.9956,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 1,
+              "estimated_latency_ms": 2,
+              "latency_penalty": 0.0,
+              "risk_penalty": 0.0,
+              "compute_units": 2,
+              "compute_penalty": 0.0044,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "catalog",
+                "parents": []
+              },
+              {
+                "id": "extract-record",
+                "parents": [
+                  "catalog"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "case": "rain",
+        "mode": "learned",
+        "correct": false,
+        "elapsed_ms": 166.043,
+        "model_calls": 1,
+        "answer": "During a rainstorm, the heaviest precipitation falls from clouds.",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.6682,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.6809,
+              "estimated_latency_ms": 400,
+              "latency_penalty": 0.004,
+              "risk_penalty": 0.0,
+              "compute_units": 4,
+              "compute_penalty": 0.0088,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-0",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "case": "rain",
+        "mode": "cold",
+        "correct": false,
+        "elapsed_ms": 189.916,
+        "model_calls": 1,
+        "answer": "During a rainstorm, the clouds typically fall from the clouds, which are typically composed of water droplets that are suspended",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.6682,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.6809,
+              "estimated_latency_ms": 400,
+              "latency_penalty": 0.004,
+              "risk_penalty": 0.0,
+              "compute_units": 4,
+              "compute_penalty": 0.0088,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-0",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "case": "spider",
+        "mode": "cold",
+        "correct": true,
+        "elapsed_ms": 124.478,
+        "model_calls": 1,
+        "answer": "A spider has 8 legs.",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.7081,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.7208,
+              "estimated_latency_ms": 400,
+              "latency_penalty": 0.004,
+              "risk_penalty": 0.0,
+              "compute_units": 4,
+              "compute_penalty": 0.0088,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-0",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "case": "spider",
+        "mode": "learned",
+        "correct": true,
+        "elapsed_ms": 92.641,
+        "model_calls": 1,
+        "answer": "A spider has 8 legs.",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.7081,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.7208,
+              "estimated_latency_ms": 400,
+              "latency_penalty": 0.004,
+              "risk_penalty": 0.0,
+              "compute_units": 4,
+              "compute_penalty": 0.0088,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-0",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "case": "moon",
+        "mode": "learned",
+        "correct": false,
+        "elapsed_ms": 138.016,
+        "model_calls": 1,
+        "answer": "The name of Earth's natural satellite is \"Saturn.\"",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.7078,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.7206,
+              "estimated_latency_ms": 400,
+              "latency_penalty": 0.004,
+              "risk_penalty": 0.0,
+              "compute_units": 4,
+              "compute_penalty": 0.0088,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-0",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "case": "moon",
+        "mode": "cold",
+        "correct": false,
+        "elapsed_ms": 122.248,
+        "model_calls": 1,
+        "answer": "The name of Earth's natural satellite is \"Saturn.\"",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.7078,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.7206,
+              "estimated_latency_ms": 400,
+              "latency_penalty": 0.004,
+              "risk_penalty": 0.0,
+              "compute_units": 4,
+              "compute_penalty": 0.0088,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-0",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "case": "winter",
+        "mode": "cold",
+        "correct": true,
+        "elapsed_ms": 146.339,
+        "model_calls": 1,
+        "answer": "The season that comes after autumn is known as the \"Winter Season.\"",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.7084,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.7211,
+              "estimated_latency_ms": 400,
+              "latency_penalty": 0.004,
+              "risk_penalty": 0.0,
+              "compute_units": 4,
+              "compute_penalty": 0.0088,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-0",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "case": "winter",
+        "mode": "learned",
+        "correct": true,
+        "elapsed_ms": 133.723,
+        "model_calls": 1,
+        "answer": "The season that comes after autumn is known as the \"Winter Season.\"",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.7084,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.7211,
+              "estimated_latency_ms": 400,
+              "latency_penalty": 0.004,
+              "risk_penalty": 0.0,
+              "compute_units": 4,
+              "compute_penalty": 0.0088,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-0",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "case": "ocean",
+        "mode": "learned",
+        "correct": true,
+        "elapsed_ms": 109.179,
+        "model_calls": 1,
+        "answer": "The largest ocean is the Pacific Ocean.",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.7083,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.7211,
+              "estimated_latency_ms": 400,
+              "latency_penalty": 0.004,
+              "risk_penalty": 0.0,
+              "compute_units": 4,
+              "compute_penalty": 0.0088,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-0",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "case": "ocean",
+        "mode": "cold",
+        "correct": true,
+        "elapsed_ms": 98.786,
+        "model_calls": 1,
+        "answer": "The largest ocean is the Pacific Ocean.",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.7083,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.7211,
+              "estimated_latency_ms": 400,
+              "latency_penalty": 0.004,
+              "risk_penalty": 0.0,
+              "compute_units": 4,
+              "compute_penalty": 0.0088,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-0",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "case": "math",
+        "mode": "cold",
+        "correct": true,
+        "elapsed_ms": 0.639,
+        "model_calls": 0,
+        "answer": "51",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.9956,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 1,
+              "estimated_latency_ms": 2,
+              "latency_penalty": 0.0,
+              "risk_penalty": 0.0,
+              "compute_units": 2,
+              "compute_penalty": 0.0044,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "calculator",
+                "parents": []
+              },
+              {
+                "id": "extract-arithmetic",
+                "parents": [
+                  "calculator"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "case": "math",
+        "mode": "learned",
+        "correct": true,
+        "elapsed_ms": 1.76,
+        "model_calls": 0,
+        "answer": "51",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.9956,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 1,
+              "estimated_latency_ms": 2,
+              "latency_penalty": 0.0,
+              "risk_penalty": 0.0,
+              "compute_units": 2,
+              "compute_penalty": 0.0044,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "calculator",
+                "parents": []
+              },
+              {
+                "id": "extract-arithmetic",
+                "parents": [
+                  "calculator"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "case": "lookup",
+        "mode": "learned",
+        "correct": true,
+        "elapsed_ms": 0.378,
+        "model_calls": 0,
+        "answer": "35 ms",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.9956,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 1,
+              "estimated_latency_ms": 2,
+              "latency_penalty": 0.0,
+              "risk_penalty": 0.0,
+              "compute_units": 2,
+              "compute_penalty": 0.0044,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "catalog",
+                "parents": []
+              },
+              {
+                "id": "extract-record",
+                "parents": [
+                  "catalog"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "case": "lookup",
+        "mode": "cold",
+        "correct": true,
+        "elapsed_ms": 0.349,
+        "model_calls": 0,
+        "answer": "35 ms",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.9956,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 1,
+              "estimated_latency_ms": 2,
+              "latency_penalty": 0.0,
+              "risk_penalty": 0.0,
+              "compute_units": 2,
+              "compute_penalty": 0.0044,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "catalog",
+                "parents": []
+              },
+              {
+                "id": "extract-record",
+                "parents": [
+                  "catalog"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "case": "rain",
+        "mode": "cold",
+        "correct": false,
+        "elapsed_ms": 162.84,
+        "model_calls": 1,
+        "answer": "During a rainstorm, the heaviest precipitation falls from clouds.",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.6682,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.6809,
+              "estimated_latency_ms": 400,
+              "latency_penalty": 0.004,
+              "risk_penalty": 0.0,
+              "compute_units": 4,
+              "compute_penalty": 0.0088,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-0",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "case": "rain",
+        "mode": "learned",
+        "correct": false,
+        "elapsed_ms": 190.254,
+        "model_calls": 1,
+        "answer": "During a rainstorm, the clouds typically fall from the clouds, which are typically composed of water droplets that are suspended",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.6682,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.6809,
+              "estimated_latency_ms": 400,
+              "latency_penalty": 0.004,
+              "risk_penalty": 0.0,
+              "compute_units": 4,
+              "compute_penalty": 0.0088,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-0",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "case": "spider",
+        "mode": "learned",
+        "correct": true,
+        "elapsed_ms": 155.748,
+        "model_calls": 1,
+        "answer": "A spider has 8 legs.",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.7081,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.7208,
+              "estimated_latency_ms": 400,
+              "latency_penalty": 0.004,
+              "risk_penalty": 0.0,
+              "compute_units": 4,
+              "compute_penalty": 0.0088,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-0",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "case": "spider",
+        "mode": "cold",
+        "correct": true,
+        "elapsed_ms": 92.224,
+        "model_calls": 1,
+        "answer": "A spider has 8 legs.",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.7081,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.7208,
+              "estimated_latency_ms": 400,
+              "latency_penalty": 0.004,
+              "risk_penalty": 0.0,
+              "compute_units": 4,
+              "compute_penalty": 0.0088,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-0",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "case": "moon",
+        "mode": "cold",
+        "correct": false,
+        "elapsed_ms": 137.31,
+        "model_calls": 1,
+        "answer": "The name of Earth's natural satellite is \"Saturn.\"",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.7078,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.7206,
+              "estimated_latency_ms": 400,
+              "latency_penalty": 0.004,
+              "risk_penalty": 0.0,
+              "compute_units": 4,
+              "compute_penalty": 0.0088,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-0",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "case": "moon",
+        "mode": "learned",
+        "correct": false,
+        "elapsed_ms": 122.709,
+        "model_calls": 1,
+        "answer": "The name of Earth's natural satellite is \"Saturn.\"",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.7078,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.7206,
+              "estimated_latency_ms": 400,
+              "latency_penalty": 0.004,
+              "risk_penalty": 0.0,
+              "compute_units": 4,
+              "compute_penalty": 0.0088,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-0",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "case": "winter",
+        "mode": "learned",
+        "correct": true,
+        "elapsed_ms": 151.818,
+        "model_calls": 1,
+        "answer": "The season that comes after autumn is known as the \"Winter Season.\"",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.7084,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.7211,
+              "estimated_latency_ms": 400,
+              "latency_penalty": 0.004,
+              "risk_penalty": 0.0,
+              "compute_units": 4,
+              "compute_penalty": 0.0088,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-0",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "case": "winter",
+        "mode": "cold",
+        "correct": true,
+        "elapsed_ms": 142.517,
+        "model_calls": 1,
+        "answer": "The season that comes after autumn is known as the \"Winter Season.\"",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.7084,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.7211,
+              "estimated_latency_ms": 400,
+              "latency_penalty": 0.004,
+              "risk_penalty": 0.0,
+              "compute_units": 4,
+              "compute_penalty": 0.0088,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-0",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "case": "ocean",
+        "mode": "cold",
+        "correct": true,
+        "elapsed_ms": 109.746,
+        "model_calls": 1,
+        "answer": "The largest ocean is the Pacific Ocean.",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.7083,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.7211,
+              "estimated_latency_ms": 400,
+              "latency_penalty": 0.004,
+              "risk_penalty": 0.0,
+              "compute_units": 4,
+              "compute_penalty": 0.0088,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-0",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "case": "ocean",
+        "mode": "learned",
+        "correct": true,
+        "elapsed_ms": 98.564,
+        "model_calls": 1,
+        "answer": "The largest ocean is the Pacific Ocean.",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.7083,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 0.7211,
+              "estimated_latency_ms": 400,
+              "latency_penalty": 0.004,
+              "risk_penalty": 0.0,
+              "compute_units": 4,
+              "compute_penalty": 0.0088,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "model-0",
+                "parents": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "case": "math",
+        "mode": "learned",
+        "correct": true,
+        "elapsed_ms": 0.579,
+        "model_calls": 0,
+        "answer": "51",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.9956,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 1,
+              "estimated_latency_ms": 2,
+              "latency_penalty": 0.0,
+              "risk_penalty": 0.0,
+              "compute_units": 2,
+              "compute_penalty": 0.0044,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "calculator",
+                "parents": []
+              },
+              {
+                "id": "extract-arithmetic",
+                "parents": [
+                  "calculator"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "case": "math",
+        "mode": "cold",
+        "correct": true,
+        "elapsed_ms": 1.446,
+        "model_calls": 0,
+        "answer": "51",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.9956,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 1,
+              "estimated_latency_ms": 2,
+              "latency_penalty": 0.0,
+              "risk_penalty": 0.0,
+              "compute_units": 2,
+              "compute_penalty": 0.0044,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "calculator",
+                "parents": []
+              },
+              {
+                "id": "extract-arithmetic",
+                "parents": [
+                  "calculator"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "case": "lookup",
+        "mode": "cold",
+        "correct": true,
+        "elapsed_ms": 0.311,
+        "model_calls": 0,
+        "answer": "35 ms",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.9956,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 1,
+              "estimated_latency_ms": 2,
+              "latency_penalty": 0.0,
+              "risk_penalty": 0.0,
+              "compute_units": 2,
+              "compute_penalty": 0.0044,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "catalog",
+                "parents": []
+              },
+              {
+                "id": "extract-record",
+                "parents": [
+                  "catalog"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "case": "lookup",
+        "mode": "learned",
+        "correct": true,
+        "elapsed_ms": 0.247,
+        "model_calls": 0,
+        "answer": "35 ms",
+        "graphs": [
+          {
+            "event": "graph",
+            "revision": 0,
+            "utility": 0.9956,
+            "rationale": {
+              "profile": "quality",
+              "quality_prior": 1,
+              "estimated_latency_ms": 2,
+              "latency_penalty": 0.0,
+              "risk_penalty": 0.0,
+              "compute_units": 2,
+              "compute_penalty": 0.0044,
+              "strategy": "utility",
+              "feasible_candidates": 1,
+              "budget_rejections": 0,
+              "history_observations": 0
+            },
+            "nodes": [
+              {
+                "id": "catalog",
+                "parents": []
+              },
+              {
+                "id": "extract-record",
+                "parents": [
+                  "catalog"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

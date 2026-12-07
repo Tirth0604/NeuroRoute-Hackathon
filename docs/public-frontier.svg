@@ -5,20 +5,20 @@
 <rect class="bg" width="720" height="420"/>
 <text class="ink" x="72" y="28" font-size="16" font-weight="600">GSM8K and MMLU questions: accuracy against cost</text>
 <line class="grid" x1="72" x2="550" y1="356.0" y2="356.0" stroke-width="1"/><text class="muted" x="64" y="360.0" font-size="12" text-anchor="end">0%</text>
-<line class="grid" x1="72" x2="550" y1="294.4" y2="294.4" stroke-width="1"/><text class="muted" x="64" y="298.4" font-size="12" text-anchor="end">8%</text>
-<line class="grid" x1="72" x2="550" y1="232.8" y2="232.8" stroke-width="1"/><text class="muted" x="64" y="236.8" font-size="12" text-anchor="end">16%</text>
-<line class="grid" x1="72" x2="550" y1="171.2" y2="171.2" stroke-width="1"/><text class="muted" x="64" y="175.2" font-size="12" text-anchor="end">24%</text>
-<line class="grid" x1="72" x2="550" y1="109.6" y2="109.6" stroke-width="1"/><text class="muted" x="64" y="113.6" font-size="12" text-anchor="end">32%</text>
-<line class="grid" x1="72" x2="550" y1="48.0" y2="48.0" stroke-width="1"/><text class="muted" x="64" y="52.0" font-size="12" text-anchor="end">40%</text>
+<line class="grid" x1="72" x2="550" y1="294.4" y2="294.4" stroke-width="1"/><text class="muted" x="64" y="298.4" font-size="12" text-anchor="end">14%</text>
+<line class="grid" x1="72" x2="550" y1="232.8" y2="232.8" stroke-width="1"/><text class="muted" x="64" y="236.8" font-size="12" text-anchor="end">28%</text>
+<line class="grid" x1="72" x2="550" y1="171.2" y2="171.2" stroke-width="1"/><text class="muted" x="64" y="175.2" font-size="12" text-anchor="end">42%</text>
+<line class="grid" x1="72" x2="550" y1="109.6" y2="109.6" stroke-width="1"/><text class="muted" x="64" y="113.6" font-size="12" text-anchor="end">56%</text>
+<line class="grid" x1="72" x2="550" y1="48.0" y2="48.0" stroke-width="1"/><text class="muted" x="64" y="52.0" font-size="12" text-anchor="end">70%</text>
 <text class="muted" x="72.0" y="376" font-size="12" text-anchor="middle">0</text>
-<text class="muted" x="191.5" y="376" font-size="12" text-anchor="middle">0.000077</text>
-<text class="muted" x="311.0" y="376" font-size="12" text-anchor="middle">0.000154</text>
-<text class="muted" x="430.5" y="376" font-size="12" text-anchor="middle">0.000231</text>
-<text class="muted" x="550.0" y="376" font-size="12" text-anchor="middle">0.000308</text>
+<text class="muted" x="191.5" y="376" font-size="12" text-anchor="middle">0.000114</text>
+<text class="muted" x="311.0" y="376" font-size="12" text-anchor="middle">0.000227</text>
+<text class="muted" x="430.5" y="376" font-size="12" text-anchor="middle">0.000341</text>
+<text class="muted" x="550.0" y="376" font-size="12" text-anchor="middle">0.000455</text>
 <text class="muted" x="311.0" y="402" font-size="12" text-anchor="middle">Mean estimated cost per question (USD)</text><text class="muted" font-size="12" text-anchor="middle" transform="translate(18 202.0) rotate(-90)">Accuracy on scored cases</text>
-<circle class="fixed ring" cx="95.6" cy="255.9" r="6" stroke-width="2"><title>always small: 13/100 correct, $0.00001517 per question</title></circle><text class="ink" x="105.6" y="245.9" font-size="12" text-anchor="start">always small</text>
-<circle class="fixed ring" cx="487.6" cy="140.4" r="6" stroke-width="2"><title>always largest: 28/100 correct, $0.00026737 per question; full pipeline: 28/100 correct, $0.00026743 per question</title></circle><text class="ink" x="477.6" y="130.4" font-size="12" text-anchor="end">always largest, full pipeline</text>
-<circle class="dynamic ring" cx="394.6" cy="194.3" r="6" stroke-width="2"><title>dynamic: 21/100 correct, $0.00020753 per question</title></circle><text class="ink" x="404.6" y="184.3" font-size="12" text-anchor="start">dynamic</text>
+<circle class="fixed ring" cx="118.3" cy="307.6" r="6" stroke-width="2"><title>always small: 11/100 correct, $0.00004404 per question</title></circle><text class="ink" x="128.3" y="297.6" font-size="12" text-anchor="start">always small</text>
+<circle class="fixed ring" cx="487.7" cy="96.4" r="6" stroke-width="2"><title>always largest: 59/100 correct, $0.00039551 per question; full pipeline: 59/100 correct, $0.00039551 per question</title></circle><text class="ink" x="477.7" y="86.4" font-size="12" text-anchor="end">always largest, full pipeline</text>
+<circle class="dynamic ring" cx="487.7" cy="96.4" r="6" stroke-width="2"><title>dynamic: 59/100 correct, $0.00039551 per question</title></circle><text class="ink" x="497.7" y="86.4" font-size="12" text-anchor="start">dynamic</text>
 <circle class="dynamic" cx="574" cy="60" r="6"/><text class="ink" x="586" y="64" font-size="12">Dynamic routing</text>
 <circle class="fixed" cx="574" cy="82" r="6"/><text class="ink" x="586" y="86" font-size="12">Fixed pipelines</text>
 </svg>

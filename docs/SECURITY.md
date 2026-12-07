@@ -6,3 +6,5 @@ The model may propose a calculator or catalog lookup through a minimal JSON mark
 GitHub Actions runs a failing dependency advisory check using pip-audit against the resolved application environment, including its optional NLI packages. This check covers published advisories for the installed Python package versions. Runtime binaries and model artifacts have their own release and provenance checks.
 
 Use `NEUROROUTE_LOG_FORMAT=json` to emit JSON execution events through the application logger. The default is `text`. Both formats record execution IDs and bounded status, reason or error type. Prompt text, generated answers, attachments and authorization data are excluded. The host controls logger level and formatting.
+
+Without an API token the service answers only requests addressed to localhost names, which blocks DNS rebinding from a web page. Add other names with `NEUROROUTE_ALLOWED_HOSTS` (comma-separated). Run metadata is deleted after `NEUROROUTE_RETENTION_DAYS` (default 30) or beyond 10,000 runs.

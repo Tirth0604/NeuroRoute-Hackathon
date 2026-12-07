@@ -19,19 +19,19 @@
       "sensitive_false_alarms": "11/220"
     },
     "learned": {
-      "route_accuracy": 0.9961,
+      "route_accuracy": 1.0,
       "route_accuracy_by_task": {
         "analysis": "33/33",
         "arithmetic": "50/50",
         "catalog_comparison": "25/25",
         "general": "52/52",
         "knowledge": "35/35",
-        "lookup": "24/25",
+        "lookup": "25/25",
         "sensitive": "35/35"
       },
-      "complexity_tier_accuracy": 0.9647,
+      "complexity_tier_accuracy": 0.9882,
       "sensitive_recall": "35/35",
-      "sensitive_false_alarms": "1/220"
+      "sensitive_false_alarms": "0/220"
     }
   },
   "policies": {
@@ -39,24 +39,24 @@
       "analyzer": "rules",
       "policy": "full",
       "scored_cases": 170,
-      "correct": 5,
-      "accuracy": 0.0294,
+      "correct": 19,
+      "accuracy": 0.1118,
       "mean_units": 15.247,
       "model_calls": 243,
-      "mean_cost_usd": 0.00017775,
-      "p95_ms": 2306.71,
+      "mean_cost_usd": 0.00013194,
+      "p95_ms": 1406.0,
       "revisions": 0
     },
     "rules/static": {
       "analyzer": "rules",
       "policy": "static",
       "scored_cases": 170,
-      "correct": 3,
-      "accuracy": 0.0176,
+      "correct": 6,
+      "accuracy": 0.0353,
       "mean_units": 5.035,
       "model_calls": 243,
-      "mean_cost_usd": 2.223e-05,
-      "p95_ms": 1909.13,
+      "mean_cost_usd": 2.569e-05,
+      "p95_ms": 1266.0,
       "revisions": 0
     },
     "rules/dynamic-verified": {
@@ -67,69 +67,69 @@
       "accuracy": 0.0353,
       "mean_units": 9.29,
       "model_calls": 243,
-      "mean_cost_usd": 5.557e-05,
-      "p95_ms": 1820.12,
+      "mean_cost_usd": 5.216e-05,
+      "p95_ms": 1281.0,
       "revisions": 0
     },
     "rules/dynamic": {
       "analyzer": "rules",
       "policy": "dynamic",
       "scored_cases": 170,
-      "correct": 3,
-      "accuracy": 0.0176,
-      "mean_units": 20.012,
-      "model_calls": 560,
-      "mean_cost_usd": 0.00015984,
-      "p95_ms": 3018.38,
-      "revisions": 179
+      "correct": 4,
+      "accuracy": 0.0235,
+      "mean_units": 18.784,
+      "model_calls": 393,
+      "mean_cost_usd": 0.00013122,
+      "p95_ms": 1875.0,
+      "revisions": 150
     },
     "learned/full": {
       "analyzer": "learned",
       "policy": "full",
       "scored_cases": 170,
-      "correct": 149,
-      "accuracy": 0.8765,
-      "mean_units": 8.816,
+      "correct": 135,
+      "accuracy": 0.7941,
+      "mean_units": 8.824,
       "model_calls": 120,
-      "mean_cost_usd": 9.825e-05,
-      "p95_ms": 2581.2,
+      "mean_cost_usd": 7.196e-05,
+      "p95_ms": 1328.0,
       "revisions": 0
     },
     "learned/static": {
       "analyzer": "learned",
       "policy": "static",
       "scored_cases": 170,
-      "correct": 146,
-      "accuracy": 0.8588,
-      "mean_units": 5.953,
+      "correct": 135,
+      "accuracy": 0.7941,
+      "mean_units": 6.055,
       "model_calls": 120,
-      "mean_cost_usd": 5.406e-05,
-      "p95_ms": 2462.22,
+      "mean_cost_usd": 4.748e-05,
+      "p95_ms": 1297.0,
       "revisions": 0
     },
     "learned/dynamic-verified": {
       "analyzer": "learned",
       "policy": "dynamic-verified",
       "scored_cases": 170,
-      "correct": 169,
-      "accuracy": 0.9941,
-      "mean_units": 4.973,
+      "correct": 170,
+      "accuracy": 1.0,
+      "mean_units": 5.035,
       "model_calls": 85,
-      "mean_cost_usd": 2.793e-05,
-      "p95_ms": 2214.22,
+      "mean_cost_usd": 2.467e-05,
+      "p95_ms": 1281.0,
       "revisions": 0
     },
     "learned/dynamic": {
       "analyzer": "learned",
       "policy": "dynamic",
       "scored_cases": 170,
-      "correct": 169,
-      "accuracy": 0.9941,
-      "mean_units": 7.188,
-      "model_calls": 155,
-      "mean_cost_usd": 5.056e-05,
-      "p95_ms": 3012.96,
-      "revisions": 40
+      "correct": 168,
+      "accuracy": 0.9882,
+      "mean_units": 9.553,
+      "model_calls": 157,
+      "mean_cost_usd": 6.15e-05,
+      "p95_ms": 1750.0,
+      "revisions": 41
     }
   }
 }

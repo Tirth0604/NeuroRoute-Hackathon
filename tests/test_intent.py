@@ -112,6 +112,9 @@ def test_short_quantity_questions_stay_general(question):
 def test_analysis_requests_are_not_offered_a_single_tool_call():
     from neuroroute.components import offers_tools
 
-    assert offers_tools(analyze("How many legs does a spider have?"))
+    # A question without a number or catalog name has nothing to calculate or
+    # look up, so it no longer carries the tool instruction (45 prompt tokens).
+    assert offers_tools(analyze("Who was president of France in 1990?"))
+    assert not offers_tools(analyze("How many legs does a spider have?"))
     problem = "Ravi buys 5 packs of 12 pens for 3 dollars each and gives away 17."
     assert not offers_tools(analyze(problem + " How many pens does he keep?"))

@@ -73,13 +73,14 @@ def test_auto_profile_routes_simple_complex_and_named_sources(tmp_path, monkeypa
 
         math = ask("What is 2 + 2?")
         assert math["answer"] == "4" and math["usage"]["models"] == 0
-        easy = ask("What is the capital of France?")
+        easy = ask("What is the capital of France?", profile="speed")
         harder = ask("Explain how to structure a large software system.")
         assert easy["graphs"][0]["rationale"]["profile"] == "speed"
         assert easy["graphs"][0]["nodes"][-1]["model_name"] == "small.gguf"
         assert harder["graphs"][0]["nodes"][-1]["model_name"] == "large.gguf"
-        # Two agreeing samples from the small model pass the self-check.
-        assert easy["reason"] == "verification_threshold_met"
+        # Two agreeing samples avoid an escalation but do not verify the answer.
+        assert easy["reason"] == "answer_released_unverified"
+        assert easy["verification"]["status"] == "unverified"
         assert easy["verification"]["method"] == "self_consistency"
         assert easy["verification"]["confidence"] == 1
         assert easy["usage"]["models"] == 2 and len(easy["graphs"]) == 1
@@ -91,13 +92,17 @@ def test_auto_profile_routes_simple_complex_and_named_sources(tmp_path, monkeypa
             ).status_code
             == 201
         )
-        grounded = ask("Docs: [shift#1] interactive requests", budget={"models": 1})
+        grounded = ask(
+            "Docs: [shift#1] interactive requests",
+            profile="quality",
+            budget={"models": 1},
+        )
         assert grounded["answer"] == "[shift#1] The night shift starts at ten."
         assert any(
             event.get("checks") == ["requested_source_missing"]
             for event in grounded["trace"]
         )
-        assert client.get("/v1/metrics").json()["verification_attempted"] == 3
+        assert client.get("/v1/metrics").json()["verification_attempted"] == 2
 
 
 def test_recovery_comparison_keeps_first_graph_and_isolates_history(tmp_path):

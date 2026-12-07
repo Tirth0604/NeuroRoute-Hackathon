@@ -7,3 +7,4 @@
 - [ADR 005](adr/ADR-005.md) records paired execution and per-attempt accounting.
 - [ADR 006](adr/ADR-006.md) records automatic routing controls and explicit source enforcement.
 - [ADR 007](adr/ADR-007.md) records the guided workspace and relevance boundary.
+- [ADR 012](adr/ADR-012.md) records provider health, verification labels, adaptive deadlines and where easy questions start.
