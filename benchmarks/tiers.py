@@ -57,7 +57,9 @@ async def evaluate(ports: tuple[int, ...]) -> dict[str, object]:
         raise RuntimeError("Start at least two local model servers first")
     engine = Engine(
         registry(
-            Corpus(), providers=tuple(llama(*m, output_cap=128) for m in available)
+            Corpus(),
+            providers=tuple(llama(*m, output_cap=128) for m in available),
+            provider_names=tuple(name for _, name in available),
         )
     )
     budget = Budget(timeout_ms=24000, tokens=1500)

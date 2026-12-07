@@ -1,11 +1,20 @@
 """Word problems, document answerability and the checks that follow them."""
 
 import asyncio
+from datetime import date
 
 import pytest
 
 from neuroroute.answerability import FULL, grade
-from neuroroute.components import Corpus, Output, analyze, key_terms, registry, stem
+from neuroroute.components import (
+    Corpus,
+    Output,
+    analyze,
+    date_note,
+    key_terms,
+    registry,
+    stem,
+)
 from neuroroute.engine import Budget, Engine
 from neuroroute.explain import explain
 from neuroroute.reasoning import final_number, is_word_problem, repair, wrong_steps
@@ -197,3 +206,23 @@ def test_unfinished_solution_is_not_repaired():
     _, result = run(cut_off)
     assert "Calculator check" not in result["answer"]
     assert "answer_truncated" in result["verification"]["checks"]
+
+
+def test_the_date_is_added_only_when_the_question_needs_it():
+    assert str(date.today().year) in date_note("How old is the Eiffel Tower today?")
+    assert date_note("What is the capital of Japan?") == ""
+    # Given the date, models present old news as current.
+    assert date_note("Who is currently the prime minister of the UK?") == ""
+
+
+def test_answers_about_current_events_carry_a_warning():
+    async def reply(facts, deps, tokens, timeout):
+        return Output("answer", "Someone.", tokens=3, token_confidence=0.99)
+
+    engine, result = run(reply)
+    for text, warned in (
+        ("Who is the current mayor?", True),
+        ("Who wrote Emma?", False),
+    ):
+        notes = explain(result, engine.registry, text)
+        assert any("out of date" in note for note in notes) is warned

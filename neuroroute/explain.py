@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import cast
 
-from .components import Component
+from .components import NEEDS_NEWS, Component
 from .engine import Outcome
 
 TOOL_REASONS = {
@@ -27,7 +27,9 @@ ENDINGS = {
 }
 
 
-def explain(outcome: Outcome, registry: dict[str, Component]) -> list[str]:
+def explain(
+    outcome: Outcome, registry: dict[str, Component], text: str = ""
+) -> list[str]:
     trace = cast(list[dict], outcome["trace"])
     notes: list[str] = []
     task = str(outcome["task"])
@@ -110,4 +112,10 @@ def explain(outcome: Outcome, registry: dict[str, Component]) -> list[str]:
         )
     elif reason in ENDINGS:
         notes.append(ENDINGS[reason])
+    if (
+        task in ("general", "analysis")
+        and outcome["answer"]
+        and NEEDS_NEWS.search(text)
+    ):
+        notes.append("Local models have no live data, so this may be out of date.")
     return notes

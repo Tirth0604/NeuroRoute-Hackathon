@@ -357,7 +357,7 @@ def create_app(path: Path | None = None, token: str | None = None) -> FastAPI:
                 attachment,
                 use_history=body.use_history,
             )
-            result["explanation"] = explain(result, engine.registry)
+            result["explanation"] = explain(result, engine.registry, body.text)
             # Baseline runs must not teach the dynamic router.
             learned = (
                 learn(result, engine.history)

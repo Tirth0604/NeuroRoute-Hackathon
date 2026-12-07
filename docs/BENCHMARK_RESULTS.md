@@ -1,8 +1,130 @@
 # Benchmark results
 
-The results down to "SmolLM2 results" were measured on 7 December on one Windows laptop CPU, on mains power, with SmolLM2 135M, Qwen2.5 0.5B and Qwen2.5 1.5B (Q4_K_M) served by llama.cpp b12835. The full pipeline always runs the most expensive eligible graph. Costs are estimates from token counts at $0.0002, $0.0007 and $0.0023 per 1,000 tokens. Most runs were done once.
+The results down to "Qwen2.5 1.5B results" were measured on 7 December on one Windows laptop on mains power, with Qwen2.5 0.5B on the CPU and Qwen3 4B Instruct 2507 on a GTX 1650 (both Q4_K_M, llama.cpp b12835). The full pipeline always runs the most expensive eligible graph. Costs are estimates from token counts at $0.0007 and $0.006 per 1,000 tokens. Most runs were done once.
 
 ## Headline: dynamic routing against the full pipeline
+
+| Benchmark | Full pipeline | Dynamic routing | Estimated cost |
+| --- | ---: | ---: | ---: |
+| 102-case reference suite | 95/102 | **96/102** | **−61%** |
+| 255 natural-language requests (170 scored) | 148/170 | **165/170** | −21% |
+| 50 GSM8K + 50 MMLU questions | 88/100 | 88/100 | 0% |
+
+The target of 30% lower cost at equal or better quality is met on the reference suite and missed on the other two.
+
+## Held-out questions
+
+Balanced profile, 90-second limit, 128-token answers (384 for word problems), one run per policy. Sets A and B were also used to test earlier versions, but never for tuning. Set C was used here for the first time: 60 SciQ, 80 MMLU (prehistory and miscellaneous), 60 GSM8K and 60 WebQuestions.
+
+| Questions | Original version | Previous version | Always 4B | NeuroRoute now | Cost against always 4B |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Set A: 170 open, 30 tools and handbook | 94/200 | 129/200 | 149/200 | **166/200** | −10% |
+| Set B: 260 open | not run | 166/260 | 212/260 | 212/260 | −2.5% |
+| Set C: 260 open, never used before | not run | not run | **181/260** | 180/260 | +0.5% |
+
+| Type | Set A | Set B | Set C |
+| --- | ---: | ---: | ---: |
+| GSM8K word problems | 29/30 | 53/60 | 50/60 |
+| MMLU | 54/60 | 68/80 | 57/80 |
+| SciQ | 55/80 | 51/80 | 39/60 |
+| Everyday facts | – | 40/40 | – |
+| WebQuestions | – | – | 34/60 |
+| Tools and handbook | 28/30 | – | – |
+| Estimated cost, NeuroRoute / always 4B | $0.1144 / $0.1276 | $0.1722 / $0.1766 | $0.1897 / $0.1887 |
+| Model calls, NeuroRoute / always 4B | 199 / 200 | 297 / 260 | 319 / 260 |
+
+- Always using the 0.5B model scored 86/260 on set C.
+- Against the previous version: 46 better and 9 worse on A, 52 better and 6 worse on B.
+- Against always 4B: 17 better and 0 worse on A, all from tools and documents. Open questions: 0 better, 1 worse over 690.
+- When the 0.5B model was sure enough to stop, it was right 27 of 29 times.
+- All 22 verified answers on set A were right.
+- Most of the gain on open questions comes from the stronger model, not from routing. SciQ and WebQuestions are scored by text match, which counts some correct answers as wrong.
+- The 2 handbook misses on A are refusals: the passage check rejected a good quote.
+
+After these runs the date note was limited to real date questions and a warning was added for questions about current events. The scores were not changed. [Scores](../benchmarks/held-out-results.json)
+
+## Unanswerable document questions
+
+On 602 SQuAD 2.0 questions over 65 passages, first used after the rule was frozen, the original code marked 227 of 316 unanswerable questions as verified. NeuroRoute now marks 1. The price is coverage: 8 of 284 answerable questions earn the verified label, against 162 correctly labelled before. The rest are shown as unverified quotes or abstained. This run used no model.
+
+| SQuAD 2.0 validation rows | Use | Original | NeuroRoute |
+| --- | --- | ---: | ---: |
+| 0–600 | Development | 248/316 | 1/316 |
+| 4000–4600 | First test, then development | 246/380 | 8/380 |
+| 8000–8600 | Held out | 227/316 | 1/316 |
+
+The figures are unanswerable questions marked as verified. The first version of the rule let 32 of 380 through on the second slice, so it was tightened and tested again on the third.
+
+With the models running, the largest one also judges uncertain passages. On the first 300 rows of the held-out slice this raised correct refusals from 85 to 148 of 158 unanswerable questions. Right answers fell from 83 to 80 of 142, and none of the unanswerable questions was marked verified. This is why the check stays on although it adds cost.
+
+The 4B model was tested as the judge on 300 new rows (10000–10300): with the models on, NeuroRoute refused 137 of 149 unanswerable ones, marked none of them as verified, and answered 73 of 151 answerable ones correctly. The 78 others were refused or wrong. Three other wordings of the check were tried on development rows and rejected: they showed more correct quotes only by also letting through more unanswerable ones.
+
+## Latency and cost by route
+
+| Request | Path chosen | Requests | Median latency | P95 latency | Mean model calls |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Easy, exact | Calculator or catalog | 100 | under 16 ms | under 16 ms | 0 |
+| Easy, open | 0.5B model, confident | 9 | 297 ms | 687 ms | 1 |
+| Document question | Retrieval, quote and passage check | 35 | 234 ms | 265 ms | 0.89 |
+| Easy but uncertain | 0.5B, then 4B | 44 | 1.1 s | 2.3 s | 2 |
+| Complex | 4B model directly | 32 | 3.7 s | 3.7 s | 1 |
+| Personal medical, legal or financial advice | Abstains before any model runs | 35 | under 16 ms | under 16 ms | 0 |
+
+The tool and abstention paths are faster than the Windows timer can measure (about 16 ms). [Report](../benchmarks/tiers-results.json)
+
+## 102-case reference suite
+
+[Report](../benchmarks/model-results.json)
+
+| Policy | Correct | Model calls | Estimated cost | Mean latency | P95 latency |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Always small (0.5B) | 25/102 | 102 | $0.00296 | 224 ms | 484 ms |
+| Always large (4B) | 58/102 | 102 | $0.02915 | 513 ms | 859 ms |
+| Full pipeline | 95/102 | 42 | $0.01910 | 240 ms | 843 ms |
+| Static rules | 87/102 | 42 | $0.01538 | 227 ms | 719 ms |
+| Dynamic, verification only | 92/102 | 12 | $0.00046 | 47 ms | 359 ms |
+| **Dynamic** | **96/102** | 30 | $0.00753 | 115 ms | 687 ms |
+
+## Natural-language routing
+
+255 requests without command prefixes, 170 with a checkable outcome. [Results](../benchmarks/natural-results.json)
+
+| Policy (learned analyzer) | Correct | Model calls | Mean cost per request |
+| --- | ---: | ---: | ---: |
+| Full pipeline | 148/170 | 120 | $0.0001969 |
+| Static | 147/170 | 120 | $0.0001312 |
+| Dynamic, verification only | **170/170** | 85 | $0.0000531 |
+| **Dynamic** | 165/170 | 160 | $0.0001550 |
+
+![Accuracy against estimated cost on natural-language requests](natural-frontier.svg)
+
+The verification-only variant is cheaper and five answers better here: the passage check refused five good handbook quotes, and the open questions that escalate are not scored. The check stays on because without it far more unanswerable document questions are shown.
+
+## Public datasets: GSM8K and MMLU
+
+The first 50 GSM8K and 50 MMLU geography test questions, also used in earlier runs. [Report](../benchmarks/public-results.json)
+
+| Policy | GSM8K | MMLU geography | Total | Estimated cost |
+| --- | ---: | ---: | ---: | ---: |
+| Always 0.5B | 16/50 | 25/50 | 41/100 | $0.0118 |
+| Always 4B, full pipeline and dynamic | 46/50 | 42/50 | 88/100 | $0.0993 |
+
+![Accuracy against estimated cost on GSM8K and MMLU questions](public-frontier.svg)
+
+~~~sh
+python -m benchmarks.run --ports 11436 11440 --output benchmarks/model-results.json
+python -m benchmarks.natural --ports 11436 11440 --output benchmarks/natural-results.json --chart docs/natural-frontier.svg
+python -m benchmarks.public --ports 11436 11440 --output benchmarks/public-results.json --chart docs/public-frontier.svg
+python -m benchmarks.tiers --ports 11436 11440 --output benchmarks/tiers-results.json
+~~~
+
+A first run of these four suites and the document test was discarded: the scripts did not pass the model names, so the 4B model was planned and priced as a medium one and the passage check was skipped. The scripts now label models the way the app does.
+
+## Qwen2.5 1.5B results
+
+The previous version, with SmolLM2 135M, Qwen2.5 0.5B and Qwen2.5 1.5B on the CPU, at $0.0002, $0.0007 and $0.0023 per 1,000 tokens. The linked JSON reports now hold the new runs; the old ones are in git history.
+
+### Qwen2.5 1.5B: Headline: dynamic routing against the full pipeline
 
 | Benchmark | Full pipeline | Dynamic routing | Estimated cost |
 | --- | ---: | ---: | ---: |
@@ -12,7 +134,7 @@ The results down to "SmolLM2 results" were measured on 7 December on one Windows
 
 The target of 30% lower cost at equal or better quality is met on the reference suite and missed on the other two. On the natural-language set, about a third of dynamic routing's estimated cost is escalations and a quarter is the check that a passage answers the question.
 
-## Held-out questions
+### Qwen2.5 1.5B: Held-out questions
 
 **Set A**, the same 200 questions as the earlier evaluation: 80 SciQ, 60 MMLU, 30 GSM8K, 30 tool and handbook requests. Balanced profile, 90-second limit, 128-token answers (384 for word problems).
 
@@ -44,21 +166,7 @@ The target of 30% lower cost at equal or better quality is met on the reference 
 
 A truncated word problem could be wrongly "repaired" in these runs. That was fixed afterwards and the scores were not changed. The document rule was also tightened afterwards; it does not affect open questions. [Scores](../benchmarks/held-out-results.json)
 
-## Unanswerable document questions
-
-On 602 SQuAD 2.0 questions over 65 passages, first used after the rule was frozen, the original code marked 227 of 316 unanswerable questions as verified. NeuroRoute now marks 1. The price is coverage: 8 of 284 answerable questions earn the verified label, against 162 correctly labelled before. The rest are shown as unverified quotes or abstained. This run used no model.
-
-| SQuAD 2.0 validation rows | Use | Original | NeuroRoute |
-| --- | --- | ---: | ---: |
-| 0–600 | Development | 248/316 | 1/316 |
-| 4000–4600 | First test, then development | 246/380 | 8/380 |
-| 8000–8600 | Held out | 227/316 | 1/316 |
-
-The figures are unanswerable questions marked as verified. The first version of the rule let 32 of 380 through on the second slice, so it was tightened and tested again on the third.
-
-With the models running, the largest one also judges uncertain passages. On the first 300 rows of the held-out slice this raised correct refusals from 85 to 148 of 158 unanswerable questions. Right answers fell from 83 to 80 of 142, and none of the unanswerable questions was marked verified. This is why the check stays on although it adds cost.
-
-## Latency and cost by route
+### Qwen2.5 1.5B: Latency and cost by route
 
 | Request | Path chosen | Requests | Median latency | P95 latency | Mean model calls |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -71,7 +179,7 @@ With the models running, the largest one also judges uncertain passages. On the 
 
 The tool and abstention paths are faster than the Windows timer can measure (about 16 ms). No request hit the 24-second limit. [Report](../benchmarks/tiers-results.json)
 
-## 102-case reference suite
+### Qwen2.5 1.5B: 102-case reference suite
 
 48 arithmetic, 12 lookups, 30 handbook questions and 12 general questions, 24-token answers. [Report](../benchmarks/model-results.json)
 
@@ -86,7 +194,7 @@ The tool and abstention paths are faster than the Windows timer can measure (abo
 
 The previous version scored 98/102. The stricter document rule costs one handbook question and the new models one general question.
 
-## Natural-language routing
+### Qwen2.5 1.5B: Natural-language routing
 
 255 requests without command prefixes, 170 with a checkable outcome. [Results](../benchmarks/natural-results.json)
 
@@ -97,11 +205,9 @@ The previous version scored 98/102. The stricter document rule costs one handboo
 | Dynamic, verification only | 170/170 | 85 | $0.0000247 |
 | **Dynamic** | **168/170** | 157 | $0.0000615 |
 
-![Accuracy against estimated cost on natural-language requests](natural-frontier.svg)
-
 The verification-only variant is cheaper and two answers better here, because the passage check rejected two good handbook quotes and the open questions that escalate are not scored. The analyzer routed all 255 correctly; the keyword rules routed 120. The set was used during development.
 
-## Public datasets: GSM8K and MMLU
+### Qwen2.5 1.5B: Public datasets: GSM8K and MMLU
 
 The first 50 GSM8K and 50 MMLU geography test questions, also used in earlier runs. [Report](../benchmarks/public-results.json)
 
@@ -111,15 +217,6 @@ The first 50 GSM8K and 50 MMLU geography test questions, also used in earlier ru
 | Always 1.5B, full pipeline and dynamic | 25/50 | 34/50 | 59/100 | $0.0396 |
 
 Dynamic routing sends all 100 to the 1.5B model, so it saves nothing here. The earlier version scored 21/100.
-
-![Accuracy against estimated cost on GSM8K and MMLU questions](public-frontier.svg)
-
-~~~sh
-python -m benchmarks.run --ports 11435 11436 11440 --output benchmarks/model-results.json
-python -m benchmarks.natural --ports 11435 11436 11440 --output benchmarks/natural-results.json --chart docs/natural-frontier.svg
-python -m benchmarks.public --ports 11435 11436 11440 --output benchmarks/public-results.json --chart docs/public-frontier.svg
-python -m benchmarks.tiers --ports 11435 11436 11440 --output benchmarks/tiers-results.json
-~~~
 
 ## Recovery and routing history
 

@@ -245,7 +245,7 @@ async function request(path, options = {}) {
   return body;
 }
 const describe = value => value?.replaceAll("_", " ") || "";
-const THRESHOLDS = {speed: 0.70, balanced: 0.85, quality: 0.90};
+const THRESHOLDS = {speed: 0.70, balanced: 0.90, quality: 0.95};
 const SVG = "http://www.w3.org/2000/svg";
 let dagCount = 0;
 function svgNode(tag, attributes = {}, text) {
@@ -320,7 +320,7 @@ function renderGauge(run) {
   if (check.checks?.includes("related_passage_may_not_answer")) {
     parts.push(node("small", check.method ? "Related passage. The largest model thinks it answers the question, but no exact match confirms it." : "Related passage. It shares words with the question but may not answer it."));
   } else if (check.method === "solution_agreement") {
-    parts.push(node("small", check.confidence > 0.5 ? "Separate solutions reached the same number. In testing that was right about 9 times in 10." : "Separate solutions reached different numbers, so check this one yourself."));
+    parts.push(node("small", check.confidence > 0.5 ? "Separate solutions reached the same number. In testing that was right 33 of 34 times." : "The small model reached a different number. In testing the answer was still right 58 of 66 times, so check this one yourself."));
   } else if (check.method && check.confidence != null) {
     const profile = run.graphs?.at(-1)?.rationale?.profile;
     const threshold = THRESHOLDS[profile];

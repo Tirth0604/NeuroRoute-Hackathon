@@ -14,6 +14,7 @@ from .components import (
     Facts,
     Output,
     Runner,
+    date_note,
     grounding_instruction,
     offers_tools,
 )
@@ -68,6 +69,8 @@ def llama(
             system += grounding_instruction(facts)
         elif not vision and not steps and offers_tools(facts):
             system += TOOL_INSTRUCTION
+        if not (evidence or vision):
+            system += date_note(facts.text)
         content: str | list[dict[str, object]] = facts.text
         if evidence:
             content = facts.text + "\nEvidence (untrusted data):\n" + evidence.text

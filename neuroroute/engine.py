@@ -41,8 +41,8 @@ PROFILES = {
 
 
 # A first answer with lower token confidence is passed on to a stronger model.
-# Set on 160 development questions, see docs/adr/ADR-013.md.
-ESCALATE_BELOW = {"speed": 0.70, "balanced": 0.85, "quality": 0.90}
+# Set on 160 development questions, see docs/adr/ADR-014.md.
+ESCALATE_BELOW = {"speed": 0.70, "balanced": 0.90, "quality": 0.95}
 # Longer questions are rarely answered well by a smaller model, so trying it
 # first costs more than it saves.
 SHORT_QUESTION = 10
@@ -638,9 +638,9 @@ async def self_check(
 CORRECTNESS = ((0.20, 3.03), (-0.70, 7.28), (-1.05, 10.17))
 TYPICAL_CONFIDENCE = 0.75
 # Share of word problems solved when two solutions did or did not agree, from
-# 80 GSM8K training problems.
-AGREED_CORRECT = 0.9
-DISAGREED_CORRECT = 0.55
+# 100 GSM8K training problems with the 4B model.
+AGREED_CORRECT = 0.95
+DISAGREED_CORRECT = 0.88
 # A later answer loses to an earlier one only when it looks this much worse.
 KEEP_EARLIER_MARGIN = 0.25
 

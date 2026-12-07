@@ -10,21 +10,29 @@ NeuroRoute builds an inference graph for each request under a time, token, and c
 
 ## Results
 
-Every comparison uses the same three local CPU models: SmolLM2 135M, Qwen2.5 0.5B and Qwen2.5 1.5B. The baseline is the full pipeline, which always runs the most expensive eligible graph.
+Every comparison uses the same two local models: Qwen2.5 0.5B on the CPU and Qwen3 4B on a 4 GB laptop GPU. The baseline is the full pipeline, which always runs the most expensive eligible graph.
 
 | Benchmark | Full pipeline | Dynamic routing | Estimated cost |
 | --- | ---: | ---: | ---: |
-| 102-case reference suite | 82/102 | **96/102** | **−59%** |
-| 255 natural-language requests (170 scored) | 135/170 | **168/170** | −15% |
-| 50 GSM8K + 50 MMLU questions | 59/100 | 59/100 | 0% |
+| 102-case reference suite | 95/102 | **96/102** | **−61%** |
+| 255 natural-language requests (170 scored) | 148/170 | **165/170** | −21% |
+| 50 GSM8K + 50 MMLU questions | 88/100 | 88/100 | 0% |
 
-On 200 held-out questions NeuroRoute scored 129, against 109 for always using the 1.5B model and 94 for the original code. On the 170 open questions it ties with the 1.5B model, 99 to 100. [Held-out results](BENCHMARK_RESULTS.md#held-out-questions)
+Held-out questions:
 
-**How the cascade works.** A short open question goes first to the 0.5B model. Its token probabilities, read from the same call, give a confidence score at no extra cost. Above the profile threshold the answer is accepted after one call; below it the 1.5B model is asked. Longer, multi-step and multiple-choice requests go directly to the strongest model the deadline allows. Model answers are always labelled unverified. [ADR 013](adr/ADR-013.md)
+| Questions | Original version | Previous version | Always 4B | NeuroRoute now | Cost against always 4B |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Set A: 170 open, 30 tools and handbook | 94/200 | 129/200 | 149/200 | **166/200** | −10% |
+| Set B: 260 open | not run | 166/260 | 212/260 | 212/260 | −2.5% |
+| Set C: 260 open, never used before | not run | not run | **181/260** | 180/260 | +0.5% |
 
-**Word problems.** The model writes its steps and the calculator rechecks every one. In the quality profile a second model solves the problem again, and the dashboard shows whether the two agree. Held-out GSM8K rose from 4/30 to 16/30.
+Most of the gain on open questions comes from the stronger model, not from routing. Routing adds the exact tools and cited documents (17 more right on set A) and saves money on easy questions: on 40 everyday questions both were right every time and NeuroRoute cost 37% less. On hard short facts, trying the small model first costs slightly more. The 4B model is priced higher than the old 1.5B one, so the estimated cost per question rose 2.6 to 2.8 times. [Held-out results](BENCHMARK_RESULTS.md#held-out-questions)
 
-**Document answers.** On 602 SQuAD 2.0 questions over 65 passages, first used after the rule was frozen, the original code marked 227 of 316 unanswerable questions as verified. NeuroRoute now marks 1. The price is coverage: 8 of 284 answerable questions earn the verified label, against 162 correctly labelled before. The rest are shown as unverified quotes or abstained. This run used no model.
+**How the cascade works.** A short open question goes first to the 0.5B model. Its token probabilities, read from the same call, give a confidence score at no extra cost. Above the profile threshold the answer is accepted after one call; below it the 4B model is asked. Longer, multi-step and multiple-choice requests go directly to the strongest model the deadline allows. Model answers are always labelled unverified. [ADR 013](adr/ADR-013.md) · [ADR 014](adr/ADR-014.md)
+
+**Word problems.** The model writes its steps and the calculator rechecks every one. In the quality profile a second model solves the problem again, and the dashboard shows whether the two agree. On held-out GSM8K, 132 of 150 were right.
+
+**Document answers.** On 602 SQuAD 2.0 questions over 65 passages, first used after the rule was frozen, the original code marked 227 of 316 unanswerable questions as verified. NeuroRoute now marks 1. The price is coverage: 8 of 284 answerable questions earn the verified label, against 162 correctly labelled before. The rest are shown as unverified quotes or abstained. This run used no model. With the models on, on 300 further questions, NeuroRoute refused 137 of 149 unanswerable ones, marked none of them as verified, and answered 73 of 151 answerable ones correctly.
 
 **Learned routing.** Requests need no command prefixes. On the project's 255 unprefixed requests the learned analyzer chose the correct route for all 255, against 120 for the original keyword rules, and caught all 35 personal advice requests, against 1. On 275 requests written after the analyzer was frozen it routed 267 correctly. [Natural-language results](BENCHMARK_RESULTS.md#natural-language-routing)
 
@@ -36,7 +44,7 @@ The opt-in cited-claim verifier uses a **0.85** support threshold selected on in
 
 ## Three-minute judge walkthrough
 
-Start in **Inference workspace** with both settings on automatic. Run **Math** to see a calculator-only graph, **Easy: small model** to see the 0.5B model answer confidently in one call, **Unsure: escalates** to see a low token-confidence answer hand off to the 1.5B model, **Hard: large model** to see a complex request go straight to the 1.5B model, and **Word problem** to see each step rechecked. **Run both** compares any question with a fixed pipeline. Inspect the task, complexity, effective profile and model name above the answer. For retrieval, **Index document text** and run the prefilled cited question. For a PNG or WAV, leave modality detection on automatic or select an explicit media mode. Media providers require separate setup.
+Start in **Inference workspace** with both settings on automatic. Run **Math** to see a calculator-only graph, **Easy: small model** to see the 0.5B model answer confidently in one call, **Unsure: escalates** to see a low token-confidence answer hand off to the 4B model, **Hard: large model** to see a complex request go straight to the 4B model, and **Word problem** to see each step rechecked. **Run both** compares any question with a fixed pipeline. Inspect the task, complexity, effective profile and model name above the answer. For retrieval, **Index document text** and run the prefilled cited question. For a PNG or WAV, leave modality detection on automatic or select an explicit media mode. Media providers require separate setup.
 
 For the model centerpiece, select **Watch recorded retry**. For a live run, start the local providers, then open **Run your own comparison**, select **Load a live example**, and select **Compare retries off and on**. The same SmolLM2 draft fails the quote check in both arms. With retries off NeuroRoute abstains. With retries on it reuses the retrieved source and returns a cited handbook answer with zero extra model calls. The side-by-side cards show the first graph, verification check, revised graph, final answer, timing and model calls. [Start the two local models and reproduce the rehearsal](DEMO_GUIDE.md#live-model-recovery)
 
@@ -66,7 +74,7 @@ In a second terminal, run the controlled escalation demo. It uses the production
 python -m benchmarks.replanning --repeats 3
 ```
 
-Show the contradictory-draft row and the replacement graph, then show the unrecoverable control. Close with the CPU comparison in the Results section. For a fully configured local model, image, or audio demo, follow the [provider walkthrough](DEMO_GUIDE.md).
+Show the contradictory-draft row and the replacement graph, then show the unrecoverable control. Close with the comparison in the Results section. For a fully configured local model, image, or audio demo, follow the [provider walkthrough](DEMO_GUIDE.md).
 
 ## Requirement checklist
 

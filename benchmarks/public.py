@@ -125,6 +125,7 @@ async def evaluate(ports: tuple[int, ...]) -> dict[str, object]:
         registry(
             Corpus(),
             providers=tuple(llama(*model, output_cap=128) for model in available),
+            provider_names=tuple(name for _, name in available),
         )
     )
     budget = Budget(timeout_ms=90000, tokens=1500)

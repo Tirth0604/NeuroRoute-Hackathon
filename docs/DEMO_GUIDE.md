@@ -13,7 +13,7 @@ The launcher uses loopback only and checks the documented demo ports. It never d
 
 With the single-slot llama.cpp server running Qwen2.5 0.5B on port 11436, use `python -m benchmarks.provider_smoke --port 11436` to verify an in-budget answer, refusal above the prompt budget, and provider slot release after cancelling a live stream.
 
-With the Whisper service and short WAV fixture described below, run `python -m benchmarks.mixed --audio jfk-short.wav --repeats 3 --output mixed-local.json`. Add `--vision` with the configured SmolVLM server to include both PNG cases. The runner records per-case results and round summaries. To repeat the reference suite, use `python -m benchmarks.run --routing-only --repeats 3 --output repeated-local.json`. With the local model servers running, replace `--routing-only` with `--ports 11435 11436 11440` to include real-model baselines.
+With the Whisper service and short WAV fixture described below, run `python -m benchmarks.mixed --audio jfk-short.wav --repeats 3 --output mixed-local.json`. Add `--vision` with the configured SmolVLM server to include both PNG cases. The runner records per-case results and round summaries. To repeat the reference suite, use `python -m benchmarks.run --routing-only --repeats 3 --output repeated-local.json`. With the local model servers running, replace `--routing-only` with `--ports 11436 11440` to include real-model baselines.
 
 ## Parallel catalog analysis
 
@@ -24,26 +24,32 @@ Submit `Compare latency: relay, atlas` through the dashboard or `POST /v1/infere
 1. Start the API and open the dashboard. Run Calculator, Catalog, and Handbook. Inspect each graph and the evidence or tool output.
 2. Run Docs: unicorns. The planner revises the graph after weak or missing evidence and eventually abstains. Run a calculation with a one-unit budget to observe pre-execution rejection.
 3. Select Image or Audio and submit text describing an input. The result reports modality availability explicitly.
-4. Start three [llama.cpp CPU servers](https://github.com/ggml-org/llama.cpp/releases) with these quantized models, smallest first. Use one command per terminal. The first is optional.
+4. Start two [llama.cpp servers](https://github.com/ggml-org/llama.cpp/releases), one per terminal. The 4B model needs a GPU with 4 GB of memory; on Windows use the Vulkan build.
 
 ~~~sh
-curl -LO https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF/resolve/main/SmolLM2-135M-Instruct-Q4_K_M.gguf
 curl -LO https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf
-curl -LO https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf
+curl -LO https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/main/Qwen3-4B-Instruct-2507-Q4_K_M.gguf
 ~~~
 
-They are 105 MB, 491 MB and 1.12 GB. The SHA-256 of the two Qwen files starts with `74a4da8c` and `6a1a2eb6`.
+They are 491 MB and 2.5 GB. Their SHA-256 hashes start with `74a4da8c` and `3605803b`.
 
 ~~~sh
-llama-server -m SmolLM2-135M-Instruct-Q4_K_M.gguf --host 127.0.0.1 --port 11435 -ngl 0 -c 2048 -t 4 -np 1 --cache-ram 0
+llama-server --list-devices
 llama-server -m qwen2.5-0.5b-instruct-q4_k_m.gguf --host 127.0.0.1 --port 11436 -ngl 0 -c 2048 -t 4 -np 1 --cache-ram 0
+llama-server -m Qwen3-4B-Instruct-2507-Q4_K_M.gguf --host 127.0.0.1 --port 11440 -dev Vulkan1 -ngl 99 -c 2048 -np 1 --cache-ram 0
+~~~
+
+Replace `Vulkan1` with the name `--list-devices` gives your GPU. **Without a GPU**, use the weaker 1.5B model (1.12 GB) on the same port:
+
+~~~sh
+curl -LO https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf
 llama-server -m qwen2.5-1.5b-instruct-q4_k_m.gguf --host 127.0.0.1 --port 11440 -ngl 0 -c 2048 -t 4 -np 1 --cache-ram 0
 ~~~
 
-With `--discover`, the launcher finds ports 11435, 11436 and 11440. Otherwise set NEUROROUTE_LLAMA_PORTS. Before presenting, close other apps (the 1.5B model needs about 1.2 GB of free memory) and send each model one question to warm it up. Keep the laptop on mains power: on battery the test laptop ran at about 12% of its rated CPU speed, and a 0.3 s answer took 2.5 s. Keep `--cache-ram 0` too: without it llama.cpp stores old prompts in RAM, and three servers grew to 8 GB in an hour of testing. Try **How many continents are there?** to see an unsure answer escalate, and **Explain why the sky looks blue…** to see a complex request start on the largest model. Run **What is the capital of France?** and inspect the model call, token usage, and verification status. Use **Run both** under **Fixed pipeline or NeuroRoute?** to compare any question with a fixed pipeline. To show recovery, stop a model server, ask three questions, watch **Model health** pause it, then restart the server. To use Ollama instead, start the runtime, install two local model tags, and set NEUROROUTE_OLLAMA_MODELS to the comma-separated tags with the smaller one first.
+Keep the size (0.5B, 4B) in the file names: it decides each model's tier. With `--discover`, the launcher finds the ports. Otherwise set NEUROROUTE_LLAMA_PORTS=11436,11440. Before presenting, close other apps and send each model one question to warm it up. Keep the laptop on mains power: on battery a 3.4 s answer took about 20 s. Keep `--cache-ram 0` too, or llama.cpp fills the RAM with old prompts. Do not demo news or "days until" questions: the models are offline and weak at dates. Try **How many continents are there?** to see an unsure answer escalate, and **Explain why the sky looks blue…** to see a complex request start on the largest model. Run **What is the capital of France?** and inspect the model call, token usage, and verification status. Use **Run both** under **Fixed pipeline or NeuroRoute?** to compare any question with a fixed pipeline. To show recovery, stop a model server, ask three questions, watch **Model health** pause it, then restart the server. To use Ollama instead, start the runtime, install two local model tags, and set NEUROROUTE_OLLAMA_MODELS to the comma-separated tags with the smaller one first.
 
 ~~~sh
-python -m benchmarks.run --ports 11435 11436 11440 --cases 8 --output benchmark-local.json
+python -m benchmarks.run --ports 11436 11440 --cases 8 --output benchmark-local.json
 ~~~
 
 The dashboard reads the committed report bundled with the package. Choose --routing-only and omit --ports for an offline deterministic comparison. Treat general answers marked answer_correctness_unverified as heuristic results.

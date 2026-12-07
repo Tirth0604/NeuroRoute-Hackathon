@@ -11,6 +11,7 @@ import re
 from collections import Counter
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
+from datetime import date
 from itertools import pairwise
 from pathlib import Path
 
@@ -659,6 +660,26 @@ SHORT_ANSWER = (
     "Answer in one short, complete sentence unless the request asks for "
     "something longer."
 )
+NEEDS_DATE = re.compile(
+    r"\b(?:today|tomorrow|yesterday|this (?:week|month|year)"
+    r"|how old|how long ago|what (?:day|date|year|month) is)\b",
+    re.IGNORECASE,
+)
+
+NEEDS_NEWS = re.compile(
+    r"\b(?:current(?:ly)?|latest|newest|most recent|right now|nowadays|today['’]s"
+    r"|who is the (?:president|prime minister|ceo|king|queen|chancellor))\b",
+    re.IGNORECASE,
+)
+
+
+def date_note(text: str) -> str:
+    """Models do not know the date, so state it when the question depends on it."""
+    if not NEEDS_DATE.search(text):
+        return ""
+    return f" Today is {date.today():%A, %d %B %Y}."
+
+
 PASSAGE_CHECK = (
     "Read the passage and decide if it gives the information the question asks "
     "for, even in other words. Reply only YES or NO."
@@ -751,6 +772,8 @@ def ollama(model: str) -> Runner:
             instruction += grounding_instruction(facts)
         elif not steps and offers_tools(facts):
             instruction += TOOL_INSTRUCTION
+        if not evidence:
+            instruction += date_note(facts.text)
         if facts.passage_check:
             instruction, tokens = PASSAGE_CHECK, 4
         prompt = json.dumps(
@@ -802,9 +825,9 @@ def installed_ollama_models() -> set[str]:
 
 # Illustrative per-1k-token prices for the small, medium and large model tiers,
 # used to compare policies by cost and roughly proportional to parameter count
-# (135M, 494M, 1.54B). Override with NEUROROUTE_MODEL_PRICES (comma separated,
+# (135M, 494M, 4.02B). Override with NEUROROUTE_MODEL_PRICES (comma separated,
 # ascending tiers); set 0,0 to report only direct local API fees.
-DEFAULT_MODEL_PRICES = (0.0002, 0.0007, 0.0023)
+DEFAULT_MODEL_PRICES = (0.0002, 0.0007, 0.006)
 # Planning priors for each model tier, in ascending order: quality, expected
 # latency in milliseconds and compute units. Tiers past the last reuse it.
 MODEL_TIERS = ((0.73, 400, 4), (0.92, 1400, 9), (0.96, 4000, 16))

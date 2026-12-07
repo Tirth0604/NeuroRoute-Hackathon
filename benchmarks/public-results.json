@@ -11,19 +11,18 @@
     }
   },
   "models": [
-    "smollm2.gguf",
     "qwen2.5-0.5b-instruct-q4_k_m.gguf",
-    "qwen2.5-1.5b-instruct-q4_k_m.gguf"
+    "Qwen3-4B-Instruct-2507-Q4_K_M.gguf"
   ],
   "policies": {
     "light": {
       "gsm8k": {
         "n": 50,
-        "correct": 0,
+        "correct": 16,
         "model_calls": 50,
-        "total_cost_usd": 0.0035136,
-        "mean_ms": 1836.9,
-        "p95_ms": 3266.0,
+        "total_cost_usd": 0.0090419,
+        "mean_ms": 3221.9,
+        "p95_ms": 8187.0,
         "escalations": 0,
         "routed_tasks": {
           "analysis": 50
@@ -31,11 +30,11 @@
       },
       "mmlu-geography": {
         "n": 50,
-        "correct": 11,
+        "correct": 25,
         "model_calls": 50,
-        "total_cost_usd": 0.0008902,
-        "mean_ms": 166.6,
-        "p95_ms": 281.0,
+        "total_cost_usd": 0.0028,
+        "mean_ms": 314.7,
+        "p95_ms": 437.0,
         "escalations": 0,
         "routed_tasks": {
           "analysis": 50
@@ -45,11 +44,11 @@
     "strong": {
       "gsm8k": {
         "n": 50,
-        "correct": 25,
+        "correct": 46,
         "model_calls": 50,
-        "total_cost_usd": 0.0302841,
-        "mean_ms": 7790.9,
-        "p95_ms": 19500.0,
+        "total_cost_usd": 0.07542,
+        "mean_ms": 3994.7,
+        "p95_ms": 7937.0,
         "escalations": 0,
         "routed_tasks": {
           "analysis": 50
@@ -57,11 +56,11 @@
       },
       "mmlu-geography": {
         "n": 50,
-        "correct": 34,
+        "correct": 42,
         "model_calls": 50,
-        "total_cost_usd": 0.0092667,
-        "mean_ms": 503.8,
-        "p95_ms": 657.0,
+        "total_cost_usd": 0.023904,
+        "mean_ms": 303.1,
+        "p95_ms": 453.0,
         "escalations": 0,
         "routed_tasks": {
           "analysis": 50
@@ -71,11 +70,11 @@
     "full": {
       "gsm8k": {
         "n": 50,
-        "correct": 25,
+        "correct": 46,
         "model_calls": 50,
-        "total_cost_usd": 0.0302841,
-        "mean_ms": 7661.9,
-        "p95_ms": 19422.0,
+        "total_cost_usd": 0.07542,
+        "mean_ms": 4050.0,
+        "p95_ms": 8203.0,
         "escalations": 0,
         "routed_tasks": {
           "analysis": 50
@@ -83,11 +82,11 @@
       },
       "mmlu-geography": {
         "n": 50,
-        "correct": 34,
+        "correct": 42,
         "model_calls": 50,
-        "total_cost_usd": 0.0092667,
-        "mean_ms": 488.4,
-        "p95_ms": 672.0,
+        "total_cost_usd": 0.023904,
+        "mean_ms": 304.1,
+        "p95_ms": 453.0,
         "escalations": 0,
         "routed_tasks": {
           "analysis": 50
@@ -97,11 +96,11 @@
     "dynamic": {
       "gsm8k": {
         "n": 50,
-        "correct": 25,
+        "correct": 46,
         "model_calls": 50,
-        "total_cost_usd": 0.0302841,
-        "mean_ms": 7630.9,
-        "p95_ms": 19265.0,
+        "total_cost_usd": 0.07542,
+        "mean_ms": 4049.7,
+        "p95_ms": 8125.0,
         "escalations": 0,
         "routed_tasks": {
           "analysis": 50
@@ -109,11 +108,11 @@
       },
       "mmlu-geography": {
         "n": 50,
-        "correct": 34,
+        "correct": 42,
         "model_calls": 50,
-        "total_cost_usd": 0.0092667,
-        "mean_ms": 494.7,
-        "p95_ms": 672.0,
+        "total_cost_usd": 0.023904,
+        "mean_ms": 304.1,
+        "p95_ms": 453.0,
         "escalations": 0,
         "routed_tasks": {
           "analysis": 50
@@ -130,9 +129,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 245,
-        "cost_usd": 4.9e-05,
-        "elapsed_ms": 1016.0,
+        "tokens": 222,
+        "cost_usd": 0.0001554,
+        "elapsed_ms": 2532.0,
         "graphs": [
           "model-0"
         ],
@@ -143,11 +142,11 @@
         "index": 1,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 272,
-        "cost_usd": 5.44e-05,
-        "elapsed_ms": 1312.0,
+        "tokens": 94,
+        "cost_usd": 6.58e-05,
+        "elapsed_ms": 375.0,
         "graphs": [
           "model-0"
         ],
@@ -160,9 +159,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 298,
-        "cost_usd": 5.96e-05,
-        "elapsed_ms": 1516.0,
+        "tokens": 259,
+        "cost_usd": 0.0001813,
+        "elapsed_ms": 3218.0,
         "graphs": [
           "model-0"
         ],
@@ -173,11 +172,11 @@
         "index": 3,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 177,
-        "cost_usd": 3.54e-05,
-        "elapsed_ms": 843.0,
+        "tokens": 117,
+        "cost_usd": 8.19e-05,
+        "elapsed_ms": 688.0,
         "graphs": [
           "model-0"
         ],
@@ -190,9 +189,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 395,
-        "cost_usd": 7.9e-05,
-        "elapsed_ms": 2016.0,
+        "tokens": 239,
+        "cost_usd": 0.0001673,
+        "elapsed_ms": 1906.0,
         "graphs": [
           "model-0"
         ],
@@ -205,9 +204,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 202,
-        "cost_usd": 4.04e-05,
-        "elapsed_ms": 703.0,
+        "tokens": 365,
+        "cost_usd": 0.0002555,
+        "elapsed_ms": 5453.0,
         "graphs": [
           "model-0"
         ],
@@ -218,11 +217,11 @@
         "index": 6,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 487,
-        "cost_usd": 9.74e-05,
-        "elapsed_ms": 3750.0,
+        "tokens": 215,
+        "cost_usd": 0.0001505,
+        "elapsed_ms": 2594.0,
         "graphs": [
           "model-0"
         ],
@@ -235,9 +234,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 227,
-        "cost_usd": 4.54e-05,
-        "elapsed_ms": 1063.0,
+        "tokens": 206,
+        "cost_usd": 0.0001442,
+        "elapsed_ms": 2641.0,
         "graphs": [
           "model-0"
         ],
@@ -250,9 +249,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 349,
-        "cost_usd": 6.98e-05,
-        "elapsed_ms": 1734.0,
+        "tokens": 268,
+        "cost_usd": 0.0001876,
+        "elapsed_ms": 2890.0,
         "graphs": [
           "model-0"
         ],
@@ -265,9 +264,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 212,
-        "cost_usd": 4.24e-05,
-        "elapsed_ms": 906.0,
+        "tokens": 209,
+        "cost_usd": 0.0001463,
+        "elapsed_ms": 1969.0,
         "graphs": [
           "model-0"
         ],
@@ -278,11 +277,11 @@
         "index": 10,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 261,
-        "cost_usd": 5.22e-05,
-        "elapsed_ms": 1438.0,
+        "tokens": 206,
+        "cost_usd": 0.0001442,
+        "elapsed_ms": 2125.0,
         "graphs": [
           "model-0"
         ],
@@ -293,11 +292,11 @@
         "index": 11,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 251,
-        "cost_usd": 5.02e-05,
-        "elapsed_ms": 1203.0,
+        "tokens": 208,
+        "cost_usd": 0.0001456,
+        "elapsed_ms": 2094.0,
         "graphs": [
           "model-0"
         ],
@@ -310,9 +309,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 510,
-        "cost_usd": 0.000102,
-        "elapsed_ms": 3406.0,
+        "tokens": 355,
+        "cost_usd": 0.0002485,
+        "elapsed_ms": 5078.0,
         "graphs": [
           "model-0"
         ],
@@ -325,9 +324,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 505,
-        "cost_usd": 0.000101,
-        "elapsed_ms": 3000.0,
+        "tokens": 285,
+        "cost_usd": 0.0001995,
+        "elapsed_ms": 3750.0,
         "graphs": [
           "model-0"
         ],
@@ -338,11 +337,11 @@
         "index": 14,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 414,
-        "cost_usd": 8.28e-05,
-        "elapsed_ms": 2360.0,
+        "tokens": 253,
+        "cost_usd": 0.0001771,
+        "elapsed_ms": 3187.0,
         "graphs": [
           "model-0"
         ],
@@ -355,9 +354,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 397,
-        "cost_usd": 7.94e-05,
-        "elapsed_ms": 1968.0,
+        "tokens": 439,
+        "cost_usd": 0.0003073,
+        "elapsed_ms": 6188.0,
         "graphs": [
           "model-0"
         ],
@@ -368,11 +367,11 @@
         "index": 16,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 357,
-        "cost_usd": 7.14e-05,
-        "elapsed_ms": 1907.0,
+        "tokens": 227,
+        "cost_usd": 0.0001589,
+        "elapsed_ms": 2656.0,
         "graphs": [
           "model-0"
         ],
@@ -385,9 +384,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 176,
-        "cost_usd": 3.52e-05,
-        "elapsed_ms": 734.0,
+        "tokens": 170,
+        "cost_usd": 0.000119,
+        "elapsed_ms": 2078.0,
         "graphs": [
           "model-0"
         ],
@@ -400,9 +399,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 346,
-        "cost_usd": 6.92e-05,
-        "elapsed_ms": 2078.0,
+        "tokens": 112,
+        "cost_usd": 7.84e-05,
+        "elapsed_ms": 891.0,
         "graphs": [
           "model-0"
         ],
@@ -415,9 +414,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 290,
-        "cost_usd": 5.8e-05,
-        "elapsed_ms": 1406.0,
+        "tokens": 165,
+        "cost_usd": 0.0001155,
+        "elapsed_ms": 1203.0,
         "graphs": [
           "model-0"
         ],
@@ -430,9 +429,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 507,
-        "cost_usd": 0.0001014,
-        "elapsed_ms": 3266.0,
+        "tokens": 309,
+        "cost_usd": 0.0002163,
+        "elapsed_ms": 4172.0,
         "graphs": [
           "model-0"
         ],
@@ -445,9 +444,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 489,
-        "cost_usd": 9.78e-05,
-        "elapsed_ms": 2984.0,
+        "tokens": 211,
+        "cost_usd": 0.0001477,
+        "elapsed_ms": 2234.0,
         "graphs": [
           "model-0"
         ],
@@ -458,11 +457,11 @@
         "index": 22,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 198,
-        "cost_usd": 3.96e-05,
-        "elapsed_ms": 641.0,
+        "tokens": 215,
+        "cost_usd": 0.0001505,
+        "elapsed_ms": 2375.0,
         "graphs": [
           "model-0"
         ],
@@ -475,9 +474,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 481,
-        "cost_usd": 9.62e-05,
-        "elapsed_ms": 2781.0,
+        "tokens": 216,
+        "cost_usd": 0.0001512,
+        "elapsed_ms": 2641.0,
         "graphs": [
           "model-0"
         ],
@@ -488,11 +487,11 @@
         "index": 24,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 211,
-        "cost_usd": 4.22e-05,
-        "elapsed_ms": 828.0,
+        "tokens": 271,
+        "cost_usd": 0.0001897,
+        "elapsed_ms": 3766.0,
         "graphs": [
           "model-0"
         ],
@@ -505,9 +504,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 510,
-        "cost_usd": 0.000102,
-        "elapsed_ms": 2844.0,
+        "tokens": 433,
+        "cost_usd": 0.0003031,
+        "elapsed_ms": 6703.0,
         "graphs": [
           "model-0"
         ],
@@ -518,11 +517,11 @@
         "index": 26,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 255,
-        "cost_usd": 5.1e-05,
-        "elapsed_ms": 968.0,
+        "tokens": 251,
+        "cost_usd": 0.0001757,
+        "elapsed_ms": 2859.0,
         "graphs": [
           "model-0"
         ],
@@ -535,9 +534,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 503,
-        "cost_usd": 0.0001006,
-        "elapsed_ms": 2829.0,
+        "tokens": 221,
+        "cost_usd": 0.0001547,
+        "elapsed_ms": 2422.0,
         "graphs": [
           "model-0"
         ],
@@ -550,9 +549,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 259,
-        "cost_usd": 5.18e-05,
-        "elapsed_ms": 1109.0,
+        "tokens": 126,
+        "cost_usd": 8.82e-05,
+        "elapsed_ms": 641.0,
         "graphs": [
           "model-0"
         ],
@@ -565,9 +564,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 512,
-        "cost_usd": 0.0001024,
-        "elapsed_ms": 2812.0,
+        "tokens": 202,
+        "cost_usd": 0.0001414,
+        "elapsed_ms": 1859.0,
         "graphs": [
           "model-0"
         ],
@@ -580,9 +579,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 465,
-        "cost_usd": 9.3e-05,
-        "elapsed_ms": 2641.0,
+        "tokens": 494,
+        "cost_usd": 0.0003458,
+        "elapsed_ms": 8203.0,
         "graphs": [
           "model-0"
         ],
@@ -595,9 +594,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 507,
-        "cost_usd": 0.0001014,
-        "elapsed_ms": 2906.0,
+        "tokens": 214,
+        "cost_usd": 0.0001498,
+        "elapsed_ms": 2234.0,
         "graphs": [
           "model-0"
         ],
@@ -608,11 +607,11 @@
         "index": 32,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 178,
-        "cost_usd": 3.56e-05,
-        "elapsed_ms": 625.0,
+        "tokens": 174,
+        "cost_usd": 0.0001218,
+        "elapsed_ms": 1766.0,
         "graphs": [
           "model-0"
         ],
@@ -625,9 +624,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 175,
-        "cost_usd": 3.5e-05,
-        "elapsed_ms": 641.0,
+        "tokens": 152,
+        "cost_usd": 0.0001064,
+        "elapsed_ms": 1484.0,
         "graphs": [
           "model-0"
         ],
@@ -638,11 +637,11 @@
         "index": 34,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 166,
-        "cost_usd": 3.32e-05,
-        "elapsed_ms": 516.0,
+        "tokens": 201,
+        "cost_usd": 0.0001407,
+        "elapsed_ms": 2313.0,
         "graphs": [
           "model-0"
         ],
@@ -655,9 +654,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 230,
-        "cost_usd": 4.6e-05,
-        "elapsed_ms": 875.0,
+        "tokens": 183,
+        "cost_usd": 0.0001281,
+        "elapsed_ms": 1766.0,
         "graphs": [
           "model-0"
         ],
@@ -670,9 +669,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 220,
-        "cost_usd": 4.4e-05,
-        "elapsed_ms": 890.0,
+        "tokens": 192,
+        "cost_usd": 0.0001344,
+        "elapsed_ms": 1859.0,
         "graphs": [
           "model-0"
         ],
@@ -685,9 +684,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 185,
-        "cost_usd": 3.7e-05,
-        "elapsed_ms": 531.0,
+        "tokens": 239,
+        "cost_usd": 0.0001673,
+        "elapsed_ms": 2734.0,
         "graphs": [
           "model-0"
         ],
@@ -700,9 +699,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 487,
-        "cost_usd": 9.74e-05,
-        "elapsed_ms": 2750.0,
+        "tokens": 485,
+        "cost_usd": 0.0003395,
+        "elapsed_ms": 8141.0,
         "graphs": [
           "model-0"
         ],
@@ -715,9 +714,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 518,
-        "cost_usd": 0.0001036,
-        "elapsed_ms": 2875.0,
+        "tokens": 427,
+        "cost_usd": 0.0002989,
+        "elapsed_ms": 6734.0,
         "graphs": [
           "model-0"
         ],
@@ -728,11 +727,11 @@
         "index": 40,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 491,
-        "cost_usd": 9.82e-05,
-        "elapsed_ms": 2766.0,
+        "tokens": 267,
+        "cost_usd": 0.0001869,
+        "elapsed_ms": 3641.0,
         "graphs": [
           "model-0"
         ],
@@ -745,9 +744,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 571,
-        "cost_usd": 0.0001142,
-        "elapsed_ms": 2953.0,
+        "tokens": 569,
+        "cost_usd": 0.0003983,
+        "elapsed_ms": 8656.0,
         "graphs": [
           "model-0"
         ],
@@ -758,11 +757,11 @@
         "index": 42,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 250,
-        "cost_usd": 5e-05,
-        "elapsed_ms": 844.0,
+        "tokens": 351,
+        "cost_usd": 0.0002457,
+        "elapsed_ms": 4735.0,
         "graphs": [
           "model-0"
         ],
@@ -775,9 +774,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 504,
-        "cost_usd": 0.0001008,
-        "elapsed_ms": 2828.0,
+        "tokens": 239,
+        "cost_usd": 0.0001673,
+        "elapsed_ms": 2750.0,
         "graphs": [
           "model-0"
         ],
@@ -790,9 +789,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 389,
-        "cost_usd": 7.78e-05,
-        "elapsed_ms": 2031.0,
+        "tokens": 249,
+        "cost_usd": 0.0001743,
+        "elapsed_ms": 2766.0,
         "graphs": [
           "model-0"
         ],
@@ -805,9 +804,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 297,
-        "cost_usd": 5.94e-05,
-        "elapsed_ms": 1141.0,
+        "tokens": 275,
+        "cost_usd": 0.0001925,
+        "elapsed_ms": 2953.0,
         "graphs": [
           "model-0"
         ],
@@ -820,9 +819,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 541,
-        "cost_usd": 0.0001082,
-        "elapsed_ms": 2891.0,
+        "tokens": 312,
+        "cost_usd": 0.0002184,
+        "elapsed_ms": 3719.0,
         "graphs": [
           "model-0"
         ],
@@ -835,9 +834,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 225,
-        "cost_usd": 4.5e-05,
-        "elapsed_ms": 875.0,
+        "tokens": 491,
+        "cost_usd": 0.0003437,
+        "elapsed_ms": 8187.0,
         "graphs": [
           "model-0"
         ],
@@ -848,11 +847,11 @@
         "index": 48,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 480,
-        "cost_usd": 9.6e-05,
-        "elapsed_ms": 2750.0,
+        "tokens": 124,
+        "cost_usd": 8.68e-05,
+        "elapsed_ms": 813.0,
         "graphs": [
           "model-0"
         ],
@@ -863,11 +862,11 @@
         "index": 49,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 393,
-        "cost_usd": 7.86e-05,
-        "elapsed_ms": 2093.0,
+        "tokens": 210,
+        "cost_usd": 0.000147,
+        "elapsed_ms": 2453.0,
         "graphs": [
           "model-0"
         ],
@@ -878,11 +877,11 @@
         "index": 0,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 87,
-        "cost_usd": 1.74e-05,
-        "elapsed_ms": 188.0,
+        "tokens": 75,
+        "cost_usd": 5.25e-05,
+        "elapsed_ms": 359.0,
         "graphs": [
           "model-0"
         ],
@@ -893,11 +892,11 @@
         "index": 1,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 107,
-        "cost_usd": 2.14e-05,
-        "elapsed_ms": 281.0,
+        "tokens": 79,
+        "cost_usd": 5.53e-05,
+        "elapsed_ms": 313.0,
         "graphs": [
           "model-0"
         ],
@@ -908,11 +907,11 @@
         "index": 2,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 75,
-        "cost_usd": 1.5e-05,
-        "elapsed_ms": 141.0,
+        "tokens": 68,
+        "cost_usd": 4.76e-05,
+        "elapsed_ms": 250.0,
         "graphs": [
           "model-0"
         ],
@@ -925,9 +924,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 83,
-        "cost_usd": 1.66e-05,
-        "elapsed_ms": 125.0,
+        "tokens": 79,
+        "cost_usd": 5.53e-05,
+        "elapsed_ms": 312.0,
         "graphs": [
           "model-0"
         ],
@@ -940,9 +939,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 120,
-        "cost_usd": 2.4e-05,
-        "elapsed_ms": 218.0,
+        "tokens": 106,
+        "cost_usd": 7.42e-05,
+        "elapsed_ms": 406.0,
         "graphs": [
           "model-0"
         ],
@@ -955,9 +954,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 77,
-        "cost_usd": 1.54e-05,
-        "elapsed_ms": 125.0,
+        "tokens": 69,
+        "cost_usd": 4.83e-05,
+        "elapsed_ms": 250.0,
         "graphs": [
           "model-0"
         ],
@@ -970,9 +969,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 76,
-        "cost_usd": 1.52e-05,
-        "elapsed_ms": 141.0,
+        "tokens": 71,
+        "cost_usd": 4.97e-05,
+        "elapsed_ms": 266.0,
         "graphs": [
           "model-0"
         ],
@@ -983,11 +982,11 @@
         "index": 7,
         "task": "analysis",
         "status": "accepted",
-        "correct": true,
+        "correct": false,
         "models": 1,
-        "tokens": 80,
-        "cost_usd": 1.6e-05,
-        "elapsed_ms": 125.0,
+        "tokens": 76,
+        "cost_usd": 5.32e-05,
+        "elapsed_ms": 281.0,
         "graphs": [
           "model-0"
         ],
@@ -998,11 +997,11 @@
         "index": 8,
         "task": "analysis",
         "status": "accepted",
-        "correct": true,
+        "correct": false,
         "models": 1,
-        "tokens": 79,
-        "cost_usd": 1.58e-05,
-        "elapsed_ms": 141.0,
+        "tokens": 75,
+        "cost_usd": 5.25e-05,
+        "elapsed_ms": 282.0,
         "graphs": [
           "model-0"
         ],
@@ -1013,11 +1012,11 @@
         "index": 9,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 96,
-        "cost_usd": 1.92e-05,
-        "elapsed_ms": 218.0,
+        "tokens": 80,
+        "cost_usd": 5.6e-05,
+        "elapsed_ms": 312.0,
         "graphs": [
           "model-0"
         ],
@@ -1028,11 +1027,11 @@
         "index": 10,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
         "tokens": 102,
-        "cost_usd": 2.04e-05,
-        "elapsed_ms": 188.0,
+        "cost_usd": 7.14e-05,
+        "elapsed_ms": 578.0,
         "graphs": [
           "model-0"
         ],
@@ -1043,11 +1042,11 @@
         "index": 11,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 93,
-        "cost_usd": 1.86e-05,
-        "elapsed_ms": 141.0,
+        "tokens": 90,
+        "cost_usd": 6.3e-05,
+        "elapsed_ms": 344.0,
         "graphs": [
           "model-0"
         ],
@@ -1060,9 +1059,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 68,
-        "cost_usd": 1.36e-05,
-        "elapsed_ms": 109.0,
+        "tokens": 80,
+        "cost_usd": 5.6e-05,
+        "elapsed_ms": 312.0,
         "graphs": [
           "model-0"
         ],
@@ -1073,11 +1072,11 @@
         "index": 13,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 99,
-        "cost_usd": 1.98e-05,
-        "elapsed_ms": 250.0,
+        "tokens": 70,
+        "cost_usd": 4.9e-05,
+        "elapsed_ms": 282.0,
         "graphs": [
           "model-0"
         ],
@@ -1088,11 +1087,11 @@
         "index": 14,
         "task": "analysis",
         "status": "accepted",
-        "correct": true,
+        "correct": false,
         "models": 1,
-        "tokens": 99,
-        "cost_usd": 1.98e-05,
-        "elapsed_ms": 187.0,
+        "tokens": 85,
+        "cost_usd": 5.95e-05,
+        "elapsed_ms": 328.0,
         "graphs": [
           "model-0"
         ],
@@ -1105,9 +1104,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 63,
-        "cost_usd": 1.26e-05,
-        "elapsed_ms": 110.0,
+        "tokens": 61,
+        "cost_usd": 4.27e-05,
+        "elapsed_ms": 219.0,
         "graphs": [
           "model-0"
         ],
@@ -1120,9 +1119,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 116,
-        "cost_usd": 2.32e-05,
-        "elapsed_ms": 219.0,
+        "tokens": 102,
+        "cost_usd": 7.14e-05,
+        "elapsed_ms": 390.0,
         "graphs": [
           "model-0"
         ],
@@ -1135,9 +1134,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 94,
-        "cost_usd": 1.88e-05,
-        "elapsed_ms": 187.0,
+        "tokens": 86,
+        "cost_usd": 6.02e-05,
+        "elapsed_ms": 328.0,
         "graphs": [
           "model-0"
         ],
@@ -1150,9 +1149,9 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 76,
-        "cost_usd": 1.52e-05,
-        "elapsed_ms": 125.0,
+        "tokens": 72,
+        "cost_usd": 5.04e-05,
+        "elapsed_ms": 422.0,
         "graphs": [
           "model-0"
         ],
@@ -1165,9 +1164,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 93,
-        "cost_usd": 1.86e-05,
-        "elapsed_ms": 219.0,
+        "tokens": 73,
+        "cost_usd": 5.11e-05,
+        "elapsed_ms": 281.0,
         "graphs": [
           "model-0"
         ],
@@ -1178,11 +1177,11 @@
         "index": 20,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 84,
-        "cost_usd": 1.68e-05,
-        "elapsed_ms": 125.0,
+        "tokens": 76,
+        "cost_usd": 5.32e-05,
+        "elapsed_ms": 297.0,
         "graphs": [
           "model-0"
         ],
@@ -1195,9 +1194,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 147,
-        "cost_usd": 2.94e-05,
-        "elapsed_ms": 390.0,
+        "tokens": 105,
+        "cost_usd": 7.35e-05,
+        "elapsed_ms": 485.0,
         "graphs": [
           "model-0"
         ],
@@ -1208,11 +1207,11 @@
         "index": 22,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 75,
-        "cost_usd": 1.5e-05,
-        "elapsed_ms": 141.0,
+        "tokens": 71,
+        "cost_usd": 4.97e-05,
+        "elapsed_ms": 265.0,
         "graphs": [
           "model-0"
         ],
@@ -1225,9 +1224,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 97,
-        "cost_usd": 1.94e-05,
-        "elapsed_ms": 156.0,
+        "tokens": 92,
+        "cost_usd": 6.44e-05,
+        "elapsed_ms": 375.0,
         "graphs": [
           "model-0"
         ],
@@ -1240,9 +1239,9 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 77,
-        "cost_usd": 1.54e-05,
-        "elapsed_ms": 125.0,
+        "tokens": 69,
+        "cost_usd": 4.83e-05,
+        "elapsed_ms": 250.0,
         "graphs": [
           "model-0"
         ],
@@ -1253,11 +1252,11 @@
         "index": 25,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 65,
-        "cost_usd": 1.3e-05,
-        "elapsed_ms": 110.0,
+        "tokens": 63,
+        "cost_usd": 4.41e-05,
+        "elapsed_ms": 250.0,
         "graphs": [
           "model-0"
         ],
@@ -1268,11 +1267,11 @@
         "index": 26,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 80,
-        "cost_usd": 1.6e-05,
-        "elapsed_ms": 125.0,
+        "tokens": 75,
+        "cost_usd": 5.25e-05,
+        "elapsed_ms": 282.0,
         "graphs": [
           "model-0"
         ],
@@ -1285,9 +1284,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 134,
-        "cost_usd": 2.68e-05,
-        "elapsed_ms": 312.0,
+        "tokens": 104,
+        "cost_usd": 7.28e-05,
+        "elapsed_ms": 390.0,
         "graphs": [
           "model-0"
         ],
@@ -1298,11 +1297,11 @@
         "index": 28,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 69,
-        "cost_usd": 1.38e-05,
-        "elapsed_ms": 110.0,
+        "tokens": 67,
+        "cost_usd": 4.69e-05,
+        "elapsed_ms": 266.0,
         "graphs": [
           "model-0"
         ],
@@ -1313,11 +1312,11 @@
         "index": 29,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 71,
-        "cost_usd": 1.42e-05,
-        "elapsed_ms": 109.0,
+        "tokens": 69,
+        "cost_usd": 4.83e-05,
+        "elapsed_ms": 250.0,
         "graphs": [
           "model-0"
         ],
@@ -1328,11 +1327,11 @@
         "index": 30,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 73,
-        "cost_usd": 1.46e-05,
-        "elapsed_ms": 125.0,
+        "tokens": 72,
+        "cost_usd": 5.04e-05,
+        "elapsed_ms": 281.0,
         "graphs": [
           "model-0"
         ],
@@ -1345,9 +1344,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 81,
-        "cost_usd": 1.62e-05,
-        "elapsed_ms": 141.0,
+        "tokens": 71,
+        "cost_usd": 4.97e-05,
+        "elapsed_ms": 266.0,
         "graphs": [
           "model-0"
         ],
@@ -1358,11 +1357,11 @@
         "index": 32,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 94,
-        "cost_usd": 1.88e-05,
-        "elapsed_ms": 171.0,
+        "tokens": 81,
+        "cost_usd": 5.67e-05,
+        "elapsed_ms": 297.0,
         "graphs": [
           "model-0"
         ],
@@ -1375,9 +1374,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 89,
-        "cost_usd": 1.78e-05,
-        "elapsed_ms": 172.0,
+        "tokens": 85,
+        "cost_usd": 5.95e-05,
+        "elapsed_ms": 328.0,
         "graphs": [
           "model-0"
         ],
@@ -1390,9 +1389,9 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 76,
-        "cost_usd": 1.52e-05,
-        "elapsed_ms": 125.0,
+        "tokens": 73,
+        "cost_usd": 5.11e-05,
+        "elapsed_ms": 250.0,
         "graphs": [
           "model-0"
         ],
@@ -1403,11 +1402,11 @@
         "index": 35,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 129,
-        "cost_usd": 2.58e-05,
-        "elapsed_ms": 219.0,
+        "tokens": 119,
+        "cost_usd": 8.33e-05,
+        "elapsed_ms": 437.0,
         "graphs": [
           "model-0"
         ],
@@ -1420,9 +1419,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 70,
-        "cost_usd": 1.4e-05,
-        "elapsed_ms": 125.0,
+        "tokens": 65,
+        "cost_usd": 4.55e-05,
+        "elapsed_ms": 250.0,
         "graphs": [
           "model-0"
         ],
@@ -1435,9 +1434,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 79,
-        "cost_usd": 1.58e-05,
-        "elapsed_ms": 156.0,
+        "tokens": 71,
+        "cost_usd": 4.97e-05,
+        "elapsed_ms": 281.0,
         "graphs": [
           "model-0"
         ],
@@ -1450,9 +1449,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 120,
-        "cost_usd": 2.4e-05,
-        "elapsed_ms": 219.0,
+        "tokens": 112,
+        "cost_usd": 7.84e-05,
+        "elapsed_ms": 407.0,
         "graphs": [
           "model-0"
         ],
@@ -1465,9 +1464,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 74,
-        "cost_usd": 1.48e-05,
-        "elapsed_ms": 109.0,
+        "tokens": 71,
+        "cost_usd": 4.97e-05,
+        "elapsed_ms": 265.0,
         "graphs": [
           "model-0"
         ],
@@ -1480,9 +1479,9 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 79,
-        "cost_usd": 1.58e-05,
-        "elapsed_ms": 141.0,
+        "tokens": 74,
+        "cost_usd": 5.18e-05,
+        "elapsed_ms": 328.0,
         "graphs": [
           "model-0"
         ],
@@ -1495,9 +1494,9 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 81,
-        "cost_usd": 1.62e-05,
-        "elapsed_ms": 141.0,
+        "tokens": 75,
+        "cost_usd": 5.25e-05,
+        "elapsed_ms": 282.0,
         "graphs": [
           "model-0"
         ],
@@ -1508,11 +1507,11 @@
         "index": 42,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 106,
-        "cost_usd": 2.12e-05,
-        "elapsed_ms": 234.0,
+        "tokens": 87,
+        "cost_usd": 6.09e-05,
+        "elapsed_ms": 328.0,
         "graphs": [
           "model-0"
         ],
@@ -1525,9 +1524,9 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 91,
-        "cost_usd": 1.82e-05,
-        "elapsed_ms": 172.0,
+        "tokens": 75,
+        "cost_usd": 5.25e-05,
+        "elapsed_ms": 297.0,
         "graphs": [
           "model-0"
         ],
@@ -1540,9 +1539,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 92,
-        "cost_usd": 1.84e-05,
-        "elapsed_ms": 141.0,
+        "tokens": 89,
+        "cost_usd": 6.23e-05,
+        "elapsed_ms": 328.0,
         "graphs": [
           "model-0"
         ],
@@ -1555,9 +1554,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 86,
-        "cost_usd": 1.72e-05,
-        "elapsed_ms": 140.0,
+        "tokens": 77,
+        "cost_usd": 5.39e-05,
+        "elapsed_ms": 297.0,
         "graphs": [
           "model-0"
         ],
@@ -1568,11 +1567,11 @@
         "index": 46,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 86,
-        "cost_usd": 1.72e-05,
-        "elapsed_ms": 156.0,
+        "tokens": 77,
+        "cost_usd": 5.39e-05,
+        "elapsed_ms": 297.0,
         "graphs": [
           "model-0"
         ],
@@ -1583,11 +1582,11 @@
         "index": 47,
         "task": "analysis",
         "status": "accepted",
-        "correct": true,
+        "correct": false,
         "models": 1,
-        "tokens": 88,
-        "cost_usd": 1.76e-05,
-        "elapsed_ms": 141.0,
+        "tokens": 79,
+        "cost_usd": 5.53e-05,
+        "elapsed_ms": 296.0,
         "graphs": [
           "model-0"
         ],
@@ -1600,9 +1599,9 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 93,
-        "cost_usd": 1.86e-05,
-        "elapsed_ms": 219.0,
+        "tokens": 78,
+        "cost_usd": 5.46e-05,
+        "elapsed_ms": 297.0,
         "graphs": [
           "model-0"
         ],
@@ -1615,9 +1614,9 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 82,
-        "cost_usd": 1.64e-05,
-        "elapsed_ms": 140.0,
+        "tokens": 79,
+        "cost_usd": 5.53e-05,
+        "elapsed_ms": 297.0,
         "graphs": [
           "model-0"
         ],
@@ -1632,11 +1631,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 149,
-        "cost_usd": 0.0003427,
-        "elapsed_ms": 2360.0,
+        "tokens": 211,
+        "cost_usd": 0.001266,
+        "elapsed_ms": 3078.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -1647,11 +1646,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 106,
-        "cost_usd": 0.0002438,
-        "elapsed_ms": 1328.0,
+        "tokens": 139,
+        "cost_usd": 0.000834,
+        "elapsed_ms": 1703.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -1660,13 +1659,13 @@
         "index": 2,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 300,
-        "cost_usd": 0.00069,
-        "elapsed_ms": 9734.0,
+        "tokens": 301,
+        "cost_usd": 0.001806,
+        "elapsed_ms": 5297.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -1677,11 +1676,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 123,
-        "cost_usd": 0.0002829,
-        "elapsed_ms": 1797.0,
+        "tokens": 141,
+        "cost_usd": 0.000846,
+        "elapsed_ms": 1547.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -1690,13 +1689,13 @@
         "index": 4,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 454,
-        "cost_usd": 0.0010442,
-        "elapsed_ms": 15281.0,
+        "tokens": 281,
+        "cost_usd": 0.001686,
+        "elapsed_ms": 3485.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -1705,13 +1704,13 @@
         "index": 5,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 160,
-        "cost_usd": 0.000368,
-        "elapsed_ms": 2672.0,
+        "tokens": 360,
+        "cost_usd": 0.00216,
+        "elapsed_ms": 6968.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -1722,11 +1721,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 312,
-        "cost_usd": 0.0007176,
-        "elapsed_ms": 11000.0,
+        "tokens": 178,
+        "cost_usd": 0.001068,
+        "elapsed_ms": 2375.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -1737,11 +1736,11 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 104,
-        "cost_usd": 0.0002392,
-        "elapsed_ms": 860.0,
+        "tokens": 226,
+        "cost_usd": 0.001356,
+        "elapsed_ms": 3844.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -1750,13 +1749,13 @@
         "index": 8,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 237,
-        "cost_usd": 0.0005451,
-        "elapsed_ms": 4656.0,
+        "tokens": 353,
+        "cost_usd": 0.002118,
+        "elapsed_ms": 5828.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -1765,13 +1764,13 @@
         "index": 9,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 182,
-        "cost_usd": 0.0004186,
-        "elapsed_ms": 3562.0,
+        "tokens": 243,
+        "cost_usd": 0.001458,
+        "elapsed_ms": 3406.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -1782,11 +1781,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 166,
-        "cost_usd": 0.0003818,
-        "elapsed_ms": 2782.0,
+        "tokens": 234,
+        "cost_usd": 0.001404,
+        "elapsed_ms": 3532.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -1797,11 +1796,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 225,
-        "cost_usd": 0.0005175,
-        "elapsed_ms": 5562.0,
+        "tokens": 223,
+        "cost_usd": 0.001338,
+        "elapsed_ms": 3109.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -1812,11 +1811,11 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 442,
-        "cost_usd": 0.0010166,
-        "elapsed_ms": 16625.0,
+        "tokens": 342,
+        "cost_usd": 0.002052,
+        "elapsed_ms": 6266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -1825,13 +1824,13 @@
         "index": 13,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 498,
-        "cost_usd": 0.0011454,
-        "elapsed_ms": 19500.0,
+        "tokens": 399,
+        "cost_usd": 0.002394,
+        "elapsed_ms": 7937.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -1842,11 +1841,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 304,
-        "cost_usd": 0.0006992,
-        "elapsed_ms": 10125.0,
+        "tokens": 232,
+        "cost_usd": 0.001392,
+        "elapsed_ms": 3547.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -1855,13 +1854,13 @@
         "index": 15,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 535,
-        "cost_usd": 0.0012305,
-        "elapsed_ms": 19844.0,
+        "tokens": 348,
+        "cost_usd": 0.002088,
+        "elapsed_ms": 5391.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -1870,13 +1869,13 @@
         "index": 16,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 153,
-        "cost_usd": 0.0003519,
-        "elapsed_ms": 2422.0,
+        "tokens": 190,
+        "cost_usd": 0.00114,
+        "elapsed_ms": 2375.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -1887,11 +1886,11 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 119,
-        "cost_usd": 0.0002737,
-        "elapsed_ms": 2109.0,
+        "tokens": 214,
+        "cost_usd": 0.001284,
+        "elapsed_ms": 3890.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -1902,11 +1901,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 379,
-        "cost_usd": 0.0008717,
-        "elapsed_ms": 15094.0,
+        "tokens": 186,
+        "cost_usd": 0.001116,
+        "elapsed_ms": 3110.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -1915,13 +1914,13 @@
         "index": 19,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 233,
-        "cost_usd": 0.0005359,
-        "elapsed_ms": 6062.0,
+        "tokens": 302,
+        "cost_usd": 0.001812,
+        "elapsed_ms": 5297.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -1930,13 +1929,13 @@
         "index": 20,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 281,
-        "cost_usd": 0.0006463,
-        "elapsed_ms": 8360.0,
+        "tokens": 462,
+        "cost_usd": 0.002772,
+        "elapsed_ms": 9750.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -1945,13 +1944,13 @@
         "index": 21,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 269,
-        "cost_usd": 0.0006187,
-        "elapsed_ms": 8609.0,
+        "tokens": 380,
+        "cost_usd": 0.00228,
+        "elapsed_ms": 7578.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -1963,10 +1962,10 @@
         "correct": true,
         "models": 1,
         "tokens": 194,
-        "cost_usd": 0.0004462,
-        "elapsed_ms": 4547.0,
+        "cost_usd": 0.001164,
+        "elapsed_ms": 2625.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -1977,11 +1976,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 131,
-        "cost_usd": 0.0003013,
-        "elapsed_ms": 2016.0,
+        "tokens": 153,
+        "cost_usd": 0.000918,
+        "elapsed_ms": 1718.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -1992,11 +1991,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 185,
-        "cost_usd": 0.0004255,
-        "elapsed_ms": 4703.0,
+        "tokens": 177,
+        "cost_usd": 0.001062,
+        "elapsed_ms": 2391.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2005,13 +2004,13 @@
         "index": 25,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 268,
-        "cost_usd": 0.0006164,
-        "elapsed_ms": 7640.0,
+        "tokens": 240,
+        "cost_usd": 0.00144,
+        "elapsed_ms": 3516.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2022,11 +2021,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 199,
-        "cost_usd": 0.0004577,
-        "elapsed_ms": 4016.0,
+        "tokens": 242,
+        "cost_usd": 0.001452,
+        "elapsed_ms": 3547.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2037,11 +2036,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 427,
-        "cost_usd": 0.0009821,
-        "elapsed_ms": 15859.0,
+        "tokens": 192,
+        "cost_usd": 0.001152,
+        "elapsed_ms": 2281.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2050,13 +2049,13 @@
         "index": 28,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 126,
-        "cost_usd": 0.0002898,
-        "elapsed_ms": 1344.0,
+        "tokens": 175,
+        "cost_usd": 0.00105,
+        "elapsed_ms": 2062.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2067,11 +2066,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 278,
-        "cost_usd": 0.0006394,
-        "elapsed_ms": 7953.0,
+        "tokens": 245,
+        "cost_usd": 0.00147,
+        "elapsed_ms": 3625.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2080,13 +2079,13 @@
         "index": 30,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 305,
-        "cost_usd": 0.0007015,
-        "elapsed_ms": 10657.0,
+        "tokens": 224,
+        "cost_usd": 0.001344,
+        "elapsed_ms": 3328.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2097,11 +2096,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 344,
-        "cost_usd": 0.0007912,
-        "elapsed_ms": 11703.0,
+        "tokens": 284,
+        "cost_usd": 0.001704,
+        "elapsed_ms": 4860.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2112,11 +2111,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 128,
-        "cost_usd": 0.0002944,
-        "elapsed_ms": 1750.0,
+        "tokens": 163,
+        "cost_usd": 0.000978,
+        "elapsed_ms": 1984.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2127,11 +2126,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 291,
-        "cost_usd": 0.0006693,
-        "elapsed_ms": 10265.0,
+        "tokens": 189,
+        "cost_usd": 0.001134,
+        "elapsed_ms": 2938.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2142,11 +2141,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 350,
-        "cost_usd": 0.000805,
-        "elapsed_ms": 12594.0,
+        "tokens": 174,
+        "cost_usd": 0.001044,
+        "elapsed_ms": 2281.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2157,11 +2156,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 199,
-        "cost_usd": 0.0004577,
-        "elapsed_ms": 4813.0,
+        "tokens": 214,
+        "cost_usd": 0.001284,
+        "elapsed_ms": 3078.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2170,13 +2169,13 @@
         "index": 36,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 237,
-        "cost_usd": 0.0005451,
-        "elapsed_ms": 7062.0,
+        "tokens": 230,
+        "cost_usd": 0.00138,
+        "elapsed_ms": 3531.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2187,11 +2186,11 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 320,
-        "cost_usd": 0.000736,
-        "elapsed_ms": 10219.0,
+        "tokens": 453,
+        "cost_usd": 0.002718,
+        "elapsed_ms": 9563.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2202,11 +2201,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 277,
-        "cost_usd": 0.0006371,
-        "elapsed_ms": 9000.0,
+        "tokens": 265,
+        "cost_usd": 0.00159,
+        "elapsed_ms": 4687.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2215,13 +2214,13 @@
         "index": 39,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 514,
-        "cost_usd": 0.0011822,
-        "elapsed_ms": 20140.0,
+        "tokens": 340,
+        "cost_usd": 0.00204,
+        "elapsed_ms": 6203.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2232,11 +2231,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 242,
-        "cost_usd": 0.0005566,
-        "elapsed_ms": 7125.0,
+        "tokens": 181,
+        "cost_usd": 0.001086,
+        "elapsed_ms": 2219.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2245,13 +2244,13 @@
         "index": 41,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 206,
-        "cost_usd": 0.0004738,
-        "elapsed_ms": 1813.0,
+        "tokens": 332,
+        "cost_usd": 0.001992,
+        "elapsed_ms": 4719.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2262,11 +2261,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 334,
-        "cost_usd": 0.0007682,
-        "elapsed_ms": 10203.0,
+        "tokens": 213,
+        "cost_usd": 0.001278,
+        "elapsed_ms": 2437.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2275,13 +2274,13 @@
         "index": 43,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 221,
-        "cost_usd": 0.0005083,
-        "elapsed_ms": 5500.0,
+        "tokens": 281,
+        "cost_usd": 0.001686,
+        "elapsed_ms": 4907.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2290,13 +2289,13 @@
         "index": 44,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 347,
-        "cost_usd": 0.0007981,
-        "elapsed_ms": 11094.0,
+        "tokens": 258,
+        "cost_usd": 0.001548,
+        "elapsed_ms": 3843.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2305,13 +2304,13 @@
         "index": 45,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 205,
-        "cost_usd": 0.0004715,
-        "elapsed_ms": 3344.0,
+        "tokens": 298,
+        "cost_usd": 0.001788,
+        "elapsed_ms": 4485.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2320,13 +2319,13 @@
         "index": 46,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 366,
-        "cost_usd": 0.0008418,
-        "elapsed_ms": 11250.0,
+        "tokens": 298,
+        "cost_usd": 0.001788,
+        "elapsed_ms": 4469.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2337,11 +2336,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 355,
-        "cost_usd": 0.0008165,
-        "elapsed_ms": 12640.0,
+        "tokens": 271,
+        "cost_usd": 0.001626,
+        "elapsed_ms": 4734.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2352,11 +2351,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 232,
-        "cost_usd": 0.0005336,
-        "elapsed_ms": 6969.0,
+        "tokens": 150,
+        "cost_usd": 0.0009,
+        "elapsed_ms": 1734.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2367,11 +2366,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 155,
-        "cost_usd": 0.0003565,
-        "elapsed_ms": 2984.0,
+        "tokens": 189,
+        "cost_usd": 0.001134,
+        "elapsed_ms": 2657.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2382,11 +2381,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 76,
-        "cost_usd": 0.0001748,
-        "elapsed_ms": 594.0,
+        "tokens": 75,
+        "cost_usd": 0.00045,
+        "elapsed_ms": 453.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2397,11 +2396,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 80,
-        "cost_usd": 0.000184,
-        "elapsed_ms": 453.0,
+        "tokens": 79,
+        "cost_usd": 0.000474,
+        "elapsed_ms": 265.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2412,11 +2411,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 69,
-        "cost_usd": 0.0001587,
-        "elapsed_ms": 422.0,
+        "tokens": 68,
+        "cost_usd": 0.000408,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2427,11 +2426,11 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 80,
-        "cost_usd": 0.000184,
-        "elapsed_ms": 484.0,
+        "tokens": 79,
+        "cost_usd": 0.000474,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2440,13 +2439,13 @@
         "index": 4,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
         "tokens": 106,
-        "cost_usd": 0.0002438,
-        "elapsed_ms": 594.0,
+        "cost_usd": 0.000636,
+        "elapsed_ms": 453.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2457,11 +2456,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 73,
-        "cost_usd": 0.0001679,
-        "elapsed_ms": 594.0,
+        "tokens": 69,
+        "cost_usd": 0.000414,
+        "elapsed_ms": 265.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2472,11 +2471,11 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 73,
-        "cost_usd": 0.0001679,
-        "elapsed_ms": 500.0,
+        "tokens": 71,
+        "cost_usd": 0.000426,
+        "elapsed_ms": 250.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2485,13 +2484,13 @@
         "index": 7,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 77,
-        "cost_usd": 0.0001771,
-        "elapsed_ms": 484.0,
+        "tokens": 76,
+        "cost_usd": 0.000456,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2500,13 +2499,13 @@
         "index": 8,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 76,
-        "cost_usd": 0.0001748,
-        "elapsed_ms": 453.0,
+        "tokens": 75,
+        "cost_usd": 0.00045,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2517,11 +2516,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 81,
-        "cost_usd": 0.0001863,
-        "elapsed_ms": 516.0,
+        "tokens": 80,
+        "cost_usd": 0.00048,
+        "elapsed_ms": 281.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2530,13 +2529,13 @@
         "index": 10,
         "task": "analysis",
         "status": "accepted",
-        "correct": true,
+        "correct": false,
         "models": 1,
-        "tokens": 91,
-        "cost_usd": 0.0002093,
-        "elapsed_ms": 563.0,
+        "tokens": 90,
+        "cost_usd": 0.00054,
+        "elapsed_ms": 437.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2548,10 +2547,10 @@
         "correct": true,
         "models": 1,
         "tokens": 90,
-        "cost_usd": 0.000207,
-        "elapsed_ms": 484.0,
+        "cost_usd": 0.00054,
+        "elapsed_ms": 438.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2560,13 +2559,13 @@
         "index": 12,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 66,
-        "cost_usd": 0.0001518,
-        "elapsed_ms": 328.0,
+        "tokens": 80,
+        "cost_usd": 0.00048,
+        "elapsed_ms": 281.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2577,11 +2576,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 71,
-        "cost_usd": 0.0001633,
-        "elapsed_ms": 453.0,
+        "tokens": 70,
+        "cost_usd": 0.00042,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2590,13 +2589,13 @@
         "index": 14,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 86,
-        "cost_usd": 0.0001978,
-        "elapsed_ms": 594.0,
+        "tokens": 85,
+        "cost_usd": 0.00051,
+        "elapsed_ms": 265.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2605,13 +2604,13 @@
         "index": 15,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 62,
-        "cost_usd": 0.0001426,
-        "elapsed_ms": 375.0,
+        "tokens": 61,
+        "cost_usd": 0.000366,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2623,10 +2622,10 @@
         "correct": true,
         "models": 1,
         "tokens": 102,
-        "cost_usd": 0.0002346,
-        "elapsed_ms": 578.0,
+        "cost_usd": 0.000612,
+        "elapsed_ms": 437.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2635,13 +2634,13 @@
         "index": 17,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 87,
-        "cost_usd": 0.0002001,
-        "elapsed_ms": 484.0,
+        "tokens": 86,
+        "cost_usd": 0.000516,
+        "elapsed_ms": 282.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2652,11 +2651,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 76,
-        "cost_usd": 0.0001748,
-        "elapsed_ms": 610.0,
+        "tokens": 72,
+        "cost_usd": 0.000432,
+        "elapsed_ms": 265.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2667,11 +2666,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 74,
-        "cost_usd": 0.0001702,
-        "elapsed_ms": 437.0,
+        "tokens": 73,
+        "cost_usd": 0.000438,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2682,11 +2681,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 82,
-        "cost_usd": 0.0001886,
-        "elapsed_ms": 719.0,
+        "tokens": 76,
+        "cost_usd": 0.000456,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2698,10 +2697,10 @@
         "correct": true,
         "models": 1,
         "tokens": 105,
-        "cost_usd": 0.0002415,
-        "elapsed_ms": 563.0,
+        "cost_usd": 0.00063,
+        "elapsed_ms": 437.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2712,11 +2711,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 72,
-        "cost_usd": 0.0001656,
-        "elapsed_ms": 468.0,
+        "tokens": 71,
+        "cost_usd": 0.000426,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2725,13 +2724,13 @@
         "index": 23,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
         "tokens": 91,
-        "cost_usd": 0.0002093,
-        "elapsed_ms": 485.0,
+        "cost_usd": 0.000546,
+        "elapsed_ms": 453.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2742,11 +2741,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 70,
-        "cost_usd": 0.000161,
-        "elapsed_ms": 437.0,
+        "tokens": 69,
+        "cost_usd": 0.000414,
+        "elapsed_ms": 250.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2757,11 +2756,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 64,
-        "cost_usd": 0.0001472,
-        "elapsed_ms": 438.0,
+        "tokens": 63,
+        "cost_usd": 0.000378,
+        "elapsed_ms": 265.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2772,11 +2771,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 76,
-        "cost_usd": 0.0001748,
-        "elapsed_ms": 468.0,
+        "tokens": 75,
+        "cost_usd": 0.00045,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2787,11 +2786,11 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 105,
-        "cost_usd": 0.0002415,
-        "elapsed_ms": 657.0,
+        "tokens": 104,
+        "cost_usd": 0.000624,
+        "elapsed_ms": 438.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2802,11 +2801,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 68,
-        "cost_usd": 0.0001564,
-        "elapsed_ms": 437.0,
+        "tokens": 67,
+        "cost_usd": 0.000402,
+        "elapsed_ms": 265.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2817,11 +2816,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 70,
-        "cost_usd": 0.000161,
-        "elapsed_ms": 438.0,
+        "tokens": 69,
+        "cost_usd": 0.000414,
+        "elapsed_ms": 281.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2832,11 +2831,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 73,
-        "cost_usd": 0.0001679,
-        "elapsed_ms": 531.0,
+        "tokens": 72,
+        "cost_usd": 0.000432,
+        "elapsed_ms": 250.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2847,11 +2846,11 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 72,
-        "cost_usd": 0.0001656,
-        "elapsed_ms": 422.0,
+        "tokens": 71,
+        "cost_usd": 0.000426,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2862,11 +2861,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 82,
-        "cost_usd": 0.0001886,
-        "elapsed_ms": 484.0,
+        "tokens": 81,
+        "cost_usd": 0.000486,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2875,13 +2874,13 @@
         "index": 33,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
         "tokens": 85,
-        "cost_usd": 0.0001955,
-        "elapsed_ms": 469.0,
+        "cost_usd": 0.00051,
+        "elapsed_ms": 312.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2890,13 +2889,13 @@
         "index": 34,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 76,
-        "cost_usd": 0.0001748,
-        "elapsed_ms": 484.0,
+        "tokens": 73,
+        "cost_usd": 0.000438,
+        "elapsed_ms": 250.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2908,10 +2907,10 @@
         "correct": true,
         "models": 1,
         "tokens": 119,
-        "cost_usd": 0.0002737,
-        "elapsed_ms": 688.0,
+        "cost_usd": 0.000714,
+        "elapsed_ms": 453.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2920,13 +2919,13 @@
         "index": 36,
         "task": "analysis",
         "status": "accepted",
-        "correct": true,
+        "correct": false,
         "models": 1,
-        "tokens": 68,
-        "cost_usd": 0.0001564,
-        "elapsed_ms": 500.0,
+        "tokens": 65,
+        "cost_usd": 0.00039,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2937,11 +2936,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 72,
-        "cost_usd": 0.0001656,
-        "elapsed_ms": 469.0,
+        "tokens": 71,
+        "cost_usd": 0.000426,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2953,10 +2952,10 @@
         "correct": true,
         "models": 1,
         "tokens": 112,
-        "cost_usd": 0.0002576,
-        "elapsed_ms": 640.0,
+        "cost_usd": 0.000672,
+        "elapsed_ms": 453.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2968,10 +2967,10 @@
         "correct": true,
         "models": 1,
         "tokens": 71,
-        "cost_usd": 0.0001633,
-        "elapsed_ms": 360.0,
+        "cost_usd": 0.000426,
+        "elapsed_ms": 265.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2982,11 +2981,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 72,
-        "cost_usd": 0.0001656,
-        "elapsed_ms": 421.0,
+        "tokens": 71,
+        "cost_usd": 0.000426,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -2997,11 +2996,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 76,
-        "cost_usd": 0.0001748,
-        "elapsed_ms": 469.0,
+        "tokens": 75,
+        "cost_usd": 0.00045,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3012,11 +3011,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 90,
-        "cost_usd": 0.000207,
-        "elapsed_ms": 625.0,
+        "tokens": 87,
+        "cost_usd": 0.000522,
+        "elapsed_ms": 265.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3025,13 +3024,13 @@
         "index": 43,
         "task": "analysis",
         "status": "accepted",
-        "correct": true,
+        "correct": false,
         "models": 1,
         "tokens": 75,
-        "cost_usd": 0.0001725,
-        "elapsed_ms": 438.0,
+        "cost_usd": 0.00045,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3042,11 +3041,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 91,
-        "cost_usd": 0.0002093,
-        "elapsed_ms": 562.0,
+        "tokens": 89,
+        "cost_usd": 0.000534,
+        "elapsed_ms": 281.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3055,13 +3054,13 @@
         "index": 45,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
         "tokens": 77,
-        "cost_usd": 0.0001771,
-        "elapsed_ms": 438.0,
+        "cost_usd": 0.000462,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3070,13 +3069,13 @@
         "index": 46,
         "task": "analysis",
         "status": "accepted",
-        "correct": true,
+        "correct": false,
         "models": 1,
-        "tokens": 78,
-        "cost_usd": 0.0001794,
-        "elapsed_ms": 500.0,
+        "tokens": 77,
+        "cost_usd": 0.000462,
+        "elapsed_ms": 265.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3087,11 +3086,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 80,
-        "cost_usd": 0.000184,
-        "elapsed_ms": 500.0,
+        "tokens": 79,
+        "cost_usd": 0.000474,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3100,13 +3099,13 @@
         "index": 48,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
         "tokens": 78,
-        "cost_usd": 0.0001794,
-        "elapsed_ms": 437.0,
+        "cost_usd": 0.000468,
+        "elapsed_ms": 281.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3117,11 +3116,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 83,
-        "cost_usd": 0.0001909,
-        "elapsed_ms": 641.0,
+        "tokens": 79,
+        "cost_usd": 0.000474,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       }
@@ -3134,11 +3133,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 149,
-        "cost_usd": 0.0003427,
-        "elapsed_ms": 1984.0,
+        "tokens": 211,
+        "cost_usd": 0.001266,
+        "elapsed_ms": 2859.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3149,11 +3148,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 106,
-        "cost_usd": 0.0002438,
-        "elapsed_ms": 1438.0,
+        "tokens": 139,
+        "cost_usd": 0.000834,
+        "elapsed_ms": 1750.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3162,13 +3161,13 @@
         "index": 2,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 300,
-        "cost_usd": 0.00069,
-        "elapsed_ms": 9437.0,
+        "tokens": 301,
+        "cost_usd": 0.001806,
+        "elapsed_ms": 5391.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3179,11 +3178,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 123,
-        "cost_usd": 0.0002829,
-        "elapsed_ms": 1781.0,
+        "tokens": 141,
+        "cost_usd": 0.000846,
+        "elapsed_ms": 1547.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3192,13 +3191,13 @@
         "index": 4,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 454,
-        "cost_usd": 0.0010442,
-        "elapsed_ms": 14954.0,
+        "tokens": 281,
+        "cost_usd": 0.001686,
+        "elapsed_ms": 3547.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3207,13 +3206,13 @@
         "index": 5,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 160,
-        "cost_usd": 0.000368,
-        "elapsed_ms": 2593.0,
+        "tokens": 360,
+        "cost_usd": 0.00216,
+        "elapsed_ms": 7093.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3224,11 +3223,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 312,
-        "cost_usd": 0.0007176,
-        "elapsed_ms": 10672.0,
+        "tokens": 178,
+        "cost_usd": 0.001068,
+        "elapsed_ms": 2391.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3239,11 +3238,11 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 104,
-        "cost_usd": 0.0002392,
-        "elapsed_ms": 828.0,
+        "tokens": 226,
+        "cost_usd": 0.001356,
+        "elapsed_ms": 3937.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3252,13 +3251,13 @@
         "index": 8,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 237,
-        "cost_usd": 0.0005451,
-        "elapsed_ms": 4672.0,
+        "tokens": 353,
+        "cost_usd": 0.002118,
+        "elapsed_ms": 6047.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3267,13 +3266,13 @@
         "index": 9,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 182,
-        "cost_usd": 0.0004186,
-        "elapsed_ms": 3531.0,
+        "tokens": 243,
+        "cost_usd": 0.001458,
+        "elapsed_ms": 3532.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3284,11 +3283,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 166,
-        "cost_usd": 0.0003818,
-        "elapsed_ms": 2813.0,
+        "tokens": 234,
+        "cost_usd": 0.001404,
+        "elapsed_ms": 3656.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3299,11 +3298,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 225,
-        "cost_usd": 0.0005175,
-        "elapsed_ms": 5422.0,
+        "tokens": 223,
+        "cost_usd": 0.001338,
+        "elapsed_ms": 3265.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3314,11 +3313,11 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 442,
-        "cost_usd": 0.0010166,
-        "elapsed_ms": 16265.0,
+        "tokens": 342,
+        "cost_usd": 0.002052,
+        "elapsed_ms": 6485.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3327,13 +3326,13 @@
         "index": 13,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 498,
-        "cost_usd": 0.0011454,
-        "elapsed_ms": 19422.0,
+        "tokens": 399,
+        "cost_usd": 0.002394,
+        "elapsed_ms": 8203.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3344,11 +3343,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 304,
-        "cost_usd": 0.0006992,
-        "elapsed_ms": 9891.0,
+        "tokens": 232,
+        "cost_usd": 0.001392,
+        "elapsed_ms": 3687.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3357,13 +3356,13 @@
         "index": 15,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 535,
-        "cost_usd": 0.0012305,
-        "elapsed_ms": 19875.0,
+        "tokens": 348,
+        "cost_usd": 0.002088,
+        "elapsed_ms": 5516.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3372,13 +3371,13 @@
         "index": 16,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 153,
-        "cost_usd": 0.0003519,
-        "elapsed_ms": 2484.0,
+        "tokens": 190,
+        "cost_usd": 0.00114,
+        "elapsed_ms": 2438.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3389,11 +3388,11 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 119,
-        "cost_usd": 0.0002737,
-        "elapsed_ms": 2078.0,
+        "tokens": 214,
+        "cost_usd": 0.001284,
+        "elapsed_ms": 3921.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3404,11 +3403,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 379,
-        "cost_usd": 0.0008717,
-        "elapsed_ms": 14860.0,
+        "tokens": 186,
+        "cost_usd": 0.001116,
+        "elapsed_ms": 3141.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3417,13 +3416,13 @@
         "index": 19,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 233,
-        "cost_usd": 0.0005359,
-        "elapsed_ms": 5890.0,
+        "tokens": 302,
+        "cost_usd": 0.001812,
+        "elapsed_ms": 5359.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3432,13 +3431,13 @@
         "index": 20,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 281,
-        "cost_usd": 0.0006463,
-        "elapsed_ms": 8235.0,
+        "tokens": 462,
+        "cost_usd": 0.002772,
+        "elapsed_ms": 9891.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3447,13 +3446,13 @@
         "index": 21,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 269,
-        "cost_usd": 0.0006187,
-        "elapsed_ms": 8359.0,
+        "tokens": 380,
+        "cost_usd": 0.00228,
+        "elapsed_ms": 7688.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3465,10 +3464,10 @@
         "correct": true,
         "models": 1,
         "tokens": 194,
-        "cost_usd": 0.0004462,
-        "elapsed_ms": 4391.0,
+        "cost_usd": 0.001164,
+        "elapsed_ms": 2640.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3479,11 +3478,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 131,
-        "cost_usd": 0.0003013,
-        "elapsed_ms": 1890.0,
+        "tokens": 153,
+        "cost_usd": 0.000918,
+        "elapsed_ms": 1750.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3494,11 +3493,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 185,
-        "cost_usd": 0.0004255,
-        "elapsed_ms": 4547.0,
+        "tokens": 177,
+        "cost_usd": 0.001062,
+        "elapsed_ms": 2422.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3507,13 +3506,13 @@
         "index": 25,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 268,
-        "cost_usd": 0.0006164,
-        "elapsed_ms": 7344.0,
+        "tokens": 240,
+        "cost_usd": 0.00144,
+        "elapsed_ms": 3578.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3524,11 +3523,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 199,
-        "cost_usd": 0.0004577,
-        "elapsed_ms": 4125.0,
+        "tokens": 242,
+        "cost_usd": 0.001452,
+        "elapsed_ms": 3594.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3539,11 +3538,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 427,
-        "cost_usd": 0.0009821,
-        "elapsed_ms": 15656.0,
+        "tokens": 192,
+        "cost_usd": 0.001152,
+        "elapsed_ms": 2312.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3552,13 +3551,13 @@
         "index": 28,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 126,
-        "cost_usd": 0.0002898,
-        "elapsed_ms": 1235.0,
+        "tokens": 175,
+        "cost_usd": 0.00105,
+        "elapsed_ms": 2094.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3569,11 +3568,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 278,
-        "cost_usd": 0.0006394,
-        "elapsed_ms": 7937.0,
+        "tokens": 245,
+        "cost_usd": 0.00147,
+        "elapsed_ms": 3672.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3582,13 +3581,13 @@
         "index": 30,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 305,
-        "cost_usd": 0.0007015,
-        "elapsed_ms": 10360.0,
+        "tokens": 224,
+        "cost_usd": 0.001344,
+        "elapsed_ms": 3359.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3599,11 +3598,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 344,
-        "cost_usd": 0.0007912,
-        "elapsed_ms": 11484.0,
+        "tokens": 284,
+        "cost_usd": 0.001704,
+        "elapsed_ms": 4938.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3614,11 +3613,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 128,
-        "cost_usd": 0.0002944,
-        "elapsed_ms": 1719.0,
+        "tokens": 163,
+        "cost_usd": 0.000978,
+        "elapsed_ms": 2000.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3629,11 +3628,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 291,
-        "cost_usd": 0.0006693,
-        "elapsed_ms": 10125.0,
+        "tokens": 189,
+        "cost_usd": 0.001134,
+        "elapsed_ms": 2969.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3644,11 +3643,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 350,
-        "cost_usd": 0.000805,
-        "elapsed_ms": 12562.0,
+        "tokens": 174,
+        "cost_usd": 0.001044,
+        "elapsed_ms": 2312.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3659,11 +3658,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 199,
-        "cost_usd": 0.0004577,
-        "elapsed_ms": 4641.0,
+        "tokens": 214,
+        "cost_usd": 0.001284,
+        "elapsed_ms": 3110.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3672,13 +3671,13 @@
         "index": 36,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 237,
-        "cost_usd": 0.0005451,
-        "elapsed_ms": 6859.0,
+        "tokens": 230,
+        "cost_usd": 0.00138,
+        "elapsed_ms": 3562.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3689,11 +3688,11 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 320,
-        "cost_usd": 0.000736,
-        "elapsed_ms": 10203.0,
+        "tokens": 453,
+        "cost_usd": 0.002718,
+        "elapsed_ms": 9656.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3704,11 +3703,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 277,
-        "cost_usd": 0.0006371,
-        "elapsed_ms": 8828.0,
+        "tokens": 265,
+        "cost_usd": 0.00159,
+        "elapsed_ms": 4735.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3717,13 +3716,13 @@
         "index": 39,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 514,
-        "cost_usd": 0.0011822,
-        "elapsed_ms": 19625.0,
+        "tokens": 340,
+        "cost_usd": 0.00204,
+        "elapsed_ms": 6218.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3734,11 +3733,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 242,
-        "cost_usd": 0.0005566,
-        "elapsed_ms": 7188.0,
+        "tokens": 181,
+        "cost_usd": 0.001086,
+        "elapsed_ms": 2204.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3747,13 +3746,13 @@
         "index": 41,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 206,
-        "cost_usd": 0.0004738,
-        "elapsed_ms": 1812.0,
+        "tokens": 332,
+        "cost_usd": 0.001992,
+        "elapsed_ms": 4750.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3764,11 +3763,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 334,
-        "cost_usd": 0.0007682,
-        "elapsed_ms": 10125.0,
+        "tokens": 213,
+        "cost_usd": 0.001278,
+        "elapsed_ms": 2437.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3777,13 +3776,13 @@
         "index": 43,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 221,
-        "cost_usd": 0.0005083,
-        "elapsed_ms": 5469.0,
+        "tokens": 281,
+        "cost_usd": 0.001686,
+        "elapsed_ms": 4906.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3792,13 +3791,13 @@
         "index": 44,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 347,
-        "cost_usd": 0.0007981,
-        "elapsed_ms": 10875.0,
+        "tokens": 258,
+        "cost_usd": 0.001548,
+        "elapsed_ms": 3828.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3807,13 +3806,13 @@
         "index": 45,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 205,
-        "cost_usd": 0.0004715,
-        "elapsed_ms": 3188.0,
+        "tokens": 298,
+        "cost_usd": 0.001788,
+        "elapsed_ms": 4469.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3822,13 +3821,13 @@
         "index": 46,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 366,
-        "cost_usd": 0.0008418,
-        "elapsed_ms": 11078.0,
+        "tokens": 298,
+        "cost_usd": 0.001788,
+        "elapsed_ms": 4469.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3839,11 +3838,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 355,
-        "cost_usd": 0.0008165,
-        "elapsed_ms": 12406.0,
+        "tokens": 271,
+        "cost_usd": 0.001626,
+        "elapsed_ms": 4766.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3854,11 +3853,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 232,
-        "cost_usd": 0.0005336,
-        "elapsed_ms": 7016.0,
+        "tokens": 150,
+        "cost_usd": 0.0009,
+        "elapsed_ms": 1734.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3869,11 +3868,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 155,
-        "cost_usd": 0.0003565,
-        "elapsed_ms": 2922.0,
+        "tokens": 189,
+        "cost_usd": 0.001134,
+        "elapsed_ms": 2672.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3884,11 +3883,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 76,
-        "cost_usd": 0.0001748,
-        "elapsed_ms": 578.0,
+        "tokens": 75,
+        "cost_usd": 0.00045,
+        "elapsed_ms": 453.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3899,11 +3898,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 80,
-        "cost_usd": 0.000184,
-        "elapsed_ms": 484.0,
+        "tokens": 79,
+        "cost_usd": 0.000474,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3914,11 +3913,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 69,
-        "cost_usd": 0.0001587,
-        "elapsed_ms": 375.0,
+        "tokens": 68,
+        "cost_usd": 0.000408,
+        "elapsed_ms": 265.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3929,11 +3928,11 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 80,
-        "cost_usd": 0.000184,
-        "elapsed_ms": 453.0,
+        "tokens": 79,
+        "cost_usd": 0.000474,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3942,13 +3941,13 @@
         "index": 4,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
         "tokens": 106,
-        "cost_usd": 0.0002438,
-        "elapsed_ms": 578.0,
+        "cost_usd": 0.000636,
+        "elapsed_ms": 453.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3959,11 +3958,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 73,
-        "cost_usd": 0.0001679,
-        "elapsed_ms": 532.0,
+        "tokens": 69,
+        "cost_usd": 0.000414,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3974,11 +3973,11 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 73,
-        "cost_usd": 0.0001679,
-        "elapsed_ms": 468.0,
+        "tokens": 71,
+        "cost_usd": 0.000426,
+        "elapsed_ms": 265.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -3987,13 +3986,13 @@
         "index": 7,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 77,
-        "cost_usd": 0.0001771,
-        "elapsed_ms": 422.0,
+        "tokens": 76,
+        "cost_usd": 0.000456,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4002,13 +4001,13 @@
         "index": 8,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 76,
-        "cost_usd": 0.0001748,
-        "elapsed_ms": 438.0,
+        "tokens": 75,
+        "cost_usd": 0.00045,
+        "elapsed_ms": 265.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4019,11 +4018,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 81,
-        "cost_usd": 0.0001863,
-        "elapsed_ms": 453.0,
+        "tokens": 80,
+        "cost_usd": 0.00048,
+        "elapsed_ms": 282.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4032,13 +4031,13 @@
         "index": 10,
         "task": "analysis",
         "status": "accepted",
-        "correct": true,
+        "correct": false,
         "models": 1,
-        "tokens": 91,
-        "cost_usd": 0.0002093,
-        "elapsed_ms": 515.0,
+        "tokens": 90,
+        "cost_usd": 0.00054,
+        "elapsed_ms": 437.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4050,10 +4049,10 @@
         "correct": true,
         "models": 1,
         "tokens": 90,
-        "cost_usd": 0.000207,
-        "elapsed_ms": 469.0,
+        "cost_usd": 0.00054,
+        "elapsed_ms": 438.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4062,13 +4061,13 @@
         "index": 12,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 66,
-        "cost_usd": 0.0001518,
-        "elapsed_ms": 328.0,
+        "tokens": 80,
+        "cost_usd": 0.00048,
+        "elapsed_ms": 281.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4079,11 +4078,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 71,
-        "cost_usd": 0.0001633,
-        "elapsed_ms": 407.0,
+        "tokens": 70,
+        "cost_usd": 0.00042,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4092,13 +4091,13 @@
         "index": 14,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 86,
-        "cost_usd": 0.0001978,
-        "elapsed_ms": 500.0,
+        "tokens": 85,
+        "cost_usd": 0.00051,
+        "elapsed_ms": 281.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4107,13 +4106,13 @@
         "index": 15,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 62,
-        "cost_usd": 0.0001426,
-        "elapsed_ms": 375.0,
+        "tokens": 61,
+        "cost_usd": 0.000366,
+        "elapsed_ms": 250.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4125,10 +4124,10 @@
         "correct": true,
         "models": 1,
         "tokens": 102,
-        "cost_usd": 0.0002346,
-        "elapsed_ms": 531.0,
+        "cost_usd": 0.000612,
+        "elapsed_ms": 453.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4137,13 +4136,13 @@
         "index": 17,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 87,
-        "cost_usd": 0.0002001,
-        "elapsed_ms": 484.0,
+        "tokens": 86,
+        "cost_usd": 0.000516,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4154,11 +4153,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 76,
-        "cost_usd": 0.0001748,
-        "elapsed_ms": 563.0,
+        "tokens": 72,
+        "cost_usd": 0.000432,
+        "elapsed_ms": 265.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4169,11 +4168,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 74,
-        "cost_usd": 0.0001702,
-        "elapsed_ms": 406.0,
+        "tokens": 73,
+        "cost_usd": 0.000438,
+        "elapsed_ms": 281.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4184,11 +4183,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 82,
-        "cost_usd": 0.0001886,
-        "elapsed_ms": 672.0,
+        "tokens": 76,
+        "cost_usd": 0.000456,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4200,10 +4199,10 @@
         "correct": true,
         "models": 1,
         "tokens": 105,
-        "cost_usd": 0.0002415,
-        "elapsed_ms": 562.0,
+        "cost_usd": 0.00063,
+        "elapsed_ms": 438.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4214,11 +4213,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 72,
-        "cost_usd": 0.0001656,
-        "elapsed_ms": 407.0,
+        "tokens": 71,
+        "cost_usd": 0.000426,
+        "elapsed_ms": 265.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4227,13 +4226,13 @@
         "index": 23,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
         "tokens": 91,
-        "cost_usd": 0.0002093,
-        "elapsed_ms": 468.0,
+        "cost_usd": 0.000546,
+        "elapsed_ms": 453.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4244,11 +4243,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 70,
-        "cost_usd": 0.000161,
-        "elapsed_ms": 407.0,
+        "tokens": 69,
+        "cost_usd": 0.000414,
+        "elapsed_ms": 250.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4259,11 +4258,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 64,
-        "cost_usd": 0.0001472,
-        "elapsed_ms": 375.0,
+        "tokens": 63,
+        "cost_usd": 0.000378,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4274,11 +4273,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 76,
-        "cost_usd": 0.0001748,
-        "elapsed_ms": 468.0,
+        "tokens": 75,
+        "cost_usd": 0.00045,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4289,11 +4288,11 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 105,
-        "cost_usd": 0.0002415,
-        "elapsed_ms": 594.0,
+        "tokens": 104,
+        "cost_usd": 0.000624,
+        "elapsed_ms": 468.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4304,11 +4303,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 68,
-        "cost_usd": 0.0001564,
-        "elapsed_ms": 406.0,
+        "tokens": 67,
+        "cost_usd": 0.000402,
+        "elapsed_ms": 250.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4319,11 +4318,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 70,
-        "cost_usd": 0.000161,
-        "elapsed_ms": 391.0,
+        "tokens": 69,
+        "cost_usd": 0.000414,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4334,11 +4333,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 73,
-        "cost_usd": 0.0001679,
-        "elapsed_ms": 422.0,
+        "tokens": 72,
+        "cost_usd": 0.000432,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4349,11 +4348,11 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 72,
-        "cost_usd": 0.0001656,
-        "elapsed_ms": 453.0,
+        "tokens": 71,
+        "cost_usd": 0.000426,
+        "elapsed_ms": 265.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4364,11 +4363,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 82,
-        "cost_usd": 0.0001886,
-        "elapsed_ms": 500.0,
+        "tokens": 81,
+        "cost_usd": 0.000486,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4377,13 +4376,13 @@
         "index": 33,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
         "tokens": 85,
-        "cost_usd": 0.0001955,
-        "elapsed_ms": 422.0,
+        "cost_usd": 0.00051,
+        "elapsed_ms": 281.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4392,13 +4391,13 @@
         "index": 34,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 76,
-        "cost_usd": 0.0001748,
-        "elapsed_ms": 515.0,
+        "tokens": 73,
+        "cost_usd": 0.000438,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4410,10 +4409,10 @@
         "correct": true,
         "models": 1,
         "tokens": 119,
-        "cost_usd": 0.0002737,
-        "elapsed_ms": 719.0,
+        "cost_usd": 0.000714,
+        "elapsed_ms": 453.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4422,13 +4421,13 @@
         "index": 36,
         "task": "analysis",
         "status": "accepted",
-        "correct": true,
+        "correct": false,
         "models": 1,
-        "tokens": 68,
-        "cost_usd": 0.0001564,
-        "elapsed_ms": 531.0,
+        "tokens": 65,
+        "cost_usd": 0.00039,
+        "elapsed_ms": 265.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4439,11 +4438,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 72,
-        "cost_usd": 0.0001656,
-        "elapsed_ms": 454.0,
+        "tokens": 71,
+        "cost_usd": 0.000426,
+        "elapsed_ms": 250.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4455,10 +4454,10 @@
         "correct": true,
         "models": 1,
         "tokens": 112,
-        "cost_usd": 0.0002576,
-        "elapsed_ms": 687.0,
+        "cost_usd": 0.000672,
+        "elapsed_ms": 469.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4470,10 +4469,10 @@
         "correct": true,
         "models": 1,
         "tokens": 71,
-        "cost_usd": 0.0001633,
-        "elapsed_ms": 406.0,
+        "cost_usd": 0.000426,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4484,11 +4483,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 72,
-        "cost_usd": 0.0001656,
-        "elapsed_ms": 469.0,
+        "tokens": 71,
+        "cost_usd": 0.000426,
+        "elapsed_ms": 265.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4499,11 +4498,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 76,
-        "cost_usd": 0.0001748,
-        "elapsed_ms": 484.0,
+        "tokens": 75,
+        "cost_usd": 0.00045,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4514,11 +4513,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 90,
-        "cost_usd": 0.000207,
-        "elapsed_ms": 641.0,
+        "tokens": 87,
+        "cost_usd": 0.000522,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4527,13 +4526,13 @@
         "index": 43,
         "task": "analysis",
         "status": "accepted",
-        "correct": true,
+        "correct": false,
         "models": 1,
         "tokens": 75,
-        "cost_usd": 0.0001725,
-        "elapsed_ms": 438.0,
+        "cost_usd": 0.00045,
+        "elapsed_ms": 281.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4544,11 +4543,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 91,
-        "cost_usd": 0.0002093,
-        "elapsed_ms": 625.0,
+        "tokens": 89,
+        "cost_usd": 0.000534,
+        "elapsed_ms": 281.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4557,13 +4556,13 @@
         "index": 45,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
         "tokens": 77,
-        "cost_usd": 0.0001771,
-        "elapsed_ms": 437.0,
+        "cost_usd": 0.000462,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4572,13 +4571,13 @@
         "index": 46,
         "task": "analysis",
         "status": "accepted",
-        "correct": true,
+        "correct": false,
         "models": 1,
-        "tokens": 78,
-        "cost_usd": 0.0001794,
-        "elapsed_ms": 500.0,
+        "tokens": 77,
+        "cost_usd": 0.000462,
+        "elapsed_ms": 265.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4589,11 +4588,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 80,
-        "cost_usd": 0.000184,
-        "elapsed_ms": 516.0,
+        "tokens": 79,
+        "cost_usd": 0.000474,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4602,13 +4601,13 @@
         "index": 48,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
         "tokens": 78,
-        "cost_usd": 0.0001794,
-        "elapsed_ms": 453.0,
+        "cost_usd": 0.000468,
+        "elapsed_ms": 281.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4619,11 +4618,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 83,
-        "cost_usd": 0.0001909,
-        "elapsed_ms": 640.0,
+        "tokens": 79,
+        "cost_usd": 0.000474,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       }
@@ -4636,11 +4635,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 149,
-        "cost_usd": 0.0003427,
-        "elapsed_ms": 2047.0,
+        "tokens": 211,
+        "cost_usd": 0.001266,
+        "elapsed_ms": 2875.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4651,11 +4650,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 106,
-        "cost_usd": 0.0002438,
-        "elapsed_ms": 1360.0,
+        "tokens": 139,
+        "cost_usd": 0.000834,
+        "elapsed_ms": 1734.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4664,13 +4663,13 @@
         "index": 2,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 300,
-        "cost_usd": 0.00069,
-        "elapsed_ms": 9547.0,
+        "tokens": 301,
+        "cost_usd": 0.001806,
+        "elapsed_ms": 5422.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4681,11 +4680,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 123,
-        "cost_usd": 0.0002829,
-        "elapsed_ms": 1796.0,
+        "tokens": 141,
+        "cost_usd": 0.000846,
+        "elapsed_ms": 1547.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4694,13 +4693,13 @@
         "index": 4,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 454,
-        "cost_usd": 0.0010442,
-        "elapsed_ms": 14797.0,
+        "tokens": 281,
+        "cost_usd": 0.001686,
+        "elapsed_ms": 3563.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4709,13 +4708,13 @@
         "index": 5,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 160,
-        "cost_usd": 0.000368,
-        "elapsed_ms": 2641.0,
+        "tokens": 360,
+        "cost_usd": 0.00216,
+        "elapsed_ms": 7109.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4726,11 +4725,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 312,
-        "cost_usd": 0.0007176,
-        "elapsed_ms": 10641.0,
+        "tokens": 178,
+        "cost_usd": 0.001068,
+        "elapsed_ms": 2391.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4741,11 +4740,11 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 104,
-        "cost_usd": 0.0002392,
-        "elapsed_ms": 828.0,
+        "tokens": 226,
+        "cost_usd": 0.001356,
+        "elapsed_ms": 3953.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4754,13 +4753,13 @@
         "index": 8,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 237,
-        "cost_usd": 0.0005451,
-        "elapsed_ms": 4531.0,
+        "tokens": 353,
+        "cost_usd": 0.002118,
+        "elapsed_ms": 6000.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4769,13 +4768,13 @@
         "index": 9,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 182,
-        "cost_usd": 0.0004186,
+        "tokens": 243,
+        "cost_usd": 0.001458,
         "elapsed_ms": 3500.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4786,11 +4785,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 166,
-        "cost_usd": 0.0003818,
-        "elapsed_ms": 2844.0,
+        "tokens": 234,
+        "cost_usd": 0.001404,
+        "elapsed_ms": 3609.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4801,11 +4800,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 225,
-        "cost_usd": 0.0005175,
-        "elapsed_ms": 5375.0,
+        "tokens": 223,
+        "cost_usd": 0.001338,
+        "elapsed_ms": 3172.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4816,11 +4815,11 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 442,
-        "cost_usd": 0.0010166,
-        "elapsed_ms": 16000.0,
+        "tokens": 342,
+        "cost_usd": 0.002052,
+        "elapsed_ms": 6453.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4829,13 +4828,13 @@
         "index": 13,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 498,
-        "cost_usd": 0.0011454,
-        "elapsed_ms": 19265.0,
+        "tokens": 399,
+        "cost_usd": 0.002394,
+        "elapsed_ms": 8125.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4846,11 +4845,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 304,
-        "cost_usd": 0.0006992,
-        "elapsed_ms": 9813.0,
+        "tokens": 232,
+        "cost_usd": 0.001392,
+        "elapsed_ms": 3625.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4859,13 +4858,13 @@
         "index": 15,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 535,
-        "cost_usd": 0.0012305,
-        "elapsed_ms": 19906.0,
+        "tokens": 348,
+        "cost_usd": 0.002088,
+        "elapsed_ms": 5500.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4874,13 +4873,13 @@
         "index": 16,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 153,
-        "cost_usd": 0.0003519,
+        "tokens": 190,
+        "cost_usd": 0.00114,
         "elapsed_ms": 2438.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4891,11 +4890,11 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 119,
-        "cost_usd": 0.0002737,
-        "elapsed_ms": 2046.0,
+        "tokens": 214,
+        "cost_usd": 0.001284,
+        "elapsed_ms": 3921.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4906,11 +4905,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 379,
-        "cost_usd": 0.0008717,
-        "elapsed_ms": 14766.0,
+        "tokens": 186,
+        "cost_usd": 0.001116,
+        "elapsed_ms": 3157.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4919,13 +4918,13 @@
         "index": 19,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 233,
-        "cost_usd": 0.0005359,
-        "elapsed_ms": 5766.0,
+        "tokens": 302,
+        "cost_usd": 0.001812,
+        "elapsed_ms": 5390.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4934,13 +4933,13 @@
         "index": 20,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 281,
-        "cost_usd": 0.0006463,
-        "elapsed_ms": 8328.0,
+        "tokens": 462,
+        "cost_usd": 0.002772,
+        "elapsed_ms": 9922.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4949,13 +4948,13 @@
         "index": 21,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 269,
-        "cost_usd": 0.0006187,
-        "elapsed_ms": 8297.0,
+        "tokens": 380,
+        "cost_usd": 0.00228,
+        "elapsed_ms": 7688.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4967,10 +4966,10 @@
         "correct": true,
         "models": 1,
         "tokens": 194,
-        "cost_usd": 0.0004462,
-        "elapsed_ms": 4265.0,
+        "cost_usd": 0.001164,
+        "elapsed_ms": 2656.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4981,11 +4980,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 131,
-        "cost_usd": 0.0003013,
-        "elapsed_ms": 1891.0,
+        "tokens": 153,
+        "cost_usd": 0.000918,
+        "elapsed_ms": 1750.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -4996,11 +4995,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 185,
-        "cost_usd": 0.0004255,
-        "elapsed_ms": 4516.0,
+        "tokens": 177,
+        "cost_usd": 0.001062,
+        "elapsed_ms": 2437.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5009,13 +5008,13 @@
         "index": 25,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 268,
-        "cost_usd": 0.0006164,
-        "elapsed_ms": 7468.0,
+        "tokens": 240,
+        "cost_usd": 0.00144,
+        "elapsed_ms": 3579.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5026,11 +5025,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 199,
-        "cost_usd": 0.0004577,
-        "elapsed_ms": 3922.0,
+        "tokens": 242,
+        "cost_usd": 0.001452,
+        "elapsed_ms": 3593.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5041,11 +5040,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 427,
-        "cost_usd": 0.0009821,
-        "elapsed_ms": 15610.0,
+        "tokens": 192,
+        "cost_usd": 0.001152,
+        "elapsed_ms": 2312.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5054,13 +5053,13 @@
         "index": 28,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 126,
-        "cost_usd": 0.0002898,
-        "elapsed_ms": 1218.0,
+        "tokens": 175,
+        "cost_usd": 0.00105,
+        "elapsed_ms": 2094.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5071,11 +5070,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 278,
-        "cost_usd": 0.0006394,
-        "elapsed_ms": 7828.0,
+        "tokens": 245,
+        "cost_usd": 0.00147,
+        "elapsed_ms": 3688.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5084,13 +5083,13 @@
         "index": 30,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 305,
-        "cost_usd": 0.0007015,
-        "elapsed_ms": 10438.0,
+        "tokens": 224,
+        "cost_usd": 0.001344,
+        "elapsed_ms": 3375.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5101,11 +5100,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 344,
-        "cost_usd": 0.0007912,
-        "elapsed_ms": 11328.0,
+        "tokens": 284,
+        "cost_usd": 0.001704,
+        "elapsed_ms": 4937.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5116,11 +5115,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 128,
-        "cost_usd": 0.0002944,
-        "elapsed_ms": 1703.0,
+        "tokens": 163,
+        "cost_usd": 0.000978,
+        "elapsed_ms": 2000.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5131,11 +5130,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 291,
-        "cost_usd": 0.0006693,
-        "elapsed_ms": 10156.0,
+        "tokens": 189,
+        "cost_usd": 0.001134,
+        "elapsed_ms": 3000.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5146,11 +5145,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 350,
-        "cost_usd": 0.000805,
-        "elapsed_ms": 12563.0,
+        "tokens": 174,
+        "cost_usd": 0.001044,
+        "elapsed_ms": 2328.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5161,11 +5160,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 199,
-        "cost_usd": 0.0004577,
-        "elapsed_ms": 4812.0,
+        "tokens": 214,
+        "cost_usd": 0.001284,
+        "elapsed_ms": 3125.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5174,13 +5173,13 @@
         "index": 36,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 237,
-        "cost_usd": 0.0005451,
-        "elapsed_ms": 6891.0,
+        "tokens": 230,
+        "cost_usd": 0.00138,
+        "elapsed_ms": 3578.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5191,11 +5190,11 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 320,
-        "cost_usd": 0.000736,
-        "elapsed_ms": 10219.0,
+        "tokens": 453,
+        "cost_usd": 0.002718,
+        "elapsed_ms": 9672.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5206,11 +5205,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 277,
-        "cost_usd": 0.0006371,
-        "elapsed_ms": 8922.0,
+        "tokens": 265,
+        "cost_usd": 0.00159,
+        "elapsed_ms": 4735.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5219,13 +5218,13 @@
         "index": 39,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 514,
-        "cost_usd": 0.0011822,
-        "elapsed_ms": 19468.0,
+        "tokens": 340,
+        "cost_usd": 0.00204,
+        "elapsed_ms": 6218.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5236,11 +5235,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 242,
-        "cost_usd": 0.0005566,
-        "elapsed_ms": 7235.0,
+        "tokens": 181,
+        "cost_usd": 0.001086,
+        "elapsed_ms": 2219.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5249,13 +5248,13 @@
         "index": 41,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 206,
-        "cost_usd": 0.0004738,
-        "elapsed_ms": 1750.0,
+        "tokens": 332,
+        "cost_usd": 0.001992,
+        "elapsed_ms": 4750.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5266,11 +5265,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 334,
-        "cost_usd": 0.0007682,
-        "elapsed_ms": 10094.0,
+        "tokens": 213,
+        "cost_usd": 0.001278,
+        "elapsed_ms": 2438.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5279,13 +5278,13 @@
         "index": 43,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 221,
-        "cost_usd": 0.0005083,
-        "elapsed_ms": 5359.0,
+        "tokens": 281,
+        "cost_usd": 0.001686,
+        "elapsed_ms": 4906.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5294,13 +5293,13 @@
         "index": 44,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 347,
-        "cost_usd": 0.0007981,
-        "elapsed_ms": 10844.0,
+        "tokens": 258,
+        "cost_usd": 0.001548,
+        "elapsed_ms": 3828.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5309,13 +5308,13 @@
         "index": 45,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 205,
-        "cost_usd": 0.0004715,
-        "elapsed_ms": 3250.0,
+        "tokens": 298,
+        "cost_usd": 0.001788,
+        "elapsed_ms": 4500.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5324,13 +5323,13 @@
         "index": 46,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 366,
-        "cost_usd": 0.0008418,
-        "elapsed_ms": 11015.0,
+        "tokens": 298,
+        "cost_usd": 0.001788,
+        "elapsed_ms": 4484.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5341,11 +5340,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 355,
-        "cost_usd": 0.0008165,
-        "elapsed_ms": 12453.0,
+        "tokens": 271,
+        "cost_usd": 0.001626,
+        "elapsed_ms": 4766.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5356,11 +5355,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 232,
-        "cost_usd": 0.0005336,
-        "elapsed_ms": 6891.0,
+        "tokens": 150,
+        "cost_usd": 0.0009,
+        "elapsed_ms": 1750.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5371,11 +5370,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 155,
-        "cost_usd": 0.0003565,
-        "elapsed_ms": 2906.0,
+        "tokens": 189,
+        "cost_usd": 0.001134,
+        "elapsed_ms": 2672.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5386,11 +5385,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 76,
-        "cost_usd": 0.0001748,
-        "elapsed_ms": 563.0,
+        "tokens": 75,
+        "cost_usd": 0.00045,
+        "elapsed_ms": 453.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5401,11 +5400,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 80,
-        "cost_usd": 0.000184,
-        "elapsed_ms": 437.0,
+        "tokens": 79,
+        "cost_usd": 0.000474,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5416,11 +5415,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 69,
-        "cost_usd": 0.0001587,
-        "elapsed_ms": 375.0,
+        "tokens": 68,
+        "cost_usd": 0.000408,
+        "elapsed_ms": 265.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5431,11 +5430,11 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 80,
-        "cost_usd": 0.000184,
-        "elapsed_ms": 469.0,
+        "tokens": 79,
+        "cost_usd": 0.000474,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5444,13 +5443,13 @@
         "index": 4,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
         "tokens": 106,
-        "cost_usd": 0.0002438,
-        "elapsed_ms": 547.0,
+        "cost_usd": 0.000636,
+        "elapsed_ms": 453.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5461,11 +5460,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 73,
-        "cost_usd": 0.0001679,
-        "elapsed_ms": 531.0,
+        "tokens": 69,
+        "cost_usd": 0.000414,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5476,11 +5475,11 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 73,
-        "cost_usd": 0.0001679,
-        "elapsed_ms": 453.0,
+        "tokens": 71,
+        "cost_usd": 0.000426,
+        "elapsed_ms": 265.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5489,13 +5488,13 @@
         "index": 7,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 77,
-        "cost_usd": 0.0001771,
-        "elapsed_ms": 422.0,
+        "tokens": 76,
+        "cost_usd": 0.000456,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5504,13 +5503,13 @@
         "index": 8,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 76,
-        "cost_usd": 0.0001748,
-        "elapsed_ms": 453.0,
+        "tokens": 75,
+        "cost_usd": 0.00045,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5521,11 +5520,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 81,
-        "cost_usd": 0.0001863,
-        "elapsed_ms": 453.0,
+        "tokens": 80,
+        "cost_usd": 0.00048,
+        "elapsed_ms": 281.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5534,13 +5533,13 @@
         "index": 10,
         "task": "analysis",
         "status": "accepted",
-        "correct": true,
+        "correct": false,
         "models": 1,
-        "tokens": 91,
-        "cost_usd": 0.0002093,
-        "elapsed_ms": 516.0,
+        "tokens": 90,
+        "cost_usd": 0.00054,
+        "elapsed_ms": 437.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5552,10 +5551,10 @@
         "correct": true,
         "models": 1,
         "tokens": 90,
-        "cost_usd": 0.000207,
-        "elapsed_ms": 469.0,
+        "cost_usd": 0.00054,
+        "elapsed_ms": 438.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5564,13 +5563,13 @@
         "index": 12,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 66,
-        "cost_usd": 0.0001518,
-        "elapsed_ms": 328.0,
+        "tokens": 80,
+        "cost_usd": 0.00048,
+        "elapsed_ms": 281.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5581,11 +5580,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 71,
-        "cost_usd": 0.0001633,
-        "elapsed_ms": 469.0,
+        "tokens": 70,
+        "cost_usd": 0.00042,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5594,13 +5593,13 @@
         "index": 14,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 86,
-        "cost_usd": 0.0001978,
-        "elapsed_ms": 515.0,
+        "tokens": 85,
+        "cost_usd": 0.00051,
+        "elapsed_ms": 281.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5609,13 +5608,13 @@
         "index": 15,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 62,
-        "cost_usd": 0.0001426,
-        "elapsed_ms": 360.0,
+        "tokens": 61,
+        "cost_usd": 0.000366,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5627,10 +5626,10 @@
         "correct": true,
         "models": 1,
         "tokens": 102,
-        "cost_usd": 0.0002346,
-        "elapsed_ms": 547.0,
+        "cost_usd": 0.000612,
+        "elapsed_ms": 437.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5639,13 +5638,13 @@
         "index": 17,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 87,
-        "cost_usd": 0.0002001,
-        "elapsed_ms": 484.0,
+        "tokens": 86,
+        "cost_usd": 0.000516,
+        "elapsed_ms": 281.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5656,11 +5655,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 76,
-        "cost_usd": 0.0001748,
-        "elapsed_ms": 562.0,
+        "tokens": 72,
+        "cost_usd": 0.000432,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5671,11 +5670,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 74,
-        "cost_usd": 0.0001702,
-        "elapsed_ms": 422.0,
+        "tokens": 73,
+        "cost_usd": 0.000438,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5686,11 +5685,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 82,
-        "cost_usd": 0.0001886,
-        "elapsed_ms": 688.0,
+        "tokens": 76,
+        "cost_usd": 0.000456,
+        "elapsed_ms": 265.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5702,10 +5701,10 @@
         "correct": true,
         "models": 1,
         "tokens": 105,
-        "cost_usd": 0.0002415,
-        "elapsed_ms": 609.0,
+        "cost_usd": 0.00063,
+        "elapsed_ms": 453.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5716,11 +5715,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 72,
-        "cost_usd": 0.0001656,
-        "elapsed_ms": 406.0,
+        "tokens": 71,
+        "cost_usd": 0.000426,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5729,13 +5728,13 @@
         "index": 23,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
         "tokens": 91,
-        "cost_usd": 0.0002093,
-        "elapsed_ms": 485.0,
+        "cost_usd": 0.000546,
+        "elapsed_ms": 453.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5746,11 +5745,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 70,
-        "cost_usd": 0.000161,
-        "elapsed_ms": 390.0,
+        "tokens": 69,
+        "cost_usd": 0.000414,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5761,11 +5760,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 64,
-        "cost_usd": 0.0001472,
-        "elapsed_ms": 375.0,
+        "tokens": 63,
+        "cost_usd": 0.000378,
+        "elapsed_ms": 250.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5776,11 +5775,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 76,
-        "cost_usd": 0.0001748,
-        "elapsed_ms": 422.0,
+        "tokens": 75,
+        "cost_usd": 0.00045,
+        "elapsed_ms": 265.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5791,11 +5790,11 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 105,
-        "cost_usd": 0.0002415,
-        "elapsed_ms": 625.0,
+        "tokens": 104,
+        "cost_usd": 0.000624,
+        "elapsed_ms": 453.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5806,11 +5805,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 68,
-        "cost_usd": 0.0001564,
-        "elapsed_ms": 407.0,
+        "tokens": 67,
+        "cost_usd": 0.000402,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5821,11 +5820,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 70,
-        "cost_usd": 0.000161,
-        "elapsed_ms": 406.0,
+        "tokens": 69,
+        "cost_usd": 0.000414,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5836,11 +5835,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 73,
-        "cost_usd": 0.0001679,
-        "elapsed_ms": 469.0,
+        "tokens": 72,
+        "cost_usd": 0.000432,
+        "elapsed_ms": 250.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5851,11 +5850,11 @@
         "status": "accepted",
         "correct": false,
         "models": 1,
-        "tokens": 72,
-        "cost_usd": 0.0001656,
-        "elapsed_ms": 500.0,
+        "tokens": 71,
+        "cost_usd": 0.000426,
+        "elapsed_ms": 281.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5866,11 +5865,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 82,
-        "cost_usd": 0.0001886,
-        "elapsed_ms": 515.0,
+        "tokens": 81,
+        "cost_usd": 0.000486,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5879,13 +5878,13 @@
         "index": 33,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
         "tokens": 85,
-        "cost_usd": 0.0001955,
-        "elapsed_ms": 500.0,
+        "cost_usd": 0.00051,
+        "elapsed_ms": 281.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5894,13 +5893,13 @@
         "index": 34,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
-        "tokens": 76,
-        "cost_usd": 0.0001748,
-        "elapsed_ms": 547.0,
+        "tokens": 73,
+        "cost_usd": 0.000438,
+        "elapsed_ms": 250.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5912,10 +5911,10 @@
         "correct": true,
         "models": 1,
         "tokens": 119,
-        "cost_usd": 0.0002737,
-        "elapsed_ms": 703.0,
+        "cost_usd": 0.000714,
+        "elapsed_ms": 469.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5924,13 +5923,13 @@
         "index": 36,
         "task": "analysis",
         "status": "accepted",
-        "correct": true,
+        "correct": false,
         "models": 1,
-        "tokens": 68,
-        "cost_usd": 0.0001564,
-        "elapsed_ms": 516.0,
+        "tokens": 65,
+        "cost_usd": 0.00039,
+        "elapsed_ms": 250.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5941,11 +5940,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 72,
-        "cost_usd": 0.0001656,
-        "elapsed_ms": 453.0,
+        "tokens": 71,
+        "cost_usd": 0.000426,
+        "elapsed_ms": 265.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5957,10 +5956,10 @@
         "correct": true,
         "models": 1,
         "tokens": 112,
-        "cost_usd": 0.0002576,
-        "elapsed_ms": 656.0,
+        "cost_usd": 0.000672,
+        "elapsed_ms": 453.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5972,10 +5971,10 @@
         "correct": true,
         "models": 1,
         "tokens": 71,
-        "cost_usd": 0.0001633,
-        "elapsed_ms": 406.0,
+        "cost_usd": 0.000426,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -5986,11 +5985,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 72,
-        "cost_usd": 0.0001656,
-        "elapsed_ms": 485.0,
+        "tokens": 71,
+        "cost_usd": 0.000426,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -6001,11 +6000,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 76,
-        "cost_usd": 0.0001748,
-        "elapsed_ms": 484.0,
+        "tokens": 75,
+        "cost_usd": 0.00045,
+        "elapsed_ms": 265.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -6016,11 +6015,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 90,
-        "cost_usd": 0.000207,
-        "elapsed_ms": 656.0,
+        "tokens": 87,
+        "cost_usd": 0.000522,
+        "elapsed_ms": 281.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -6029,13 +6028,13 @@
         "index": 43,
         "task": "analysis",
         "status": "accepted",
-        "correct": true,
+        "correct": false,
         "models": 1,
         "tokens": 75,
-        "cost_usd": 0.0001725,
-        "elapsed_ms": 422.0,
+        "cost_usd": 0.00045,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -6046,11 +6045,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 91,
-        "cost_usd": 0.0002093,
-        "elapsed_ms": 610.0,
+        "tokens": 89,
+        "cost_usd": 0.000534,
+        "elapsed_ms": 281.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -6059,13 +6058,13 @@
         "index": 45,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
         "tokens": 77,
-        "cost_usd": 0.0001771,
-        "elapsed_ms": 453.0,
+        "cost_usd": 0.000462,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -6074,13 +6073,13 @@
         "index": 46,
         "task": "analysis",
         "status": "accepted",
-        "correct": true,
+        "correct": false,
         "models": 1,
-        "tokens": 78,
-        "cost_usd": 0.0001794,
-        "elapsed_ms": 484.0,
+        "tokens": 77,
+        "cost_usd": 0.000462,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -6091,11 +6090,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 80,
-        "cost_usd": 0.000184,
-        "elapsed_ms": 500.0,
+        "tokens": 79,
+        "cost_usd": 0.000474,
+        "elapsed_ms": 281.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -6104,13 +6103,13 @@
         "index": 48,
         "task": "analysis",
         "status": "accepted",
-        "correct": false,
+        "correct": true,
         "models": 1,
         "tokens": 78,
-        "cost_usd": 0.0001794,
-        "elapsed_ms": 516.0,
+        "cost_usd": 0.000468,
+        "elapsed_ms": 265.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       },
@@ -6121,11 +6120,11 @@
         "status": "accepted",
         "correct": true,
         "models": 1,
-        "tokens": 83,
-        "cost_usd": 0.0001909,
-        "elapsed_ms": 672.0,
+        "tokens": 79,
+        "cost_usd": 0.000474,
+        "elapsed_ms": 266.0,
         "graphs": [
-          "model-2"
+          "model-1"
         ],
         "self_check": []
       }
