@@ -12,6 +12,37 @@ The results down to "Qwen2.5 1.5B results" were measured on 7 December on one Wi
 
 The target of 30% lower cost at equal or better quality is met on the reference suite and missed on the other two.
 
+## Unseen questions with learned routing
+
+Measured on 8 December after the router was frozen: 100 PopQA, 100 TriviaQA, 100 NQ, 80 SciQ, 40 GSM8K and 60 MMLU questions that were never used for tuning. One run, mains power, learning off. [Runner](../benchmarks/unseen.py) · [Raw results](../benchmarks/unseen-results.json)
+
+| 480 questions | Always 4B | Learned routing |
+| --- | ---: | ---: |
+| Right | 193 | 193 |
+| Estimated cost | $0.2884 | $0.2880 |
+| Tokens | 48,074 | 48,394 |
+| Mean / p95 time | 1.51 / 3.80 s | 1.48 / 3.75 s |
+| GPU busy | 612 s | 610 s |
+| GPU memory | 2.75 GB | 2.75 GB |
+
+Equal quality, and almost no saving on hard questions. The other sections of this page were measured before learned routing.
+
+| 40 everyday facts (used in earlier reports, not for tuning) | Right | Estimated cost |
+| --- | ---: | ---: |
+| Always 4B | 40 | $0.0114 |
+| Small model always first (previous version) | 40 | **$0.0071** |
+| Learned routing | 40 | $0.0087 |
+
+Those 40 were run on battery power, so no times are given.
+
+| Estimate on 249 short unseen questions, 25% right | Mean | Brier score | Calibration error |
+| --- | ---: | ---: | ---: |
+| Token confidence | 0.84 | 0.496 | 0.584 |
+| Previous estimate | 0.57 | 0.248 | 0.319 |
+| New calibrated probability | 0.31 | **0.142** | **0.091** |
+
+Nearly all of these went straight to the 4B model, so this does not test the agreement signal. On the development questions, adding agreement lowered the Brier score from 0.206 to 0.189.
+
 ## Held-out questions
 
 Balanced profile, 90-second limit, 128-token answers (384 for word problems), one run per policy. Sets A and B were also used to test earlier versions, but never for tuning. Set C was used here for the first time: 60 SciQ, 80 MMLU (prehistory and miscellaneous), 60 GSM8K and 60 WebQuestions.

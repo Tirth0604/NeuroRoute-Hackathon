@@ -71,7 +71,7 @@ This audit follows sections 1–22 of the original NeuroRoute master implementat
 | §8.11 Stronger model, wider retrieval, affected-component reruns, graph modification, verifier and abstention | Complete | Candidate revisions can replace generators and widen retrieval. A regression forces failed attribution and verifies a subsequent graph adds the independent entailment stage. |
 | §8.11 Invoke a missing tool after generation | Complete within tool contract | A structured calculator or catalog proposal creates a new plan only with arguments independently derived from the original request. Invalid proposals and exhausted budgets abstain. |
 | §8.12 Outcome tracking, historical latency and reliability, separate labels and routing experiment | Complete | SQLite operational tracking, adjusted graph utility and warmed versus cold comparison. Semantic labels are curated separately. |
-| §8.12 Learned router, validated thresholds or bandit | Optional | Existing feedback is operational. No contextual bandit is shipped, and calibration does not automatically change thresholds. |
+| §8.12 Learned router, validated thresholds or bandit | Optional, done | A contextual bandit chooses the first model and learns from outcomes and feedback. Escalation thresholds stay fixed. [ADR 015](adr/ADR-015.md) |
 
 ## User experience, validation and delivery
 

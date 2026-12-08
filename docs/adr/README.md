@@ -1,6 +1,8 @@
 # Architecture decision records
 [ADR 001](ADR-001.md) records the foundational design. Add a record when a change materially alters a cross-component contract or deployment constraint.
 
+[ADR 015](ADR-015.md) records learned first-model routing.
+
 [ADR 014](ADR-014.md) records the 4B model on the laptop GPU.
 
 [ADR 013](ADR-013.md) records stronger models, checked word problems and stricter document answers.
