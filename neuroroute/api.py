@@ -48,6 +48,7 @@ from .components import (
 from .embeddings import EmbeddingIndex
 from .engine import Budget, Engine, Outcome
 from .explain import explain
+from .learning import learn_feedback, learn_routes
 from .llama import installed_llama_models, llama
 from .local_http import discover_json
 from .media import (
@@ -89,6 +90,11 @@ class InferenceRequest(BaseModel):
     attachment_base64: str | None = Field(
         default=None, max_length=MAX_ATTACHMENT_B64, repr=False
     )
+
+
+class Feedback(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    correct: bool
 
 
 class Document(BaseModel):
@@ -260,7 +266,10 @@ def create_app(path: Path | None = None, token: str | None = None) -> FastAPI:
             except (OSError, TypeError, ValueError, KeyError):
                 log_event(logging.WARNING, "calibration_load_failed")
         app.state.engine = Engine(
-            available_components, app.state.store.history(), calibration
+            available_components,
+            app.state.store.history(),
+            calibration,
+            app.state.store.routing(),
         )
         app.state.demo_ports = (
             tuple(port for port, _ in discovered),
@@ -359,14 +368,12 @@ def create_app(path: Path | None = None, token: str | None = None) -> FastAPI:
             )
             result["explanation"] = explain(result, engine.registry, body.text)
             # Baseline runs must not teach the dynamic router.
-            learned = (
-                learn(result, engine.history)
-                if body.use_history and body.policy == "dynamic"
-                else {}
-            )
+            teaches = body.use_history and body.policy == "dynamic"
+            learned = learn(result, engine.history) if teaches else {}
+            routes = learn_routes(result, engine.learned) if teaches else {}
             try:
                 await asyncio.to_thread(
-                    cast(Store, app.state.store).save, result, learned
+                    cast(Store, app.state.store).save, result, learned, routes
                 )
             except sqlite3.Error as exc:
                 # Keep the answer; only its record is lost.
@@ -510,6 +517,29 @@ def create_app(path: Path | None = None, token: str | None = None) -> FastAPI:
     )
     async def execution(id: str):
         return get(id)
+
+    @app.post(
+        "/v1/executions/{id}/feedback",
+        status_code=204,
+        responses={
+            401: {"model": ApiError},
+            404: {"model": ApiError},
+            409: {"model": ApiError},
+        },
+    )
+    async def feedback(id: str, body: Feedback) -> None:
+        store = cast(Store, app.state.store)
+        saved = store.get(id)
+        if saved is None:
+            raise HTTPException(404, "unknown_execution")
+        trace = cast(list[Outcome], saved["trace"])
+        if saved["status"] != "accepted" or any(
+            event["event"] == "feedback" for event in trace
+        ):
+            raise HTTPException(409, "feedback_not_accepted")
+        trace.append({"event": "feedback", "correct": body.correct})
+        routes = learn_feedback(saved, body.correct, app.state.engine.learned)
+        store.save_feedback(saved, routes)
 
     @app.get(
         "/v1/executions/{id}/graph",

@@ -184,6 +184,7 @@ th { color: var(--muted); font-weight: 600; }
 <p id="route" class="hint route" hidden></p>
 <pre id="answer" class="answer">Submit a request to see its response.</pre>
 <div id="gauge" class="gauge" hidden></div>
+<p id="feedback" class="hint" hidden>Was this answer right? <button type="button" data-correct="true">Right</button> <button type="button" data-correct="false">Wrong</button> <span id="feedback-note" role="status"></span></p>
 <div id="metrics" class="metrics"></div>
 <details id="why" open hidden><summary>Why this path?</summary><ul id="why-list" class="why"></ul></details>
 <details id="budget-panel" hidden><summary>Budget used</summary><div id="budget" class="budget"></div></details>
@@ -244,7 +245,7 @@ async function request(path, options = {}) {
   const headers = {"Content-Type":"application/json", ...options.headers};
   if (el("token").value) headers.Authorization = "Bearer " + el("token").value;
   const response = await fetch(path, {...options, headers});
-  const body = await response.json();
+  const body = response.status === 204 ? null : await response.json();
   if (!response.ok) throw new Error(body.error || "Request failed");
   return body;
 }
@@ -395,6 +396,18 @@ function render(run) {
   route.textContent = [...classification, latest?.rationale?.profile, chain, ...verification].filter(Boolean).join(" · ");
   route.hidden = !route.textContent;
   renderGauge(run);
+  el("feedback").hidden = run.status !== "accepted" || (run.trace || []).some(event => event.event === "feedback");
+  el("feedback-note").textContent = "";
+  for (const button of el("feedback").querySelectorAll("button")) {
+    button.disabled = false;
+    button.onclick = async () => {
+      for (const item of el("feedback").querySelectorAll("button")) item.disabled = true;
+      try {
+        await request(`/v1/executions/${run.id}/feedback`, {method: "POST", body: JSON.stringify({correct: button.dataset.correct === "true"})});
+        el("feedback-note").textContent = "Thanks, the router learned from this.";
+      } catch (error) { el("feedback-note").textContent = describe(error.message); }
+    };
+  }
   renderBudget(run);
   el("metrics").replaceChildren();
   if (run.usage) {

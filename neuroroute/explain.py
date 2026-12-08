@@ -66,6 +66,15 @@ def explain(
                 notes.append(
                     f"The question looks easy (complexity {outcome['complexity']}), so it started with {label(last)} and kept room to escalate."
                 )
+            elif why["strategy"] == "predicted_escalation":
+                chance = round(100 * why["plans"][0]["chance_first_answer_kept"])
+                notes.append(
+                    f"A smaller model had only a {chance}% chance of a sure answer, so it went straight to {label(last)}."
+                )
+            elif why["strategy"] == "first_model_only":
+                notes.append(
+                    f"{label(last)} usually gives the same answer as the stronger model here, so it answered alone."
+                )
             elif outcome["modality"] == "text":
                 notes.append(
                     f"Complexity is {outcome['complexity']}, so it chose {label(last)} from {why['feasible_candidates']} eligible path(s)."

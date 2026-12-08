@@ -23,7 +23,7 @@ class GraphRevision(BaseModel):
     revision: int
     utility: float
     nodes: list[GraphNode]
-    rationale: dict[str, str | int | float] | None = None
+    rationale: dict[str, JsonValue] | None = None
 
 
 class GraphResponse(BaseModel):

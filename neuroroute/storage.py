@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import cast
 
 from .engine import PROVIDER_FAILURES, History, Outcome
+from .learning import Weights
 
 RETENTION_DAYS = 30
 MAX_EXECUTIONS = 10_000
@@ -59,6 +60,10 @@ class Store:
                     task TEXT NOT NULL, component TEXT NOT NULL, latency REAL NOT NULL,
                     reliability REAL NOT NULL, PRIMARY KEY(task, component)
                 );
+                CREATE TABLE IF NOT EXISTS routing (
+                    arm TEXT NOT NULL, signal TEXT NOT NULL, weight REAL NOT NULL,
+                    precision REAL NOT NULL, PRIMARY KEY(arm, signal)
+                );
             """)
             self.prune(db)
 
@@ -85,7 +90,33 @@ class Store:
                 )
             }
 
-    def save(self, outcome: Outcome, updated: History) -> None:
+    def routing(self) -> Weights:
+        with closing(self.connect()) as db:
+            return {
+                (arm, signal): (weight, precision)
+                for arm, signal, weight, precision in db.execute(
+                    "SELECT arm, signal, weight, precision FROM routing"
+                )
+            }
+
+    def save_routing(self, db: sqlite3.Connection, routes: Weights) -> None:
+        db.executemany(
+            "INSERT INTO routing VALUES (?, ?, ?, ?) ON CONFLICT(arm, signal) "
+            "DO UPDATE SET weight = excluded.weight, precision = excluded.precision",
+            [(*key, *value) for key, value in routes.items()],
+        )
+
+    def save_feedback(self, outcome: Outcome, routes: Weights) -> None:
+        with closing(self.connect()) as db, db:
+            db.execute(
+                "UPDATE executions SET summary = ? WHERE id = ?",
+                (json.dumps(outcome), outcome["id"]),
+            )
+            self.save_routing(db, routes)
+
+    def save(
+        self, outcome: Outcome, updated: History, routes: Weights | None = None
+    ) -> None:
         summary = {key: value for key, value in outcome.items() if key != "answer"}
         with closing(self.connect()) as db, db:
             db.execute(
@@ -100,6 +131,7 @@ class Store:
                     for (task, component), (latency, reliability) in updated.items()
                 ],
             )
+            self.save_routing(db, routes or {})
             self.saves += 1
             if self.saves % PRUNE_EVERY == 0:
                 self.prune(db)

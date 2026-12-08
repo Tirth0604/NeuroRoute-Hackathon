@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import json
 import math
+import random
 import re
 import time
 import uuid
@@ -30,6 +31,15 @@ from .components import (
     stem,
 )
 from .health import ProviderHealth
+from .learning import (
+    Weights,
+    answer_signals,
+    arm,
+    plans,
+    predict,
+    same_answer,
+    signals,
+)
 from .reasoning import final_number, repair
 from .relevance import relevant_answer, requirements
 
@@ -236,7 +246,9 @@ def select(
     cascade: bool = False,
     direct: bool = False,
     health: ProviderHealth | None = None,
-) -> tuple[Graph, float, dict[str, float | int | str]] | None:
+    learned: Weights | None = None,
+    rng: random.Random | None = None,
+) -> tuple[Graph, float, dict[str, object]] | None:
     speed, cost, _ = PROFILES[profile]
     ranked = []
     rejected = 0
@@ -329,6 +341,7 @@ def select(
         ranked = quoted or ranked
     best = max(ranked, key=lambda item: item[1])
     strategy = "utility"
+    compared = None
     if cascade:
         # Pick where an easy open request starts. The smallest model's confidence
         # barely predicts whether it is right, so only the speed profile starts
@@ -357,6 +370,20 @@ def select(
                 + [registry[node.id] for node in stronger[0][0]]
             ):
                 best, strategy = item, "cascade"
+                second = registry[stronger[0][0][-1].id]
+                compared = plans(
+                    learned or {},
+                    facts.text,
+                    profile,
+                    first,
+                    second,
+                    (item[3], stronger[0][3]),
+                    rng,
+                )
+                if compared and compared[0]["plan"] == second.id:
+                    best, strategy = stronger[0], "predicted_escalation"
+                elif compared and compared[0]["plan"] == first.id:
+                    strategy = "first_model_only"
             elif not start_small:
                 best = item
     graph, utility, quality, estimate, latency, risk, units, compute = best
@@ -377,6 +404,7 @@ def select(
             "history_observations": sum(
                 (facts.task, node.id) in history for node in graph
             ),
+            **({"plans": compared} if compared else {}),
         },
     )
 
@@ -726,8 +754,10 @@ class Engine:
         registry: dict[str, Component],
         history: History | None = None,
         calibration: Calibration | dict[str, Calibration] | None = None,
+        learned: Weights | None = None,
     ) -> None:
         self.registry = registry
+        self.learned = {} if learned is None else learned
         self.history = {} if history is None else history
         self.health = ProviderHealth()
         self.calibrations = (
@@ -862,6 +892,11 @@ class Engine:
         planner_ms = 0.0
         attempt_usage: tuple[int, float, int] | None = None
         history = self.history if use_history else {}
+        learned = self.learned if use_history else {}
+        # Exploring needs a random draw. Seeding it with the id keeps runs traceable.
+        rng = random.Random(run_id) if use_history else None
+        short = len(text.split()) <= SHORT_QUESTION
+        first_model = ""
         exhausted: set[str] = set()
         retained: list[Candidate] = []
         # Fixed baselines ignore health so that comparisons stay reproducible.
@@ -986,7 +1021,7 @@ class Engine:
             and modality == "text"
             and facts.task == "general"
             and not facts.required
-            and (profile == "speed" or len(text.split()) <= SHORT_QUESTION)
+            and (profile == "speed" or short)
         )
         direct = (
             policy == "dynamic"
@@ -1034,6 +1069,8 @@ class Engine:
                 cascade=cascade and attempt == 0,
                 direct=direct and attempt == 0,
                 health=health,
+                learned=learned,
+                rng=rng,
             )
             planner_ms += (time.monotonic() - start) * 1000
             if selection is None:
@@ -1048,6 +1085,7 @@ class Engine:
                 )
             graph, utility, rationale = selection
             options.remove(graph)
+            first_model = graph[-1].id if attempt == 0 else first_model
             if attempt:
                 record({"event": "replan", "attempt": attempt})
             revision: Outcome = {
@@ -1197,6 +1235,7 @@ class Engine:
                 and not terminal.inputs
             )
             score = output.token_confidence if open_answer else None
+            learns = cascade and short and score is not None
             unsure = False
             agreed = None
             if (
@@ -1223,7 +1262,36 @@ class Engine:
                         "token_confidence": round(score, 4),
                     }
                 )
-            if open_answer and agreed is None and attempt + 1 < count and stronger:
+            if learns:
+                record(
+                    {
+                        "event": "model_tokens",
+                        "arm": arm(terminal, "tokens"),
+                        "tokens": output.tokens,
+                    }
+                )
+            if (
+                learns
+                and score is not None
+                and stronger
+                and attempt == 0
+                and rationale["strategy"] in ("cascade", "first_model_only")
+            ):
+                record(
+                    {
+                        "event": "first_try",
+                        "arm": arm(terminal, profile),
+                        "signals": signals(text),
+                        "kept": score >= ESCALATE_BELOW[profile],
+                    }
+                )
+            if (
+                open_answer
+                and agreed is None
+                and attempt + 1 < count
+                and stronger
+                and rationale["strategy"] != "first_model_only"
+            ):
                 cheapest = [
                     self.registry[node.id]
                     for node in min(
@@ -1297,6 +1365,35 @@ class Engine:
                     else DISAGREED_CORRECT
                 )
                 verification["expected_correctness"] = round(estimate, 4)
+                if learns and score is not None:
+                    # How sure a model sounds is one signal. Whether a second
+                    # model gave the same answer is another.
+                    overlap = None
+                    if retained:
+                        overlap = same_answer(
+                            text, retained[0].output.text, output.text
+                        )
+                        record(
+                            {
+                                "event": "second_opinion",
+                                "arm": arm(self.registry[first_model], "same"),
+                                "signals": signals(text),
+                                "agreement": round(overlap, 4),
+                            }
+                        )
+                    name = arm(terminal, "alone" if overlap is None else "checked")
+                    clues = answer_signals(score, overlap)
+                    chance = predict(learned, name, clues)
+                    if chance is not None:
+                        verification["calibrated_probability"] = round(chance, 4)
+                        record(
+                            {
+                                "event": "answer_estimate",
+                                "arm": name,
+                                "signals": clues,
+                                "probability": round(chance, 4),
+                            }
+                        )
                 retained.append(Candidate(output, verification, estimate))
             if output.semantic_entailment is not None:
                 verification["semantic_entailment"] = round(
