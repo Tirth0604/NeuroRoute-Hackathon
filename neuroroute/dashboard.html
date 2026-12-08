@@ -141,6 +141,10 @@ th { color: var(--muted); font-weight: 600; }
 <div><h1 id="workspace-title">Ask a question. See how it was answered.</h1><p class="hint">NeuroRoute chooses the right tool or local model, then shows what it used and why.</p></div>
 <p id="runtime" class="runtime" role="status">Checking local components…</p>
 </section>
+<form id="ask" class="panel wide">
+<label>Your question<textarea id="question" required maxlength="4000" placeholder="Type any question and press Enter"></textarea></label>
+<div class="row"><button class="primary" id="ask-submit">Ask NeuroRoute</button></div>
+</form>
 <section class="wide guide" aria-labelledby="start-title">
 <h2 id="start-title">Start here</h2>
 <p>Try a calculation, or watch a real recorded example of NeuroRoute fixing a rejected answer. Both work without installing an AI model.</p>
@@ -553,13 +557,20 @@ document.querySelectorAll("[data-prompt]").forEach(button => button.onclick = ()
 function showSection(id) {
   el(id).scrollIntoView({block:"start"});
 }
-el("first-run").onclick = () => {
-  el("prompt").value = "What is 2 + 2?";
+function ask(text) {
+  if (el("submit").disabled) return;
+  el("prompt").value = text;
+  el("attachment").value = "";
   el("profile").value = "auto";
   el("modality").value = "auto";
   el("modality").onchange();
   el("play").requestSubmit();
   showSection("response");
+}
+el("first-run").onclick = () => ask("What is 2 + 2?");
+el("ask").onsubmit = event => { event.preventDefault(); ask(el("question").value); };
+el("question").onkeydown = event => {
+  if (event.key === "Enter" && !event.shiftKey && !event.isComposing) { event.preventDefault(); el("ask").requestSubmit(); }
 };
 el("watch-replay").onclick = async () => {
   el("watch-replay").disabled = true;
@@ -694,6 +705,7 @@ el("play").onsubmit = async event => {
   event.preventDefault(); el("submit").disabled = true;
   el("compare").disabled = true;
   el("first-run").disabled = true;
+  el("ask-submit").disabled = true;
   try {
     let run = await request("/v1/inference", {method:"POST", headers:{Prefer:"respond-async"}, body:JSON.stringify(await payload())});
     render(run);
@@ -703,7 +715,7 @@ el("play").onsubmit = async event => {
     if (run.status === "running") error(new Error("Polling ended. The execution ID is available for inspection."));
   } catch (err) { error(err); }
   finally {
-    el("submit").disabled = false; el("compare").disabled = false; el("first-run").disabled = false;
+    el("submit").disabled = false; el("compare").disabled = false; el("first-run").disabled = false; el("ask-submit").disabled = false;
     void recentMetrics();
     void runtime();
   }
